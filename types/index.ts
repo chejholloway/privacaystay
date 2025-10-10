@@ -94,14 +94,245 @@ export interface InviteCode {
   created_at: string;
 }
 
+// Enhanced Search Filters Interface
 export interface SearchFilters {
-  city?: string;
-  check_in?: string;
-  check_out?: string;
-  guests?: number;
-  min_price?: number;
-  max_price?: number;
+  // Location and Geography
+  location?: string;
+  bounds?: MapBounds;
+  latitude?: number;
+  longitude?: number;
+  radius?: number; // in kilometers
+  
+  // Dates and Availability
+  checkIn?: string;
+  checkOut?: string;
+  flexibleDates?: boolean;
+  
+  // Guests and Rooms
+  guests: number;
+  adults: number;
+  children: number;
+  infants: number;
+  pets: number;
+  
+  // Pricing
+  minPrice?: number;
+  maxPrice?: number;
+  priceType: 'per_night' | 'total_trip';
+  
+  // Property Features
   bedrooms?: number;
   bathrooms?: number;
-  amenities?: string[];
+  propertyTypes?: PropertyType[];
+  instantBook?: boolean;
+  
+  // Amenities (categorized)
+  essentials?: string[]; // WiFi, Kitchen, Washer, etc.
+  features?: string[]; // Pool, Hot tub, Gym, etc.
+  locationFeatures?: string[]; // Beachfront, Ski-in/out, etc.
+  safety?: string[]; // Smoke detector, First aid kit, etc.
+  accessibility?: string[]; // Step-free access, Wide doorways, etc.
+  
+  // Host Preferences
+  superhost?: boolean;
+  languages?: string[];
+  responseTime?: 'within_hour' | 'within_few_hours' | 'within_day';
+  
+  // Sorting and Display
+  sortBy: 'relevance' | 'price_low' | 'price_high' | 'rating' | 'distance' | 'newest';
+  viewType: 'grid' | 'list' | 'map';
+}
+
+// Property Types Enum
+export type PropertyType = 
+  | 'apartment' 
+  | 'house' 
+  | 'townhouse' 
+  | 'condo' 
+  | 'studio' 
+  | 'loft' 
+  | 'cabin' 
+  | 'villa' 
+  | 'cottage' 
+  | 'bungalow' 
+  | 'room' 
+  | 'shared_room';
+
+// Map Integration Types
+export interface MapBounds {
+  north: number;
+  south: number;
+  east: number;
+  west: number;
+}
+
+export interface PropertyMarker {
+  id: string;
+  latitude: number;
+  longitude: number;
+  price: number;
+  title: string;
+  image: string;
+  rating?: number;
+  isAvailable: boolean;
+}
+
+export interface MapCluster {
+  latitude: number;
+  longitude: number;
+  count: number;
+  properties: PropertyMarker[];
+}
+
+// Search Results and Analytics
+export interface SearchResult {
+  properties: Property[];
+  totalCount: number;
+  hasMore: boolean;
+  searchId: string;
+  executionTime: number;
+}
+
+export interface SearchAnalytics {
+  id: string;
+  userId?: string;
+  searchFilters: SearchFilters;
+  resultsCount: number;
+  clickedProperties: string[];
+  sessionId: string;
+  createdAt: string;
+}
+
+// Saved Searches
+export interface SavedSearch {
+  id: string;
+  userId: string;
+  name: string;
+  filters: SearchFilters;
+  createdAt: string;
+  updatedAt: string;
+}
+
+// User Preferences and Recommendations
+export interface UserPreferences {
+  preferredLocations: string[];
+  priceRange: { min: number; max: number };
+  favoriteAmenities: string[];
+  propertyTypes: PropertyType[];
+  averageStayDuration: number;
+  bookingPatterns: {
+    seasonality: string[];
+    advanceBooking: number; // days in advance
+    groupSize: number;
+  };
+}
+
+export interface RecommendationScore {
+  propertyId: string;
+  score: number;
+  reasons: string[];
+  category: 'similar_to_viewed' | 'popular_in_area' | 'price_match' | 'amenity_match';
+}
+
+// Property Availability
+export interface PropertyAvailability {
+  id: string;
+  propertyId: string;
+  date: string;
+  isAvailable: boolean;
+  priceOverride?: number;
+  minimumStay: number;
+  createdAt: string;
+}
+
+// Property Views Tracking
+export interface PropertyView {
+  id: string;
+  propertyId: string;
+  userId?: string;
+  sessionId?: string;
+  viewDuration?: number; // in seconds
+  createdAt: string;
+}
+
+// Enhanced Property Interface (extends existing)
+export interface EnhancedProperty extends Property {
+  // Additional search-related fields
+  propertyType?: PropertyType;
+  basePricePerNight?: number;
+  cleaningFee?: number;
+  serviceFeePercentage?: number;
+  minimumStay?: number;
+  maximumStay?: number;
+  instantBook?: boolean;
+  accessibilityFeatures?: string[];
+  
+  // Calculated fields
+  distanceFromSearch?: number; // in kilometers
+  totalPrice?: number; // for specific date range
+  isAvailableForDates?: boolean;
+  matchScore?: number; // relevance score for search
+}
+
+// Amenity Categories
+export interface AmenityCategory {
+  id: string;
+  name: string;
+  icon: string;
+  amenities: Amenity[];
+}
+
+export interface Amenity {
+  id: string;
+  name: string;
+  icon: string;
+  category: string;
+  popular: boolean;
+}
+
+// Price Breakdown
+export interface PriceBreakdown {
+  totalNights: number;
+  baseTotal: number;
+  cleaningFee: number;
+  serviceFee: number;
+  taxes: number;
+  totalPrice: number;
+  pricePerNight: number;
+}
+
+// Search Context State
+export interface SearchState {
+  filters: SearchFilters;
+  results: Property[];
+  loading: boolean;
+  error?: string;
+  mapBounds?: MapBounds;
+  savedSearches: SavedSearch[];
+  favorites: string[];
+  searchHistory: SearchFilters[];
+  recommendations: Property[];
+}
+
+// API Response Types
+export interface SearchResponse {
+  data: Property[];
+  count: number;
+  hasMore: boolean;
+  searchId: string;
+  executionTime: number;
+  suggestions?: string[];
+}
+
+export interface AvailabilityResponse {
+  available: boolean;
+  unavailableDates: string[];
+  priceBreakdown?: PriceBreakdown;
+  minimumStay: number;
+}
+
+export interface RecommendationsResponse {
+  properties: Property[];
+  reasons: Record<string, string[]>;
+  category: string;
 }
