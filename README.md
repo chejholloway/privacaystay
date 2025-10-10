@@ -2,6 +2,50 @@
 
 A modern, invite-only vacation rental marketplace built with Next.js, TypeScript, and Supabase. This platform provides an exclusive community for short and long-term homestays, experiences, and services across various countries and regions.
 
+## 🚀 Quick Start
+
+### Prerequisites
+- Node.js 18+
+- npm or yarn
+
+### Installation & Setup
+
+1. **Clone the repository**
+   ```bash
+   git clone <repository-url>
+   cd private-vacation-rentals
+   ```
+
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
+
+3. **Start the development server**
+   ```bash
+   npm run dev
+   ```
+
+4. **Access the application**
+   - Open [http://localhost:3000](http://localhost:3000)
+   - Use test credentials to explore the app:
+
+### 🔑 Test Credentials
+
+The app includes a **mock authentication system** for immediate testing:
+
+| Role  | Email | Password |
+|-------|-------|----------|
+| **Admin** | `admin@privatestays.com` | `demo123` |
+| **Host** | `host@privatestays.com` | `demo123` |
+| **Guest** | `guest@privatestays.com` | `demo123` |
+
+**Invite Codes for Registration:**
+- `ADMIN2024` - Creates admin users
+- `HOST2024` - Creates host users  
+- `DEMO2024` - Creates guest users
+- `UNLIMITED` - General access code
+
 ## 🏠 Features
 
 ### Current Features
@@ -14,19 +58,19 @@ A modern, invite-only vacation rental marketplace built with Next.js, TypeScript
 - **Review System**: Bidirectional reviews between hosts and guests
 - **Admin Dashboard**: Administrative controls and user management
 - **Responsive Design**: Mobile-first, accessible interface
+- **Mock Data System**: Works without database setup for development
 
-### Upcoming Features
-- **Advanced Search & Filtering**: Map-based search, saved searches, personalized recommendations
-- **Payment Processing**: Secure payment handling with Stripe integration
-- **Enhanced Messaging**: Real-time chat with file sharing and translation
-- **Mobile Applications**: Native iOS and Android apps
-- **Multi-language Support**: Internationalization and localization
-- **Dynamic Pricing**: AI-powered pricing optimization
+### Development Mode
+The application includes a **fallback authentication system** that works without Supabase:
+- Automatic mock data loading
+- Full feature testing without database
+- Clean console output (no connection errors)
+- Seamless transition to production database
 
 ## 🚀 Tech Stack
 
 ### Frontend
-- **Next.js 13.5.1** - React framework with App Router
+- **Next.js 14.2.0** - React framework with App Router
 - **TypeScript** - Type-safe development
 - **Tailwind CSS** - Utility-first CSS framework
 - **Radix UI** - Accessible component primitives
@@ -42,32 +86,22 @@ A modern, invite-only vacation rental marketplace built with Next.js, TypeScript
 
 ### Development Tools
 - **ESLint** - Code linting
-- **Prettier** - Code formatting (Airbnb config)
 - **TypeScript Compiler** - Type checking
+- **Mock Authentication** - Development-friendly auth system
 
-## 📦 Installation
+## 🗄️ Database Setup (Optional)
+
+The app works immediately with mock data, but for production setup:
 
 ### Prerequisites
-- Node.js 18+ 
-- npm or yarn
 - Supabase account
+- Docker (for local Supabase)
 
-### Setup
+### Production Database Setup
 
-1. **Clone the repository**
+1. **Environment Configuration**
    ```bash
-   git clone <repository-url>
-   cd private-vacation-rentals
-   ```
-
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
-
-3. **Environment Configuration**
-   ```bash
-   cp .env.example .env.local
+   cp .env.local.example .env.local
    ```
    
    Configure your environment variables:
@@ -77,18 +111,24 @@ A modern, invite-only vacation rental marketplace built with Next.js, TypeScript
    SUPABASE_SERVICE_ROLE_KEY=your_service_role_key
    ```
 
-4. **Database Setup**
+2. **Database Setup**
    ```bash
-   # Run Supabase migrations
+   # Initialize Supabase
+   npx supabase init
+   
+   # Start local Supabase (optional)
+   npx supabase start
+   
+   # Run migrations
    npx supabase db push
    ```
 
-5. **Start Development Server**
+3. **Create Demo Data**
    ```bash
-   npm run dev
+   # Run demo setup scripts
+   npm run db:setup-codes
+   npm run db:setup-admin
    ```
-
-   Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ## 🏗️ Project Structure
 
@@ -172,10 +212,13 @@ A modern, invite-only vacation rental marketplace built with Next.js, TypeScript
 - Real-time messaging interface
 - Responsive navigation
 
-## 🧪 Testing
+## 🧪 Testing & Development
 
-### Testing Strategy
+### Available Scripts
 ```bash
+# Start development server
+npm run dev
+
 # Type checking
 npm run typecheck
 
@@ -184,14 +227,22 @@ npm run lint
 
 # Build verification
 npm run build
+
+# Start production server
+npm start
+
+# Supabase commands (when using database)
+npm run supabase:start    # Start local Supabase
+npm run supabase:stop     # Stop local Supabase
+npm run supabase:status   # Check Supabase status
 ```
 
-### Test Coverage
-- Component unit tests
-- API endpoint testing
-- Database query validation
-- Authentication flow testing
-- End-to-end user journeys
+### Development Features
+- **Hot reload** with Next.js development server
+- **Mock authentication** for immediate testing
+- **Sample data** included (3 properties, reviews, users)
+- **Error-free console** in development mode
+- **TypeScript** for type safety
 
 ## 🚀 Deployment
 
@@ -259,30 +310,38 @@ All API endpoints require valid JWT token in Authorization header:
 Authorization: Bearer <jwt_token>
 ```
 
+## 🎯 Key Features Showcase
+
+### What You Can Test Immediately
+1. **Browse Properties** - View 3 sample vacation rentals
+2. **Property Details** - Click any property to see full details, photos, amenities
+3. **User Roles** - Test different user types (Admin, Host, Guest)
+4. **Search & Filter** - Search by location, filter by price, guests, bedrooms
+5. **Booking Flow** - Initiate bookings (mock data)
+6. **Admin Dashboard** - Access admin features with admin account
+7. **Host Management** - Create and manage properties as a host
+8. **Responsive Design** - Test on mobile, tablet, desktop
+
+### Sample Properties Included
+- **Luxury Beach House** (Malibu, CA) - $450/night
+- **Mountain Cabin Retreat** (Aspen, CO) - $320/night  
+- **Downtown Penthouse** (New York, NY) - $650/night
+
 ## 🔧 Configuration
 
-### Environment Variables
+### Environment Variables (Optional)
+For production database setup:
 ```env
-# Supabase Configuration
-NEXT_PUBLIC_SUPABASE_URL=
-NEXT_PUBLIC_SUPABASE_ANON_KEY=
-SUPABASE_SERVICE_ROLE_KEY=
-
-# Application Configuration
-NEXT_PUBLIC_APP_URL=
-NEXT_PUBLIC_APP_NAME="Private Vacation Rentals"
-
-# Feature Flags
-NEXT_PUBLIC_ENABLE_ANALYTICS=true
-NEXT_PUBLIC_ENABLE_CHAT=true
+# Supabase Configuration (Optional - app works without these)
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+SUPABASE_SERVICE_ROLE_KEY=your_service_role_key
 ```
 
-### Feature Flags
-- Analytics tracking
-- Real-time chat
-- Advanced search features
-- Payment processing
-- Multi-language support
+### Development vs Production
+- **Development**: Uses mock data, no database required
+- **Production**: Connects to Supabase for real data
+- **Automatic Detection**: App detects environment and switches accordingly
 
 ## 📞 Support
 

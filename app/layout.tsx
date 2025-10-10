@@ -10,6 +10,9 @@ export const metadata: Metadata = {
   title: 'Private Vacation Rentals',
   description: 'Exclusive invite-only vacation rental marketplace',
   robots: 'noindex, nofollow',
+  icons: {
+    icon: '/favicon.svg',
+  },
 };
 
 export default function RootLayout({

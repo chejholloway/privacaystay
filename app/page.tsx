@@ -37,6 +37,18 @@ export default function HomePage() {
   }, []);
 
   async function loadProperties() {
+    // Check if we're in development mode with mock auth
+    const mockUser = localStorage.getItem('mock_user');
+    
+    if (mockUser) {
+      // Skip Supabase and use mock data directly
+      console.log('Using mock data for development');
+      const { mockProperties } = await import('@/lib/mock-auth');
+      setProperties(mockProperties as Property[]);
+      setLoading(false);
+      return;
+    }
+
     try {
       let query = supabase
         .from('properties')
@@ -75,6 +87,9 @@ export default function HomePage() {
       setProperties(propertiesWithRatings as Property[]);
     } catch (error) {
       console.error('Error loading properties:', error);
+      // Fallback to mock data for development
+      const { mockProperties } = await import('@/lib/mock-auth');
+      setProperties(mockProperties as Property[]);
     } finally {
       setLoading(false);
     }

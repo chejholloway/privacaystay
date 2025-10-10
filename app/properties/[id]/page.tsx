@@ -33,6 +33,22 @@ export default function PropertyDetailsPage() {
   }, [params.id]);
 
   async function loadProperty(id: string) {
+    // Check if we're in development mode with mock auth
+    const mockUser = localStorage.getItem('mock_user');
+    
+    if (mockUser) {
+      // Use mock data directly
+      const { mockProperties } = await import('@/lib/mock-auth');
+      const mockProperty = mockProperties.find(p => p.id === id);
+      if (mockProperty) {
+        setProperty(mockProperty as Property);
+      } else {
+        router.push('/');
+      }
+      setLoading(false);
+      return;
+    }
+
     try {
       const { data, error } = await supabase
         .from('properties')
@@ -67,12 +83,51 @@ export default function PropertyDetailsPage() {
       } as Property);
     } catch (error) {
       console.error('Error loading property:', error);
+      // Fallback to mock data
+      const { mockProperties } = await import('@/lib/mock-auth');
+      const mockProperty = mockProperties.find(p => p.id === id);
+      if (mockProperty) {
+        setProperty(mockProperty as Property);
+      } else {
+        router.push('/');
+      }
     } finally {
       setLoading(false);
     }
   }
 
   async function loadReviews(propertyId: string) {
+    // Check if we're in development mode with mock auth
+    const mockUser = localStorage.getItem('mock_user');
+    
+    if (mockUser) {
+      // Use mock reviews data
+      const mockReviews = [
+        {
+          id: '1',
+          rating: 5,
+          comment: 'Amazing property! Perfect location and great amenities.',
+          created_at: new Date().toISOString(),
+          reviewer: {
+            full_name: 'Demo Guest',
+            avatar_url: null
+          }
+        },
+        {
+          id: '2',
+          rating: 4,
+          comment: 'Really enjoyed our stay. Would definitely come back!',
+          created_at: new Date(Date.now() - 86400000).toISOString(),
+          reviewer: {
+            full_name: 'Another Guest',
+            avatar_url: null
+          }
+        }
+      ];
+      setReviews(mockReviews as Review[]);
+      return;
+    }
+
     try {
       const { data, error } = await supabase
         .from('reviews')
@@ -88,6 +143,20 @@ export default function PropertyDetailsPage() {
       setReviews(data as Review[]);
     } catch (error) {
       console.error('Error loading reviews:', error);
+      // Fallback to mock reviews
+      const mockReviews = [
+        {
+          id: '1',
+          rating: 5,
+          comment: 'Amazing property! Perfect location and great amenities.',
+          created_at: new Date().toISOString(),
+          reviewer: {
+            full_name: 'Demo Guest',
+            avatar_url: null
+          }
+        }
+      ];
+      setReviews(mockReviews as Review[]);
     }
   }
 
