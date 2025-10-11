@@ -35,6 +35,17 @@ export interface Property {
   host?: User;
   average_rating?: number;
   review_count?: number;
+  // Enhanced search fields
+  location?: string | null;
+  search_vector?: string | null;
+  base_price?: number | null;
+  cleaning_fee?: number | null;
+  service_fee_percentage?: number | null;
+  minimum_stay?: number | null;
+  maximum_stay?: number | null;
+  instant_book?: boolean | null;
+  property_type?: string | null;
+  accessibility_features?: string[] | null;
 }
 
 export interface Booking {

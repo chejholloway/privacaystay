@@ -1,5 +1,15 @@
 // Search-specific types and constants
 
+import { SearchFilters } from './index';
+
+import { SearchFilters } from './index';
+
+import { AmenityCategory } from './index';
+
+import { PropertyType } from './index';
+
+import { SearchFilters } from './index';
+
 // Default Search Filters
 export const DEFAULT_SEARCH_FILTERS: SearchFilters = {
   guests: 1,
@@ -181,10 +191,18 @@ export const SEARCH_LIMITS = {
   cacheTimeout: 300000, // 5 minutes
 };
 
-// Import the types from the main types file
-import type { 
+// Import and re-export the types from the main types file
+export type { 
   SearchFilters, 
   PropertyType, 
   AmenityCategory, 
-  Amenity 
+  Amenity,
+  SearchState,
+  SavedSearch,
+  SearchResult,
+  MapBounds,
+  PropertyMarker,
+  AvailabilityResponse,
+  PriceBreakdown,
+  RecommendationsResponse
 } from './index';

@@ -99,7 +99,7 @@ export async function POST(request: NextRequest) {
 
       return NextResponse.json({
         available: false,
-        unavailableDates: [...new Set(unavailableDatesList)].sort(),
+        unavailableDates: Array.from(new Set(unavailableDatesList)).sort(),
         minimumStay: property.minimum_stay || 1,
       } as AvailabilityResponse);
     }

@@ -4,7 +4,9 @@ import {
   SearchFilters, 
   MapBounds, 
   PropertyMarker, 
-  PriceBreakdown,
+  PriceBreakdown
+} from '@/types';
+import {
   DEFAULT_SEARCH_FILTERS,
   SEARCH_VALIDATION 
 } from '@/types/search';
@@ -121,7 +123,7 @@ export function searchParamsToFilters(params: URLSearchParams): Partial<SearchFi
       case 'flexibleDates':
       case 'instantBook':
       case 'superhost':
-        filters[key as keyof SearchFilters] = value === 'true' as any;
+        (filters as any)[key] = value === 'true';
         break;
       
       case 'propertyTypes':

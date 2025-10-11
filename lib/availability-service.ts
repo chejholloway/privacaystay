@@ -1,8 +1,47 @@
 // Availability checking service
 
 import { supabase } from "@/lib/supabase";
-import { AvailabilityResponse, PriceBreakdown } from "@/types/search";
+import { AvailabilityResponse, PriceBreakdown } from "@/types";
 import { calculateNights, calculatePriceBreakdown } from "@/lib/search-utils";
+
+interface PropertyWithPricing {
+  id: string;
+  host_id: string;
+  title: string;
+  description: string;
+  address: string;
+  city: string;
+  state: string;
+  country: string;
+  postal_code: string;
+  latitude?: number | null;
+  longitude?: number | null;
+  price_per_night: number;
+  max_guests: number;
+  bedrooms: number;
+  bathrooms: number;
+  amenities: string[];
+  images: string[];
+  is_active: boolean;
+  created_at: string;
+  updated_at: string;
+  host?: any;
+  average_rating?: number;
+  review_count?: number;
+  minimum_stay?: number;
+  maximum_stay?: number;
+  base_price?: number;
+  cleaning_fee?: number;
+  service_fee_percentage?: number;
+}
+
+interface DatabasePriceResponse {
+  total_nights: number;
+  base_total: number;
+  cleaning_fee: number;
+  service_fee: number;
+  total_price: number;
+}
 
 export interface AvailabilityCheck {
   propertyId: string;
@@ -45,18 +84,20 @@ export class AvailabilityService {
         throw new Error("Property not found");
       }
 
+      const typedProperty = property as PropertyWithPricing;
+
       // Check guest capacity
-      if (property.max_guests < guests) {
+      if (typedProperty.max_guests < guests) {
         return {
           available: false,
           unavailableDates: [],
-          minimumStay: property.minimum_stay || 1,
+          minimumStay: typedProperty.minimum_stay || 1,
         };
       }
 
       // Check minimum stay requirement
       const nights = calculateNights(checkIn, checkOut);
-      const minimumStay = property.minimum_stay || 1;
+      const minimumStay = typedProperty.minimum_stay || 1;
 
       if (nights < minimumStay) {
         return {
@@ -67,7 +108,7 @@ export class AvailabilityService {
       }
 
       // Check maximum stay if set
-      if (property.maximum_stay && nights > property.maximum_stay) {
+      if (typedProperty.maximum_stay && nights > typedProperty.maximum_stay) {
         return {
           available: false,
           unavailableDates: [],
@@ -99,14 +140,14 @@ export class AvailabilityService {
       if (!isAvailable) {
         return {
           available: false,
-          unavailableDates: [...new Set(allUnavailableDates)].sort(),
+          unavailableDates: Array.from(new Set(allUnavailableDates)).sort(),
           minimumStay,
         };
       }
 
       // Calculate price breakdown
       const priceBreakdown = await this.calculatePriceBreakdown(
-        property,
+        typedProperty,
         checkIn,
         checkOut,
       );
@@ -186,7 +227,7 @@ export class AvailabilityService {
    * Calculate price breakdown for the stay
    */
   private static async calculatePriceBreakdown(
-    property: any,
+    property: PropertyWithPricing,
     checkIn: string,
     checkOut: string,
   ): Promise<PriceBreakdown> {
@@ -200,7 +241,7 @@ export class AvailabilityService {
         });
 
       if (!error && priceData && priceData.length > 0) {
-        const price = priceData[0];
+        const price = priceData[0] as DatabasePriceResponse;
         return {
           totalNights: price.total_nights,
           baseTotal: price.base_total,

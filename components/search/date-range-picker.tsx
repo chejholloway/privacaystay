@@ -286,8 +286,8 @@ export function DateRangePicker({
               numberOfMonths={2}
               modifiers={{
                 unavailable: (date) => isDateUnavailable(date),
-                inRange: (date) => selectedCheckIn && selectedCheckOut &&
-                  isAfter(date, selectedCheckIn) && isBefore(date, selectedCheckOut),
+                inRange: (date) => !!(selectedCheckIn && selectedCheckOut &&
+                  isAfter(date, selectedCheckIn) && isBefore(date, selectedCheckOut)),
               }}
               modifiersStyles={{
                 unavailable: { opacity: 0.5, textDecoration: 'line-through' },

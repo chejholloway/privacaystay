@@ -208,6 +208,10 @@ export const UpdateSearchRequestSchema = z.object({
   filters: SearchFiltersSchema.optional(),
 });
 
+export function validateUpdateSearchRequest(data: unknown) {
+  return UpdateSearchRequestSchema.safeParse(data);
+}
+
 // Validation helper functions
 export function validateSearchFilters(data: unknown) {
   return SearchFiltersSchema.safeParse(data);
