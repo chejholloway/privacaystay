@@ -33,7 +33,7 @@ export interface Property {
   created_at: string;
   updated_at: string;
   host?: User;
-  average_rating?: number;
+  average_rating?: number | null;
   review_count?: number;
   // Enhanced search fields
   location?: string | null;
@@ -317,8 +317,8 @@ export interface SearchState {
   filters: SearchFilters;
   results: Property[];
   loading: boolean;
-  error?: string;
-  mapBounds?: MapBounds;
+  error?: string | null;
+  mapBounds?: MapBounds | null;
   savedSearches: SavedSearch[];
   favorites: string[];
   searchHistory: SearchFilters[];

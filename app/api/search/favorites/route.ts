@@ -60,7 +60,7 @@ export async function GET(request: NextRequest) {
         const { data: reviews } = await supabase
           .from('reviews')
           .select('rating')
-          .eq('property_id', favorite.property.id)
+          .eq('property_id', (favorite.property as any).id)
           .eq('review_type', 'guest_to_host');
 
         const ratings = reviews || [];

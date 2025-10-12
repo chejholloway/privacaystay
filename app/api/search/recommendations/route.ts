@@ -152,7 +152,7 @@ async function getNearbyProperties(lat: number, lng: number, limit: number) {
   // Get full property details
   if (!properties || properties.length === 0) return [];
 
-  const propertyIds = properties.map(p => p.property_id);
+  const propertyIds = properties.map((p: any) => p.property_id);
   const { data: fullProperties, error: detailsError } = await supabase
     .from('properties')
     .select(`
@@ -271,7 +271,7 @@ async function getPersonalizedRecommendations(userId: string, limit: number) {
     .eq('guest_id', userId);
 
   // Analyze preferences
-  const preferences = analyzeUserPreferences(searchHistory, favorites, bookings);
+  const preferences = analyzeUserPreferences(searchHistory || [], favorites || [], bookings || []);
 
   // Build query based on preferences
   let query = supabase

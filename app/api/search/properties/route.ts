@@ -82,12 +82,15 @@ export async function GET(request: NextRequest) {
         .gte('longitude', filters.bounds.west)
         .lte('longitude', filters.bounds.east);
     } else if (filters.latitude && filters.longitude && filters.radius) {
-      // Use PostGIS for radius search
-      query = query.rpc('search_properties_within_radius', {
-        center_lat: filters.latitude,
-        center_lng: filters.longitude,
-        radius_km: filters.radius,
-      });
+      // Use basic coordinate filtering for now
+      const latRange = filters.radius / 111; // Approximate km per degree latitude
+      const lngRange = filters.radius / (111 * Math.cos(filters.latitude * Math.PI / 180));
+      
+      query = query
+        .gte('latitude', filters.latitude - latRange)
+        .lte('latitude', filters.latitude + latRange)
+        .gte('longitude', filters.longitude - lngRange)
+        .lte('longitude', filters.longitude + lngRange);
     }
 
     // Apply capacity filters

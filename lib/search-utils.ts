@@ -216,7 +216,7 @@ export function propertiesToMarkers(properties: Property[]): PropertyMarker[] {
       price: property.price_per_night,
       title: property.title,
       image: (property.images as string[])?.[0] || '',
-      rating: property.average_rating,
+      rating: property.average_rating || undefined,
       isAvailable: property.is_active,
     }));
 }

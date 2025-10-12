@@ -1,8 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { ProtectedRoute } from '@/components/protected-route';
-import { Navbar } from '@/components/navbar';
+// import { ProtectedRoute } from '@/components/protected-route';
+// import { Navbar } from '@/components/navbar';
 import { PropertyCard } from '@/components/property-card';
 import { Property } from '@/types';
 import { supabase } from '@/lib/supabase';
@@ -112,15 +112,12 @@ export default function HomePage() {
   });
 
   return (
-    <ProtectedRoute>
-      <div className="min-h-screen bg-slate-50">
-        <Navbar />
-
-        <div className="container mx-auto px-4 py-8">
-          <div className="mb-8">
-            <h1 className="text-4xl font-bold mb-2">Discover Your Next Stay</h1>
-            <p className="text-slate-600">Exclusive vacation rentals for our private community</p>
-          </div>
+    <div className="min-h-screen bg-slate-50">
+      <div className="container mx-auto px-4 py-8">
+        <div className="mb-8">
+          <h1 className="text-4xl font-bold mb-2">Discover Your Next Stay</h1>
+          <p className="text-slate-600">Exclusive vacation rentals for our private community</p>
+        </div>
 
           <div className="flex gap-4 mb-8">
             <div className="relative flex-1">
@@ -245,8 +242,7 @@ export default function HomePage() {
               </div>
             </>
           )}
-        </div>
       </div>
-    </ProtectedRoute>
+    </div>
   );
 }

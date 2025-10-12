@@ -1,14 +1,6 @@
 // Search-specific types and constants
 
-import { SearchFilters } from './index';
-
-import { SearchFilters } from './index';
-
-import { AmenityCategory } from './index';
-
-import { PropertyType } from './index';
-
-import { SearchFilters } from './index';
+import { SearchFilters, AmenityCategory, PropertyType } from './index';
 
 // Default Search Filters
 export const DEFAULT_SEARCH_FILTERS: SearchFilters = {
@@ -200,6 +192,7 @@ export type {
   SearchState,
   SavedSearch,
   SearchResult,
+  SearchResponse,
   MapBounds,
   PropertyMarker,
   AvailabilityResponse,
