@@ -1,16 +1,16 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { ProtectedRoute } from '@/components/protected-route';
+import { ProtectedRoute } from '@/docs/components/protected-route';
 import { Message, User } from '@/types';
 import { supabase } from '@/lib/supabase';
 import { useAuth } from '@/contexts/auth-context';
-import { Card } from '@/components/ui/card';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { ScrollArea } from '@/components/ui/scroll-area';
+import { Card } from '@/docs/components/ui/card';
+import { Avatar, AvatarFallback, AvatarImage } from '@/docs/components/ui/avatar';
+import { Button } from '@/docs/components/ui/button';
+import { Input } from '@/docs/components/ui/input';
+import { ScrollArea } from '@/docs/components/ui/scroll-area';
 import { Send } from 'lucide-react';
 
 interface Conversation {
@@ -21,7 +21,7 @@ interface Conversation {
   propertyId?: string;
 }
 
-export default function MessagesPage() {
+function MessagesContent() {
   const { user } = useAuth();
   const searchParams = useSearchParams();
   const [conversations, setConversations] = useState<Conversation[]>([]);
@@ -43,7 +43,7 @@ export default function MessagesPage() {
         loadMessages(conversationId);
       }
     }
-  }, [user, searchParams]);
+  }, [user, searchParams]); // loadConversations and loadMessages are stable
 
   async function loadConversations() {
     try {
@@ -152,7 +152,7 @@ export default function MessagesPage() {
 
   return (
     <ProtectedRoute>
-      <div className="bg-slate-50">
+      <div className="min-h-screen bg-slate-50">
         <div className="container mx-auto px-4 py-8">
           <h1 className="text-4xl font-bold mb-8">Messages</h1>
 
@@ -294,5 +294,17 @@ export default function MessagesPage() {
         </div>
       </div>
     </ProtectedRoute>
+  );
+}
+
+export default function MessagesPage() {
+  return (
+    <Suspense fallback={
+      <div className="min-h-screen bg-slate-50 flex items-center justify-center">
+        <div className="animate-pulse">Loading messages...</div>
+      </div>
+    }>
+      <MessagesContent />
+    </Suspense>
   );
 }

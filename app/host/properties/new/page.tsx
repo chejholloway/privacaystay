@@ -2,17 +2,18 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { ProtectedRoute } from '@/components/protected-route';
+import { ProtectedRoute } from '@/docs/components/protected-route';
 import { useAuth } from '@/contexts/auth-context';
 import { supabase } from '@/lib/supabase';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Textarea } from '@/components/ui/textarea';
-import { Badge } from '@/components/ui/badge';
+import { Card, CardContent, CardHeader, CardTitle } from '@/docs/components/ui/card';
+import { Button } from '@/docs/components/ui/button';
+import { Input } from '@/docs/components/ui/input';
+import { Label } from '@/docs/components/ui/label';
+import { Textarea } from '@/docs/components/ui/textarea';
+import { Badge } from '@/docs/components/ui/badge';
 import { useToast } from '@/hooks/use-toast';
 import { X } from 'lucide-react';
+import { ImageUpload } from '@/docs/components/image-upload';
 
 export default function NewPropertyPage() {
   const { user } = useAuth();
@@ -267,38 +268,27 @@ export default function NewPropertyPage() {
 
             <Card>
               <CardHeader>
-                <CardTitle>Images</CardTitle>
+                <CardTitle>Property Photos</CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
-                <div className="flex gap-2">
-                  <Input
-                    placeholder="https://example.com/image.jpg"
-                    value={newImage}
-                    onChange={(e) => setNewImage(e.target.value)}
-                  />
-                  <Button type="button" onClick={addImage}>Add</Button>
-                </div>
-                {formData.images.length > 0 && (
-                  <div className="flex flex-wrap gap-2">
-                    {formData.images.map((image, index) => (
-                      <div key={index} className="relative group">
-                        <div
-                          className="w-32 h-32 bg-cover bg-center rounded-lg"
-                          style={{ backgroundImage: `url(${image})` }}
-                        />
-                        <Button
-                          type="button"
-                          variant="destructive"
-                          size="icon"
-                          className="absolute top-1 right-1 h-6 w-6 opacity-0 group-hover:opacity-100 transition-opacity"
-                          onClick={() => removeImage(index)}
-                        >
-                          <X className="h-4 w-4" />
-                        </Button>
-                      </div>
-                    ))}
+                <ImageUpload
+                  images={formData.images}
+                  onImagesChange={(images) => setFormData({ ...formData, images })}
+                  maxImages={15}
+                />
+                
+                {/* Fallback URL input for development */}
+                <div className="border-t pt-4">
+                  <p className="text-sm text-slate-600 mb-2">Or add image URLs manually:</p>
+                  <div className="flex gap-2">
+                    <Input
+                      placeholder="https://example.com/image.jpg"
+                      value={newImage}
+                      onChange={(e) => setNewImage(e.target.value)}
+                    />
+                    <Button type="button" onClick={addImage}>Add URL</Button>
                   </div>
-                )}
+                </div>
               </CardContent>
             </Card>
 

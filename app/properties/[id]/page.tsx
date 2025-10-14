@@ -3,18 +3,19 @@
 import { useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import Image from 'next/image';
-import { ProtectedRoute } from '@/components/protected-route';
+import { ProtectedRoute } from '@/docs/components/protected-route';
 import { Property, Review } from '@/types';
 import { supabase } from '@/lib/supabase';
 import { useAuth } from '@/contexts/auth-context';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Separator } from '@/components/ui/separator';
+import { Button } from '@/docs/components/ui/button';
+import { Card, CardContent } from '@/docs/components/ui/card';
+import { Badge } from '@/docs/components/ui/badge';
+import { Avatar, AvatarFallback, AvatarImage } from '@/docs/components/ui/avatar';
+import { Separator } from '@/docs/components/ui/separator';
 import { MapPin, Users, Bed, Bath, Star, Calendar } from 'lucide-react';
-import { BookingModal } from '@/components/booking-modal';
-import { FavoritesButton } from '@/components/favorites-button';
+import { BookingModal } from '@/docs/components/booking-modal';
+import { FavoritesButton } from '@/docs/components/favorites-button';
+import { ImageGallery } from '@/docs/components/image-gallery';
 
 export default function PropertyDetailsPage() {
   const params = useParams();
@@ -30,7 +31,7 @@ export default function PropertyDetailsPage() {
       loadProperty(params.id as string);
       loadReviews(params.id as string);
     }
-  }, [params.id]);
+  }, [params.id]); // loadProperty and loadReviews are stable
 
   async function loadProperty(id: string) {
     // Check if we're in development mode with mock auth
@@ -215,39 +216,12 @@ export default function PropertyDetailsPage() {
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             <div className="lg:col-span-2 space-y-6">
-              <div className="grid grid-cols-2 gap-4">
-                {images && images.length > 0 ? (
-                  <>
-                    <div className="col-span-2 relative h-96 rounded-lg overflow-hidden">
-                      <Image
-                        src={images[0]}
-                        alt={property.title}
-                        fill
-                        className="object-cover"
-                      />
-                    </div>
-                    {images.slice(1, 5).map((image, index) => (
-                      <div key={index} className="relative h-48 rounded-lg overflow-hidden">
-                        <Image
-                          src={image}
-                          alt={`${property.title} ${index + 2}`}
-                          fill
-                          className="object-cover"
-                        />
-                      </div>
-                    ))}
-                  </>
-                ) : (
-                  <div className="col-span-2 relative h-96 rounded-lg overflow-hidden">
-                    <Image
-                      src="https://images.pexels.com/photos/1396122/pexels-photo-1396122.jpeg?auto=compress&cs=tinysrgb&w=1200"
-                      alt={property.title}
-                      fill
-                      className="object-cover"
-                    />
-                  </div>
-                )}
-              </div>
+              <ImageGallery 
+                images={images && images.length > 0 ? images : [
+                  "https://images.pexels.com/photos/1396122/pexels-photo-1396122.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                ]} 
+                title={property.title}
+              />
 
               <Card>
                 <CardContent className="p-6">

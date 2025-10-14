@@ -2,15 +2,15 @@
 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { ProtectedRoute } from '@/components/protected-route';
+import { ProtectedRoute } from '@/docs/components/protected-route';
 import { useAuth } from '@/contexts/auth-context';
 import { supabase } from '@/lib/supabase';
 import { InviteCode } from '@/types';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Badge } from '@/components/ui/badge';
+import { Card, CardContent, CardHeader, CardTitle } from '@/docs/components/ui/card';
+import { Button } from '@/docs/components/ui/button';
+import { Input } from '@/docs/components/ui/input';
+import { Label } from '@/docs/components/ui/label';
+import { Badge } from '@/docs/components/ui/badge';
 import {
   Dialog,
   DialogContent,
@@ -19,7 +19,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from '@/components/ui/dialog';
+} from '@/docs/components/ui/dialog';
 import { useToast } from '@/hooks/use-toast';
 import { Copy, Plus, Trash2 } from 'lucide-react';
 

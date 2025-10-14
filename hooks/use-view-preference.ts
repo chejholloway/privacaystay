@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { ViewType } from '@/components/view-toggle';
+import { ViewType } from '@/docs/components/view-toggle';
 
 const VIEW_PREFERENCE_KEY = 'property-view-preference';
 

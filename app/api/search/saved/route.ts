@@ -3,6 +3,9 @@ import { supabase } from '@/lib/supabase';
 import { validateSaveSearchRequest, validateUpdateSearchRequest } from '@/lib/search-validation';
 import { SavedSearch } from '@/types/search';
 
+// Force dynamic rendering for this route
+export const dynamic = 'force-dynamic';
+
 // Get all saved searches for the authenticated user
 export async function GET(request: NextRequest) {
   try {

@@ -1,9 +1,9 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest'
 import { render, screen } from '../utils'
-import { Header } from '@/components/header'
-import { Footer } from '@/components/footer'
-import { PropertyGrid } from '@/components/property-grid'
-import { PropertyList } from '@/components/property-list'
+import { Header } from '@/docs/components/header'
+import { Footer } from '@/docs/components/footer'
+import { PropertyGrid } from '@/docs/components/property-grid'
+import { PropertyList } from '@/docs/components/property-list'
 import { mockProperties, mockUser, mockMatchMedia } from '../utils'
 
 // Mock the card components

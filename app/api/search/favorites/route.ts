@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { supabase } from '@/lib/supabase';
 
+// Force dynamic rendering for this route
+export const dynamic = 'force-dynamic';
+
 // Get all favorites for the authenticated user
 export async function GET(request: NextRequest) {
   try {

@@ -2,14 +2,13 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { ProtectedRoute } from '@/components/protected-route';
-import { Navbar } from '@/components/navbar';
-import { PropertyCard } from '@/components/property-card';
+import { ProtectedRoute } from '@/docs/components/protected-route';
+import { PropertyCard } from '@/docs/components/property-card';
 import { useAuth } from '@/contexts/auth-context';
 import { FavoritesService, mockFavorites } from '@/lib/favorites';
 import { Property } from '@/types';
-import { Card, CardContent } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/docs/components/ui/card';
+import { Button } from '@/docs/components/ui/button';
 import { Heart, Search } from 'lucide-react';
 
 export default function FavoritesPage() {
@@ -26,7 +25,7 @@ export default function FavoritesPage() {
     if (user) {
       loadFavoriteProperties();
     }
-  }, [user]);
+  }, [user]); // loadFavoriteProperties is stable, no need to include
 
   const loadFavoriteProperties = async () => {
     if (!user) return;
@@ -52,8 +51,6 @@ export default function FavoritesPage() {
   return (
     <ProtectedRoute>
       <div className="min-h-screen bg-slate-50">
-        <Navbar />
-
         <div className="container mx-auto px-4 py-8">
           <div className="mb-8">
             <div className="flex items-center gap-3 mb-2">

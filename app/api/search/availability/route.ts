@@ -3,6 +3,9 @@ import { supabase } from '@/lib/supabase';
 import { validateAvailabilityRequest } from '@/lib/search-validation';
 import { AvailabilityResponse } from '@/types/search';
 
+// Force dynamic rendering for this route
+export const dynamic = 'force-dynamic';
+
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();

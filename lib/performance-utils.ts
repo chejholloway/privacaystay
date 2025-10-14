@@ -17,7 +17,7 @@ export function usePropertyMemoization(properties: Property[]) {
       images: Array.isArray(property.images) ? property.images : [],
       amenities: Array.isArray(property.amenities) ? property.amenities : [],
     })),
-    [propertyIds, properties]
+    [properties] // Remove propertyIds as it's derived from properties
   );
 
   return memoizedProperties;
@@ -29,7 +29,10 @@ export function useDebounce<T extends (...args: any[]) => any>(
   delay: number
 ): T {
   const debouncedCallback = useCallback(
-    debounce(callback, delay),
+    (...args: Parameters<T>) => {
+      const debouncedFn = debounce(callback, delay);
+      return debouncedFn(...args);
+    },
     [callback, delay]
   );
 
@@ -59,7 +62,10 @@ export function useThrottle<T extends (...args: any[]) => any>(
   delay: number
 ): T {
   const throttledCallback = useCallback(
-    throttle(callback, delay),
+    (...args: Parameters<T>) => {
+      const throttledFn = throttle(callback, delay);
+      return throttledFn(...args);
+    },
     [callback, delay]
   );
 
@@ -204,7 +210,8 @@ function preloadImage(url: string, priority: boolean = false): Promise<void> {
     const img = new Image();
     
     if (priority) {
-      img.fetchPriority = 'high';
+      // Type assertion for fetchPriority which is a newer web standard
+      (img as any).fetchPriority = 'high';
     }
     
     img.onload = () => resolve();

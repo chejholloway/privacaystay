@@ -4,6 +4,9 @@ import { validateSearchRequest } from '@/lib/search-validation';
 import { generateSearchId } from '@/lib/search-utils';
 import { SearchFilters, SearchResponse } from '@/types/search';
 
+// Force dynamic rendering for this route
+export const dynamic = 'force-dynamic';
+
 export async function GET(request: NextRequest) {
   const startTime = Date.now();
   

@@ -1,6 +1,6 @@
 import { render } from '@testing-library/react';
 import { vi, describe, it, expect, beforeEach } from 'vitest';
-import { PropertyList } from '@/components/property-list';
+import { PropertyList } from '@/docs/components/property-list';
 import { Property } from '@/types';
 
 // Mock the PropertyCardList component

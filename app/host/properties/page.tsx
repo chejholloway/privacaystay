@@ -3,13 +3,13 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { ProtectedRoute } from '@/components/protected-route';
+import { ProtectedRoute } from '@/docs/components/protected-route';
 import { useAuth } from '@/contexts/auth-context';
 import { supabase } from '@/lib/supabase';
 import { Property } from '@/types';
-import { Card, CardContent } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
+import { Card, CardContent } from '@/docs/components/ui/card';
+import { Button } from '@/docs/components/ui/button';
+import { Badge } from '@/docs/components/ui/badge';
 import { Plus, CreditCard as Edit, Eye, EyeOff, Heart } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { FavoritesService } from '@/lib/favorites';
@@ -28,7 +28,7 @@ export default function HostPropertiesPage() {
     } else if (user) {
       loadProperties();
     }
-  }, [user, router]);
+  }, [user, router]); // loadProperties is stable, no need to include
 
   async function loadProperties() {
     try {
@@ -117,7 +117,7 @@ export default function HostPropertiesPage() {
           ) : properties.length === 0 ? (
             <Card>
               <CardContent className="p-12 text-center">
-                <p className="text-slate-500 mb-4">You haven't listed any properties yet</p>
+                <p className="text-slate-500 mb-4">You haven&apos;t listed any properties yet</p>
                 <Link href="/host/properties/new">
                   <Button>
                     <Plus className="mr-2 h-4 w-4" />

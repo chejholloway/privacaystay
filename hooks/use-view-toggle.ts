@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useCallback } from 'react';
-import { ViewType } from '@/components/view-toggle';
+import { ViewType } from '@/docs/components/view-toggle';
 import { viewUtils } from '@/lib/view-utils';
 
 interface UseViewToggleOptions {

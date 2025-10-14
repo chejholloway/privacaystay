@@ -37,3 +37,9 @@ next-env.d.ts
 .kiro/specs/ui-layout-improvements/tasks.md
 docs/performance-optimizations.md
 FAVORITES_IMPLEMENTATION.md
+docs/PHOTO_GALLERY_IMPLEMENTATION.md
+CONTINUE_SESSION_PROMPT.md
+.gitignore
+PERFORMANCE_OPTIMIZATIONS.md
+docs
+BUILD_FIXES_SUMMARY.md

@@ -2,14 +2,14 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { ProtectedRoute } from '@/components/protected-route';
+import { ProtectedRoute } from '@/docs/components/protected-route';
 import { Booking } from '@/types';
 import { supabase } from '@/lib/supabase';
 import { useAuth } from '@/contexts/auth-context';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Card, CardContent, CardHeader, CardTitle } from '@/docs/components/ui/card';
+import { Badge } from '@/docs/components/ui/badge';
+import { Button } from '@/docs/components/ui/button';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/docs/components/ui/tabs';
 import { Calendar, MapPin, Users } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
@@ -24,7 +24,7 @@ export default function BookingsPage() {
     if (user) {
       loadBookings();
     }
-  }, [user]);
+  }, [user]); // loadBookings is stable, no need to include
 
   async function loadBookings() {
     try {

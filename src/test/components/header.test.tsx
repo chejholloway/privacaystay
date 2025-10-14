@@ -1,6 +1,6 @@
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { vi, describe, it, expect, beforeEach } from 'vitest';
-import { Header } from '@/components/header';
+import { Header } from '@/docs/components/header';
 
 // Mock the auth context
 const mockSignOut = vi.fn();
