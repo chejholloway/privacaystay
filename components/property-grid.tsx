@@ -2,6 +2,7 @@ import { Property } from '@/types';
 import { PropertyCardGrid } from './property-card-grid';
 import { Button } from '@/components/ui/button';
 import { Loader2 } from 'lucide-react';
+import { PropertyListErrorBoundary } from './error-boundary';
 
 interface PropertyGridProps {
   properties: Property[];
@@ -59,11 +60,12 @@ export function PropertyGrid({
     <div className={className}>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {properties.map((property, index) => (
-          <PropertyCardGrid 
-            key={property.id} 
-            property={property} 
-            priority={index < 6} // Prioritize first 6 images for LCP
-          />
+          <PropertyListErrorBoundary key={property.id}>
+            <PropertyCardGrid 
+              property={property} 
+              priority={index < 6} // Prioritize first 6 images for LCP
+            />
+          </PropertyListErrorBoundary>
         ))}
       </div>
 

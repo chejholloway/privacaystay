@@ -2,6 +2,7 @@ import { Property } from '@/types';
 import { PropertyCardList } from './property-card-list';
 import { Button } from '@/components/ui/button';
 import { Loader2 } from 'lucide-react';
+import { PropertyListErrorBoundary } from './error-boundary';
 
 interface PropertyListProps {
   properties: Property[];
@@ -76,11 +77,12 @@ export function PropertyList({
     <div className={className}>
       <div className="space-y-6">
         {properties.map((property, index) => (
-          <PropertyCardList 
-            key={property.id} 
-            property={property} 
-            priority={index < 3} // Prioritize first 3 images for LCP
-          />
+          <PropertyListErrorBoundary key={property.id}>
+            <PropertyCardList 
+              property={property} 
+              priority={index < 3} // Prioritize first 3 images for LCP
+            />
+          </PropertyListErrorBoundary>
         ))}
       </div>
 

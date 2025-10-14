@@ -5,6 +5,7 @@ import { AuthProvider } from '@/contexts/auth-context';
 import { Toaster } from '@/components/ui/toaster';
 import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
+import { LayoutErrorBoundary } from '@/components/error-boundary';
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -25,16 +26,24 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={inter.className}>
-        <AuthProvider>
-          <div className="min-h-screen flex flex-col">
-            <Header />
-            <main className="flex-1">
-              {children}
-            </main>
-            <Footer />
-          </div>
-          <Toaster />
-        </AuthProvider>
+        <LayoutErrorBoundary>
+          <AuthProvider>
+            <div className="min-h-screen flex flex-col">
+              <LayoutErrorBoundary>
+                <Header />
+              </LayoutErrorBoundary>
+              <main className="flex-1">
+                <LayoutErrorBoundary>
+                  {children}
+                </LayoutErrorBoundary>
+              </main>
+              <LayoutErrorBoundary>
+                <Footer />
+              </LayoutErrorBoundary>
+            </div>
+            <Toaster />
+          </AuthProvider>
+        </LayoutErrorBoundary>
       </body>
     </html>
   );
