@@ -20,5 +20,22 @@
   ],
   "[typescript]": {
     "editor.defaultFormatter": "denoland.vscode-deno"
+  },
+  "files.exclude": {
+    ".bolt": true,
+    ".next": true,
+    ".vscode": true,
+    "node_modules": true,
+    ".eslintrc.json": true,
+    "components.json": true,
+    "next-env.d.ts": true,
+    "next.config.js": true,
+    "package-lock.json": true,
+    "postcss.config.js": true,
+    "start-dev.bat": true,
+    "tailwind.config.ts": true,
+    "tsconfig.json": true,
+    "tsconfig.tsbuildinfo": true,
+    "public": true
   }
 }
