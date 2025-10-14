@@ -75,8 +75,12 @@ export function PropertyList({
   return (
     <div className={className}>
       <div className="space-y-6">
-        {properties.map((property) => (
-          <PropertyCardList key={property.id} property={property} />
+        {properties.map((property, index) => (
+          <PropertyCardList 
+            key={property.id} 
+            property={property} 
+            priority={index < 3} // Prioritize first 3 images for LCP
+          />
         ))}
       </div>
 

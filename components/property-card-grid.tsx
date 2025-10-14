@@ -7,9 +7,10 @@ import { Star, MapPin, Users, Bed, Bath } from 'lucide-react';
 
 interface PropertyCardGridProps {
   property: Property;
+  priority?: boolean;
 }
 
-export function PropertyCardGrid({ property }: PropertyCardGridProps) {
+export function PropertyCardGrid({ property, priority = false }: PropertyCardGridProps) {
   const images = property.images as string[];
   const mainImage = images && images.length > 0 ? images[0] : 'https://images.pexels.com/photos/1396122/pexels-photo-1396122.jpeg?auto=compress&cs=tinysrgb&w=800';
 
@@ -21,6 +22,8 @@ export function PropertyCardGrid({ property }: PropertyCardGridProps) {
             src={mainImage}
             alt={property.title}
             fill
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            priority={priority}
             className="object-cover group-hover:scale-105 transition-transform duration-300"
           />
           {property.average_rating && (

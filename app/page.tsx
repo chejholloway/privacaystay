@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { Property } from '@/types';
-import { supabase } from '@/lib/supabase';
+// import { supabase } from '@/lib/supabase'; // Commented out for development
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Search, SlidersHorizontal } from 'lucide-react';
@@ -33,66 +33,22 @@ export default function HomePage() {
     guests: 1,
   });
 
-  const { viewType, setViewType, isLoaded } = useViewPreference('grid');
+  const { currentView, setViewPreference, isLoaded } = useViewPreference('grid');
 
   useEffect(() => {
     loadProperties();
   }, []);
 
   async function loadProperties() {
-    // Check if we're in development mode with mock auth
-    const mockUser = localStorage.getItem('mock_user');
+    // Use mock data for development to avoid Supabase configuration issues
+    console.log('Loading mock properties for development...');
     
-    if (mockUser) {
-      // Skip Supabase and use mock data directly
-      console.log('Using mock data for development');
-      const { mockProperties } = await import('@/lib/mock-auth');
-      setProperties(mockProperties as Property[]);
-      setLoading(false);
-      return;
-    }
-
     try {
-      let query = supabase
-        .from('properties')
-        .select(`
-          *,
-          host:profiles!properties_host_id_fkey(*)
-        `)
-        .eq('is_active', true)
-        .order('created_at', { ascending: false });
-
-      const { data, error } = await query;
-
-      if (error) throw error;
-
-      const propertiesWithRatings = await Promise.all(
-        (data || []).map(async (property) => {
-          const { data: reviews } = await supabase
-            .from('reviews')
-            .select('rating')
-            .eq('property_id', property.id)
-            .eq('review_type', 'guest_to_host');
-
-          const ratings = reviews || [];
-          const average_rating = ratings.length > 0
-            ? ratings.reduce((sum, r) => sum + r.rating, 0) / ratings.length
-            : null;
-
-          return {
-            ...property,
-            average_rating,
-            review_count: ratings.length,
-          };
-        })
-      );
-
-      setProperties(propertiesWithRatings as Property[]);
-    } catch (error) {
-      console.error('Error loading properties:', error);
-      // Fallback to mock data for development
       const { mockProperties } = await import('@/lib/mock-auth');
       setProperties(mockProperties as Property[]);
+    } catch (error) {
+      console.error('Error loading mock properties:', error);
+      setProperties([]);
     } finally {
       setLoading(false);
     }
@@ -228,14 +184,14 @@ export default function HomePage() {
           </div>
           {isLoaded && (
             <ViewToggle 
-              currentView={viewType} 
-              onViewChange={setViewType}
+              currentView={currentView} 
+              onViewChange={setViewPreference}
             />
           )}
         </div>
 
         {/* Property Display */}
-        {viewType === 'grid' ? (
+        {currentView === 'grid' ? (
           <PropertyGrid 
             properties={filteredProperties}
             loading={loading}

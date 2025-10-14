@@ -7,9 +7,10 @@ import { Star, MapPin, Users, Bed, Bath, Wifi, Car } from 'lucide-react';
 
 interface PropertyCardListProps {
   property: Property;
+  priority?: boolean;
 }
 
-export function PropertyCardList({ property }: PropertyCardListProps) {
+export function PropertyCardList({ property, priority = false }: PropertyCardListProps) {
   const images = property.images as string[];
   const mainImage = images && images.length > 0 ? images[0] : 'https://images.pexels.com/photos/1396122/pexels-photo-1396122.jpeg?auto=compress&cs=tinysrgb&w=800';
   const amenities = property.amenities as string[];
@@ -25,6 +26,8 @@ export function PropertyCardList({ property }: PropertyCardListProps) {
                 src={mainImage}
                 alt={property.title}
                 fill
+                sizes="(max-width: 768px) 100vw, 320px"
+                priority={priority}
                 className="object-cover group-hover:scale-105 transition-transform duration-300"
               />
               {property.average_rating && (
