@@ -10,8 +10,9 @@ import { Property } from '@/types';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Plus, CreditCard as Edit, Eye, EyeOff } from 'lucide-react';
+import { Plus, CreditCard as Edit, Eye, EyeOff, Heart } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import { FavoritesService } from '@/lib/favorites';
 
 export default function HostPropertiesPage() {
   const { user } = useAuth();
@@ -19,6 +20,7 @@ export default function HostPropertiesPage() {
   const { toast } = useToast();
   const [properties, setProperties] = useState<Property[]>([]);
   const [loading, setLoading] = useState(true);
+  const [favoriteCounts, setFavoriteCounts] = useState<Record<string, number>>({});
 
   useEffect(() => {
     if (user && !user.is_host) {
@@ -38,6 +40,19 @@ export default function HostPropertiesPage() {
 
       if (error) throw error;
       setProperties(data as Property[]);
+
+      // Load favorite counts for each property
+      const counts: Record<string, number> = {};
+      for (const property of data || []) {
+        try {
+          const count = await FavoritesService.getFavoriteCount(property.id);
+          counts[property.id] = count;
+        } catch (error) {
+          console.error(`Error loading favorite count for property ${property.id}:`, error);
+          counts[property.id] = 0;
+        }
+      }
+      setFavoriteCounts(counts);
     } catch (error) {
       console.error('Error loading properties:', error);
     } finally {
@@ -138,9 +153,15 @@ export default function HostPropertiesPage() {
                       <p className="text-slate-600 mb-2 line-clamp-2">
                         {property.description}
                       </p>
-                      <p className="text-lg font-bold mb-4">
-                        ${property.price_per_night}/night
-                      </p>
+                      <div className="flex items-center justify-between mb-4">
+                        <p className="text-lg font-bold">
+                          ${property.price_per_night}/night
+                        </p>
+                        <div className="flex items-center gap-1 text-sm text-slate-500">
+                          <Heart className="h-4 w-4 fill-red-500 text-red-500" />
+                          <span>{favoriteCounts[property.id] || 0}</span>
+                        </div>
+                      </div>
                       <div className="flex gap-2">
                         <Link href={`/properties/${property.id}`} className="flex-1">
                           <Button variant="outline" className="w-full">

@@ -36,3 +36,4 @@ yarn-error.log*
 next-env.d.ts
 .kiro/specs/ui-layout-improvements/tasks.md
 docs/performance-optimizations.md
+FAVORITES_IMPLEMENTATION.md

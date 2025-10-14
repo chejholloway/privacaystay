@@ -14,6 +14,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Separator } from '@/components/ui/separator';
 import { MapPin, Users, Bed, Bath, Star, Calendar } from 'lucide-react';
 import { BookingModal } from '@/components/booking-modal';
+import { FavoritesButton } from '@/components/favorites-button';
 
 export default function PropertyDetailsPage() {
   const params = useParams();
@@ -188,7 +189,16 @@ export default function PropertyDetailsPage() {
       <div className="bg-slate-50">
         <div className="container mx-auto px-4 py-8">
           <div className="mb-6">
-            <h1 className="text-4xl font-bold mb-2">{property.title}</h1>
+            <div className="flex items-start justify-between mb-2">
+              <h1 className="text-4xl font-bold">{property.title}</h1>
+              <FavoritesButton 
+                propertyId={property.id} 
+                size="lg"
+                showText
+                variant="outline"
+                className="ml-4"
+              />
+            </div>
             <div className="flex items-center gap-4 text-slate-600">
               <div className="flex items-center">
                 <MapPin className="h-5 w-5 mr-1" />

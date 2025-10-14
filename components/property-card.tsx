@@ -3,6 +3,7 @@ import Image from 'next/image';
 import { Property } from '@/types';
 import { Card, CardContent, CardFooter } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import { FavoritesButton } from '@/components/favorites-button';
 import { Star, MapPin, Users, Bed, Bath } from 'lucide-react';
 
 interface PropertyCardProps {
@@ -23,6 +24,13 @@ export function PropertyCard({ property }: PropertyCardProps) {
             fill
             className="object-cover"
           />
+          <div className="absolute top-3 left-3">
+            <FavoritesButton 
+              propertyId={property.id} 
+              size="sm"
+              className="bg-white/90 backdrop-blur-sm hover:bg-white shadow-md"
+            />
+          </div>
           {property.average_rating && (
             <div className="absolute top-3 right-3 bg-white px-2 py-1 rounded-full flex items-center space-x-1 shadow-md">
               <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" />

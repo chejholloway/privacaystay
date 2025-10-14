@@ -12,7 +12,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { Chrome as Home, MessageSquare, Calendar, Settings, LogOut, Shield } from 'lucide-react';
+import { Chrome as Home, MessageSquare, Calendar, Settings, LogOut, Shield, Heart } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 
 export function Navbar() {
@@ -41,13 +41,18 @@ export function Navbar() {
                 <Button variant="ghost">Your Listings</Button>
               </Link>
             )}
+            <Link href="/favorites">
+              <Button variant="ghost" size="icon" title="Wishlist">
+                <Heart className="h-5 w-5" />
+              </Button>
+            </Link>
             <Link href="/bookings">
-              <Button variant="ghost" size="icon">
+              <Button variant="ghost" size="icon" title="Bookings">
                 <Calendar className="h-5 w-5" />
               </Button>
             </Link>
             <Link href="/messages">
-              <Button variant="ghost" size="icon">
+              <Button variant="ghost" size="icon" title="Messages">
                 <MessageSquare className="h-5 w-5" />
               </Button>
             </Link>
