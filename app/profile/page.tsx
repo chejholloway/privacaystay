@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import { ProtectedRoute } from '@/components/protected-route';
-import { Navbar } from '@/components/navbar';
 import { useAuth } from '@/contexts/auth-context';
 import { supabase } from '@/lib/supabase';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -63,9 +62,7 @@ export default function ProfilePage() {
 
   return (
     <ProtectedRoute>
-      <div className="min-h-screen bg-slate-50">
-        <Navbar />
-
+      <div className="bg-slate-50">
         <div className="container mx-auto px-4 py-8 max-w-2xl">
           <h1 className="text-4xl font-bold mb-8">Profile Settings</h1>
 

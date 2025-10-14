@@ -4,7 +4,6 @@ import { useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { ProtectedRoute } from '@/components/protected-route';
-import { Navbar } from '@/components/navbar';
 import { Property, Review } from '@/types';
 import { supabase } from '@/lib/supabase';
 import { useAuth } from '@/contexts/auth-context';
@@ -163,8 +162,7 @@ export default function PropertyDetailsPage() {
   if (loading) {
     return (
       <ProtectedRoute>
-        <div className="min-h-screen bg-slate-50">
-          <Navbar />
+        <div className="bg-slate-50">
           <div className="container mx-auto px-4 py-8">
             <div className="animate-pulse space-y-4">
               <div className="h-96 bg-slate-200 rounded-lg"></div>
@@ -187,9 +185,7 @@ export default function PropertyDetailsPage() {
 
   return (
     <ProtectedRoute>
-      <div className="min-h-screen bg-slate-50">
-        <Navbar />
-
+      <div className="bg-slate-50">
         <div className="container mx-auto px-4 py-8">
           <div className="mb-6">
             <h1 className="text-4xl font-bold mb-2">{property.title}</h1>

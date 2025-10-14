@@ -3,7 +3,6 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { ProtectedRoute } from '@/components/protected-route';
-import { Navbar } from '@/components/navbar';
 import { Message, User } from '@/types';
 import { supabase } from '@/lib/supabase';
 import { useAuth } from '@/contexts/auth-context';
@@ -153,9 +152,7 @@ export default function MessagesPage() {
 
   return (
     <ProtectedRoute>
-      <div className="min-h-screen bg-slate-50">
-        <Navbar />
-
+      <div className="bg-slate-50">
         <div className="container mx-auto px-4 py-8">
           <h1 className="text-4xl font-bold mb-8">Messages</h1>
 
