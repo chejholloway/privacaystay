@@ -22,6 +22,8 @@ import {
   Heart,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { NotificationBell } from "@/components/notifications/notification-bell";
+import { useNotifications } from "@/hooks/use-notifications";
 
 interface HeaderProps {
   user?: any;
@@ -33,10 +35,26 @@ export function Header({ user: propUser, currentPath }: HeaderProps = {}) {
   const user = propUser || contextUser;
   const router = useRouter();
 
+  // Load notifications for hosts
+  const {
+    notifications,
+    unreadCount,
+    markAsRead,
+    archiveNotification
+  } = useNotifications({
+    userId: user?.id || '',
+    autoLoad: user?.is_host || false,
+    realTimeUpdates: user?.is_host || false
+  });
+
   async function handleSignOut() {
     await signOut();
     router.push("/login");
   }
+
+  const handleViewAllNotifications = () => {
+    router.push('/host/notifications');
+  };
 
   return (
     <nav className="border-b bg-white">
@@ -73,6 +91,17 @@ export function Header({ user: propUser, currentPath }: HeaderProps = {}) {
                 <MessageSquare className="h-5 w-5" />
               </Button>
             </Link>
+
+            {/* Notification Bell for Hosts */}
+            {user?.is_host && (
+              <NotificationBell
+                notifications={notifications}
+                unreadCount={unreadCount}
+                onMarkAsRead={markAsRead}
+                onArchive={archiveNotification}
+                onViewAll={handleViewAllNotifications}
+              />
+            )}
 
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
