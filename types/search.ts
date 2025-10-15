@@ -9,8 +9,10 @@ export type {
   SearchState,
   SavedSearch,
   SearchResponse,
+  SearchResult,
   AvailabilityResponse,
-  RecommendationsResponse
+  RecommendationsResponse,
+  SearchFilters as BaseSearchFilters
 } from './index';
 
 // Property Type Options
@@ -28,51 +30,11 @@ export type PropertyType =
   | 'room' 
   | 'shared_room';
 
-// Search Filters Interface
-export interface SearchFilters {
-  // Location and Geography
-  location?: string;
-  latitude?: number;
-  longitude?: number;
-  radius?: number; // in kilometers
-  bounds?: MapBounds;
-  
-  // Dates
-  checkIn?: string;
-  checkOut?: string;
-  flexibleDates?: boolean;
-  
-  // Guests
-  guests?: number;
-  adults?: number;
-  children?: number;
-  infants?: number;
-  pets?: number;
-  
-  // Property Details
-  propertyTypes?: PropertyType[];
-  bedrooms?: number;
-  bathrooms?: number;
-  
-  // Pricing
-  minPrice?: number;
-  maxPrice?: number;
-  priceType: 'per_night' | 'total';
-  
-  // Amenities
-  essentials?: string[];
-  features?: string[];
-  accessibility?: string[];
-  
-  // Host Features
-  instantBook?: boolean;
-  superhost?: boolean;
-  responseTime?: 'within_hour' | 'within_few_hours' | 'within_day';
-  
-  // Sorting and Display
-  sortBy?: 'relevance' | 'price_low' | 'price_high' | 'rating' | 'distance' | 'newest';
-  viewType?: 'grid' | 'list' | 'map';
-}
+// Use the SearchFilters from the main types file to avoid conflicts
+import type { SearchFilters } from './index';
+
+// Re-export SearchFilters for backward compatibility
+export type { SearchFilters };
 
 // Default Search Filters
 export const DEFAULT_SEARCH_FILTERS: SearchFilters = {

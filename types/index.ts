@@ -349,21 +349,4 @@ export interface RecommendationsResponse {
   category: string;
 }
 
-// Map-related types
-export interface MapBounds {
-  north: number;
-  south: number;
-  east: number;
-  west: number;
-}
 
-export interface PropertyMarker {
-  id: string;
-  latitude: number;
-  longitude: number;
-  price: number;
-  title: string;
-  image?: string;
-  isAvailable: boolean;
-  featured?: boolean;
-}
