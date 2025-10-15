@@ -1,6 +1,6 @@
 import { render, screen, fireEvent } from '@testing-library/react';
 import { vi, describe, it, expect, beforeEach } from 'vitest';
-import { ViewToggle } from '@/docs/components/view-toggle';
+import { ViewToggle } from '@/components/view-toggle';
 
 describe('ViewToggle Component', () => {
   const mockOnViewChange = vi.fn();

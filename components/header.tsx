@@ -2,8 +2,8 @@
 
 import Link from 'next/link';
 import { useAuth } from '@/contexts/auth-context';
-import { Button } from '@/docs/components/ui/button';
-import { Avatar, AvatarFallback, AvatarImage } from '@/docs/components/ui/avatar';
+import { Button } from '@/components/ui/button';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -11,12 +11,18 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from '@/docs/components/ui/dropdown-menu';
+} from '@/components/ui/dropdown-menu';
 import { Chrome as Home, MessageSquare, Calendar, Settings, LogOut, Shield, Heart } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 
-export function Header() {
-  const { user, signOut } = useAuth();
+interface HeaderProps {
+  user?: any;
+  currentPath?: string;
+}
+
+export function Header({ user: propUser, currentPath }: HeaderProps = {}) {
+  const { user: contextUser, signOut } = useAuth();
+  const user = propUser || contextUser;
   const router = useRouter();
 
   async function handleSignOut() {
@@ -63,7 +69,7 @@ export function Header() {
                   <Avatar>
                     <AvatarImage src={user?.avatar_url || ''} alt={user?.full_name} />
                     <AvatarFallback>
-                      {user?.full_name?.split(' ').map(n => n[0]).join('') || 'U'}
+                      {user?.full_name?.split(' ').map((n: string) => n[0]).join('') || 'U'}
                     </AvatarFallback>
                   </Avatar>
                 </Button>

@@ -1,6 +1,6 @@
 import { render, screen, fireEvent } from '@testing-library/react';
 import { vi, describe, it, expect } from 'vitest';
-import { PropertyGrid } from '@/docs/components/property-grid';
+import { PropertyGrid } from '@/components/property-grid';
 import { Property } from '@/types';
 
 // Mock the PropertyCardGrid component

@@ -2,13 +2,13 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { ProtectedRoute } from '@/docs/components/protected-route';
-import { PropertyCard } from '@/docs/components/property-card';
+import { ProtectedRoute } from '@/components/protected-route';
+import { PropertyCard } from '@/components/property-card';
 import { useAuth } from '@/contexts/auth-context';
 import { FavoritesService, mockFavorites } from '@/lib/favorites';
 import { Property } from '@/types';
-import { Card, CardContent } from '@/docs/components/ui/card';
-import { Button } from '@/docs/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
 import { Heart, Search } from 'lucide-react';
 
 export default function FavoritesPage() {

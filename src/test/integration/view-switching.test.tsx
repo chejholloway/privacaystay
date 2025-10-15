@@ -1,9 +1,9 @@
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { vi, describe, it, expect, beforeEach } from 'vitest';
 import { ViewProvider, useViewContext } from '@/contexts/view-context';
-import { ViewToggle } from '@/docs/components/view-toggle';
-import { PropertyGrid } from '@/docs/components/property-grid';
-import { PropertyList } from '@/docs/components/property-list';
+import { ViewToggle } from '@/components/view-toggle';
+import { PropertyGrid } from '@/components/property-grid';
+import { PropertyList } from '@/components/property-list';
 import { Property } from '@/types';
 
 // Mock sessionStorage

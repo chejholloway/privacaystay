@@ -1,4 +1,4 @@
-import { ViewType } from '@/docs/components/view-toggle';
+import { ViewType } from '@/components/view-toggle';
 
 const VIEW_PREFERENCE_KEY = 'property-view-preference';
 

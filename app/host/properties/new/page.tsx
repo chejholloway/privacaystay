@@ -2,18 +2,18 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { ProtectedRoute } from '@/docs/components/protected-route';
+import { ProtectedRoute } from '@/components/protected-route';
 import { useAuth } from '@/contexts/auth-context';
 import { supabase } from '@/lib/supabase';
-import { Card, CardContent, CardHeader, CardTitle } from '@/docs/components/ui/card';
-import { Button } from '@/docs/components/ui/button';
-import { Input } from '@/docs/components/ui/input';
-import { Label } from '@/docs/components/ui/label';
-import { Textarea } from '@/docs/components/ui/textarea';
-import { Badge } from '@/docs/components/ui/badge';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Textarea } from '@/components/ui/textarea';
+import { Badge } from '@/components/ui/badge';
 import { useToast } from '@/hooks/use-toast';
 import { X } from 'lucide-react';
-import { ImageUpload } from '@/docs/components/image-upload';
+import { ImageUpload } from '@/components/image-upload';
 
 export default function NewPropertyPage() {
   const { user } = useAuth();

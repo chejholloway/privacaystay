@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { describe, it, expect } from 'vitest';
-import { Footer } from '@/docs/components/footer';
+import { Footer } from '@/components/footer';
 
 describe('Footer Component', () => {
   it('renders default footer with all sections', () => {

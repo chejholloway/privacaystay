@@ -2,15 +2,15 @@
 
 import { useEffect, useState, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { ProtectedRoute } from '@/docs/components/protected-route';
+import { ProtectedRoute } from '@/components/protected-route';
 import { Message, User } from '@/types';
 import { supabase } from '@/lib/supabase';
 import { useAuth } from '@/contexts/auth-context';
-import { Card } from '@/docs/components/ui/card';
-import { Avatar, AvatarFallback, AvatarImage } from '@/docs/components/ui/avatar';
-import { Button } from '@/docs/components/ui/button';
-import { Input } from '@/docs/components/ui/input';
-import { ScrollArea } from '@/docs/components/ui/scroll-area';
+import { Card } from '@/components/ui/card';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { ScrollArea } from '@/components/ui/scroll-area';
 import { Send } from 'lucide-react';
 
 interface Conversation {

@@ -3,8 +3,8 @@
 import { useEffect, useState } from 'react';
 import { Property } from '@/types';
 // import { supabase } from '@/lib/supabase'; // Commented out for development
-import { Input } from '@/docs/components/ui/input';
-import { Button } from '@/docs/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Button } from '@/components/ui/button';
 import { Search, SlidersHorizontal } from 'lucide-react';
 import {
   Sheet,
@@ -13,12 +13,12 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger,
-} from '@/docs/components/ui/sheet';
-import { Label } from '@/docs/components/ui/label';
-import { Slider } from '@/docs/components/ui/slider';
-import { ViewToggle } from '@/docs/components/view-toggle';
-import { PropertyGrid } from '@/docs/components/property-grid';
-import { PropertyList } from '@/docs/components/property-list';
+} from '@/components/ui/sheet';
+import { Label } from '@/components/ui/label';
+import { Slider } from '@/components/ui/slider';
+import { ViewToggle } from '@/components/view-toggle';
+import { PropertyGrid } from '@/components/property-grid';
+import { PropertyList } from '@/components/property-list';
 import { useViewPreference } from '@/hooks/use-view-preference';
 
 export default function HomePage() {
