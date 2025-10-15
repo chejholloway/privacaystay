@@ -27,7 +27,7 @@ export function useOptimisticFavorites() {
 
   // Query for favorites list
   const favoritesQuery = useQuery({
-    queryKey: queryKeys.favorites.list(user?.id || ''),
+    queryKey: queryKeys.users.favorites(user?.id || ''),
     queryFn: async () => {
       if (!user) return [];
       
@@ -59,16 +59,16 @@ export function useOptimisticFavorites() {
     },
     onMutate: async (propertyId: string): Promise<FavoriteMutationContext> => {
       // Cancel any outgoing refetches
-      await queryClient.cancelQueries({ queryKey: queryKeys.favorites.list(user?.id || '') });
+      await queryClient.cancelQueries({ queryKey: queryKeys.users.favorites(user?.id || '') });
 
       // Snapshot the previous value
       const previousFavorites = queryClient.getQueryData<string[]>(
-        queryKeys.favorites.list(user?.id || '')
+        queryKeys.users.favorites(user?.id || '')
       ) || [];
 
       // Optimistically update favorites list
       queryClient.setQueryData<string[]>(
-        queryKeys.favorites.list(user?.id || ''),
+        queryKeys.users.favorites(user?.id || ''),
         (old) => [...(old || []), propertyId]
       );
 
@@ -97,7 +97,7 @@ export function useOptimisticFavorites() {
     },
     onSettled: () => {
       // Always refetch after error or success
-      queryClient.invalidateQueries({ queryKey: queryKeys.favorites.list(user?.id || '') });
+      queryClient.invalidateQueries({ queryKey: queryKeys.users.favorites(user?.id || '') });
     },
   });
 
@@ -118,16 +118,16 @@ export function useOptimisticFavorites() {
     },
     onMutate: async (propertyId: string): Promise<FavoriteMutationContext> => {
       // Cancel any outgoing refetches
-      await queryClient.cancelQueries({ queryKey: queryKeys.favorites.list(user?.id || '') });
+      await queryClient.cancelQueries({ queryKey: queryKeys.users.favorites(user?.id || '') });
 
       // Snapshot the previous value
       const previousFavorites = queryClient.getQueryData<string[]>(
-        queryKeys.favorites.list(user?.id || '')
+        queryKeys.users.favorites(user?.id || '')
       ) || [];
 
       // Optimistically update favorites list
       queryClient.setQueryData<string[]>(
-        queryKeys.favorites.list(user?.id || ''),
+        queryKeys.users.favorites(user?.id || ''),
         (old) => (old || []).filter(id => id !== propertyId)
       );
 
@@ -156,7 +156,7 @@ export function useOptimisticFavorites() {
     },
     onSettled: () => {
       // Always refetch after error or success
-      queryClient.invalidateQueries({ queryKey: queryKeys.favorites.list(user?.id || '') });
+      queryClient.invalidateQueries({ queryKey: queryKeys.users.favorites(user?.id || '') });
     },
   });
 

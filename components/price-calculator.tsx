@@ -393,7 +393,7 @@ export function PriceCalculator({
                 <div className="p-3 bg-green-50 border border-green-200 rounded-lg">
                   <div className="flex items-center gap-2 text-green-800 font-medium text-sm">
                     <TrendingDown className="h-4 w-4" />
-                    You're saving {formatCurrency(breakdown.longStayDiscount)}
+                    You&apos;re saving {formatCurrency(breakdown.longStayDiscount)}
                   </div>
                   <p className="text-xs text-green-700 mt-1">
                     {breakdown.totalNights >= 28 

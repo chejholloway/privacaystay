@@ -99,7 +99,7 @@ export default function HostDashboardPage() {
             <div>
               <h1 className="text-3xl font-bold text-slate-900">Host Dashboard</h1>
               <p className="text-slate-600 mt-1">
-                Welcome back! Here's what's happening with your properties.
+                Welcome back! Here&apos;s what&apos;s happening with your properties.
               </p>
             </div>
             
@@ -168,7 +168,7 @@ export default function HostDashboardPage() {
               <CardContent className="p-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm font-medium text-slate-600">This Month's Revenue</p>
+                    <p className="text-sm font-medium text-slate-600">This Month&apos;s Revenue</p>
                     <p className="text-2xl font-bold text-slate-900">$8,450</p>
                   </div>
                   <DollarSign className="h-8 w-8 text-green-500" />

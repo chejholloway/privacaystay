@@ -17,9 +17,10 @@ import {
 import { Label } from '@/components/ui/label';
 import { Slider } from '@/components/ui/slider';
 import { ViewToggle } from '@/components/view-toggle';
-import { PaginatedPropertyGrid } from '@/components/paginated-property-grid';
+import { SuspensePaginatedPropertyGrid } from '@/components/suspense-wrappers';
 import { PropertyList } from '@/components/property-list';
 import { useViewPreference } from '@/hooks/use-view-preference';
+import { useEffect } from 'react';
 
 export default function HomePage() {
   const [searchQuery, setSearchQuery] = useState('');
@@ -30,8 +31,14 @@ export default function HomePage() {
     bathrooms: 0,
     guests: 1,
   });
+  const [isHydrated, setIsHydrated] = useState(false);
 
   const { currentView, setViewPreference, isLoaded } = useViewPreference('grid');
+
+  // Prevent hydration mismatch
+  useEffect(() => {
+    setIsHydrated(true);
+  }, []);
 
   // Convert local filters to SearchFilters format for TanStack Query
   const searchFilters: SearchFilters = useMemo(() => ({
@@ -173,7 +180,7 @@ export default function HomePage() {
 
         {/* Results Header with View Toggle */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
-          {isLoaded && (
+          {isHydrated && isLoaded && (
             <ViewToggle 
               currentView={currentView} 
               onViewChange={setViewPreference}
@@ -182,18 +189,34 @@ export default function HomePage() {
         </div>
 
         {/* Property Display */}
-        {currentView === 'grid' ? (
-          <PaginatedPropertyGrid 
-            filters={searchFilters}
-            pageSize={9}
-            onFiltersChange={handleFiltersChange}
-            className="mb-8"
-          />
+        {isHydrated ? (
+          currentView === 'grid' ? (
+            <SuspensePaginatedPropertyGrid 
+              filters={searchFilters}
+              pageSize={9}
+              onFiltersChange={handleFiltersChange}
+              className="mb-8"
+            />
+          ) : (
+            <PropertyList 
+              properties={[]} // TODO: Implement paginated list view
+              loading={false}
+            />
+          )
         ) : (
-          <PropertyList 
-            properties={[]} // TODO: Implement paginated list view
-            loading={false}
-          />
+          // Show loading skeleton during hydration
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+            {Array.from({ length: 9 }).map((_, i) => (
+              <div key={i} className="animate-pulse">
+                <div className="bg-slate-200 h-48 w-full rounded-lg mb-4" />
+                <div className="space-y-2">
+                  <div className="h-4 bg-slate-200 rounded w-3/4" />
+                  <div className="h-3 bg-slate-200 rounded w-1/2" />
+                  <div className="h-4 bg-slate-200 rounded w-1/4" />
+                </div>
+              </div>
+            ))}
+          </div>
         )}
       </div>
     </div>

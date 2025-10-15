@@ -313,6 +313,16 @@ export interface PriceBreakdown {
   pricePerNight: number;
 }
 
+// Booking Filters
+export interface BookingFilters {
+  status?: 'pending' | 'confirmed' | 'cancelled' | 'completed';
+  propertyId?: string;
+  dateRange?: {
+    startDate: Date;
+    endDate: Date;
+  };
+}
+
 // Search Context State
 export interface SearchState {
   filters: SearchFilters;

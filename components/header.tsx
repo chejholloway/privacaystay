@@ -25,6 +25,7 @@ import { useRouter } from "next/navigation";
 import { NotificationBell } from "@/components/notifications/notification-bell";
 import { useNotifications } from "@/hooks/use-notifications";
 import { useMessaging } from "@/hooks/use-messaging";
+import { useEffect, useState } from "react";
 
 interface HeaderProps {
   user?: any;
@@ -35,6 +36,12 @@ export function Header({ user: propUser, currentPath }: HeaderProps = {}) {
   const { user: contextUser, signOut } = useAuth();
   const user = propUser || contextUser;
   const router = useRouter();
+  const [isHydrated, setIsHydrated] = useState(false);
+
+  // Prevent hydration mismatch by only rendering dynamic content after hydration
+  useEffect(() => {
+    setIsHydrated(true);
+  }, []);
 
   // Load notifications for hosts
   const {
@@ -99,7 +106,7 @@ export function Header({ user: propUser, currentPath }: HeaderProps = {}) {
             <Link href="/messages">
               <Button variant="ghost" size="icon" title="Messages" className="relative">
                 <MessageSquare className="h-5 w-5" />
-                {messageUnreadCount > 0 && (
+                {isHydrated && messageUnreadCount > 0 && (
                   <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">
                     {messageUnreadCount > 99 ? '99+' : messageUnreadCount}
                   </span>
@@ -108,7 +115,7 @@ export function Header({ user: propUser, currentPath }: HeaderProps = {}) {
             </Link>
 
             {/* Notification Bell for Hosts */}
-            {user?.is_host && (
+            {isHydrated && user?.is_host && (
               <NotificationBell
                 notifications={notifications}
                 unreadCount={unreadCount}

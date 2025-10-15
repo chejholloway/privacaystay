@@ -300,7 +300,7 @@ export function NotificationPreferencesModal({
               
               {localPreferences.quietHours.enabled && (
                 <p className="text-sm text-slate-500">
-                  You won't receive notifications between {localPreferences.quietHours.startTime} and {localPreferences.quietHours.endTime}
+                  You won&apos;t receive notifications between {localPreferences.quietHours.startTime} and {localPreferences.quietHours.endTime}
                 </p>
               )}
             </div>

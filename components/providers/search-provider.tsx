@@ -99,8 +99,7 @@ export function useSearchProviderInfo() {
   React.useEffect(() => {
     // Check for legacy search context
     try {
-      const { useSearch } = require('@/contexts/search-context');
-      useSearch();
+      require('@/contexts/search-context');
       setHasLegacy(true);
     } catch {
       setHasLegacy(false);
@@ -108,8 +107,7 @@ export function useSearchProviderInfo() {
 
     // Check for enhanced search context
     try {
-      const { useEnhancedSearch } = require('@/contexts/enhanced-search-context');
-      useEnhancedSearch();
+      require('@/contexts/enhanced-search-context');
       setHasEnhanced(true);
     } catch {
       setHasEnhanced(false);
@@ -117,8 +115,7 @@ export function useSearchProviderInfo() {
 
     // Check for query client
     try {
-      const { useQueryClient } = require('@tanstack/react-query');
-      useQueryClient();
+      require('@tanstack/react-query');
       setHasQuery(true);
     } catch {
       setHasQuery(false);

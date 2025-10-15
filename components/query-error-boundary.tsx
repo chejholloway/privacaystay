@@ -1,272 +1,364 @@
 'use client';
 
+/**
+ * Query Error Boundary Components
+ * Provides user-friendly error handling for TanStack Query errors
+ */
+
 import React from 'react';
-import { useQueryErrorResetBoundary } from '@tanstack/react-query';
-import { AlertTriangle, RefreshCw, Wifi, WifiOff } from 'lucide-react';
+import { QueryErrorResetBoundary, useQueryErrorResetBoundary } from '@tanstack/react-query';
+import { AlertTriangle, RefreshCw, Home, Wifi, WifiOff } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Alert, AlertDescription } from '@/components/ui/alert';
-import { ErrorBoundary } from './error-boundary';
 
-interface QueryErrorFallbackProps {
-  error: Error;
-  resetError: () => void;
-  hasError: boolean;
+interface QueryError extends Error {
+  status?: number;
+  statusText?: string;
 }
 
-interface QueryErrorBoundaryProps {
-  children: React.ReactNode;
-  fallback?: React.ComponentType<QueryErrorFallbackProps>;
-  onError?: (error: Error, errorInfo: React.ErrorInfo) => void;
+interface ErrorFallbackProps {
+  error: QueryError;
+  resetErrorBoundary: () => void;
 }
 
-// TanStack Query specific error types
-class QueryError extends Error {
-  constructor(
-    message: string,
-    public status?: number,
-    public code?: string
-  ) {
-    super(message);
-    this.name = 'QueryError';
-  }
-}
+/**
+ * Generic error fallback component
+ */
+function ErrorFallback({ error, resetErrorBoundary }: ErrorFallbackProps) {
+  const { reset } = useQueryErrorResetBoundary();
 
-class NetworkError extends QueryError {
-  constructor(message: string = 'Network connection failed') {
-    super(message, 0, 'NETWORK_ERROR');
-    this.name = 'NetworkError';
-  }
-}
-
-class TimeoutError extends QueryError {
-  constructor(message: string = 'Request timed out') {
-    super(message, 408, 'TIMEOUT_ERROR');
-    this.name = 'TimeoutError';
-  }
-}
-
-// Enhanced error fallback for TanStack Query errors
-function QueryErrorFallback({ error, resetError }: QueryErrorFallbackProps) {
-  const isNetworkError = error instanceof NetworkError || 
-    error.message.includes('fetch') || 
-    error.message.includes('network') ||
-    error.message.includes('Failed to fetch');
-    
-  const isTimeoutError = error instanceof TimeoutError ||
-    error.message.includes('timeout') ||
-    error.message.includes('aborted');
-
-  const is4xxError = error instanceof QueryError && 
-    error.status && error.status >= 400 && error.status < 500;
-
-  const is5xxError = error instanceof QueryError && 
-    error.status && error.status >= 500;
-
-  const getErrorIcon = () => {
-    if (isNetworkError) return <WifiOff className="h-6 w-6 text-red-600" />;
-    if (isTimeoutError) return <RefreshCw className="h-6 w-6 text-orange-600" />;
-    return <AlertTriangle className="h-6 w-6 text-red-600" />;
+  const handleReset = () => {
+    reset();
+    resetErrorBoundary();
   };
 
-  const getErrorTitle = () => {
-    if (isNetworkError) return 'Connection Problem';
-    if (isTimeoutError) return 'Request Timed Out';
-    if (is4xxError) return 'Invalid Request';
-    if (is5xxError) return 'Server Error';
-    return 'Something Went Wrong';
+  // Determine error type and appropriate message
+  const getErrorInfo = (error: QueryError) => {
+    // Network errors
+    if (error.name === 'NetworkError' || !navigator.onLine) {
+      return {
+        title: 'Connection Problem',
+        message: 'Please check your internet connection and try again.',
+        icon: WifiOff,
+        variant: 'destructive' as const,
+      };
+    }
+
+    // Server errors (5xx)
+    if (error.status && error.status >= 500) {
+      return {
+        title: 'Server Error',
+        message: 'Our servers are experiencing issues. Please try again in a few moments.',
+        icon: AlertTriangle,
+        variant: 'destructive' as const,
+      };
+    }
+
+    // Authentication errors (401)
+    if (error.status === 401) {
+      return {
+        title: 'Authentication Required',
+        message: 'Please log in to access this content.',
+        icon: AlertTriangle,
+        variant: 'destructive' as const,
+      };
+    }
+
+    // Not found errors (404)
+    if (error.status === 404) {
+      return {
+        title: 'Content Not Found',
+        message: 'The requested content could not be found.',
+        icon: AlertTriangle,
+        variant: 'destructive' as const,
+      };
+    }
+
+    // Rate limiting (429)
+    if (error.status === 429) {
+      return {
+        title: 'Too Many Requests',
+        message: 'Please wait a moment before trying again.',
+        icon: AlertTriangle,
+        variant: 'destructive' as const,
+      };
+    }
+
+    // Generic error
+    return {
+      title: 'Something Went Wrong',
+      message: 'An unexpected error occurred. Please try again.',
+      icon: AlertTriangle,
+      variant: 'destructive' as const,
+    };
   };
 
-  const getErrorMessage = () => {
-    if (isNetworkError) {
-      return 'Please check your internet connection and try again.';
-    }
-    if (isTimeoutError) {
-      return 'The request took too long to complete. Please try again.';
-    }
-    if (is4xxError) {
-      return 'There was a problem with your request. Please check your search criteria.';
-    }
-    if (is5xxError) {
-      return 'Our servers are experiencing issues. Please try again in a moment.';
-    }
-    return 'An unexpected error occurred. Please try again.';
-  };
-
-  const getRetryDelay = () => {
-    if (is5xxError) return 'Retrying in a moment...';
-    return null;
-  };
+  const errorInfo = getErrorInfo(error);
+  const Icon = errorInfo.icon;
 
   return (
-    <div className="flex items-center justify-center min-h-[200px] p-4">
-      <Card className="w-full max-w-md">
-        <CardHeader className="text-center">
-          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-red-100">
-            {getErrorIcon()}
-          </div>
-          <CardTitle className="text-lg">{getErrorTitle()}</CardTitle>
-        </CardHeader>
-        <CardContent className="text-center space-y-4">
-          <p className="text-sm text-slate-600">
-            {getErrorMessage()}
-          </p>
-          
-          {getRetryDelay() && (
-            <Alert>
-              <AlertDescription className="text-center">
-                {getRetryDelay()}
-              </AlertDescription>
-            </Alert>
-          )}
+    <div className="flex flex-col items-center justify-center min-h-[200px] p-6">
+      <Alert className="max-w-md">
+        <Icon className="h-4 w-4" />
+        <div className="ml-2">
+          <h4 className="font-semibold">{errorInfo.title}</h4>
+          <AlertDescription className="mt-2">
+            {errorInfo.message}
+          </AlertDescription>
+        </div>
 
-          <div className="space-y-2">
-            <Button onClick={resetError} className="w-full">
-              <RefreshCw className="mr-2 h-4 w-4" />
-              Try Again
+        <div className="flex gap-2 mt-4">
+          <Button onClick={handleReset} size="sm" variant="outline">
+            <RefreshCw className="h-4 w-4 mr-2" />
+            Try Again
+          </Button>
+
+          {error.status === 404 && (
+            <Button onClick={() => window.location.href = '/'} size="sm" variant="outline">
+              <Home className="h-4 w-4 mr-2" />
+              Go Home
             </Button>
-            
-            {isNetworkError && (
-              <Button 
-                variant="outline" 
-                onClick={() => window.location.reload()} 
-                className="w-full"
-              >
-                <Wifi className="mr-2 h-4 w-4" />
-                Refresh Page
-              </Button>
-            )}
-          </div>
-
-          {process.env.NODE_ENV === 'development' && (
-            <details className="text-left">
-              <summary className="cursor-pointer text-sm font-medium text-slate-700 hover:text-slate-900">
-                Error Details (Development)
-              </summary>
-              <pre className="mt-2 text-xs text-red-600 bg-red-50 p-2 rounded overflow-auto max-h-32">
-                {error.message}
-                {error.stack && `\n\n${error.stack}`}
-              </pre>
-            </details>
           )}
-        </CardContent>
-      </Card>
+        </div>
+      </Alert>
+
+      {process.env.NODE_ENV === 'development' && (
+        <details className="mt-4 max-w-md">
+          <summary className="cursor-pointer text-sm text-muted-foreground">
+            Error Details (Development)
+          </summary>
+          <pre className="mt-2 text-xs bg-muted p-2 rounded overflow-auto">
+            {error.stack}
+          </pre>
+        </details>
+      )}
     </div>
   );
 }
 
-// Property search specific error fallback
-function PropertySearchErrorFallback({ error, resetError }: QueryErrorFallbackProps) {
-  const isNetworkError = error.message.includes('fetch') || 
-    error.message.includes('network');
+/**
+ * Compact error fallback for inline errors
+ */
+function CompactErrorFallback({ error, resetErrorBoundary }: ErrorFallbackProps) {
+  const { reset } = useQueryErrorResetBoundary();
+
+  const handleReset = () => {
+    reset();
+    resetErrorBoundary();
+  };
 
   return (
-    <div className="text-center py-12">
-      <div className="max-w-md mx-auto">
-        <div className="w-16 h-16 mx-auto mb-4 bg-red-100 rounded-full flex items-center justify-center">
-          {isNetworkError ? (
-            <WifiOff className="w-8 h-8 text-red-600" />
-          ) : (
-            <AlertTriangle className="w-8 h-8 text-red-600" />
-          )}
-        </div>
-        <h3 className="text-lg font-semibold text-slate-900 mb-2">
-          {isNetworkError ? 'Connection Problem' : 'Search Failed'}
-        </h3>
-        <p className="text-slate-500 mb-4">
-          {isNetworkError 
-            ? 'Please check your internet connection and try again.'
-            : 'We couldn\'t complete your search. Please try again or adjust your criteria.'
-          }
+    <div className="flex items-center justify-center p-4 text-center">
+      <div className="space-y-2">
+        <p className="text-sm text-muted-foreground">
+          {error.status === 404 ? 'Content not found' : 'Failed to load data'}
         </p>
-        <div className="space-y-2">
-          <Button onClick={resetError} variant="outline">
-            <RefreshCw className="mr-2 h-4 w-4" />
-            Try Again
-          </Button>
-          {isNetworkError && (
-            <Button 
-              variant="ghost" 
-              onClick={() => window.location.reload()}
-              className="w-full"
-            >
-              Refresh Page
-            </Button>
-          )}
-        </div>
+        <Button onClick={handleReset} size="sm" variant="outline">
+          <RefreshCw className="h-4 w-4 mr-2" />
+          Retry
+        </Button>
       </div>
     </div>
   );
 }
 
-// Pagination specific error fallback (inline error for page transitions)
-function PaginationErrorFallback({ error, resetError }: QueryErrorFallbackProps) {
+/**
+ * Network status indicator
+ */
+function NetworkStatus() {
+  const [isOnline, setIsOnline] = React.useState(navigator.onLine);
+
+  React.useEffect(() => {
+    const handleOnline = () => setIsOnline(true);
+    const handleOffline = () => setIsOnline(false);
+
+    window.addEventListener('online', handleOnline);
+    window.addEventListener('offline', handleOffline);
+
+    return () => {
+      window.removeEventListener('online', handleOnline);
+      window.removeEventListener('offline', handleOffline);
+    };
+  }, []);
+
+  if (isOnline) return null;
+
   return (
-    <Alert variant="destructive" className="mt-4">
-      <AlertTriangle className="h-4 w-4" />
-      <AlertDescription className="flex items-center justify-between">
-        <span>Failed to load page. {error.message}</span>
-        <Button variant="outline" size="sm" onClick={resetError}>
-          Retry
-        </Button>
-      </AlertDescription>
-    </Alert>
+    <div className="fixed top-0 left-0 right-0 z-50 bg-destructive text-destructive-foreground p-2 text-center text-sm">
+      <WifiOff className="inline h-4 w-4 mr-2" />
+      You&apos;re offline. Some features may not work properly.
+    </div>
   );
 }
 
-// Main QueryErrorBoundary component
-export function QueryErrorBoundary({ 
-  children, 
-  fallback: Fallback = QueryErrorFallback,
-  onError 
-}: QueryErrorBoundaryProps) {
-  const { reset } = useQueryErrorResetBoundary();
+/**
+ * Simple Error Boundary Class Component
+ */
+interface ErrorBoundaryState {
+  hasError: boolean;
+  error?: Error;
+}
 
+class SimpleErrorBoundary extends React.Component<
+  {
+    children: React.ReactNode;
+    fallback: React.ComponentType<ErrorFallbackProps>;
+    onError?: (error: Error, errorInfo: React.ErrorInfo) => void;
+    onReset?: () => void;
+  },
+  ErrorBoundaryState
+> {
+  constructor(props: any) {
+    super(props);
+    this.state = { hasError: false };
+  }
+
+  static getDerivedStateFromError(error: Error): ErrorBoundaryState {
+    return { hasError: true, error };
+  }
+
+  componentDidCatch(error: Error, errorInfo: React.ErrorInfo) {
+    this.props.onError?.(error, errorInfo);
+  }
+
+  render() {
+    if (this.state.hasError && this.state.error) {
+      const FallbackComponent = this.props.fallback;
+      return (
+        <FallbackComponent
+          error={this.state.error as QueryError}
+          resetErrorBoundary={() => {
+            this.setState({ hasError: false, error: undefined });
+            this.props.onReset?.();
+          }}
+        />
+      );
+    }
+
+    return this.props.children;
+  }
+}
+
+/**
+ * Main Query Error Boundary component
+ */
+interface QueryErrorBoundaryProps {
+  children: React.ReactNode;
+  fallback?: React.ComponentType<ErrorFallbackProps>;
+  onError?: (error: Error, errorInfo: React.ErrorInfo) => void;
+}
+
+export function QueryErrorBoundary({
+  children,
+  fallback: FallbackComponent = ErrorFallback,
+  onError
+}: QueryErrorBoundaryProps) {
   return (
-    <ErrorBoundary
-      fallback={Fallback}
-      onError={(error, errorInfo) => {
-        // Reset TanStack Query error boundary
-        reset();
-        // Call custom error handler
-        onError?.(error, errorInfo);
-      }}
-      resetOnPropsChange={true}
+    <QueryErrorResetBoundary>
+      {({ reset }) => (
+        <SimpleErrorBoundary
+          fallback={FallbackComponent}
+          onReset={reset}
+          onError={onError}
+        >
+          {children}
+        </SimpleErrorBoundary>
+      )}
+    </QueryErrorResetBoundary>
+  );
+}
+
+/**
+ * Compact Query Error Boundary for inline use
+ */
+export function CompactQueryErrorBoundary({
+  children,
+  onError
+}: Omit<QueryErrorBoundaryProps, 'fallback'>) {
+  return (
+    <QueryErrorBoundary
+      fallback={CompactErrorFallback}
+      onError={onError}
     >
       {children}
-    </ErrorBoundary>
+    </QueryErrorBoundary>
   );
 }
 
-// Specialized error boundaries for different contexts
-export function PropertySearchErrorBoundary({ 
-  children, 
-  onError 
-}: { 
-  children: React.ReactNode; 
-  onError?: (error: Error, errorInfo: React.ErrorInfo) => void;
-}) {
+/**
+ * Query Error Boundary with Network Status
+ */
+export function QueryErrorBoundaryWithNetwork({
+  children,
+  ...props
+}: QueryErrorBoundaryProps) {
   return (
-    <QueryErrorBoundary fallback={PropertySearchErrorFallback} onError={onError}>
+    <>
+      <NetworkStatus />
+      <QueryErrorBoundary {...props}>
+        {children}
+      </QueryErrorBoundary>
+    </>
+  );
+}
+
+/**
+ * Hook for manual error boundary reset
+ */
+export function useErrorBoundaryReset() {
+  const { reset } = useQueryErrorResetBoundary();
+  return reset;
+}
+
+/**
+ * Property Search Error Boundary - specialized for property search errors
+ */
+export function PropertySearchErrorBoundary({
+  children,
+  onError
+}: Omit<QueryErrorBoundaryProps, 'fallback'>) {
+  return (
+    <QueryErrorBoundary
+      fallback={ErrorFallback}
+      onError={onError}
+    >
       {children}
     </QueryErrorBoundary>
   );
 }
 
-export function PaginationErrorBoundary({ 
-  children, 
-  onError 
-}: { 
-  children: React.ReactNode; 
-  onError?: (error: Error, errorInfo: React.ErrorInfo) => void;
-}) {
+/**
+ * Pagination Error Boundary - specialized for pagination errors
+ */
+export function PaginationErrorBoundary({
+  children,
+  onError
+}: Omit<QueryErrorBoundaryProps, 'fallback'>) {
   return (
-    <QueryErrorBoundary fallback={PaginationErrorFallback} onError={onError}>
+    <QueryErrorBoundary
+      fallback={CompactErrorFallback}
+      onError={onError}
+    >
       {children}
     </QueryErrorBoundary>
   );
 }
 
-// Export error types for use in API functions
-export { QueryError, NetworkError, TimeoutError };
-export { QueryErrorFallback, PropertySearchErrorFallback, PaginationErrorFallback };
+/**
+ * Error logging utility
+ */
+export function logQueryError(error: Error, errorInfo?: React.ErrorInfo) {
+  // In development, log to console
+  if (process.env.NODE_ENV === 'development') {
+    console.error('Query Error:', error);
+    if (errorInfo) {
+      console.error('Error Info:', errorInfo);
+    }
+  }
+
+  // In production, send to error tracking service
+  if (process.env.NODE_ENV === 'production') {
+    // TODO: Integrate with error tracking service (e.g., Sentry)
+    // Example: Sentry.captureException(error, { extra: errorInfo });
+  }
+}

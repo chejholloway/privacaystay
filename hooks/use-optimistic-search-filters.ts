@@ -85,8 +85,9 @@ export function useOptimisticSearchFilters() {
         },
       });
     },
-    onSettled: ({ newFilters, page = 1, limit = 9 }) => {
+    onSettled: (data, error, variables) => {
       // Always refetch to ensure data consistency
+      const { newFilters, page = 1, limit = 9 } = variables;
       const queryKey = queryKeys.paginatedProperties.list(newFilters, page, limit);
       queryClient.invalidateQueries({ queryKey });
     },

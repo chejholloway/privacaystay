@@ -162,6 +162,7 @@ function MessageBubble({ message, isOwn }: { message: Message; isOwn: boolean })
               {message.attachments.map((attachment, index) => (
                 <div key={index} className="flex items-center gap-2 text-xs">
                   {attachment.fileType.startsWith('image/') ? (
+                    // eslint-disable-next-line jsx-a11y/alt-text
                     <Image className="h-3 w-3" />
                   ) : (
                     <FileText className="h-3 w-3" />

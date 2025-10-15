@@ -160,7 +160,10 @@ function TemplateFormModal({
 
   const extractVariables = (content: string): string[] => {
     const matches = content.match(/\{(\w+)\}/g);
-    return matches ? [...new Set(matches.map(match => match.slice(1, -1)))] : [];
+    if (!matches) return [];
+    
+    const uniqueMatches = new Set(matches.map(match => match.slice(1, -1)));
+    return Array.from(uniqueMatches);
   };
 
   const variables = extractVariables(formData.content);

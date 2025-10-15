@@ -27,7 +27,7 @@ export function useOptimisticErrorHandling() {
             const userId = context.previousData.userId;
             if (userId) {
               queryClient.setQueryData(
-                queryKeys.favorites.list(userId),
+                queryKeys.users.favorites(userId),
                 context.previousData.favorites
               );
             }

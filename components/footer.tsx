@@ -19,7 +19,7 @@ export function Footer({ variant = 'default' }: FooterProps) {
             <span className="font-semibold">Private Stays</span>
           </div>
           <p className="text-center text-sm text-slate-500 mt-2">
-            © 2024 Private Stays. All rights reserved.
+            © 2025 Private Stays. All rights reserved.
           </p>
         </div>
       </footer>
@@ -114,7 +114,7 @@ export function Footer({ variant = 'default' }: FooterProps) {
         <div className="border-t mt-8 pt-8">
           <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
             <p className="text-sm text-slate-500">
-              © 2024 Private Stays. All rights reserved.
+              © 2025 Private Stays. All rights reserved.
             </p>
             <div className="flex space-x-6 text-sm">
               <Link href="/privacy" className="text-slate-500 hover:text-slate-700">
