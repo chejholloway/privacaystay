@@ -62,8 +62,9 @@ export function MapSearch({
       longitude: property.longitude!,
       price: property.price_per_night,
       title: property.title,
+      image: property.images?.[0] || 'https://images.pexels.com/photos/1396122/pexels-photo-1396122.jpeg?auto=compress&cs=tinysrgb&w=800',
+      rating: property.average_rating || undefined,
       isAvailable: true, // Would be calculated based on filters
-      featured: false, // Could be based on superhost status or premium listing
     }));
 
   // Update map bounds when properties change
@@ -243,7 +244,7 @@ export function MapSearch({
             >
               ${marker.price}
             </div>
-            {marker.featured && (
+            {marker.rating && marker.rating >= 4.5 && (
               <div className="absolute -top-1 -right-1 w-3 h-3 bg-yellow-400 rounded-full border border-white"></div>
             )}
           </div>

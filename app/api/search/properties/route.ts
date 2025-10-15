@@ -1,351 +1,475 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { supabase } from '@/lib/supabase';
-import { validateSearchRequest } from '@/lib/search-validation';
-import { generateSearchId } from '@/lib/search-utils';
-import { SearchFilters, SearchResponse } from '@/types/search';
+import { SearchFilters, Property } from '@/types';
 
-// Force dynamic rendering for this route
-export const dynamic = 'force-dynamic';
+// Mock property data for development
+const mockProperties: Property[] = [
+  {
+    id: '1',
+    host_id: 'host1',
+    title: 'Cozy Downtown Apartment',
+    description: 'A beautiful apartment in the heart of the city with modern amenities and stunning views.',
+    address: '123 Main St',
+    city: 'San Francisco',
+    state: 'CA',
+    country: 'USA',
+    postal_code: '94102',
+    latitude: 37.7749,
+    longitude: -122.4194,
+    price_per_night: 150,
+    max_guests: 4,
+    bedrooms: 2,
+    bathrooms: 1,
+    amenities: ['WiFi', 'Kitchen', 'Air Conditioning', 'Heating'],
+    images: [
+      'https://images.pexels.com/photos/1396122/pexels-photo-1396122.jpeg?auto=compress&cs=tinysrgb&w=800',
+      'https://images.pexels.com/photos/1457842/pexels-photo-1457842.jpeg?auto=compress&cs=tinysrgb&w=800'
+    ],
+    is_active: true,
+    created_at: '2024-01-01T00:00:00Z',
+    updated_at: '2024-01-01T00:00:00Z',
+    average_rating: 4.5,
+    review_count: 23
+  },
+  {
+    id: '2',
+    host_id: 'host2',
+    title: 'Luxury Beach House',
+    description: 'Stunning beachfront property with private access to the beach and panoramic ocean views.',
+    address: '456 Ocean Ave',
+    city: 'Malibu',
+    state: 'CA',
+    country: 'USA',
+    postal_code: '90265',
+    latitude: 34.0259,
+    longitude: -118.7798,
+    price_per_night: 350,
+    max_guests: 8,
+    bedrooms: 4,
+    bathrooms: 3,
+    amenities: ['WiFi', 'Kitchen', 'Pool', 'Hot Tub', 'Beach Access'],
+    images: [
+      'https://images.pexels.com/photos/1396132/pexels-photo-1396132.jpeg?auto=compress&cs=tinysrgb&w=800',
+      'https://images.pexels.com/photos/1457843/pexels-photo-1457843.jpeg?auto=compress&cs=tinysrgb&w=800'
+    ],
+    is_active: true,
+    created_at: '2024-01-02T00:00:00Z',
+    updated_at: '2024-01-02T00:00:00Z',
+    average_rating: 4.8,
+    review_count: 45
+  },
+  {
+    id: '3',
+    host_id: 'host3',
+    title: 'Mountain Cabin Retreat',
+    description: 'Peaceful cabin nestled in the mountains, perfect for a quiet getaway with nature.',
+    address: '789 Mountain Rd',
+    city: 'Aspen',
+    state: 'CO',
+    country: 'USA',
+    postal_code: '81611',
+    latitude: 39.1911,
+    longitude: -106.8175,
+    price_per_night: 200,
+    max_guests: 6,
+    bedrooms: 3,
+    bathrooms: 2,
+    amenities: ['WiFi', 'Kitchen', 'Fireplace', 'Mountain View', 'Hiking Trails'],
+    images: [
+      'https://images.pexels.com/photos/1396133/pexels-photo-1396133.jpeg?auto=compress&cs=tinysrgb&w=800',
+      'https://images.pexels.com/photos/1457844/pexels-photo-1457844.jpeg?auto=compress&cs=tinysrgb&w=800'
+    ],
+    is_active: true,
+    created_at: '2024-01-03T00:00:00Z',
+    updated_at: '2024-01-03T00:00:00Z',
+    average_rating: 4.6,
+    review_count: 18
+  },
+  {
+    id: '4',
+    host_id: 'host4',
+    title: 'Modern City Loft',
+    description: 'Stylish loft in the trendy arts district with exposed brick and industrial design.',
+    address: '321 Arts St',
+    city: 'New York',
+    state: 'NY',
+    country: 'USA',
+    postal_code: '10013',
+    latitude: 40.7128,
+    longitude: -74.0060,
+    price_per_night: 180,
+    max_guests: 3,
+    bedrooms: 1,
+    bathrooms: 1,
+    amenities: ['WiFi', 'Kitchen', 'Air Conditioning', 'City View', 'Gym Access'],
+    images: [
+      'https://images.pexels.com/photos/1396134/pexels-photo-1396134.jpeg?auto=compress&cs=tinysrgb&w=800',
+      'https://images.pexels.com/photos/1457845/pexels-photo-1457845.jpeg?auto=compress&cs=tinysrgb&w=800'
+    ],
+    is_active: true,
+    created_at: '2024-01-04T00:00:00Z',
+    updated_at: '2024-01-04T00:00:00Z',
+    average_rating: 4.3,
+    review_count: 31
+  },
+  {
+    id: '5',
+    host_id: 'host5',
+    title: 'Charming Garden Cottage',
+    description: 'Quaint cottage surrounded by beautiful gardens, perfect for a romantic getaway.',
+    address: '654 Garden Lane',
+    city: 'Napa',
+    state: 'CA',
+    country: 'USA',
+    postal_code: '94558',
+    latitude: 38.2975,
+    longitude: -122.2869,
+    price_per_night: 120,
+    max_guests: 2,
+    bedrooms: 1,
+    bathrooms: 1,
+    amenities: ['WiFi', 'Kitchen', 'Garden', 'Wine Tasting', 'Fireplace'],
+    images: [
+      'https://images.pexels.com/photos/1396135/pexels-photo-1396135.jpeg?auto=compress&cs=tinysrgb&w=800',
+      'https://images.pexels.com/photos/1457846/pexels-photo-1457846.jpeg?auto=compress&cs=tinysrgb&w=800'
+    ],
+    is_active: true,
+    created_at: '2024-01-05T00:00:00Z',
+    updated_at: '2024-01-05T00:00:00Z',
+    average_rating: 4.7,
+    review_count: 12
+  },
+  {
+    id: '6',
+    host_id: 'host6',
+    title: 'Spacious Family Home',
+    description: 'Large family-friendly home with backyard, perfect for group stays and gatherings.',
+    address: '987 Family Dr',
+    city: 'Austin',
+    state: 'TX',
+    country: 'USA',
+    postal_code: '78701',
+    latitude: 30.2672,
+    longitude: -97.7431,
+    price_per_night: 250,
+    max_guests: 10,
+    bedrooms: 5,
+    bathrooms: 3,
+    amenities: ['WiFi', 'Kitchen', 'Backyard', 'BBQ Grill', 'Game Room'],
+    images: [
+      'https://images.pexels.com/photos/1396136/pexels-photo-1396136.jpeg?auto=compress&cs=tinysrgb&w=800',
+      'https://images.pexels.com/photos/1457847/pexels-photo-1457847.jpeg?auto=compress&cs=tinysrgb&w=800'
+    ],
+    is_active: true,
+    created_at: '2024-01-06T00:00:00Z',
+    updated_at: '2024-01-06T00:00:00Z',
+    average_rating: 4.4,
+    review_count: 27
+  },
+  {
+    id: '7',
+    host_id: 'host7',
+    title: 'Historic Brownstone',
+    description: 'Beautiful historic brownstone with original details and modern updates.',
+    address: '147 Historic Ave',
+    city: 'Boston',
+    state: 'MA',
+    country: 'USA',
+    postal_code: '02101',
+    latitude: 42.3601,
+    longitude: -71.0589,
+    price_per_night: 220,
+    max_guests: 6,
+    bedrooms: 3,
+    bathrooms: 2,
+    amenities: ['WiFi', 'Kitchen', 'Historic Details', 'City Center', 'Parking'],
+    images: [
+      'https://images.pexels.com/photos/1396137/pexels-photo-1396137.jpeg?auto=compress&cs=tinysrgb&w=800',
+      'https://images.pexels.com/photos/1457848/pexels-photo-1457848.jpeg?auto=compress&cs=tinysrgb&w=800'
+    ],
+    is_active: true,
+    created_at: '2024-01-07T00:00:00Z',
+    updated_at: '2024-01-07T00:00:00Z',
+    average_rating: 4.5,
+    review_count: 19
+  },
+  {
+    id: '8',
+    host_id: 'host8',
+    title: 'Waterfront Condo',
+    description: 'Modern condo with stunning waterfront views and luxury amenities.',
+    address: '258 Waterfront Blvd',
+    city: 'Miami',
+    state: 'FL',
+    country: 'USA',
+    postal_code: '33101',
+    latitude: 25.7617,
+    longitude: -80.1918,
+    price_per_night: 300,
+    max_guests: 4,
+    bedrooms: 2,
+    bathrooms: 2,
+    amenities: ['WiFi', 'Kitchen', 'Pool', 'Gym', 'Waterfront View'],
+    images: [
+      'https://images.pexels.com/photos/1396138/pexels-photo-1396138.jpeg?auto=compress&cs=tinysrgb&w=800',
+      'https://images.pexels.com/photos/1457849/pexels-photo-1457849.jpeg?auto=compress&cs=tinysrgb&w=800'
+    ],
+    is_active: true,
+    created_at: '2024-01-08T00:00:00Z',
+    updated_at: '2024-01-08T00:00:00Z',
+    average_rating: 4.6,
+    review_count: 33
+  },
+  {
+    id: '9',
+    host_id: 'host9',
+    title: 'Desert Villa',
+    description: 'Luxurious desert villa with pool and stunning desert landscape views.',
+    address: '369 Desert View Rd',
+    city: 'Scottsdale',
+    state: 'AZ',
+    country: 'USA',
+    postal_code: '85251',
+    latitude: 33.4942,
+    longitude: -111.9261,
+    price_per_night: 280,
+    max_guests: 8,
+    bedrooms: 4,
+    bathrooms: 3,
+    amenities: ['WiFi', 'Kitchen', 'Pool', 'Desert View', 'Spa'],
+    images: [
+      'https://images.pexels.com/photos/1396139/pexels-photo-1396139.jpeg?auto=compress&cs=tinysrgb&w=800',
+      'https://images.pexels.com/photos/1457850/pexels-photo-1457850.jpeg?auto=compress&cs=tinysrgb&w=800'
+    ],
+    is_active: true,
+    created_at: '2024-01-09T00:00:00Z',
+    updated_at: '2024-01-09T00:00:00Z',
+    average_rating: 4.8,
+    review_count: 41
+  },
+  {
+    id: '10',
+    host_id: 'host10',
+    title: 'Lakeside Cabin',
+    description: 'Cozy lakeside cabin perfect for fishing, kayaking, and peaceful relaxation.',
+    address: '741 Lake Shore Dr',
+    city: 'Lake Tahoe',
+    state: 'CA',
+    country: 'USA',
+    postal_code: '96150',
+    latitude: 39.0968,
+    longitude: -120.0324,
+    price_per_night: 190,
+    max_guests: 5,
+    bedrooms: 2,
+    bathrooms: 1,
+    amenities: ['WiFi', 'Kitchen', 'Lake Access', 'Kayaks', 'Fire Pit'],
+    images: [
+      'https://images.pexels.com/photos/1396140/pexels-photo-1396140.jpeg?auto=compress&cs=tinysrgb&w=800',
+      'https://images.pexels.com/photos/1457851/pexels-photo-1457851.jpeg?auto=compress&cs=tinysrgb&w=800'
+    ],
+    is_active: true,
+    created_at: '2024-01-10T00:00:00Z',
+    updated_at: '2024-01-10T00:00:00Z',
+    average_rating: 4.4,
+    review_count: 16
+  },
+  // Add more properties to test pagination
+  {
+    id: '11',
+    host_id: 'host11',
+    title: 'Urban Studio',
+    description: 'Compact but stylish studio in the heart of downtown.',
+    address: '852 Urban St',
+    city: 'Seattle',
+    state: 'WA',
+    country: 'USA',
+    postal_code: '98101',
+    latitude: 47.6062,
+    longitude: -122.3321,
+    price_per_night: 95,
+    max_guests: 2,
+    bedrooms: 1,
+    bathrooms: 1,
+    amenities: ['WiFi', 'Kitchen', 'City View', 'Public Transit'],
+    images: [
+      'https://images.pexels.com/photos/1396141/pexels-photo-1396141.jpeg?auto=compress&cs=tinysrgb&w=800'
+    ],
+    is_active: true,
+    created_at: '2024-01-11T00:00:00Z',
+    updated_at: '2024-01-11T00:00:00Z',
+    average_rating: 4.2,
+    review_count: 8
+  },
+  {
+    id: '12',
+    host_id: 'host12',
+    title: 'Countryside Farmhouse',
+    description: 'Rustic farmhouse surrounded by rolling hills and farmland.',
+    address: '963 Country Rd',
+    city: 'Nashville',
+    state: 'TN',
+    country: 'USA',
+    postal_code: '37201',
+    latitude: 36.1627,
+    longitude: -86.7816,
+    price_per_night: 160,
+    max_guests: 7,
+    bedrooms: 3,
+    bathrooms: 2,
+    amenities: ['WiFi', 'Kitchen', 'Farm Views', 'Fire Pit', 'Hiking'],
+    images: [
+      'https://images.pexels.com/photos/1396142/pexels-photo-1396142.jpeg?auto=compress&cs=tinysrgb&w=800'
+    ],
+    is_active: true,
+    created_at: '2024-01-12T00:00:00Z',
+    updated_at: '2024-01-12T00:00:00Z',
+    average_rating: 4.5,
+    review_count: 22
+  }
+];
 
-export async function GET(request: NextRequest) {
-  const startTime = Date.now();
-  
-  try {
-    const { searchParams } = new URL(request.url);
-    
-    // Parse search parameters
-    const rawFilters: any = {};
-    searchParams.forEach((value, key) => {
-      if (key === 'propertyTypes' || key === 'essentials' || key === 'features') {
-        rawFilters[key] = value.split(',').filter(Boolean);
-      } else if (key === 'guests' || key === 'adults' || key === 'children' || key === 'infants' || 
-                 key === 'pets' || key === 'bedrooms' || key === 'bathrooms' || key === 'minPrice' || 
-                 key === 'maxPrice' || key === 'radius' || key === 'latitude' || key === 'longitude') {
-        rawFilters[key] = parseInt(value, 10);
-      } else if (key === 'flexibleDates' || key === 'instantBook' || key === 'superhost') {
-        rawFilters[key] = value === 'true';
-      } else {
-        rawFilters[key] = value;
-      }
-    });
-
-    const page = parseInt(searchParams.get('page') || '1', 10);
-    const limit = Math.min(parseInt(searchParams.get('limit') || '20', 10), 100);
-    const includeUnavailable = searchParams.get('includeUnavailable') === 'true';
-
-    // Validate request
-    const validation = validateSearchRequest({
-      filters: rawFilters,
-      page,
-      limit,
-      includeUnavailable,
-    });
-
-    if (!validation.success) {
-      return NextResponse.json(
-        { error: 'Invalid search parameters', details: validation.error.errors },
-        { status: 400 }
-      );
-    }
-
-    const { filters } = validation.data;
-    const searchId = generateSearchId();
-
-    // Build base query
-    let query = supabase
-      .from('properties')
-      .select(`
-        *,
-        host:profiles!properties_host_id_fkey(
-          id,
-          full_name,
-          avatar_url,
-          bio,
-          is_host
-        )
-      `, { count: 'exact' })
-      .eq('is_active', true);
-
-    // Apply location filters
+function filterProperties(properties: Property[], filters: SearchFilters): Property[] {
+  return properties.filter(property => {
+    // Location filter
     if (filters.location) {
-      // Use full-text search for better location matching
-      query = query.or(`
-        search_vector.fts.${filters.location.replace(/[^a-zA-Z0-9\s]/g, '')},
-        city.ilike.%${filters.location}%,
-        state.ilike.%${filters.location}%,
-        country.ilike.%${filters.location}%
-      `);
-    }
-
-    // Apply geospatial filters
-    if (filters.bounds) {
-      query = query
-        .gte('latitude', filters.bounds.south)
-        .lte('latitude', filters.bounds.north)
-        .gte('longitude', filters.bounds.west)
-        .lte('longitude', filters.bounds.east);
-    } else if (filters.latitude && filters.longitude && filters.radius) {
-      // Use basic coordinate filtering for now
-      const latRange = filters.radius / 111; // Approximate km per degree latitude
-      const lngRange = filters.radius / (111 * Math.cos(filters.latitude * Math.PI / 180));
+      const location = filters.location.toLowerCase();
+      const matchesLocation = 
+        property.city.toLowerCase().includes(location) ||
+        property.state.toLowerCase().includes(location) ||
+        property.title.toLowerCase().includes(location) ||
+        property.description.toLowerCase().includes(location);
       
-      query = query
-        .gte('latitude', filters.latitude - latRange)
-        .lte('latitude', filters.latitude + latRange)
-        .gte('longitude', filters.longitude - lngRange)
-        .lte('longitude', filters.longitude + lngRange);
+      if (!matchesLocation) return false;
     }
 
-    // Apply capacity filters
-    if (filters.guests) {
-      query = query.gte('max_guests', filters.guests);
-    }
+    // Price filter
+    if (filters.minPrice && property.price_per_night < filters.minPrice) return false;
+    if (filters.maxPrice && property.price_per_night > filters.maxPrice) return false;
 
-    if (filters.bedrooms) {
-      query = query.gte('bedrooms', filters.bedrooms);
-    }
+    // Guest filter
+    if (filters.guests && property.max_guests < filters.guests) return false;
 
-    if (filters.bathrooms) {
-      query = query.gte('bathrooms', filters.bathrooms);
-    }
+    // Bedroom filter
+    if (filters.bedrooms && property.bedrooms < filters.bedrooms) return false;
 
-    // Apply pricing filters
-    if (filters.minPrice) {
-      query = query.gte('price_per_night', filters.minPrice);
-    }
+    // Bathroom filter
+    if (filters.bathrooms && property.bathrooms < filters.bathrooms) return false;
 
-    if (filters.maxPrice) {
-      query = query.lte('price_per_night', filters.maxPrice);
-    }
-
-    // Apply property type filters
+    // Property type filter
     if (filters.propertyTypes && filters.propertyTypes.length > 0) {
-      query = query.in('property_type', filters.propertyTypes);
-    }
-
-    // Apply feature filters
-    if (filters.instantBook) {
-      query = query.eq('instant_book', true);
-    }
-
-    // Apply amenity filters using JSONB contains
-    if (filters.essentials && filters.essentials.length > 0) {
-      // Check if property amenities contain all required essentials
-      const amenityConditions = filters.essentials.map(amenity => 
-        `amenities @> '["${amenity}"]'`
-      ).join(' AND ');
-      
-      if (amenityConditions) {
-        query = query.or(amenityConditions);
-      }
-    }
-
-    // Apply host filters
-    if (filters.superhost) {
-      // This would require a superhost field in profiles table
-      // For now, we'll use a placeholder condition
-      query = query.eq('host.is_host', true);
-    }
-
-    // Apply availability filters if dates are provided
-    if (filters.checkIn && filters.checkOut && !includeUnavailable) {
-      // Check availability using the database function
-      const availabilitySubquery = supabase
-        .rpc('check_property_availability', {
-          property_uuid: 'properties.id',
-          check_in_date: filters.checkIn,
-          check_out_date: filters.checkOut,
-        });
-      
-      // This is a simplified version - in practice, you'd need to join with availability results
-      // For now, we'll exclude properties with conflicting bookings
-      const { data: unavailableProperties } = await supabase
-        .from('bookings')
-        .select('property_id')
-        .in('status', ['confirmed', 'pending'])
-        .not('check_out', 'lte', filters.checkIn)
-        .not('check_in', 'gte', filters.checkOut);
-
-      if (unavailableProperties && unavailableProperties.length > 0) {
-        const unavailableIds = unavailableProperties.map(b => b.property_id);
-        query = query.not('id', 'in', `(${unavailableIds.join(',')})`);
-      }
-    }
-
-    // Apply sorting
-    switch (filters.sortBy) {
-      case 'price_low':
-        query = query.order('price_per_night', { ascending: true });
-        break;
-      case 'price_high':
-        query = query.order('price_per_night', { ascending: false });
-        break;
-      case 'rating':
-        // This would require a computed rating field or separate query
-        query = query.order('created_at', { ascending: false });
-        break;
-      case 'distance':
-        if (filters.latitude && filters.longitude) {
-          // Order by distance - this would need a computed distance field
-          query = query.order('created_at', { ascending: false });
-        } else {
-          query = query.order('created_at', { ascending: false });
-        }
-        break;
-      case 'newest':
-        query = query.order('created_at', { ascending: false });
-        break;
-      default: // relevance
-        query = query.order('created_at', { ascending: false });
-    }
-
-    // Apply pagination
-    const from = (page - 1) * limit;
-    const to = from + limit - 1;
-    query = query.range(from, to);
-
-    // Execute query
-    const { data: properties, error, count } = await query;
-
-    if (error) {
-      console.error('Search query error:', error);
-      return NextResponse.json(
-        { error: 'Search failed', details: error.message },
-        { status: 500 }
+      // For now, we'll just check if the title contains any property type keywords
+      const propertyTypeMatch = filters.propertyTypes.some(type => 
+        property.title.toLowerCase().includes(type.toLowerCase()) ||
+        property.description.toLowerCase().includes(type.toLowerCase())
       );
+      if (!propertyTypeMatch) return false;
     }
 
-    // Enhance properties with ratings and additional data
-    const enhancedProperties = await Promise.all(
-      (properties || []).map(async (property) => {
-        // Get average rating and review count
-        const { data: reviews } = await supabase
-          .from('reviews')
-          .select('rating')
-          .eq('property_id', property.id)
-          .eq('review_type', 'guest_to_host');
-
-        const ratings = reviews || [];
-        const averageRating = ratings.length > 0
-          ? ratings.reduce((sum, r) => sum + r.rating, 0) / ratings.length
-          : null;
-
-        // Calculate distance if search center is provided
-        let distanceFromSearch;
-        if (filters.latitude && filters.longitude && property.latitude && property.longitude) {
-          const R = 6371; // Earth's radius in km
-          const dLat = (property.latitude - filters.latitude) * Math.PI / 180;
-          const dLon = (property.longitude - filters.longitude) * Math.PI / 180;
-          const a = Math.sin(dLat/2) * Math.sin(dLat/2) +
-                   Math.cos(filters.latitude * Math.PI / 180) * Math.cos(property.latitude * Math.PI / 180) *
-                   Math.sin(dLon/2) * Math.sin(dLon/2);
-          const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
-          distanceFromSearch = R * c;
-        }
-
-        // Calculate total price if dates are provided
-        let totalPrice;
-        if (filters.checkIn && filters.checkOut) {
-          const checkIn = new Date(filters.checkIn);
-          const checkOut = new Date(filters.checkOut);
-          const nights = Math.ceil((checkOut.getTime() - checkIn.getTime()) / (1000 * 60 * 60 * 24));
-          
-          const baseTotal = property.price_per_night * nights;
-          const cleaningFee = property.cleaning_fee || 0;
-          const serviceFee = baseTotal * ((property.service_fee_percentage || 0) / 100);
-          totalPrice = baseTotal + cleaningFee + serviceFee;
-        }
-
-        return {
-          ...property,
-          average_rating: averageRating,
-          review_count: ratings.length,
-          distance_from_search: distanceFromSearch,
-          total_price: totalPrice,
-          is_available_for_dates: true, // Would be calculated based on availability check
-        };
-      })
-    );
-
-    // Generate search suggestions if no results
-    let suggestions: string[] = [];
-    if (enhancedProperties.length === 0 && filters.location) {
-      const { data: similarLocations } = await supabase
-        .from('properties')
-        .select('city, state')
-        .ilike('city', `%${filters.location.split(',')[0]}%`)
-        .limit(5);
-
-      suggestions = (similarLocations || [])
-        .map(loc => `${loc.city}, ${loc.state}`)
-        .filter((value, index, self) => self.indexOf(value) === index);
+    // Amenity filters
+    if (filters.essentials && filters.essentials.length > 0) {
+      const hasEssentials = filters.essentials.some(amenity =>
+        property.amenities.some(propAmenity => 
+          propAmenity.toLowerCase().includes(amenity.toLowerCase())
+        )
+      );
+      if (!hasEssentials) return false;
     }
 
-    const executionTime = Date.now() - startTime;
-    const hasMore = (count || 0) > from + limit;
+    return true;
+  });
+}
 
-    const response: SearchResponse = {
-      data: enhancedProperties,
-      count: count || 0,
-      hasMore,
-      searchId,
-      executionTime,
-      suggestions: suggestions.length > 0 ? suggestions : undefined,
-    };
-
-    return NextResponse.json(response);
-
-  } catch (error) {
-    console.error('Search API error:', error);
-    return NextResponse.json(
-      { error: 'Internal server error' },
-      { status: 500 }
-    );
+function sortProperties(properties: Property[], sortBy: SearchFilters['sortBy']): Property[] {
+  const sorted = [...properties];
+  
+  switch (sortBy) {
+    case 'price_low':
+      return sorted.sort((a, b) => a.price_per_night - b.price_per_night);
+    case 'price_high':
+      return sorted.sort((a, b) => b.price_per_night - a.price_per_night);
+    case 'rating':
+      return sorted.sort((a, b) => (b.average_rating || 0) - (a.average_rating || 0));
+    case 'newest':
+      return sorted.sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
+    case 'relevance':
+    default:
+      return sorted; // Keep original order for relevance
   }
 }
 
-export async function POST(request: NextRequest) {
+export async function GET(request: NextRequest) {
   try {
-    const body = await request.json();
+    const { searchParams } = new URL(request.url);
     
-    // Validate request body
-    const validation = validateSearchRequest(body);
-    if (!validation.success) {
+    // Parse filters from search params
+    const filters: SearchFilters = {
+      location: searchParams.get('location') || undefined,
+      minPrice: searchParams.get('minPrice') ? parseInt(searchParams.get('minPrice')!) : undefined,
+      maxPrice: searchParams.get('maxPrice') ? parseInt(searchParams.get('maxPrice')!) : undefined,
+      guests: parseInt(searchParams.get('guests') || '1'),
+      adults: parseInt(searchParams.get('adults') || '1'),
+      children: parseInt(searchParams.get('children') || '0'),
+      infants: parseInt(searchParams.get('infants') || '0'),
+      pets: parseInt(searchParams.get('pets') || '0'),
+      bedrooms: searchParams.get('bedrooms') ? parseInt(searchParams.get('bedrooms')!) : undefined,
+      bathrooms: searchParams.get('bathrooms') ? parseInt(searchParams.get('bathrooms')!) : undefined,
+      propertyTypes: searchParams.get('propertyTypes')?.split(',').filter(Boolean) as any,
+      essentials: searchParams.get('essentials')?.split(',').filter(Boolean),
+      checkIn: searchParams.get('checkIn') || undefined,
+      checkOut: searchParams.get('checkOut') || undefined,
+      sortBy: (searchParams.get('sortBy') as SearchFilters['sortBy']) || 'relevance',
+      viewType: (searchParams.get('viewType') as SearchFilters['viewType']) || 'grid',
+      priceType: 'per_night',
+      flexibleDates: false,
+      instantBook: false,
+      superhost: false,
+    };
+
+    // Parse pagination params
+    const page = parseInt(searchParams.get('page') || '1');
+    const limit = parseInt(searchParams.get('limit') || '9');
+
+    // Validate pagination params
+    if (page < 1) {
       return NextResponse.json(
-        { error: 'Invalid request body', details: validation.error.errors },
+        { error: 'Page must be greater than 0' },
         { status: 400 }
       );
     }
 
-    // For POST requests, we can handle more complex search operations
-    // such as saved searches, bulk operations, etc.
-    const { filters, page = 1, limit = 20 } = validation.data;
+    if (limit < 1 || limit > 100) {
+      return NextResponse.json(
+        { error: 'Limit must be between 1 and 100' },
+        { status: 400 }
+      );
+    }
 
-    // Redirect to GET with query parameters for caching benefits
-    const searchParams = new URLSearchParams();
-    
-    Object.entries(filters).forEach(([key, value]) => {
-      if (value !== undefined && value !== null && value !== '') {
-        if (Array.isArray(value)) {
-          if (value.length > 0) {
-            searchParams.set(key, value.join(','));
-          }
-        } else {
-          searchParams.set(key, String(value));
-        }
-      }
+    // Filter and sort properties
+    let filteredProperties = filterProperties(mockProperties, filters);
+    filteredProperties = sortProperties(filteredProperties, filters.sortBy);
+
+    // Calculate pagination
+    const totalCount = filteredProperties.length;
+    const totalPages = Math.ceil(totalCount / limit);
+    const startIndex = (page - 1) * limit;
+    const endIndex = startIndex + limit;
+    const paginatedProperties = filteredProperties.slice(startIndex, endIndex);
+
+    // Simulate network delay for development
+    await new Promise(resolve => setTimeout(resolve, 300));
+
+    // Return paginated response
+    return NextResponse.json({
+      data: paginatedProperties,
+      count: totalCount,
+      hasMore: page < totalPages,
+      suggestions: totalCount === 0 ? ['San Francisco', 'New York', 'Los Angeles'] : undefined,
+      executionTime: 300,
+      searchId: `search_${Date.now()}`,
     });
 
-    searchParams.set('page', String(page));
-    searchParams.set('limit', String(limit));
-
-    const url = new URL('/api/search/properties', request.url);
-    url.search = searchParams.toString();
-
-    return NextResponse.redirect(url, 307); // Temporary redirect to preserve POST method
-    
   } catch (error) {
-    console.error('Search POST API error:', error);
+    console.error('Search API error:', error);
     return NextResponse.json(
       { error: 'Internal server error' },
       { status: 500 }

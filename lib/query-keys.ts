@@ -29,12 +29,29 @@ export const queryKeys = {
       [...queryKeys.search.all, 'saved', userId] as const,
   },
 
+  // Paginated Properties (for TanStack Query pagination)
+  paginatedProperties: {
+    all: ['paginated-properties'] as const,
+    lists: () => [...queryKeys.paginatedProperties.all, 'list'] as const,
+    list: (filters: SearchFilters, page: number, limit: number = 9) => 
+      [...queryKeys.paginatedProperties.lists(), { filters, page, limit }] as const,
+    prefetch: (filters: SearchFilters, page: number, limit: number = 9) =>
+      [...queryKeys.paginatedProperties.all, 'prefetch', { filters, page, limit }] as const,
+  },
+
   // User
   user: {
     all: ['user'] as const,
     profile: (id: string) => [...queryKeys.user.all, 'profile', id] as const,
     favorites: (userId: string) => [...queryKeys.user.all, 'favorites', userId] as const,
     bookings: (userId: string) => [...queryKeys.user.all, 'bookings', userId] as const,
+  },
+
+  // Favorites (dedicated section for better organization)
+  favorites: {
+    all: ['favorites'] as const,
+    lists: () => [...queryKeys.favorites.all, 'list'] as const,
+    list: (userId: string) => [...queryKeys.favorites.lists(), userId] as const,
   },
 
   // Bookings

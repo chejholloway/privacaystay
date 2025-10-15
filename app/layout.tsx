@@ -7,6 +7,7 @@ import { Toaster } from '@/components/ui/toaster';
 import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
 import { LayoutErrorBoundary } from '@/components/error-boundary';
+import { QueryErrorBoundary } from '@/components/query-error-boundary';
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -36,22 +37,24 @@ export default function RootLayout({
       <body className={inter.className}>
         <LayoutErrorBoundary>
           <QueryProvider>
-            <AuthProvider>
-              <div className="min-h-screen flex flex-col">
-                <LayoutErrorBoundary>
-                  <Header />
-                </LayoutErrorBoundary>
-                <main className="flex-1">
+            <QueryErrorBoundary>
+              <AuthProvider>
+                <div className="min-h-screen flex flex-col">
                   <LayoutErrorBoundary>
-                    {children}
+                    <Header />
                   </LayoutErrorBoundary>
-                </main>
-                <LayoutErrorBoundary>
-                  <Footer />
-                </LayoutErrorBoundary>
-              </div>
-              <Toaster />
-            </AuthProvider>
+                  <main className="flex-1">
+                    <LayoutErrorBoundary>
+                      {children}
+                    </LayoutErrorBoundary>
+                  </main>
+                  <LayoutErrorBoundary>
+                    <Footer />
+                  </LayoutErrorBoundary>
+                </div>
+                <Toaster />
+              </AuthProvider>
+            </QueryErrorBoundary>
           </QueryProvider>
         </LayoutErrorBoundary>
       </body>

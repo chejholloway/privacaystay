@@ -1,8 +1,8 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { Property } from '@/types';
-// import { supabase } from '@/lib/supabase'; // Commented out for development
+import { useState, useMemo } from 'react';
+import { SearchFilters } from '@/types';
+import { DEFAULT_SEARCH_FILTERS } from '@/types/search';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Search, SlidersHorizontal } from 'lucide-react';
@@ -17,15 +17,13 @@ import {
 import { Label } from '@/components/ui/label';
 import { Slider } from '@/components/ui/slider';
 import { ViewToggle } from '@/components/view-toggle';
-import { PropertyGrid } from '@/components/property-grid';
+import { PaginatedPropertyGrid } from '@/components/paginated-property-grid';
 import { PropertyList } from '@/components/property-list';
 import { useViewPreference } from '@/hooks/use-view-preference';
 
 export default function HomePage() {
-  const [properties, setProperties] = useState<Property[]>([]);
-  const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
-  const [filters, setFilters] = useState({
+  const [localFilters, setLocalFilters] = useState({
     minPrice: 0,
     maxPrice: 1000,
     bedrooms: 0,
@@ -35,40 +33,35 @@ export default function HomePage() {
 
   const { currentView, setViewPreference, isLoaded } = useViewPreference('grid');
 
-  useEffect(() => {
-    loadProperties();
-  }, []);
+  // Convert local filters to SearchFilters format for TanStack Query
+  const searchFilters: SearchFilters = useMemo(() => ({
+    ...DEFAULT_SEARCH_FILTERS,
+    location: searchQuery || undefined,
+    minPrice: localFilters.minPrice > 0 ? localFilters.minPrice : undefined,
+    maxPrice: localFilters.maxPrice < 1000 ? localFilters.maxPrice : undefined,
+    bedrooms: localFilters.bedrooms > 0 ? localFilters.bedrooms : undefined,
+    bathrooms: localFilters.bathrooms > 0 ? localFilters.bathrooms : undefined,
+    guests: localFilters.guests,
+    adults: localFilters.guests,
+    sortBy: 'relevance',
+    viewType: currentView,
+  }), [searchQuery, localFilters, currentView]);
 
-  async function loadProperties() {
-    // Use mock data for development to avoid Supabase configuration issues
-    console.log('Loading mock properties for development...');
+  // Handle filter changes
+  const handleFiltersChange = (newFilters: SearchFilters) => {
+    // Update local filters from SearchFilters
+    setLocalFilters({
+      minPrice: newFilters.minPrice || 0,
+      maxPrice: newFilters.maxPrice || 1000,
+      bedrooms: newFilters.bedrooms || 0,
+      bathrooms: newFilters.bathrooms || 0,
+      guests: newFilters.guests,
+    });
     
-    try {
-      const { mockProperties } = await import('@/lib/mock-auth');
-      setProperties(mockProperties as Property[]);
-    } catch (error) {
-      console.error('Error loading mock properties:', error);
-      setProperties([]);
-    } finally {
-      setLoading(false);
+    if (newFilters.location !== searchQuery) {
+      setSearchQuery(newFilters.location || '');
     }
-  }
-
-  const filteredProperties = properties.filter((property) => {
-    const matchesSearch = searchQuery === '' ||
-      property.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      property.city.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      property.state.toLowerCase().includes(searchQuery.toLowerCase());
-
-    const matchesPrice = property.price_per_night >= filters.minPrice &&
-      property.price_per_night <= filters.maxPrice;
-
-    const matchesBedrooms = filters.bedrooms === 0 || property.bedrooms >= filters.bedrooms;
-    const matchesBathrooms = filters.bathrooms === 0 || property.bathrooms >= filters.bathrooms;
-    const matchesGuests = property.max_guests >= filters.guests;
-
-    return matchesSearch && matchesPrice && matchesBedrooms && matchesBathrooms && matchesGuests;
-  });
+  };
 
   return (
     <div className="bg-slate-50">
@@ -111,24 +104,24 @@ export default function HomePage() {
                     <Input
                       type="number"
                       placeholder="Min"
-                      value={filters.minPrice}
-                      onChange={(e) => setFilters({ ...filters, minPrice: Number(e.target.value) })}
+                      value={localFilters.minPrice}
+                      onChange={(e) => setLocalFilters({ ...localFilters, minPrice: Number(e.target.value) })}
                     />
                     <span>-</span>
                     <Input
                       type="number"
                       placeholder="Max"
-                      value={filters.maxPrice}
-                      onChange={(e) => setFilters({ ...filters, maxPrice: Number(e.target.value) })}
+                      value={localFilters.maxPrice}
+                      onChange={(e) => setLocalFilters({ ...localFilters, maxPrice: Number(e.target.value) })}
                     />
                   </div>
                 </div>
 
                 <div className="space-y-2">
-                  <Label>Guests: {filters.guests}</Label>
+                  <Label>Guests: {localFilters.guests}</Label>
                   <Slider
-                    value={[filters.guests]}
-                    onValueChange={(value) => setFilters({ ...filters, guests: value[0] })}
+                    value={[localFilters.guests]}
+                    onValueChange={(value) => setLocalFilters({ ...localFilters, guests: value[0] })}
                     max={20}
                     min={1}
                     step={1}
@@ -136,10 +129,10 @@ export default function HomePage() {
                 </div>
 
                 <div className="space-y-2">
-                  <Label>Bedrooms: {filters.bedrooms === 0 ? 'Any' : filters.bedrooms}</Label>
+                  <Label>Bedrooms: {localFilters.bedrooms === 0 ? 'Any' : localFilters.bedrooms}</Label>
                   <Slider
-                    value={[filters.bedrooms]}
-                    onValueChange={(value) => setFilters({ ...filters, bedrooms: value[0] })}
+                    value={[localFilters.bedrooms]}
+                    onValueChange={(value) => setLocalFilters({ ...localFilters, bedrooms: value[0] })}
                     max={10}
                     min={0}
                     step={1}
@@ -147,10 +140,10 @@ export default function HomePage() {
                 </div>
 
                 <div className="space-y-2">
-                  <Label>Bathrooms: {filters.bathrooms === 0 ? 'Any' : filters.bathrooms}</Label>
+                  <Label>Bathrooms: {localFilters.bathrooms === 0 ? 'Any' : localFilters.bathrooms}</Label>
                   <Slider
-                    value={[filters.bathrooms]}
-                    onValueChange={(value) => setFilters({ ...filters, bathrooms: value[0] })}
+                    value={[localFilters.bathrooms]}
+                    onValueChange={(value) => setLocalFilters({ ...localFilters, bathrooms: value[0] })}
                     max={10}
                     min={0}
                     step={0.5}
@@ -160,13 +153,16 @@ export default function HomePage() {
                 <Button
                   variant="outline"
                   className="w-full"
-                  onClick={() => setFilters({
-                    minPrice: 0,
-                    maxPrice: 1000,
-                    bedrooms: 0,
-                    bathrooms: 0,
-                    guests: 1,
-                  })}
+                  onClick={() => {
+                    setLocalFilters({
+                      minPrice: 0,
+                      maxPrice: 1000,
+                      bedrooms: 0,
+                      bathrooms: 0,
+                      guests: 1,
+                    });
+                    setSearchQuery('');
+                  }}
                 >
                   Reset Filters
                 </Button>
@@ -177,11 +173,6 @@ export default function HomePage() {
 
         {/* Results Header with View Toggle */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
-          <div>
-            <p className="text-slate-600">
-              {filteredProperties.length} {filteredProperties.length === 1 ? 'property' : 'properties'} available
-            </p>
-          </div>
           {isLoaded && (
             <ViewToggle 
               currentView={currentView} 
@@ -192,14 +183,16 @@ export default function HomePage() {
 
         {/* Property Display */}
         {currentView === 'grid' ? (
-          <PropertyGrid 
-            properties={filteredProperties}
-            loading={loading}
+          <PaginatedPropertyGrid 
+            filters={searchFilters}
+            pageSize={9}
+            onFiltersChange={handleFiltersChange}
+            className="mb-8"
           />
         ) : (
           <PropertyList 
-            properties={filteredProperties}
-            loading={loading}
+            properties={[]} // TODO: Implement paginated list view
+            loading={false}
           />
         )}
       </div>

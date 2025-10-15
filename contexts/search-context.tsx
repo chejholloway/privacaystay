@@ -71,6 +71,10 @@ interface SearchContextType {
   isLoading: boolean;
   hasError: boolean;
   canLoadMore: boolean;
+  
+  // TanStack Query integration
+  invalidateQueryCache: () => void;
+  syncWithQueryCache: (queryResults: Property[], totalCount: number) => void;
 }
 
 // Initial State
@@ -627,6 +631,25 @@ export function SearchProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
+  // TanStack Query integration helpers
+  const invalidateQueryCache = useCallback(() => {
+    // This will be called by the enhanced search context
+    // Clear local cache when TanStack Query cache is invalidated
+    searchCache.clear();
+  }, []);
+
+  const syncWithQueryCache = useCallback((queryResults: Property[], totalCount: number) => {
+    // Sync local state with TanStack Query results
+    dispatch({
+      type: 'SET_RESULTS',
+      payload: {
+        properties: queryResults,
+        totalCount,
+        hasMore: queryResults.length < totalCount,
+      },
+    });
+  }, []);
+
   // Context value
   const contextValue: SearchContextType = {
     state,
@@ -645,6 +668,10 @@ export function SearchProvider({ children }: { children: React.ReactNode }) {
     isLoading: state.loading,
     hasError: !!state.error,
     canLoadMore: state.results.length > 0 && !state.loading,
+    
+    // TanStack Query integration
+    invalidateQueryCache,
+    syncWithQueryCache,
   };
 
   return (

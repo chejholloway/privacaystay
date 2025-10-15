@@ -4,7 +4,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { ProtectedRoute } from '@/components/protected-route';
 import { AdvancedSearch } from '@/components/search/advanced-search';
-import { SearchResults } from '@/components/search/search-results';
+import { PaginatedPropertyGrid } from '@/components/paginated-property-grid';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -55,16 +55,14 @@ export default function SearchPage() {
     if (children) initialFilters.children = parseInt(children, 10);
     if (minPrice) initialFilters.minPrice = parseInt(minPrice, 10);
     if (maxPrice) initialFilters.maxPrice = parseInt(maxPrice, 10);
-    if (propertyTypes) initialFilters.propertyTypes = propertyTypes.split(',');
+    if (propertyTypes) initialFilters.propertyTypes = propertyTypes.split(',') as any;
     if (sortBy) initialFilters.sortBy = sortBy as any;
     if (viewType) initialFilters.viewType = viewType as any;
 
     return initialFilters;
   });
 
-  const [properties, setProperties] = useState<Property[]>([]);
   const [loading, setLoading] = useState(false);
-  const [searchResponse, setSearchResponse] = useState<SearchResponse | null>(null);
   const [savedSearches, setSavedSearches] = useState<any[]>([]);
   const [recentSearches, setRecentSearches] = useState<string[]>([]);
   const [popularDestinations] = useState([
@@ -80,12 +78,6 @@ export default function SearchPage() {
   useEffect(() => {
     loadSavedSearches();
     loadRecentSearches();
-    
-    // Perform search if there are URL parameters
-    const hasSearchParams = searchParams.toString().length > 0;
-    if (hasSearchParams) {
-      performSearch();
-    }
   }, []); // Only run on mount
 
   // Update URL when filters change
@@ -158,132 +150,35 @@ export default function SearchPage() {
     }
   };
 
-  const performSearch = useCallback(async () => {
-    setLoading(true);
-    
-    try {
-      // Save to recent searches if location is provided
-      if (filters.location) {
-        saveRecentSearch(filters.location);
-      }
-
-      // Build search parameters
-      const searchParams = new URLSearchParams();
-      
-      Object.entries(filters).forEach(([key, value]) => {
-        if (value !== undefined && value !== null && value !== '') {
-          if (Array.isArray(value)) {
-            if (value.length > 0) {
-              searchParams.set(key, value.join(','));
-            }
-          } else {
-            searchParams.set(key, String(value));
-          }
-        }
-      });
-
-      // Perform search
-      const response = await fetch(`/api/search/properties?${searchParams.toString()}`);
-      
-      if (!response.ok) {
-        throw new Error('Search failed');
-      }
-
-      const data: SearchResponse = await response.json();
-      
-      setProperties(data.data);
-      setSearchResponse(data);
-
-      // Show suggestions if no results
-      if (data.data.length === 0 && data.suggestions) {
-        toast({
-          title: 'No results found',
-          description: `Try searching for: ${data.suggestions.join(', ')}`,
-        });
-      }
-
-    } catch (error) {
-      console.error('Search error:', error);
-      toast({
-        variant: 'destructive',
-        title: 'Search failed',
-        description: 'Please try again or adjust your search criteria.',
-      });
-      setProperties([]);
-      setSearchResponse(null);
-    } finally {
-      setLoading(false);
+  // Save to recent searches when location changes
+  useEffect(() => {
+    if (filters.location) {
+      saveRecentSearch(filters.location);
     }
-  }, [filters, toast]);
+  }, [filters.location]);
 
   const handleFiltersChange = (newFilters: SearchFilters) => {
     setFilters(newFilters);
   };
 
   const handleSearch = () => {
-    performSearch();
+    // TanStack Query will handle the search automatically when filters change
+    // Just ensure the filters are updated
+    setFilters({ ...filters });
   };
 
-  const handleLoadMore = async () => {
-    if (!searchResponse?.hasMore) return;
-
-    setLoading(true);
-    
-    try {
-      const searchParams = new URLSearchParams();
-      
-      Object.entries(filters).forEach(([key, value]) => {
-        if (value !== undefined && value !== null && value !== '') {
-          if (Array.isArray(value)) {
-            if (value.length > 0) {
-              searchParams.set(key, value.join(','));
-            }
-          } else {
-            searchParams.set(key, String(value));
-          }
-        }
-      });
-
-      // Add page parameter for pagination
-      const currentPage = Math.floor(properties.length / 20) + 1;
-      searchParams.set('page', String(currentPage + 1));
-
-      const response = await fetch(`/api/search/properties?${searchParams.toString()}`);
-      
-      if (!response.ok) {
-        throw new Error('Load more failed');
-      }
-
-      const data: SearchResponse = await response.json();
-      
-      setProperties(prev => [...prev, ...data.data]);
-      setSearchResponse(data);
-
-    } catch (error) {
-      console.error('Load more error:', error);
-      toast({
-        variant: 'destructive',
-        title: 'Failed to load more',
-        description: 'Please try again.',
-      });
-    } finally {
-      setLoading(false);
-    }
-  };
+  // Removed handleLoadMore - TanStack Query handles pagination
 
   const handleSavedSearchClick = (savedSearch: any) => {
     setFilters(savedSearch.filters);
-    performSearch();
   };
 
   const handleRecentSearchClick = (location: string) => {
     setFilters({ ...filters, location });
-    performSearch();
   };
 
   const handlePopularDestinationClick = (destination: string) => {
     setFilters({ ...filters, location: destination });
-    performSearch();
   };
 
   const saveCurrentSearch = async () => {
@@ -327,7 +222,9 @@ export default function SearchPage() {
     }
   };
 
-  const hasActiveSearch = properties.length > 0 || loading;
+  const hasActiveSearch = filters.location || filters.checkIn || filters.checkOut || 
+    filters.minPrice || filters.maxPrice || filters.propertyTypes?.length || 
+    filters.guests > 1 || filters.bedrooms || filters.bathrooms;
 
   return (
     <ProtectedRoute>
@@ -339,7 +236,7 @@ export default function SearchPage() {
             onFiltersChange={handleFiltersChange}
             onSearch={handleSearch}
             loading={loading}
-            resultCount={searchResponse?.count || 0}
+            resultCount={0} // Will be handled by PaginatedPropertyGrid
             className="mb-8"
           />
 
@@ -438,14 +335,11 @@ export default function SearchPage() {
             {/* Main Content */}
             <div className="lg:col-span-3">
               {hasActiveSearch ? (
-                <SearchResults
-                  properties={properties}
+                <PaginatedPropertyGrid
                   filters={filters}
+                  pageSize={9}
                   onFiltersChange={handleFiltersChange}
-                  loading={loading}
-                  hasMore={searchResponse?.hasMore}
-                  onLoadMore={handleLoadMore}
-                  totalCount={searchResponse?.count}
+                  className="mb-8"
                 />
               ) : (
                 /* Welcome State */

@@ -1,28 +1,24 @@
 import { Property } from '@/types';
 import { PropertyCardGrid } from './property-card-grid';
-import { Button } from '@/components/ui/button';
-import { Loader2 } from 'lucide-react';
 import { PropertyListErrorBoundary } from './error-boundary';
 
 interface PropertyGridProps {
   properties: Property[];
   loading?: boolean;
-  onLoadMore?: () => void;
-  hasMore?: boolean;
   className?: string;
+  pageSize?: number;
 }
 
 export function PropertyGrid({ 
   properties, 
   loading = false, 
-  onLoadMore, 
-  hasMore = false,
-  className = ""
+  className = "",
+  pageSize = 9
 }: PropertyGridProps) {
   if (loading && properties.length === 0) {
     return (
       <div className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 ${className}`}>
-        {[...Array(9)].map((_, i) => (
+        {[...Array(pageSize)].map((_, i) => (
           <div key={i} className="animate-pulse">
             <div className="bg-slate-200 h-48 rounded-t-lg"></div>
             <div className="bg-white p-4 rounded-b-lg space-y-3 border border-t-0">
@@ -50,7 +46,7 @@ export function PropertyGrid({
             </svg>
           </div>
           <h3 className="text-lg font-semibold text-slate-900 mb-2">No properties found</h3>
-          <p className="text-slate-500">Try adjusting your search criteria or filters to find more properties.</p>
+          <p className="text-slate-500">No properties match your current search criteria. Try adjusting your filters or search terms.</p>
         </div>
       </div>
     );
@@ -59,57 +55,18 @@ export function PropertyGrid({
   return (
     <div className={className}>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {properties.map((property, index) => (
+        {properties.slice(0, pageSize).map((property, index) => (
           <PropertyListErrorBoundary key={property.id}>
             <PropertyCardGrid 
               property={property} 
               priority={index < 6} // Prioritize first 6 images for LCP
+              index={index} // Pass index for optimization decisions
             />
           </PropertyListErrorBoundary>
         ))}
       </div>
 
-      {/* Load More Button */}
-      {hasMore && onLoadMore && (
-        <div className="flex justify-center mt-8">
-          <Button 
-            onClick={onLoadMore} 
-            disabled={loading}
-            variant="outline"
-            size="lg"
-            className="min-w-32"
-          >
-            {loading ? (
-              <>
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                Loading...
-              </>
-            ) : (
-              'Load More Properties'
-            )}
-          </Button>
-        </div>
-      )}
 
-      {/* Loading More Indicator */}
-      {loading && properties.length > 0 && (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
-          {[...Array(3)].map((_, i) => (
-            <div key={`loading-${i}`} className="animate-pulse">
-              <div className="bg-slate-200 h-48 rounded-t-lg"></div>
-              <div className="bg-white p-4 rounded-b-lg space-y-3 border border-t-0">
-                <div className="h-4 bg-slate-200 rounded w-3/4"></div>
-                <div className="h-3 bg-slate-200 rounded w-1/2"></div>
-                <div className="flex space-x-4">
-                  <div className="h-3 bg-slate-200 rounded w-12"></div>
-                  <div className="h-3 bg-slate-200 rounded w-12"></div>
-                  <div className="h-3 bg-slate-200 rounded w-12"></div>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      )}
     </div>
   );
 }
