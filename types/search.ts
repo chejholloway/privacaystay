@@ -1,6 +1,78 @@
 // Search-specific types and constants
 
-import { SearchFilters, AmenityCategory, PropertyType } from './index';
+// Re-export types from main types file
+export type {
+  Property,
+  PropertyMarker,
+  MapBounds,
+  PriceBreakdown,
+  SearchState,
+  SavedSearch,
+  SearchResponse,
+  AvailabilityResponse,
+  RecommendationsResponse
+} from './index';
+
+// Property Type Options
+export type PropertyType = 
+  | 'apartment' 
+  | 'house' 
+  | 'townhouse' 
+  | 'condo' 
+  | 'studio' 
+  | 'loft' 
+  | 'cabin' 
+  | 'villa' 
+  | 'cottage' 
+  | 'bungalow' 
+  | 'room' 
+  | 'shared_room';
+
+// Search Filters Interface
+export interface SearchFilters {
+  // Location and Geography
+  location?: string;
+  latitude?: number;
+  longitude?: number;
+  radius?: number; // in kilometers
+  bounds?: MapBounds;
+  
+  // Dates
+  checkIn?: string;
+  checkOut?: string;
+  flexibleDates?: boolean;
+  
+  // Guests
+  guests?: number;
+  adults?: number;
+  children?: number;
+  infants?: number;
+  pets?: number;
+  
+  // Property Details
+  propertyTypes?: PropertyType[];
+  bedrooms?: number;
+  bathrooms?: number;
+  
+  // Pricing
+  minPrice?: number;
+  maxPrice?: number;
+  priceType: 'per_night' | 'total';
+  
+  // Amenities
+  essentials?: string[];
+  features?: string[];
+  accessibility?: string[];
+  
+  // Host Features
+  instantBook?: boolean;
+  superhost?: boolean;
+  responseTime?: 'within_hour' | 'within_few_hours' | 'within_day';
+  
+  // Sorting and Display
+  sortBy?: 'relevance' | 'price_low' | 'price_high' | 'rating' | 'distance' | 'newest';
+  viewType?: 'grid' | 'list' | 'map';
+}
 
 // Default Search Filters
 export const DEFAULT_SEARCH_FILTERS: SearchFilters = {
@@ -34,6 +106,21 @@ export const PROPERTY_TYPES: { value: PropertyType; label: string; icon: string 
 ];
 
 // Amenity Categories with Icons
+export interface AmenityCategory {
+  id: string;
+  name: string;
+  icon: string;
+  amenities: Amenity[];
+}
+
+export interface Amenity {
+  id: string;
+  name: string;
+  icon: string;
+  category: string;
+  popular: boolean;
+}
+
 export const AMENITY_CATEGORIES: AmenityCategory[] = [
   {
     id: 'essentials',
@@ -182,20 +269,3 @@ export const SEARCH_LIMITS = {
   searchTimeout: 30000, // 30 seconds
   cacheTimeout: 300000, // 5 minutes
 };
-
-// Import and re-export the types from the main types file
-export type { 
-  SearchFilters, 
-  PropertyType, 
-  AmenityCategory, 
-  Amenity,
-  SearchState,
-  SavedSearch,
-  SearchResult,
-  SearchResponse,
-  MapBounds,
-  PropertyMarker,
-  AvailabilityResponse,
-  PriceBreakdown,
-  RecommendationsResponse
-} from './index';

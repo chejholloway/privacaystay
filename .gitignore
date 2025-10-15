@@ -40,3 +40,4 @@ docs
 .kiro
 .kiro/specs
 .bolt
+.vscode/settings.json

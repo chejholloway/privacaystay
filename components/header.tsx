@@ -50,6 +50,9 @@ export function Header({ user: propUser, currentPath }: HeaderProps = {}) {
           </Link>
 
           <div className="flex items-center space-x-4">
+            <Link href="/search">
+              <Button variant="ghost">Search</Button>
+            </Link>
             {user?.is_host && (
               <Link href="/host/properties">
                 <Button variant="ghost">Your Listings</Button>
