@@ -18,8 +18,9 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Calendar } from '@/components/ui/calendar';
+import { PriceCalculator } from '@/components/price-calculator';
 import { useToast } from '@/hooks/use-toast';
-import { differenceInDays } from 'date-fns';
+import { differenceInDays, format } from 'date-fns';
 
 interface BookingModalProps {
   property: Property;
@@ -36,9 +37,10 @@ export function BookingModal({ property, open, onClose }: BookingModalProps) {
   const [guests, setGuests] = useState(1);
   const [specialRequests, setSpecialRequests] = useState('');
   const [loading, setLoading] = useState(false);
+  const [priceBreakdown, setPriceBreakdown] = useState<any>(null);
 
   const nights = checkIn && checkOut ? differenceInDays(checkOut, checkIn) : 0;
-  const totalPrice = nights * property.price_per_night;
+  const totalPrice = priceBreakdown?.total || (nights * property.price_per_night);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -184,17 +186,15 @@ export function BookingModal({ property, open, onClose }: BookingModalProps) {
             />
           </div>
 
-          {nights > 0 && (
-            <div className="bg-slate-50 p-4 rounded-lg space-y-2">
-              <div className="flex justify-between">
-                <span>${property.price_per_night} x {nights} nights</span>
-                <span>${property.price_per_night * nights}</span>
-              </div>
-              <div className="flex justify-between font-bold text-lg">
-                <span>Total</span>
-                <span>${totalPrice}</span>
-              </div>
-            </div>
+          {checkIn && checkOut && (
+            <PriceCalculator
+              property={property}
+              checkIn={format(checkIn, 'yyyy-MM-dd')}
+              checkOut={format(checkOut, 'yyyy-MM-dd')}
+              guests={guests}
+              onPriceChange={setPriceBreakdown}
+              showDetailedBreakdown={false}
+            />
           )}
 
           <DialogFooter>

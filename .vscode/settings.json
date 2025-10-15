@@ -1,0 +1,25 @@
+{
+    "files.exclude": {
+        "node_modules": true,
+        ".vscode": true,
+        ".next": true,
+        "public": true,
+        "scripts": true,
+        "supabase": true,
+        "types": true,
+        ".env": true,
+        ".eslintrc.json": true,
+        "components.json": true,
+        ".env.local": true,
+        "next-env.d.ts": true,
+        "next.config.js": true,
+        "package-lock.json": true,
+        "tsconfig.tsbuildinfo": true,
+        "start-dev.bat": true,
+        "postcss.config.js": true,
+        "docker-compose.yml": true,
+        "tsconfig.json": true,
+        "vitest.config.ts": true,
+        "tailwind.config.ts": true
+    }
+}

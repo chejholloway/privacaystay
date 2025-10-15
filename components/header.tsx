@@ -1,9 +1,9 @@
-'use client';
+"use client";
 
-import Link from 'next/link';
-import { useAuth } from '@/contexts/auth-context';
-import { Button } from '@/components/ui/button';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import Link from "next/link";
+import { useAuth } from "@/contexts/auth-context";
+import { Button } from "@/components/ui/button";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -11,9 +11,17 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
-import { Chrome as Home, MessageSquare, Calendar, Settings, LogOut, Shield, Heart } from 'lucide-react';
-import { useRouter } from 'next/navigation';
+} from "@/components/ui/dropdown-menu";
+import {
+  Chrome as Home,
+  MessageSquare,
+  Calendar,
+  Settings,
+  LogOut,
+  Shield,
+  Heart,
+} from "lucide-react";
+import { useRouter } from "next/navigation";
 
 interface HeaderProps {
   user?: any;
@@ -27,7 +35,7 @@ export function Header({ user: propUser, currentPath }: HeaderProps = {}) {
 
   async function handleSignOut() {
     await signOut();
-    router.push('/login');
+    router.push("/login");
   }
 
   return (
@@ -65,11 +73,20 @@ export function Header({ user: propUser, currentPath }: HeaderProps = {}) {
 
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="ghost" className="relative h-10 w-10 rounded-full">
+                <Button
+                  variant="ghost"
+                  className="relative h-10 w-10 rounded-full"
+                >
                   <Avatar>
-                    <AvatarImage src={user?.avatar_url || ''} alt={user?.full_name} />
+                    <AvatarImage
+                      src={user?.avatar_url || ""}
+                      alt={user?.full_name}
+                    />
                     <AvatarFallback>
-                      {user?.full_name?.split(' ').map((n: string) => n[0]).join('') || 'U'}
+                      {user?.full_name
+                        ?.split(" ")
+                        .map((n: string) => n[0])
+                        .join("") || "U"}
                     </AvatarFallback>
                   </Avatar>
                 </Button>
@@ -77,8 +94,12 @@ export function Header({ user: propUser, currentPath }: HeaderProps = {}) {
               <DropdownMenuContent align="end" className="w-56">
                 <DropdownMenuLabel>
                   <div className="flex flex-col space-y-1">
-                    <p className="text-sm font-medium leading-none">{user?.full_name}</p>
-                    <p className="text-xs leading-none text-slate-500">{user?.email}</p>
+                    <p className="text-sm font-medium leading-none">
+                      {user?.full_name}
+                    </p>
+                    <p className="text-xs leading-none text-slate-500">
+                      {user?.email}
+                    </p>
                   </div>
                 </DropdownMenuLabel>
                 <DropdownMenuSeparator />
@@ -97,7 +118,10 @@ export function Header({ user: propUser, currentPath }: HeaderProps = {}) {
                   </DropdownMenuItem>
                 )}
                 <DropdownMenuSeparator />
-                <DropdownMenuItem onClick={handleSignOut} className="cursor-pointer">
+                <DropdownMenuItem
+                  onClick={handleSignOut}
+                  className="cursor-pointer"
+                >
                   <LogOut className="mr-2 h-4 w-4" />
                   Sign out
                 </DropdownMenuItem>

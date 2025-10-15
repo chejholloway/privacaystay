@@ -16,6 +16,8 @@ import { MapPin, Users, Bed, Bath, Star, Calendar } from 'lucide-react';
 import { BookingModal } from '@/components/booking-modal';
 import { FavoritesButton } from '@/components/favorites-button';
 import { ImageGallery } from '@/components/image-gallery';
+import { PropertyAmenities } from '@/components/property-amenities';
+import { PriceCalculator } from '@/components/price-calculator';
 
 export default function PropertyDetailsPage() {
   const params = useParams();
@@ -260,18 +262,11 @@ export default function PropertyDetailsPage() {
               </Card>
 
               {amenities && amenities.length > 0 && (
-                <Card>
-                  <CardContent className="p-6">
-                    <h2 className="text-2xl font-semibold mb-4">Amenities</h2>
-                    <div className="flex flex-wrap gap-2">
-                      {amenities.map((amenity, index) => (
-                        <Badge key={index} variant="secondary" className="text-sm px-3 py-1">
-                          {amenity}
-                        </Badge>
-                      ))}
-                    </div>
-                  </CardContent>
-                </Card>
+                <PropertyAmenities 
+                  amenities={amenities}
+                  showCategories={true}
+                  showDescriptions={true}
+                />
               )}
 
               {reviews.length > 0 && (
