@@ -21,5 +21,6 @@
         "tsconfig.json": true,
         "vitest.config.ts": true,
         "tailwind.config.ts": true
-    }
+    },
+    "typescript.autoClosingTags": false
 }

@@ -197,6 +197,11 @@ The app works immediately with mock data, but for production setup:
 │   ├── terms/             # Terms of service (placeholder)
 │   └── cookies/           # Cookie policy (placeholder)
 ├── components/            # Layout components
+│   ├── ui/               # Base UI components (Radix UI)
+│   ├── booking-modal.tsx # Booking interface
+│   ├── property-card.tsx # Property display card
+│   ├── protected-route.tsx # Route protection
+│   └── error-boundary.tsx # Error handling
 │   ├── header.tsx         # NEW: Global navigation header
 │   ├── footer.tsx         # NEW: Global footer
 │   ├── image-gallery.tsx  # NEW: Interactive photo gallery
@@ -204,12 +209,7 @@ The app works immediately with mock data, but for production setup:
 │   ├── favorites-button.tsx # NEW: Heart button component
 │   ├── optimized-image.tsx # NEW: Performance optimized images
 │   └── virtual-grid.tsx   # NEW: Performance grid component
-├── docs/components/       # Main component library
-│   ├── ui/               # Base UI components (Radix UI)
-│   ├── booking-modal.tsx # Booking interface
-│   ├── property-card.tsx # Property display card
-│   ├── protected-route.tsx # Route protection
-│   └── error-boundary.tsx # Error handling
+├── docs/                 # Documentation
 ├── contexts/             # React Context providers
 │   └── auth-context.tsx  # Authentication context
 ├── hooks/                # Custom React hooks

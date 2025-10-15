@@ -24,6 +24,7 @@ import {
 import { useRouter } from "next/navigation";
 import { NotificationBell } from "@/components/notifications/notification-bell";
 import { useNotifications } from "@/hooks/use-notifications";
+import { useMessaging } from "@/hooks/use-messaging";
 
 interface HeaderProps {
   user?: any;
@@ -45,6 +46,15 @@ export function Header({ user: propUser, currentPath }: HeaderProps = {}) {
     userId: user?.id || '',
     autoLoad: user?.is_host || false,
     realTimeUpdates: user?.is_host || false
+  });
+
+  // Load messaging for all users
+  const {
+    totalUnreadCount: messageUnreadCount
+  } = useMessaging({
+    userId: user?.id || '',
+    autoLoad: !!user,
+    realTimeUpdates: !!user
   });
 
   async function handleSignOut() {
@@ -87,8 +97,13 @@ export function Header({ user: propUser, currentPath }: HeaderProps = {}) {
               </Button>
             </Link>
             <Link href="/messages">
-              <Button variant="ghost" size="icon" title="Messages">
+              <Button variant="ghost" size="icon" title="Messages" className="relative">
                 <MessageSquare className="h-5 w-5" />
+                {messageUnreadCount > 0 && (
+                  <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">
+                    {messageUnreadCount > 99 ? '99+' : messageUnreadCount}
+                  </span>
+                )}
               </Button>
             </Link>
 
