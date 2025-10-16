@@ -2,16 +2,18 @@ import { configureStore, combineReducers } from "@reduxjs/toolkit";
 import { persistStore, persistReducer } from "redux-persist";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import authReducer from "./slices/authSlice";
+import notificationReducer from "./slices/notificationSlice";
 
 // Redux persist configuration
 const persistConfig = {
   key: "root",
   storage: AsyncStorage,
-  whitelist: [], // Don't persist auth state as it's handled by SecureStore
+  whitelist: ["notifications"], // Persist notification preferences
 };
 
 const rootReducer = combineReducers({
   auth: authReducer,
+  notifications: notificationReducer,
 });
 
 const persistedReducer = persistReducer(persistConfig, rootReducer);

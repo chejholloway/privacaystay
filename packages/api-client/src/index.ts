@@ -3,6 +3,7 @@ export * from "./property-api";
 export * from "./user-api";
 export * from "./booking-api";
 export * from "./auth-api";
+export * from "./notification-api";
 export * from "./types";
 export * from "./api-factory";
 export * from "./config";

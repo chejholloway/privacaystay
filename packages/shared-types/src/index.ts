@@ -254,3 +254,6 @@ export interface UserSession {
   tokens: AuthTokens;
   preferences: UserPreferences;
 }
+
+// Re-export notification types
+export * from "./notification";
