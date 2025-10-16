@@ -3,6 +3,7 @@ import { NavigationContainer } from "@react-navigation/native";
 import { createStackNavigator } from "@react-navigation/stack";
 import { AuthNavigator } from "./AuthNavigator";
 import { MainNavigator } from "./MainNavigator";
+import { PropertyDetailsScreen } from "../screens/property/PropertyDetailsScreen";
 import { LoadingSpinner } from "../components/common/LoadingSpinner";
 import { useAuth } from "../hooks/useAuth";
 import { RootStackParamList } from "./types";
@@ -24,7 +25,14 @@ export const RootNavigator: React.FC = () => {
     <NavigationContainer>
       <Stack.Navigator screenOptions={{ headerShown: false }}>
         {isAuthenticated ? (
-          <Stack.Screen name="Main" component={MainNavigator} />
+          <>
+            <Stack.Screen name="Main" component={MainNavigator} />
+            <Stack.Screen
+              name="PropertyDetails"
+              component={PropertyDetailsScreen}
+              options={{ headerShown: false }}
+            />
+          </>
         ) : (
           <Stack.Screen name="Auth" component={AuthNavigator} />
         )}

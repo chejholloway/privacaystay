@@ -1,5 +1,5 @@
 import React from "react";
-import { View, ActivityIndicator, Text, StyleSheet } from "react-native";
+import { View, Text, StyleSheet, ActivityIndicator } from "react-native";
 
 interface LoadingSpinnerProps {
   message?: string;
@@ -8,7 +8,7 @@ interface LoadingSpinnerProps {
 }
 
 export const LoadingSpinner: React.FC<LoadingSpinnerProps> = ({
-  message,
+  message = "Loading...",
   size = "large",
   color = "#007AFF",
 }) => {
@@ -23,14 +23,14 @@ export const LoadingSpinner: React.FC<LoadingSpinnerProps> = ({
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: "center",
     alignItems: "center",
-    padding: 20,
+    justifyContent: "center",
+    paddingVertical: 64,
   },
   message: {
+    fontSize: 14,
+    color: "#666",
     marginTop: 16,
-    fontSize: 16,
-    color: "#8E8E93",
     textAlign: "center",
   },
 });

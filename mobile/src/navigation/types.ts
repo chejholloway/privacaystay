@@ -25,4 +25,6 @@ export type ProfileStackParamList = {
 export type RootStackParamList = {
   Auth: undefined;
   Main: undefined;
+  PropertyDetails: { propertyId: string };
+  Booking: { propertyId: string };
 };
