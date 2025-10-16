@@ -234,10 +234,14 @@ export function BookingCard({
                 </AlertDialogHeader>
 
                 <div className="py-4">
-                  <label className="text-sm font-medium mb-2 block">
+                  <label
+                    htmlFor="cancel-reason"
+                    className="text-sm font-medium mb-2 block"
+                  >
                     Reason for cancellation (required)
                   </label>
                   <Textarea
+                    id="cancel-reason"
                     placeholder="Please provide a reason for cancelling this booking..."
                     value={cancelReason}
                     onChange={(e) => setCancelReason(e.target.value)}

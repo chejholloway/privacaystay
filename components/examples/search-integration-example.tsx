@@ -10,7 +10,8 @@ import {
   useSearchContextIntegration,
   useSimpleSearch,
 } from "@/hooks/use-search-context-integration";
-import { SearchFilters } from "@/types";
+import { usePropertySearch } from "@/hooks/use-property-search";
+import { SearchFilters, Property } from "@/types";
 
 // Example 1: Basic search integration
 export function BasicSearchExample() {
@@ -49,9 +50,10 @@ export function BasicSearchExample() {
         </div>
 
         <div>
-          <label className="block text-sm font-medium mb-1">Price Range</label>
+          <div className="block text-sm font-medium mb-1">Price Range</div>
           <div className="flex gap-2">
             <input
+              id="min-price-range"
               type="number"
               placeholder="Min price"
               onChange={(e) =>
@@ -60,8 +62,10 @@ export function BasicSearchExample() {
                 })
               }
               className="flex-1 p-2 border rounded"
+              aria-label="Minimum price"
             />
             <input
+              id="max-price-range"
               type="number"
               placeholder="Max price"
               onChange={(e) =>
@@ -70,13 +74,20 @@ export function BasicSearchExample() {
                 })
               }
               className="flex-1 p-2 border rounded"
+              aria-label="Maximum price"
             />
           </div>
         </div>
 
         <div>
-          <label className="block text-sm font-medium mb-1">Guests</label>
+          <label
+            htmlFor="guests-input"
+            className="block text-sm font-medium mb-1"
+          >
+            Guests
+          </label>
           <input
+            id="guests-input"
             type="number"
             min="1"
             value={filters.guests}
@@ -118,8 +129,16 @@ export function AdvancedSearchExample() {
   const [currentPage, setCurrentPage] = useState(1);
   const pageSize = 9;
 
-  // Use paginated search hook
-  const paginatedSearch = integration.usePaginatedSearch(currentPage, pageSize);
+  // Use the property search hook directly for pagination
+  const { properties, pagination, isLoading, error } = usePropertySearch(
+    integration.state.filters,
+    currentPage,
+    pageSize,
+    {
+      enabled: true,
+      staleTime: 5 * 60 * 1000,
+    }
+  );
 
   const handlePageChange = (newPage: number) => {
     setCurrentPage(newPage);
@@ -132,6 +151,8 @@ export function AdvancedSearchExample() {
     try {
       await integration.toggleFavorite(propertyId);
     } catch (error) {
+      // Log error for debugging
+      // eslint-disable-next-line no-console
       console.error("Failed to toggle favorite:", error);
     }
   };
@@ -146,11 +167,11 @@ export function AdvancedSearchExample() {
         {/* Search Status */}
         <div className="flex justify-between items-center">
           <p className="text-sm text-gray-600">
-            {paginatedSearch.isLoading
+            {isLoading
               ? "Loading..."
-              : paginatedSearch.error
+              : error
                 ? "Error loading results"
-                : `Page ${currentPage} of ${paginatedSearch.pagination?.totalPages || 1}`}
+                : `Page ${currentPage} of ${pagination?.totalPages || 1}`}
           </p>
           <button
             onClick={() => integration.enhanced.invalidateSearchCache()}
@@ -162,7 +183,7 @@ export function AdvancedSearchExample() {
 
         {/* Results */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {paginatedSearch.properties.map((property) => (
+          {properties.map((property: Property) => (
             <div key={property.id} className="border rounded-lg p-4">
               <h4 className="font-medium">{property.title}</h4>
               <p className="text-sm text-gray-600">
@@ -182,23 +203,23 @@ export function AdvancedSearchExample() {
         </div>
 
         {/* Pagination */}
-        {paginatedSearch.pagination && (
+        {pagination && (
           <div className="flex justify-center gap-2">
             <button
               onClick={() => handlePageChange(currentPage - 1)}
-              disabled={!paginatedSearch.pagination.hasPreviousPage}
+              disabled={!pagination.hasPreviousPage}
               className="px-3 py-1 border rounded disabled:opacity-50"
             >
               Previous
             </button>
 
             <span className="px-3 py-1">
-              {currentPage} / {paginatedSearch.pagination.totalPages}
+              {currentPage} / {pagination.totalPages}
             </span>
 
             <button
               onClick={() => handlePageChange(currentPage + 1)}
-              disabled={!paginatedSearch.pagination.hasNextPage}
+              disabled={!pagination.hasNextPage}
               className="px-3 py-1 border rounded disabled:opacity-50"
             >
               Next

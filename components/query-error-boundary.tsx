@@ -221,7 +221,12 @@ class SimpleErrorBoundary extends React.Component<
   },
   ErrorBoundaryState
 > {
-  constructor(props: unknown) {
+  constructor(props: {
+    children: React.ReactNode;
+    fallback: React.ComponentType<ErrorFallbackProps>;
+    onError?: (error: Error, errorInfo: React.ErrorInfo) => void;
+    onReset?: () => void;
+  }) {
     super(props);
     this.state = { hasError: false };
   }
@@ -352,8 +357,10 @@ export function PaginationErrorBoundary({
 export function logQueryError(error: Error, errorInfo?: React.ErrorInfo) {
   // In development, log to console
   if (process.env.NODE_ENV === "development") {
+    // eslint-disable-next-line no-console
     console.error("Query Error:", error);
     if (errorInfo) {
+      // eslint-disable-next-line no-console
       console.error("Error Info:", errorInfo);
     }
   }

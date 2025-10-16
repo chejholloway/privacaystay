@@ -25,23 +25,29 @@ import { useRouter } from "next/navigation";
 import { NotificationBell } from "@/components/notifications/notification-bell";
 import { useNotifications } from "@/hooks/use-notifications";
 import { useMessaging } from "@/hooks/use-messaging";
-import { useEffect, useState } from "react";
+import { ClientOnly } from "@/components/client-only";
+
+interface User {
+  id: string;
+  email: string;
+  full_name?: string;
+  avatar_url?: string;
+  is_host?: boolean;
+  is_admin?: boolean;
+}
 
 interface HeaderProps {
-  user?: unknown;
+  user?: User;
   currentPath?: string;
 }
 
-export function Header({ user: propUser, currentPath }: HeaderProps = {}) {
+export function Header({
+  user: propUser,
+  currentPath: _currentPath,
+}: HeaderProps = {}) {
   const { user: contextUser, signOut } = useAuth();
-  const user = propUser || contextUser;
+  const user = (propUser || contextUser) as User;
   const router = useRouter();
-  const [isHydrated, setIsHydrated] = useState(false);
-
-  // Prevent hydration mismatch by only rendering dynamic content after hydration
-  useEffect(() => {
-    setIsHydrated(true);
-  }, []);
 
   // Load notifications for hosts
   const { notifications, unreadCount, markAsRead, archiveNotification } =
@@ -105,23 +111,27 @@ export function Header({ user: propUser, currentPath }: HeaderProps = {}) {
                 className="relative"
               >
                 <MessageSquare className="h-5 w-5" />
-                {isHydrated && messageUnreadCount > 0 && (
-                  <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">
-                    {messageUnreadCount > 99 ? "99+" : messageUnreadCount}
-                  </span>
-                )}
+                <ClientOnly>
+                  {messageUnreadCount > 0 && (
+                    <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">
+                      {messageUnreadCount > 99 ? "99+" : messageUnreadCount}
+                    </span>
+                  )}
+                </ClientOnly>
               </Button>
             </Link>
 
             {/* Notification Bell for Hosts */}
-            {isHydrated && user?.is_host && (
-              <NotificationBell
-                notifications={notifications}
-                unreadCount={unreadCount}
-                onMarkAsRead={markAsRead}
-                onArchive={archiveNotification}
-                onViewAll={handleViewAllNotifications}
-              />
+            {user?.is_host && (
+              <ClientOnly fallback={<div className="w-10 h-10" />}>
+                <NotificationBell
+                  notifications={notifications}
+                  unreadCount={unreadCount}
+                  onMarkAsRead={markAsRead}
+                  onArchive={archiveNotification}
+                  onViewAll={handleViewAllNotifications}
+                />
+              </ClientOnly>
             )}
 
             <DropdownMenu>

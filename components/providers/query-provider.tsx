@@ -72,14 +72,6 @@ export function QueryProvider({ children }: QueryProviderProps) {
 }
 
 /**
- * Hook to access QueryClient
+ * Re-export the official useQueryClient hook from TanStack Query
  */
-export function useQueryClient() {
-  const client = React.useContext(
-    QueryClientProvider as React.Context<unknown>
-  );
-  if (!client) {
-    throw new Error("useQueryClient must be used within a QueryProvider");
-  }
-  return client;
-}
+export { useQueryClient } from "@tanstack/react-query";

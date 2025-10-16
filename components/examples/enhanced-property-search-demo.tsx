@@ -34,7 +34,7 @@ export function EnhancedPropertySearchDemo() {
     isLoading,
     error,
     prefetchNextPage,
-    prefetchPreviousPage,
+    prefetchPreviousPage: _prefetchPreviousPage,
     prefetchPropertyDetails,
     isValidParams,
     paramErrors,
@@ -57,7 +57,7 @@ export function EnhancedPropertySearchDemo() {
     prefetchAroundPage,
     prefetchRelatedSearches,
     getCacheStats,
-    cleanupOldCache,
+    cleanupOldCache: _cleanupOldCache,
     handleMemoryPressure,
   } = useSearchCacheManager();
 
@@ -66,13 +66,16 @@ export function EnhancedPropertySearchDemo() {
     getCacheAnalytics,
     performCacheCleanup,
     prefetchWithStrategy,
-    invalidateRelatedCache,
+    invalidateRelatedCache: _invalidateRelatedCache,
     warmupCache,
   } = useAdvancedSearchCache();
 
   // Performance monitoring
-  const { metrics, recordSearchMetric, getPerformanceReport } =
-    useSearchPerformanceMonitor();
+  const {
+    metrics: _metrics,
+    recordSearchMetric: _recordSearchMetric,
+    getPerformanceReport,
+  } = useSearchPerformanceMonitor();
 
   // Handle filter changes
   const handleFilterChange = (newFilters: Partial<SearchFilters>) => {
@@ -230,10 +233,14 @@ export function EnhancedPropertySearchDemo() {
         {/* Filter Controls */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
+            <label
+              htmlFor="guests-select"
+              className="block text-sm font-medium text-gray-700 mb-1"
+            >
               Guests
             </label>
             <select
+              id="guests-select"
               value={filters.guests}
               onChange={(e) =>
                 handleFilterChange({ guests: parseInt(e.target.value) })
@@ -249,10 +256,14 @@ export function EnhancedPropertySearchDemo() {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
+            <label
+              htmlFor="min-price"
+              className="block text-sm font-medium text-gray-700 mb-1"
+            >
               Min Price
             </label>
             <input
+              id="min-price"
               type="number"
               value={filters.minPrice || ""}
               onChange={(e) =>
@@ -268,10 +279,14 @@ export function EnhancedPropertySearchDemo() {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
+            <label
+              htmlFor="max-price"
+              className="block text-sm font-medium text-gray-700 mb-1"
+            >
               Max Price
             </label>
             <input
+              id="max-price"
               type="number"
               value={filters.maxPrice || ""}
               onChange={(e) =>
@@ -287,10 +302,14 @@ export function EnhancedPropertySearchDemo() {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
+            <label
+              htmlFor="sort-by"
+              className="block text-sm font-medium text-gray-700 mb-1"
+            >
               Sort By
             </label>
             <select
+              id="sort-by"
               value={filters.sortBy}
               onChange={(e) =>
                 handleFilterChange({
