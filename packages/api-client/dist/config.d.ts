@@ -1,4 +1,4 @@
-import type { APIClientConfig } from './types';
+import type { APIClientConfig } from "./types";
 export interface EnvironmentConfig {
     development: APIClientConfig;
     staging: APIClientConfig;

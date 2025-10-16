@@ -1,5 +1,5 @@
-import type { User, AuthTokens } from '@vacation-rental/shared-types';
-import { BaseAPIClient } from './base-api-client';
+import type { User, AuthTokens } from "@vacation-rental/shared-types";
+import { BaseAPIClient } from "./base-api-client";
 export interface SignInParams {
     email: string;
     password: string;
@@ -76,18 +76,18 @@ export declare abstract class AuthAPI extends BaseAPIClient {
     /**
      * Sign in with social provider (OAuth)
      */
-    signInWithProvider(provider: 'google' | 'facebook' | 'apple', token: string): Promise<AuthResponse>;
+    signInWithProvider(provider: "google" | "facebook" | "apple", token: string): Promise<AuthResponse>;
     /**
      * Link social account to existing user
      */
-    linkSocialAccount(provider: 'google' | 'facebook' | 'apple', token: string): Promise<{
+    linkSocialAccount(provider: "google" | "facebook" | "apple", token: string): Promise<{
         success: boolean;
         message: string;
     }>;
     /**
      * Unlink social account
      */
-    unlinkSocialAccount(provider: 'google' | 'facebook' | 'apple'): Promise<{
+    unlinkSocialAccount(provider: "google" | "facebook" | "apple"): Promise<{
         success: boolean;
         message: string;
     }>;

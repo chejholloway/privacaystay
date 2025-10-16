@@ -14,7 +14,7 @@ class WebAPIClient extends base_api_client_1.BaseAPIClient {
         const timeoutId = setTimeout(() => controller.abort(), config.timeout || 10000);
         try {
             const response = await fetch(url, {
-                method: config.method || 'GET',
+                method: config.method || "GET",
                 headers: config.headers,
                 body: config.body,
                 signal: controller.signal,
@@ -22,12 +22,12 @@ class WebAPIClient extends base_api_client_1.BaseAPIClient {
             clearTimeout(timeoutId);
             const data = await response.json();
             if (!response.ok) {
-                throw new base_api_client_1.APIError(data.code || 'HTTP_ERROR', data.message || `HTTP ${response.status}`, response.status, data);
+                throw new base_api_client_1.APIError(data.code || "HTTP_ERROR", data.message || `HTTP ${response.status}`, response.status, data);
             }
             return {
                 data,
                 success: true,
-                message: data.message
+                message: data.message,
             };
         }
         catch (error) {
@@ -35,10 +35,10 @@ class WebAPIClient extends base_api_client_1.BaseAPIClient {
             if (error instanceof base_api_client_1.APIError) {
                 throw error;
             }
-            if (error.name === 'AbortError') {
-                throw new base_api_client_1.APIError('TIMEOUT_ERROR', 'Request timeout', 408);
+            if (error.name === "AbortError") {
+                throw new base_api_client_1.APIError("TIMEOUT_ERROR", "Request timeout", 408);
             }
-            throw new base_api_client_1.APIError('NETWORK_ERROR', 'Network request failed', 0, error);
+            throw new base_api_client_1.APIError("NETWORK_ERROR", "Network request failed", 0, error);
         }
     }
     /**
@@ -47,7 +47,7 @@ class WebAPIClient extends base_api_client_1.BaseAPIClient {
     async getNetworkStatus() {
         return {
             isOnline: navigator.onLine,
-            connectionType: this.getConnectionType()
+            connectionType: this.getConnectionType(),
         };
     }
     /**
@@ -55,18 +55,20 @@ class WebAPIClient extends base_api_client_1.BaseAPIClient {
      */
     getConnectionType() {
         // @ts-ignore - navigator.connection is experimental
-        const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+        const connection = navigator.connection ||
+            navigator.mozConnection ||
+            navigator.webkitConnection;
         if (!connection) {
-            return 'unknown';
+            return "unknown";
         }
         const type = connection.type || connection.effectiveType;
-        if (type === 'wifi')
-            return 'wifi';
-        if (type === 'cellular' || type.includes('g'))
-            return 'cellular';
-        if (type === 'ethernet')
-            return 'ethernet';
-        return 'unknown';
+        if (type === "wifi")
+            return "wifi";
+        if (type === "cellular" || type.includes("g"))
+            return "cellular";
+        if (type === "ethernet")
+            return "ethernet";
+        return "unknown";
     }
     /**
      * Create form data for image uploads (web)
@@ -74,7 +76,7 @@ class WebAPIClient extends base_api_client_1.BaseAPIClient {
     createImageFormData(images) {
         const formData = new FormData();
         images.forEach((image, index) => {
-            if (typeof image === 'object' && image.constructor.name === 'File') {
+            if (typeof image === "object" && image.constructor.name === "File") {
                 formData.append(`image_${index}`, image);
             }
             else {
@@ -89,11 +91,11 @@ class WebAPIClient extends base_api_client_1.BaseAPIClient {
      */
     createAvatarFormData(image) {
         const formData = new FormData();
-        if (typeof image === 'object' && image.constructor.name === 'File') {
-            formData.append('avatar', image);
+        if (typeof image === "object" && image.constructor.name === "File") {
+            formData.append("avatar", image);
         }
         else {
-            formData.append('avatar', image);
+            formData.append("avatar", image);
         }
         return formData;
     }

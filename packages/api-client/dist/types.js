@@ -10,7 +10,7 @@ class APIError extends Error {
         this.code = code;
         this.status = status;
         this.details = details;
-        this.name = 'APIError';
+        this.name = "APIError";
     }
 }
 exports.APIError = APIError;

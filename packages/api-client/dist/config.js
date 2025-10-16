@@ -6,31 +6,31 @@ exports.createAuthenticatedConfig = createAuthenticatedConfig;
 exports.createConfigWithInterceptors = createConfigWithInterceptors;
 exports.defaultConfig = {
     development: {
-        baseURL: 'http://localhost:3000/api',
+        baseURL: "http://localhost:3000/api",
         timeout: 10000,
         retries: 3,
         headers: {
-            'Content-Type': 'application/json',
+            "Content-Type": "application/json",
         },
     },
     staging: {
-        baseURL: 'https://staging-api.vacation-rental.com/api',
+        baseURL: "https://staging-api.vacation-rental.com/api",
         timeout: 15000,
         retries: 3,
         headers: {
-            'Content-Type': 'application/json',
+            "Content-Type": "application/json",
         },
     },
     production: {
-        baseURL: 'https://api.vacation-rental.com/api',
+        baseURL: "https://api.vacation-rental.com/api",
         timeout: 15000,
         retries: 2,
         headers: {
-            'Content-Type': 'application/json',
+            "Content-Type": "application/json",
         },
     },
 };
-function getConfig(environment = 'development') {
+function getConfig(environment = "development") {
     return exports.defaultConfig[environment];
 }
 function createAuthenticatedConfig(baseConfig, token) {
@@ -38,7 +38,7 @@ function createAuthenticatedConfig(baseConfig, token) {
         ...baseConfig,
         headers: {
             ...baseConfig.headers,
-            'Authorization': `Bearer ${token}`,
+            Authorization: `Bearer ${token}`,
         },
     };
 }

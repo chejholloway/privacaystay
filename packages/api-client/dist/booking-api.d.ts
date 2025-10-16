@@ -1,5 +1,5 @@
-import type { Booking, PaginatedResponse } from '@vacation-rental/shared-types';
-import { BaseAPIClient } from './base-api-client';
+import type { Booking, PaginatedResponse } from "@vacation-rental/shared-types";
+import { BaseAPIClient } from "./base-api-client";
 export interface CreateBookingParams {
     property_id: string;
     check_in: string;
@@ -14,7 +14,7 @@ export interface UpdateBookingParams {
     special_requests?: string;
 }
 export interface BookingListParams {
-    status?: 'pending' | 'confirmed' | 'cancelled' | 'completed';
+    status?: "pending" | "confirmed" | "cancelled" | "completed";
     property_id?: string;
     guest_id?: string;
     host_id?: string;
@@ -55,7 +55,7 @@ export declare abstract class BookingAPI extends BaseAPIClient {
     /**
      * Get booking requests for host
      */
-    getBookingRequests(status?: 'pending' | 'all', page?: number, limit?: number): Promise<PaginatedResponse<Booking>>;
+    getBookingRequests(status?: "pending" | "all", page?: number, limit?: number): Promise<PaginatedResponse<Booking>>;
     /**
      * Get upcoming bookings
      */
@@ -76,7 +76,7 @@ export declare abstract class BookingAPI extends BaseAPIClient {
      * Get booking payment status
      */
     getPaymentStatus(bookingId: string): Promise<{
-        status: 'unpaid' | 'paid' | 'refunded';
+        status: "unpaid" | "paid" | "refunded";
         payment_intent_id?: string;
         amount?: number;
     }>;

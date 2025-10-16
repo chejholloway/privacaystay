@@ -10,13 +10,13 @@ class BaseAPIClient {
         this.config = {
             timeout: 10000,
             retries: 3,
-            ...config
+            ...config,
         };
         this.retryConfig = {
             maxRetries: this.config.retries || 3,
             baseDelay: 1000,
             maxDelay: 10000,
-            backoffFactor: 2
+            backoffFactor: 2,
         };
     }
     /**
@@ -36,7 +36,8 @@ class BaseAPIClient {
             }
             catch (error) {
                 lastError = error;
-                if (attempt === this.retryConfig.maxRetries || !this.shouldRetry(error)) {
+                if (attempt === this.retryConfig.maxRetries ||
+                    !this.shouldRetry(error)) {
                     break;
                 }
                 await this.delay(this.calculateRetryDelay(attempt));
@@ -54,12 +55,12 @@ class BaseAPIClient {
     async prepareRequestConfig(method, data, config) {
         let requestConfig = {
             headers: {
-                'Content-Type': 'application/json',
+                "Content-Type": "application/json",
                 ...this.config.headers,
-                ...config?.headers
+                ...config?.headers,
             },
             timeout: config?.timeout || this.config.timeout,
-            ...config
+            ...config,
         };
         // Add method and data to config
         requestConfig.method = method;
@@ -87,7 +88,8 @@ class BaseAPIClient {
      * Calculate delay for retry with exponential backoff
      */
     calculateRetryDelay(attempt) {
-        const delay = this.retryConfig.baseDelay * Math.pow(this.retryConfig.backoffFactor, attempt);
+        const delay = this.retryConfig.baseDelay *
+            Math.pow(this.retryConfig.backoffFactor, attempt);
         return Math.min(delay, this.retryConfig.maxDelay);
     }
     /**
@@ -98,49 +100,49 @@ class BaseAPIClient {
             return error;
         }
         // Handle different types of errors
-        if (error.name === 'TypeError' && error.message.includes('fetch')) {
-            return new types_1.APIError('NETWORK_ERROR', 'Network connection failed', 0, error);
+        if (error.name === "TypeError" && error.message.includes("fetch")) {
+            return new types_1.APIError("NETWORK_ERROR", "Network connection failed", 0, error);
         }
-        if (error.name === 'AbortError' || error.message.includes('timeout')) {
-            return new types_1.APIError('TIMEOUT_ERROR', 'Request timeout', 408, error);
+        if (error.name === "AbortError" || error.message.includes("timeout")) {
+            return new types_1.APIError("TIMEOUT_ERROR", "Request timeout", 408, error);
         }
-        return new types_1.APIError('UNKNOWN_ERROR', error.message, 500, error);
+        return new types_1.APIError("UNKNOWN_ERROR", error.message, 500, error);
     }
     /**
      * Delay utility for retries
      */
     delay(ms) {
-        return new Promise(resolve => setTimeout(resolve, ms));
+        return new Promise((resolve) => setTimeout(resolve, ms));
     }
     /**
      * GET request helper
      */
     get(endpoint, config) {
-        return this.request('GET', endpoint, undefined, config);
+        return this.request("GET", endpoint, undefined, config);
     }
     /**
      * POST request helper
      */
     post(endpoint, data, config) {
-        return this.request('POST', endpoint, data, config);
+        return this.request("POST", endpoint, data, config);
     }
     /**
      * PUT request helper
      */
     put(endpoint, data, config) {
-        return this.request('PUT', endpoint, data, config);
+        return this.request("PUT", endpoint, data, config);
     }
     /**
      * DELETE request helper
      */
     delete(endpoint, config) {
-        return this.request('DELETE', endpoint, undefined, config);
+        return this.request("DELETE", endpoint, undefined, config);
     }
     /**
      * PATCH request helper
      */
     patch(endpoint, data, config) {
-        return this.request('PATCH', endpoint, data, config);
+        return this.request("PATCH", endpoint, data, config);
     }
 }
 exports.BaseAPIClient = BaseAPIClient;

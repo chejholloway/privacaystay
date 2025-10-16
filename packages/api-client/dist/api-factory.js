@@ -20,17 +20,17 @@ class APIFactory {
     }
     static getInstance() {
         if (!APIFactory.instance) {
-            throw new Error('APIFactory must be initialized before use');
+            throw new Error("APIFactory must be initialized before use");
         }
         return APIFactory.instance;
     }
     createServices() {
         switch (this.platform) {
-            case 'web':
+            case "web":
                 return {
                     property: new web_property_service_1.WebPropertyService(this.config),
                 };
-            case 'mobile':
+            case "mobile":
                 return {
                     property: new mobile_property_service_1.MobilePropertyService(this.config),
                 };

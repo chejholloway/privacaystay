@@ -3,13 +3,17 @@ import type {
   PaginatedResponse,
 } from "@vacation-rental/shared-types";
 
-export type APIResponse<T = any> = SharedAPIResponse<T>;
+export interface APIResponse<T = any> extends SharedAPIResponse<T> {
+  status?: number;
+  timestamp?: string;
+}
 
 export interface RequestConfig {
   headers?: Record<string, string>;
   timeout?: number;
   retries?: number;
   cache?: boolean;
+  requireAuth?: boolean;
 }
 
 export interface APIClientConfig {
@@ -22,6 +26,11 @@ export interface APIClientConfig {
     response: APIResponse<T>
   ) => APIResponse<T> | Promise<APIResponse<T>>;
   onError?: (error: APIError) => void | Promise<void>;
+  // Mobile-specific options
+  enableOfflineQueue?: boolean;
+  maxOfflineActions?: number;
+  tokenRefreshEndpoint?: string;
+  autoRetryOnNetworkRestore?: boolean;
 }
 
 export class APIError extends Error {

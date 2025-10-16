@@ -7,7 +7,7 @@ class BookingAPI extends base_api_client_1.BaseAPIClient {
      * Create a new booking
      */
     async createBooking(params) {
-        const response = await this.post('/bookings', params);
+        const response = await this.post("/bookings", params);
         return response.data;
     }
     /**
@@ -28,7 +28,9 @@ class BookingAPI extends base_api_client_1.BaseAPIClient {
      * Cancel booking
      */
     async cancelBooking(id, reason) {
-        const response = await this.patch(`/bookings/${id}/cancel`, { reason });
+        const response = await this.patch(`/bookings/${id}/cancel`, {
+            reason,
+        });
         return response.data;
     }
     /**
@@ -61,11 +63,11 @@ class BookingAPI extends base_api_client_1.BaseAPIClient {
     /**
      * Get booking requests for host
      */
-    async getBookingRequests(status = 'pending', page = 1, limit = 10) {
+    async getBookingRequests(status = "pending", page = 1, limit = 10) {
         const queryParams = new URLSearchParams({
             status,
             page: page.toString(),
-            limit: limit.toString()
+            limit: limit.toString(),
         });
         const response = await this.get(`/bookings/requests?${queryParams.toString()}`);
         return response.data;
@@ -83,7 +85,7 @@ class BookingAPI extends base_api_client_1.BaseAPIClient {
     async getBookingHistory(page = 1, limit = 10) {
         const queryParams = new URLSearchParams({
             page: page.toString(),
-            limit: limit.toString()
+            limit: limit.toString(),
         });
         const response = await this.get(`/bookings/history?${queryParams.toString()}`);
         return response.data;
@@ -106,7 +108,9 @@ class BookingAPI extends base_api_client_1.BaseAPIClient {
      * Request refund for booking
      */
     async requestRefund(bookingId, reason) {
-        const response = await this.post(`/bookings/${bookingId}/refund`, { reason });
+        const response = await this.post(`/bookings/${bookingId}/refund`, {
+            reason,
+        });
         return response.data;
     }
     /**
@@ -122,7 +126,7 @@ class BookingAPI extends base_api_client_1.BaseAPIClient {
     async getBookingMessages(bookingId, page = 1, limit = 20) {
         const queryParams = new URLSearchParams({
             page: page.toString(),
-            limit: limit.toString()
+            limit: limit.toString(),
         });
         const response = await this.get(`/bookings/${bookingId}/messages?${queryParams.toString()}`);
         return response.data;
@@ -131,7 +135,9 @@ class BookingAPI extends base_api_client_1.BaseAPIClient {
      * Send message related to booking
      */
     async sendBookingMessage(bookingId, message) {
-        const response = await this.post(`/bookings/${bookingId}/messages`, { message });
+        const response = await this.post(`/bookings/${bookingId}/messages`, {
+            message,
+        });
         return response.data;
     }
 }

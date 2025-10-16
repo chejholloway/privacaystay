@@ -1,5 +1,5 @@
-import type { APIResponse, APIClientConfig, RequestConfig, NetworkStatus } from '../types';
-import { BaseAPIClient } from '../base-api-client';
+import type { APIResponse, APIClientConfig, RequestConfig, NetworkStatus } from "../types";
+import { BaseAPIClient } from "../base-api-client";
 export declare class WebAPIClient extends BaseAPIClient {
     constructor(config: APIClientConfig);
     /**

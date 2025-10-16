@@ -1,5 +1,5 @@
-import type { User } from '@vacation-rental/shared-types';
-import { BaseAPIClient } from './base-api-client';
+import type { User } from "@vacation-rental/shared-types";
+import { BaseAPIClient } from "./base-api-client";
 export interface UserProfileUpdateParams {
     full_name?: string;
     bio?: string;
@@ -46,7 +46,7 @@ export declare abstract class UserAPI extends BaseAPIClient {
     /**
      * Get user's reviews
      */
-    getUserReviews(type?: 'received' | 'given', page?: number, limit?: number): Promise<any>;
+    getUserReviews(type?: "received" | "given", page?: number, limit?: number): Promise<any>;
     /**
      * Get user's favorites
      */

@@ -1,5 +1,5 @@
-import { PropertyAPI } from '../property-api';
-import type { APIClientConfig } from '../types';
+import { PropertyAPI } from "../property-api";
+import type { APIClientConfig } from "../types";
 export declare class MobilePropertyService extends PropertyAPI {
     private mobileClient;
     constructor(config: APIClientConfig);

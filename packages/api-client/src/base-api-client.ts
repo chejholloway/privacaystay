@@ -179,7 +179,7 @@ export abstract class BaseAPIClient {
   /**
    * GET request helper
    */
-  protected get<T>(
+  public get<T>(
     endpoint: string,
     config?: RequestConfig
   ): Promise<APIResponse<T>> {
@@ -189,7 +189,7 @@ export abstract class BaseAPIClient {
   /**
    * POST request helper
    */
-  protected post<T>(
+  public post<T>(
     endpoint: string,
     data?: any,
     config?: RequestConfig
@@ -200,7 +200,7 @@ export abstract class BaseAPIClient {
   /**
    * PUT request helper
    */
-  protected put<T>(
+  public put<T>(
     endpoint: string,
     data?: any,
     config?: RequestConfig
@@ -211,7 +211,7 @@ export abstract class BaseAPIClient {
   /**
    * DELETE request helper
    */
-  protected delete<T>(
+  public delete<T>(
     endpoint: string,
     config?: RequestConfig
   ): Promise<APIResponse<T>> {
@@ -221,7 +221,7 @@ export abstract class BaseAPIClient {
   /**
    * PATCH request helper
    */
-  protected patch<T>(
+  public patch<T>(
     endpoint: string,
     data?: any,
     config?: RequestConfig

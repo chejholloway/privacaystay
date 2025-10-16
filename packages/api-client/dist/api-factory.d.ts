@@ -1,5 +1,5 @@
-import type { APIClientConfig } from './types';
-export type Platform = 'web' | 'mobile';
+import type { APIClientConfig } from "./types";
+export type Platform = "web" | "mobile";
 export interface APIServices {
     property: any;
 }

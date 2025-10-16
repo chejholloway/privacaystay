@@ -10,13 +10,13 @@ class WebPropertyService extends property_api_1.PropertyAPI {
         this.webClient = new web_api_client_1.WebAPIClient(config);
     }
     async executeRequest(url, config) {
-        return this.webClient['executeRequest'](url, config);
+        return this.webClient["executeRequest"](url, config);
     }
     async getNetworkStatus() {
-        return this.webClient['getNetworkStatus']();
+        return this.webClient["getNetworkStatus"]();
     }
     createImageFormData(images) {
-        return this.webClient['createImageFormData'](images);
+        return this.webClient["createImageFormData"](images);
     }
 }
 exports.WebPropertyService = WebPropertyService;

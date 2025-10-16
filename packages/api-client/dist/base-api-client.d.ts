@@ -1,6 +1,6 @@
-import type { APIResponse } from '@vacation-rental/shared-types';
-import type { APIClientConfig, RequestConfig, NetworkStatus, RetryConfig } from './types';
-import { APIError } from './types';
+import type { APIResponse } from "@vacation-rental/shared-types";
+import type { APIClientConfig, RequestConfig, NetworkStatus, RetryConfig } from "./types";
+import { APIError } from "./types";
 export { APIError };
 export declare abstract class BaseAPIClient {
     protected config: APIClientConfig;
@@ -9,7 +9,7 @@ export declare abstract class BaseAPIClient {
     /**
      * Make HTTP request with retry logic and error handling
      */
-    protected request<T>(method: 'GET' | 'POST' | 'PUT' | 'DELETE' | 'PATCH', endpoint: string, data?: any, config?: RequestConfig): Promise<APIResponse<T>>;
+    protected request<T>(method: "GET" | "POST" | "PUT" | "DELETE" | "PATCH", endpoint: string, data?: any, config?: RequestConfig): Promise<APIResponse<T>>;
     /**
      * Platform-specific request execution (to be implemented by platform-specific clients)
      */
@@ -41,21 +41,21 @@ export declare abstract class BaseAPIClient {
     /**
      * GET request helper
      */
-    protected get<T>(endpoint: string, config?: RequestConfig): Promise<APIResponse<T>>;
+    get<T>(endpoint: string, config?: RequestConfig): Promise<APIResponse<T>>;
     /**
      * POST request helper
      */
-    protected post<T>(endpoint: string, data?: any, config?: RequestConfig): Promise<APIResponse<T>>;
+    post<T>(endpoint: string, data?: any, config?: RequestConfig): Promise<APIResponse<T>>;
     /**
      * PUT request helper
      */
-    protected put<T>(endpoint: string, data?: any, config?: RequestConfig): Promise<APIResponse<T>>;
+    put<T>(endpoint: string, data?: any, config?: RequestConfig): Promise<APIResponse<T>>;
     /**
      * DELETE request helper
      */
-    protected delete<T>(endpoint: string, config?: RequestConfig): Promise<APIResponse<T>>;
+    delete<T>(endpoint: string, config?: RequestConfig): Promise<APIResponse<T>>;
     /**
      * PATCH request helper
      */
-    protected patch<T>(endpoint: string, data?: any, config?: RequestConfig): Promise<APIResponse<T>>;
+    patch<T>(endpoint: string, data?: any, config?: RequestConfig): Promise<APIResponse<T>>;
 }

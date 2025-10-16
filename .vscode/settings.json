@@ -20,7 +20,16 @@
         "docker-compose.yml": true,
         "tsconfig.json": true,
         "vitest.config.ts": true,
-        "tailwind.config.ts": true
+        "tailwind.config.ts": true,
+        ".gemini": true,
+        ".husky": true,
+        ".nx": true,
+        ".lintstagedrc.json": true,
+        ".mcp.json": true,
+        ".prettierignore": true,
+        ".prettierrc.json": true,
+        "lighthouserc.json": true,
+        "nx.json": true
     },
     "typescript.autoClosingTags": false
 }

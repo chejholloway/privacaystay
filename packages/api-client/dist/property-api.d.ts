@@ -1,5 +1,5 @@
-import type { Property, SearchFilters, SearchResponse, PaginatedResponse } from '@vacation-rental/shared-types';
-import { BaseAPIClient } from './base-api-client';
+import type { Property, SearchFilters, SearchResponse, PaginatedResponse } from "@vacation-rental/shared-types";
+import { BaseAPIClient } from "./base-api-client";
 export interface PropertySearchParams extends Partial<SearchFilters> {
     page?: number;
     limit?: number;

@@ -11,7 +11,7 @@ class PropertyAPI extends base_api_client_1.BaseAPIClient {
         Object.entries(params).forEach(([key, value]) => {
             if (value !== undefined && value !== null) {
                 if (Array.isArray(value)) {
-                    queryParams.set(key, value.join(','));
+                    queryParams.set(key, value.join(","));
                 }
                 else {
                     queryParams.set(key, value.toString());
@@ -33,7 +33,7 @@ class PropertyAPI extends base_api_client_1.BaseAPIClient {
      */
     async getProperties(ids) {
         const queryParams = new URLSearchParams();
-        queryParams.set('ids', ids.join(','));
+        queryParams.set("ids", ids.join(","));
         const response = await this.get(`/properties?${queryParams.toString()}`);
         return response.data;
     }
@@ -41,7 +41,7 @@ class PropertyAPI extends base_api_client_1.BaseAPIClient {
      * Check property availability
      */
     async checkAvailability(params) {
-        const response = await this.post('/properties/availability', params);
+        const response = await this.post("/properties/availability", params);
         return response.data;
     }
     /**
@@ -49,9 +49,9 @@ class PropertyAPI extends base_api_client_1.BaseAPIClient {
      */
     async getSearchSuggestions(params) {
         const queryParams = new URLSearchParams();
-        queryParams.set('query', params.query);
+        queryParams.set("query", params.query);
         if (params.limit) {
-            queryParams.set('limit', params.limit.toString());
+            queryParams.set("limit", params.limit.toString());
         }
         const response = await this.get(`/properties/suggestions?${queryParams.toString()}`);
         return response.data;
@@ -71,7 +71,7 @@ class PropertyAPI extends base_api_client_1.BaseAPIClient {
             latitude: latitude.toString(),
             longitude: longitude.toString(),
             radius: radius.toString(),
-            limit: limit.toString()
+            limit: limit.toString(),
         });
         const response = await this.get(`/properties/nearby?${queryParams.toString()}`);
         return response.data;
@@ -82,7 +82,7 @@ class PropertyAPI extends base_api_client_1.BaseAPIClient {
     async getPropertyReviews(propertyId, page = 1, limit = 10) {
         const queryParams = new URLSearchParams({
             page: page.toString(),
-            limit: limit.toString()
+            limit: limit.toString(),
         });
         const response = await this.get(`/properties/${propertyId}/reviews?${queryParams.toString()}`);
         return response.data;
@@ -91,7 +91,7 @@ class PropertyAPI extends base_api_client_1.BaseAPIClient {
      * Create property (host only)
      */
     async createProperty(propertyData) {
-        const response = await this.post('/properties', propertyData);
+        const response = await this.post("/properties", propertyData);
         return response.data;
     }
     /**
@@ -115,7 +115,7 @@ class PropertyAPI extends base_api_client_1.BaseAPIClient {
         // Web: FormData with File objects
         // Mobile: Base64 strings or file URIs
         const formData = this.createImageFormData(images);
-        const response = await this.post(`/properties/${propertyId}/images`, formData, { headers: { 'Content-Type': 'multipart/form-data' } });
+        const response = await this.post(`/properties/${propertyId}/images`, formData, { headers: { "Content-Type": "multipart/form-data" } });
         return response.data;
     }
 }
