@@ -1,22 +1,12 @@
 {
   "name": "@vacation-rental/api-client",
   "version": "1.0.0",
-  "description": "Shared API client for vacation rental platform",
-  "main": "dist/index.js",
-  "types": "dist/index.d.ts",
-  "scripts": {
-    "build": "tsc",
-    "dev": "tsc --watch",
-    "clean": "rm -rf dist"
-  },
+  "main": "index.ts",
+  "types": "index.ts",
   "dependencies": {
-    "@vacation-rental/shared-types": "1.0.0",
-    "@vacation-rental/shared-utils": "1.0.0"
+    "@vacation-rental/shared-types": "1.0.0"
   },
   "devDependencies": {
-    "typescript": "^5.9.3"
-  },
-  "peerDependencies": {
-    "typescript": "^5.0.0"
+    "typescript": "^5.1.3"
   }
 }

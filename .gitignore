@@ -53,3 +53,5 @@ WORKFLOW_TEST.md
 .github/instructions/nx.instructions.md
 vite.config.*.timestamp*
 vitest.config.*.timestamp*
+
+mobile/node_modules
