@@ -1,19 +1,19 @@
-'use client';
+"use client";
 
-import React, { useState } from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { Separator } from '@/components/ui/separator';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { 
-  Wifi, 
-  Car, 
-  Utensils, 
-  Tv, 
-  Wind, 
-  Waves, 
-  Coffee, 
+import React, { useState } from "react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Separator } from "@/components/ui/separator";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import {
+  Wifi,
+  Car,
+  Utensils,
+  Tv,
+  Wind,
+  Waves,
+  Coffee,
   Dumbbell,
   Shield,
   Baby,
@@ -25,9 +25,9 @@ import {
   X,
   Info,
   ChevronDown,
-  ChevronUp
-} from 'lucide-react';
-import { cn } from '@/lib/utils';
+  ChevronUp,
+} from "lucide-react";
+import { cn } from "@/lib/utils";
 
 interface AmenityCategory {
   id: string;
@@ -55,81 +55,254 @@ interface PropertyAmenitiesProps {
 
 const AMENITY_CATEGORIES: AmenityCategory[] = [
   {
-    id: 'essentials',
-    name: 'Essentials',
+    id: "essentials",
+    name: "Essentials",
     icon: Home,
     amenities: [
-      { id: 'wifi', name: 'WiFi', icon: Wifi, description: 'High-speed internet access' },
-      { id: 'kitchen', name: 'Kitchen', icon: Utensils, description: 'Full kitchen with appliances' },
-      { id: 'tv', name: 'TV', icon: Tv, description: 'Smart TV with streaming services' },
-      { id: 'air_conditioning', name: 'Air conditioning', icon: Wind, description: 'Climate control' },
-      { id: 'heating', name: 'Heating', icon: Wind, description: 'Central heating system' },
-      { id: 'coffee_maker', name: 'Coffee maker', icon: Coffee, description: 'Fresh coffee every morning' }
-    ]
+      {
+        id: "wifi",
+        name: "WiFi",
+        icon: Wifi,
+        description: "High-speed internet access",
+      },
+      {
+        id: "kitchen",
+        name: "Kitchen",
+        icon: Utensils,
+        description: "Full kitchen with appliances",
+      },
+      {
+        id: "tv",
+        name: "TV",
+        icon: Tv,
+        description: "Smart TV with streaming services",
+      },
+      {
+        id: "air_conditioning",
+        name: "Air conditioning",
+        icon: Wind,
+        description: "Climate control",
+      },
+      {
+        id: "heating",
+        name: "Heating",
+        icon: Wind,
+        description: "Central heating system",
+      },
+      {
+        id: "coffee_maker",
+        name: "Coffee maker",
+        icon: Coffee,
+        description: "Fresh coffee every morning",
+      },
+    ],
   },
   {
-    id: 'features',
-    name: 'Features',
+    id: "features",
+    name: "Features",
     icon: Star,
     amenities: [
-      { id: 'pool', name: 'Pool', icon: Waves, description: 'Private or shared swimming pool', premium: true },
-      { id: 'hot_tub', name: 'Hot tub', icon: Waves, description: 'Relaxing hot tub/jacuzzi', premium: true },
-      { id: 'gym', name: 'Gym', icon: Dumbbell, description: 'Fitness equipment available', premium: true },
-      { id: 'parking', name: 'Free parking', icon: Car, description: 'On-site parking included' },
-      { id: 'balcony', name: 'Balcony', icon: Home, description: 'Private outdoor space' },
-      { id: 'garden', name: 'Garden', icon: Home, description: 'Beautiful garden area' }
-    ]
+      {
+        id: "pool",
+        name: "Pool",
+        icon: Waves,
+        description: "Private or shared swimming pool",
+        premium: true,
+      },
+      {
+        id: "hot_tub",
+        name: "Hot tub",
+        icon: Waves,
+        description: "Relaxing hot tub/jacuzzi",
+        premium: true,
+      },
+      {
+        id: "gym",
+        name: "Gym",
+        icon: Dumbbell,
+        description: "Fitness equipment available",
+        premium: true,
+      },
+      {
+        id: "parking",
+        name: "Free parking",
+        icon: Car,
+        description: "On-site parking included",
+      },
+      {
+        id: "balcony",
+        name: "Balcony",
+        icon: Home,
+        description: "Private outdoor space",
+      },
+      {
+        id: "garden",
+        name: "Garden",
+        icon: Home,
+        description: "Beautiful garden area",
+      },
+    ],
   },
   {
-    id: 'safety',
-    name: 'Safety & Security',
+    id: "safety",
+    name: "Safety & Security",
     icon: Shield,
     amenities: [
-      { id: 'smoke_detector', name: 'Smoke detector', icon: Shield, description: 'Safety monitoring' },
-      { id: 'carbon_monoxide_detector', name: 'Carbon monoxide detector', icon: Shield, description: 'Gas safety monitoring' },
-      { id: 'fire_extinguisher', name: 'Fire extinguisher', icon: Shield, description: 'Emergency fire safety' },
-      { id: 'first_aid_kit', name: 'First aid kit', icon: Shield, description: 'Basic medical supplies' },
-      { id: 'security_cameras', name: 'Security cameras', icon: Shield, description: 'Exterior monitoring only' },
-      { id: 'lockbox', name: 'Lockbox', icon: Shield, description: 'Secure key access' }
-    ]
+      {
+        id: "smoke_detector",
+        name: "Smoke detector",
+        icon: Shield,
+        description: "Safety monitoring",
+      },
+      {
+        id: "carbon_monoxide_detector",
+        name: "Carbon monoxide detector",
+        icon: Shield,
+        description: "Gas safety monitoring",
+      },
+      {
+        id: "fire_extinguisher",
+        name: "Fire extinguisher",
+        icon: Shield,
+        description: "Emergency fire safety",
+      },
+      {
+        id: "first_aid_kit",
+        name: "First aid kit",
+        icon: Shield,
+        description: "Basic medical supplies",
+      },
+      {
+        id: "security_cameras",
+        name: "Security cameras",
+        icon: Shield,
+        description: "Exterior monitoring only",
+      },
+      {
+        id: "lockbox",
+        name: "Lockbox",
+        icon: Shield,
+        description: "Secure key access",
+      },
+    ],
   },
   {
-    id: 'accessibility',
-    name: 'Accessibility',
+    id: "accessibility",
+    name: "Accessibility",
     icon: Accessibility,
     amenities: [
-      { id: 'wheelchair_accessible', name: 'Wheelchair accessible', icon: Accessibility, description: 'Full wheelchair access' },
-      { id: 'step_free_access', name: 'Step-free access', icon: Accessibility, description: 'No steps to entrance' },
-      { id: 'accessible_bathroom', name: 'Accessible bathroom', icon: Accessibility, description: 'ADA compliant bathroom' },
-      { id: 'wide_doorways', name: 'Wide doorways', icon: Accessibility, description: '32+ inch doorways' },
-      { id: 'accessible_parking', name: 'Accessible parking', icon: Accessibility, description: 'Designated accessible parking' }
-    ]
+      {
+        id: "wheelchair_accessible",
+        name: "Wheelchair accessible",
+        icon: Accessibility,
+        description: "Full wheelchair access",
+      },
+      {
+        id: "step_free_access",
+        name: "Step-free access",
+        icon: Accessibility,
+        description: "No steps to entrance",
+      },
+      {
+        id: "accessible_bathroom",
+        name: "Accessible bathroom",
+        icon: Accessibility,
+        description: "ADA compliant bathroom",
+      },
+      {
+        id: "wide_doorways",
+        name: "Wide doorways",
+        icon: Accessibility,
+        description: "32+ inch doorways",
+      },
+      {
+        id: "accessible_parking",
+        name: "Accessible parking",
+        icon: Accessibility,
+        description: "Designated accessible parking",
+      },
+    ],
   },
   {
-    id: 'family',
-    name: 'Family Friendly',
+    id: "family",
+    name: "Family Friendly",
     icon: Baby,
     amenities: [
-      { id: 'crib', name: 'Crib', icon: Baby, description: 'Baby crib available' },
-      { id: 'high_chair', name: 'High chair', icon: Baby, description: 'Child dining chair' },
-      { id: 'baby_bath', name: 'Baby bath', icon: Baby, description: 'Infant bathing tub' },
-      { id: 'children_books', name: 'Children\'s books', icon: Baby, description: 'Kids reading materials' },
-      { id: 'toys', name: 'Toys', icon: Baby, description: 'Children\'s toys available' },
-      { id: 'baby_safety_gates', name: 'Baby safety gates', icon: Baby, description: 'Childproofing gates' }
-    ]
+      {
+        id: "crib",
+        name: "Crib",
+        icon: Baby,
+        description: "Baby crib available",
+      },
+      {
+        id: "high_chair",
+        name: "High chair",
+        icon: Baby,
+        description: "Child dining chair",
+      },
+      {
+        id: "baby_bath",
+        name: "Baby bath",
+        icon: Baby,
+        description: "Infant bathing tub",
+      },
+      {
+        id: "children_books",
+        name: "Children's books",
+        icon: Baby,
+        description: "Kids reading materials",
+      },
+      {
+        id: "toys",
+        name: "Toys",
+        icon: Baby,
+        description: "Children's toys available",
+      },
+      {
+        id: "baby_safety_gates",
+        name: "Baby safety gates",
+        icon: Baby,
+        description: "Childproofing gates",
+      },
+    ],
   },
   {
-    id: 'pets',
-    name: 'Pet Friendly',
+    id: "pets",
+    name: "Pet Friendly",
     icon: Dog,
     amenities: [
-      { id: 'pets_allowed', name: 'Pets allowed', icon: Dog, description: 'Pet-friendly property' },
-      { id: 'dog_bed', name: 'Dog bed', icon: Dog, description: 'Comfortable pet bedding' },
-      { id: 'pet_bowls', name: 'Pet bowls', icon: Dog, description: 'Food and water bowls' },
-      { id: 'fenced_yard', name: 'Fenced yard', icon: Dog, description: 'Secure outdoor area for pets' },
-      { id: 'pet_treats', name: 'Pet treats', icon: Dog, description: 'Welcome treats for pets' }
-    ]
-  }
+      {
+        id: "pets_allowed",
+        name: "Pets allowed",
+        icon: Dog,
+        description: "Pet-friendly property",
+      },
+      {
+        id: "dog_bed",
+        name: "Dog bed",
+        icon: Dog,
+        description: "Comfortable pet bedding",
+      },
+      {
+        id: "pet_bowls",
+        name: "Pet bowls",
+        icon: Dog,
+        description: "Food and water bowls",
+      },
+      {
+        id: "fenced_yard",
+        name: "Fenced yard",
+        icon: Dog,
+        description: "Secure outdoor area for pets",
+      },
+      {
+        id: "pet_treats",
+        name: "Pet treats",
+        icon: Dog,
+        description: "Welcome treats for pets",
+      },
+    ],
+  },
 ];
 
 export function PropertyAmenities({
@@ -137,9 +310,11 @@ export function PropertyAmenities({
   showCategories = true,
   showDescriptions = false,
   compact = false,
-  className
+  className,
 }: PropertyAmenitiesProps) {
-  const [expandedCategories, setExpandedCategories] = useState<string[]>(['essentials']);
+  const [expandedCategories, setExpandedCategories] = useState<string[]>([
+    "essentials",
+  ]);
   const [showAll, setShowAll] = useState(false);
 
   // Create a map of available amenities
@@ -147,14 +322,17 @@ export function PropertyAmenities({
 
   // Get all amenities with availability status
   const getAllAmenities = () => {
-    const allAmenities: (Amenity & { categoryName: string; available: boolean })[] = [];
-    
-    AMENITY_CATEGORIES.forEach(category => {
-      category.amenities.forEach(amenity => {
+    const allAmenities: (Amenity & {
+      categoryName: string;
+      available: boolean;
+    })[] = [];
+
+    AMENITY_CATEGORIES.forEach((category) => {
+      category.amenities.forEach((amenity) => {
         allAmenities.push({
           ...amenity,
           categoryName: category.name,
-          available: availableAmenities.has(amenity.id)
+          available: availableAmenities.has(amenity.id),
         });
       });
     });
@@ -163,15 +341,17 @@ export function PropertyAmenities({
   };
 
   const toggleCategory = (categoryId: string) => {
-    setExpandedCategories(prev => 
+    setExpandedCategories((prev) =>
       prev.includes(categoryId)
-        ? prev.filter(id => id !== categoryId)
+        ? prev.filter((id) => id !== categoryId)
         : [...prev, categoryId]
     );
   };
 
   const getAvailableAmenitiesInCategory = (category: AmenityCategory) => {
-    return category.amenities.filter(amenity => availableAmenities.has(amenity.id));
+    return category.amenities.filter((amenity) =>
+      availableAmenities.has(amenity.id)
+    );
   };
 
   const getTotalAvailableAmenities = () => {
@@ -180,48 +360,58 @@ export function PropertyAmenities({
     }, 0);
   };
 
-  const renderAmenityItem = (amenity: Amenity & { available: boolean }, showCategory = false) => {
+  const renderAmenityItem = (
+    amenity: Amenity & { available: boolean },
+    showCategory = false
+  ) => {
     const IconComponent = amenity.icon;
-    
+
     return (
       <div
         key={amenity.id}
         className={cn(
-          'flex items-center gap-3 p-3 rounded-lg transition-colors',
-          amenity.available 
-            ? 'bg-green-50 border border-green-200' 
-            : 'bg-slate-50 border border-slate-200 opacity-60'
+          "flex items-center gap-3 p-3 rounded-lg transition-colors",
+          amenity.available
+            ? "bg-green-50 border border-green-200"
+            : "bg-slate-50 border border-slate-200 opacity-60"
         )}
       >
-        <div className={cn(
-          'flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center',
-          amenity.available 
-            ? 'bg-green-100 text-green-600' 
-            : 'bg-slate-100 text-slate-400'
-        )}>
+        <div
+          className={cn(
+            "flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center",
+            amenity.available
+              ? "bg-green-100 text-green-600"
+              : "bg-slate-100 text-slate-400"
+          )}
+        >
           {amenity.available ? (
             <IconComponent className="w-4 h-4" />
           ) : (
             <X className="w-4 h-4" />
           )}
         </div>
-        
+
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2">
-            <span className={cn(
-              'font-medium text-sm',
-              amenity.available ? 'text-slate-900' : 'text-slate-500'
-            )}>
+            <span
+              className={cn(
+                "font-medium text-sm",
+                amenity.available ? "text-slate-900" : "text-slate-500"
+              )}
+            >
               {amenity.name}
             </span>
             {amenity.premium && (
-              <Badge variant="secondary" className="text-xs bg-purple-100 text-purple-700">
+              <Badge
+                variant="secondary"
+                className="text-xs bg-purple-100 text-purple-700"
+              >
                 Premium
               </Badge>
             )}
             {showCategory && (
               <Badge variant="outline" className="text-xs">
-                {(amenity as any).categoryName}
+                {(amenity as { categoryName?: string }).categoryName}
               </Badge>
             )}
           </div>
@@ -229,7 +419,7 @@ export function PropertyAmenities({
             <p className="text-xs text-slate-600 mt-1">{amenity.description}</p>
           )}
         </div>
-        
+
         {amenity.available && (
           <Check className="w-4 h-4 text-green-600 flex-shrink-0" />
         )}
@@ -238,9 +428,11 @@ export function PropertyAmenities({
   };
 
   if (compact) {
-    const availableAmenitiesList = getAllAmenities().filter(a => a.available);
-    const displayAmenities = showAll ? availableAmenitiesList : availableAmenitiesList.slice(0, 6);
-    
+    const availableAmenitiesList = getAllAmenities().filter((a) => a.available);
+    const displayAmenities = showAll
+      ? availableAmenitiesList
+      : availableAmenitiesList.slice(0, 6);
+
     return (
       <Card className={className}>
         <CardHeader>
@@ -248,17 +440,20 @@ export function PropertyAmenities({
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-2 gap-2">
-            {displayAmenities.map(amenity => {
+            {displayAmenities.map((amenity) => {
               const IconComponent = amenity.icon;
               return (
-                <div key={amenity.id} className="flex items-center gap-2 text-sm">
+                <div
+                  key={amenity.id}
+                  className="flex items-center gap-2 text-sm"
+                >
                   <IconComponent className="w-4 h-4 text-slate-600" />
                   <span>{amenity.name}</span>
                 </div>
               );
             })}
           </div>
-          
+
           {availableAmenitiesList.length > 6 && (
             <Button
               variant="ghost"
@@ -286,12 +481,14 @@ export function PropertyAmenities({
 
   if (!showCategories) {
     const allAmenities = getAllAmenities();
-    const availableAmenitiesList = allAmenities.filter(a => a.available);
-    
+    const availableAmenitiesList = allAmenities.filter((a) => a.available);
+
     return (
       <Card className={className}>
         <CardHeader>
-          <CardTitle>Amenities ({availableAmenitiesList.length} available)</CardTitle>
+          <CardTitle>
+            Amenities ({availableAmenitiesList.length} available)
+          </CardTitle>
         </CardHeader>
         <CardContent>
           <Tabs defaultValue="available" className="w-full">
@@ -299,11 +496,9 @@ export function PropertyAmenities({
               <TabsTrigger value="available">
                 Available ({availableAmenitiesList.length})
               </TabsTrigger>
-              <TabsTrigger value="all">
-                All ({allAmenities.length})
-              </TabsTrigger>
+              <TabsTrigger value="all">All ({allAmenities.length})</TabsTrigger>
             </TabsList>
-            
+
             <TabsContent value="available" className="space-y-3 mt-4">
               {availableAmenitiesList.length === 0 ? (
                 <div className="text-center py-8 text-slate-500">
@@ -311,12 +506,14 @@ export function PropertyAmenities({
                   <p>No amenities listed for this property</p>
                 </div>
               ) : (
-                availableAmenitiesList.map(amenity => renderAmenityItem(amenity, true))
+                availableAmenitiesList.map((amenity) =>
+                  renderAmenityItem(amenity, true)
+                )
               )}
             </TabsContent>
-            
+
             <TabsContent value="all" className="space-y-3 mt-4">
-              {allAmenities.map(amenity => renderAmenityItem(amenity, true))}
+              {allAmenities.map((amenity) => renderAmenityItem(amenity, true))}
             </TabsContent>
           </Tabs>
         </CardContent>
@@ -332,13 +529,15 @@ export function PropertyAmenities({
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
-        {AMENITY_CATEGORIES.map(category => {
+        {AMENITY_CATEGORIES.map((category) => {
           const availableInCategory = getAvailableAmenitiesInCategory(category);
           const isExpanded = expandedCategories.includes(category.id);
           const CategoryIcon = category.icon;
-          
-          if (availableInCategory.length === 0) {return null;}
-          
+
+          if (availableInCategory.length === 0) {
+            return null;
+          }
+
           return (
             <div key={category.id} className="space-y-3">
               <Button
@@ -363,25 +562,26 @@ export function PropertyAmenities({
                   <ChevronDown className="w-4 h-4" />
                 )}
               </Button>
-              
+
               {isExpanded && (
                 <div className="space-y-2 pl-4">
-                  {category.amenities.map(amenity => 
+                  {category.amenities.map((amenity) =>
                     renderAmenityItem({
                       ...amenity,
-                      available: availableAmenities.has(amenity.id)
+                      available: availableAmenities.has(amenity.id),
                     })
                   )}
                 </div>
               )}
-              
-              {category.id !== AMENITY_CATEGORIES[AMENITY_CATEGORIES.length - 1].id && (
+
+              {category.id !==
+                AMENITY_CATEGORIES[AMENITY_CATEGORIES.length - 1].id && (
                 <Separator />
               )}
             </div>
           );
         })}
-        
+
         {getTotalAvailableAmenities() === 0 && (
           <div className="text-center py-8 text-slate-500">
             <Info className="w-8 h-8 mx-auto mb-2" />

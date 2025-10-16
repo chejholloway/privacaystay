@@ -1,9 +1,9 @@
 // Advanced Booking Management System
 
-import { supabase } from '@/lib/supabase';
-import { format, differenceInDays, addDays, isBefore, isAfter } from 'date-fns';
-import { MessagingService } from '@/lib/messaging-service';
-import { NotificationService } from '@/lib/notification-service';
+import { supabase } from "@/lib/supabase";
+import { format, differenceInDays, addDays, isBefore, isAfter } from "date-fns";
+import { MessagingService } from "@/lib/messaging-service";
+import { NotificationService } from "@/lib/notification-service";
 
 export interface Booking {
   id: string;
@@ -60,39 +60,39 @@ export interface BookingModification {
   respondedAt?: string;
 }
 
-export type BookingStatus = 
-  | 'pending'
-  | 'confirmed'
-  | 'checked_in'
-  | 'checked_out'
-  | 'completed'
-  | 'cancelled'
-  | 'refunded';
+export type BookingStatus =
+  | "pending"
+  | "confirmed"
+  | "checked_in"
+  | "checked_out"
+  | "completed"
+  | "cancelled"
+  | "refunded";
 
-export type PaymentStatus = 
-  | 'pending'
-  | 'paid'
-  | 'partially_refunded'
-  | 'refunded'
-  | 'failed';
+export type PaymentStatus =
+  | "pending"
+  | "paid"
+  | "partially_refunded"
+  | "refunded"
+  | "failed";
 
-export type ModificationType = 
-  | 'date_change'
-  | 'guest_count_change'
-  | 'cancellation'
-  | 'early_checkout'
-  | 'late_checkout';
+export type ModificationType =
+  | "date_change"
+  | "guest_count_change"
+  | "cancellation"
+  | "early_checkout"
+  | "late_checkout";
 
-export type ModificationStatus = 
-  | 'pending'
-  | 'approved'
-  | 'declined'
-  | 'expired';
+export type ModificationStatus =
+  | "pending"
+  | "approved"
+  | "declined"
+  | "expired";
 
 export interface CheckInInstructions {
   id: string;
   propertyId: string;
-  accessMethod: 'keybox' | 'smart_lock' | 'in_person' | 'concierge';
+  accessMethod: "keybox" | "smart_lock" | "in_person" | "concierge";
   accessCode?: string;
   keyboxLocation?: string;
   checkInTime: string;
@@ -119,18 +119,24 @@ export class BookingManagementService {
     try {
       // Get current booking
       const { data: booking, error: bookingError } = await supabase
-        .from('bookings')
-        .select(`
+        .from("bookings")
+        .select(
+          `
           *,
           property:properties(id, title, price_per_night, max_guests),
           host:profiles!bookings_host_id_fkey(id, full_name, email),
           guest:profiles!bookings_guest_id_fkey(id, full_name, email)
-        `)
-        .eq('id', bookingId)
+        `
+        )
+        .eq("id", bookingId)
         .single();
 
-      if (bookingError) {throw bookingError;}
-      if (!booking) {throw new Error('Booking not found');}
+      if (bookingError) {
+        throw bookingError;
+      }
+      if (!booking) {
+        throw new Error("Booking not found");
+      }
 
       // Calculate price adjustment
       const priceAdjustment = await this.calculatePriceAdjustment(
@@ -152,37 +158,52 @@ export class BookingManagementService {
           children: booking.children,
           infants: booking.infants,
           pets: booking.pets,
-          total_price: booking.total_price
+          total_price: booking.total_price,
         },
         requested_data: requestedData,
         price_adjustment: priceAdjustment,
-        status: 'pending',
-        reason
+        status: "pending",
+        reason,
       };
 
       const { data: modification, error } = await supabase
-        .from('booking_modifications')
+        .from("booking_modifications")
         .insert([modificationData])
         .select()
         .single();
 
-      if (error) {throw error;}
+      if (error) {
+        throw error;
+      }
 
       // Send notification to host/guest
-      const recipientId = requestedBy === booking.host_id ? booking.guest_id : booking.host_id;
-      const recipientRole = requestedBy === booking.host_id ? 'guest' : 'host';
-      
-      await NotificationService.createNotification(recipientId, 'guest_message', {
-        bookingId,
-        propertyName: booking.property?.title || 'Property',
-        modificationType,
-        requesterName: requestedBy === booking.host_id ? booking.host?.full_name : booking.guest?.full_name,
-        modificationId: modification.id
-      });
+      const recipientId =
+        requestedBy === booking.host_id ? booking.guest_id : booking.host_id;
+      const recipientRole = requestedBy === booking.host_id ? "guest" : "host";
+
+      await NotificationService.createNotification(
+        recipientId,
+        "guest_message",
+        {
+          bookingId,
+          propertyName: booking.property?.title || "Property",
+          modificationType,
+          requesterName:
+            requestedBy === booking.host_id
+              ? booking.host?.full_name
+              : booking.guest?.full_name,
+          modificationId: modification.id,
+        }
+      );
 
       // Send message with modification details
-      const conversationId = await this.getOrCreateConversation(booking.host_id, booking.guest_id, booking.property_id, bookingId);
-      
+      const conversationId = await this.getOrCreateConversation(
+        booking.host_id,
+        booking.guest_id,
+        booking.property_id,
+        bookingId
+      );
+
       const messageContent = this.generateModificationMessage(
         modificationType,
         requestedData,
@@ -196,12 +217,12 @@ export class BookingManagementService {
         requestedBy,
         recipientId,
         messageContent,
-        'text'
+        "text"
       );
 
       return modification;
     } catch (error) {
-      console.error('Error requesting modification:', error);
+      console.error("Error requesting modification:", error);
       throw error;
     }
   }
@@ -218,8 +239,9 @@ export class BookingManagementService {
     try {
       // Get modification request
       const { data: modification, error: modError } = await supabase
-        .from('booking_modifications')
-        .select(`
+        .from("booking_modifications")
+        .select(
+          `
           *,
           booking:bookings(
             *,
@@ -227,28 +249,35 @@ export class BookingManagementService {
             host:profiles!bookings_host_id_fkey(id, full_name),
             guest:profiles!bookings_guest_id_fkey(id, full_name)
           )
-        `)
-        .eq('id', modificationId)
+        `
+        )
+        .eq("id", modificationId)
         .single();
 
-      if (modError) {throw modError;}
-      if (!modification) {throw new Error('Modification request not found');}
+      if (modError) {
+        throw modError;
+      }
+      if (!modification) {
+        throw new Error("Modification request not found");
+      }
 
-      const status = approved ? 'approved' : 'declined';
+      const status = approved ? "approved" : "declined";
 
       // Update modification status
       const { data: updatedModification, error } = await supabase
-        .from('booking_modifications')
+        .from("booking_modifications")
         .update({
           status,
           host_response: hostResponse,
-          responded_at: new Date().toISOString()
+          responded_at: new Date().toISOString(),
         })
-        .eq('id', modificationId)
+        .eq("id", modificationId)
         .select()
         .single();
 
-      if (error) {throw error;}
+      if (error) {
+        throw error;
+      }
 
       // If approved, update the booking
       if (approved) {
@@ -257,16 +286,22 @@ export class BookingManagementService {
 
       // Send notification to requester
       const requesterId = modification.requested_by;
-      await NotificationService.createNotification(requesterId, 'guest_message', {
-        bookingId: modification.booking_id,
-        propertyName: modification.booking?.property?.title || 'Property',
-        status: approved ? 'approved' : 'declined',
-        responderName: modification.booking?.host?.full_name || modification.booking?.guest?.full_name
-      });
+      await NotificationService.createNotification(
+        requesterId,
+        "guest_message",
+        {
+          bookingId: modification.booking_id,
+          propertyName: modification.booking?.property?.title || "Property",
+          status: approved ? "approved" : "declined",
+          responderName:
+            modification.booking?.host?.full_name ||
+            modification.booking?.guest?.full_name,
+        }
+      );
 
       return updatedModification;
     } catch (error) {
-      console.error('Error responding to modification:', error);
+      console.error("Error responding to modification:", error);
       throw error;
     }
   }
@@ -283,48 +318,60 @@ export class BookingManagementService {
     try {
       // Get booking details
       const { data: booking, error: bookingError } = await supabase
-        .from('bookings')
-        .select(`
+        .from("bookings")
+        .select(
+          `
           *,
           property:properties(id, title),
           host:profiles!bookings_host_id_fkey(id, full_name),
           guest:profiles!bookings_guest_id_fkey(id, full_name)
-        `)
-        .eq('id', bookingId)
+        `
+        )
+        .eq("id", bookingId)
         .single();
 
-      if (bookingError) {throw bookingError;}
+      if (bookingError) {
+        throw bookingError;
+      }
 
       // Calculate refund amount based on cancellation policy
-      const calculatedRefund = refundAmount ?? this.calculateRefundAmount(booking);
+      const calculatedRefund =
+        refundAmount ?? this.calculateRefundAmount(booking);
 
       // Update booking status
       const { data: updatedBooking, error } = await supabase
-        .from('bookings')
+        .from("bookings")
         .update({
-          status: 'cancelled',
-          payment_status: calculatedRefund > 0 ? 'partially_refunded' : 'paid',
-          updated_at: new Date().toISOString()
+          status: "cancelled",
+          payment_status: calculatedRefund > 0 ? "partially_refunded" : "paid",
+          updated_at: new Date().toISOString(),
         })
-        .eq('id', bookingId)
+        .eq("id", bookingId)
         .select()
         .single();
 
-      if (error) {throw error;}
+      if (error) {
+        throw error;
+      }
 
       // Send notifications
-      const otherPartyId = cancelledBy === booking.host_id ? booking.guest_id : booking.host_id;
-      
-      await NotificationService.createNotification(otherPartyId, 'guest_message', {
-        bookingId,
-        propertyName: booking.property?.title || 'Property',
-        cancelledBy: cancelledBy === booking.host_id ? 'host' : 'guest',
-        refundAmount: calculatedRefund
-      });
+      const otherPartyId =
+        cancelledBy === booking.host_id ? booking.guest_id : booking.host_id;
+
+      await NotificationService.createNotification(
+        otherPartyId,
+        "guest_message",
+        {
+          bookingId,
+          propertyName: booking.property?.title || "Property",
+          cancelledBy: cancelledBy === booking.host_id ? "host" : "guest",
+          refundAmount: calculatedRefund,
+        }
+      );
 
       return updatedBooking;
     } catch (error) {
-      console.error('Error cancelling booking:', error);
+      console.error("Error cancelling booking:", error);
       throw error;
     }
   }
@@ -336,19 +383,23 @@ export class BookingManagementService {
     try {
       // Get booking and check-in instructions
       const { data: booking, error: bookingError } = await supabase
-        .from('bookings')
-        .select(`
+        .from("bookings")
+        .select(
+          `
           *,
           property:properties(
             id, title, address
           ),
           host:profiles!bookings_host_id_fkey(id, full_name),
           guest:profiles!bookings_guest_id_fkey(id, full_name, email)
-        `)
-        .eq('id', bookingId)
+        `
+        )
+        .eq("id", bookingId)
         .single();
 
-      if (bookingError) {throw bookingError;}
+      if (bookingError) {
+        throw bookingError;
+      }
 
       // Create conversation if it doesn't exist
       const conversationId = await this.getOrCreateConversation(
@@ -363,28 +414,32 @@ export class BookingManagementService {
         conversationId,
         booking.host_id,
         booking.guest_id,
-        'pre_arrival',
+        "pre_arrival",
         {
-          guestName: booking.guest?.full_name || 'Guest',
-          propertyName: booking.property?.title || 'Property',
-          propertyAddress: booking.property?.address || 'Address will be provided',
-          checkInTime: '3:00 PM',
-          accessInstructions: 'Instructions will be provided',
-          wifiName: 'WiFi details available on arrival',
-          wifiPassword: 'See welcome book',
-          hostName: booking.host?.full_name || 'Your Host'
+          guestName: booking.guest?.full_name || "Guest",
+          propertyName: booking.property?.title || "Property",
+          propertyAddress:
+            booking.property?.address || "Address will be provided",
+          checkInTime: "3:00 PM",
+          accessInstructions: "Instructions will be provided",
+          wifiName: "WiFi details available on arrival",
+          wifiPassword: "See welcome book",
+          hostName: booking.host?.full_name || "Your Host",
         }
       );
 
       // Send notification
-      await NotificationService.createNotification(booking.guest_id, 'check_in_reminder', {
-        propertyName: booking.property?.title || 'Property',
-        checkInDate: format(new Date(booking.check_in), 'MMM d'),
-        hostName: booking.host?.full_name || 'Your Host'
-      });
-
+      await NotificationService.createNotification(
+        booking.guest_id,
+        "check_in_reminder",
+        {
+          propertyName: booking.property?.title || "Property",
+          checkInDate: format(new Date(booking.check_in), "MMM d"),
+          hostName: booking.host?.full_name || "Your Host",
+        }
+      );
     } catch (error) {
-      console.error('Error sending check-in instructions:', error);
+      console.error("Error sending check-in instructions:", error);
       throw error;
     }
   }
@@ -396,18 +451,22 @@ export class BookingManagementService {
     try {
       // Update booking status
       const { data: booking, error } = await supabase
-        .from('bookings')
-        .update({ status: 'checked_out' })
-        .eq('id', bookingId)
-        .select(`
+        .from("bookings")
+        .update({ status: "checked_out" })
+        .eq("id", bookingId)
+        .select(
+          `
           *,
           property:properties(id, title),
           host:profiles!bookings_host_id_fkey(id, full_name),
           guest:profiles!bookings_guest_id_fkey(id, full_name)
-        `)
+        `
+        )
         .single();
 
-      if (error) {throw error;}
+      if (error) {
+        throw error;
+      }
 
       // Send check-out confirmation and review request
       const conversationId = await this.getOrCreateConversation(
@@ -421,16 +480,15 @@ export class BookingManagementService {
         conversationId,
         booking.host_id,
         booking.guest_id,
-        'post_stay',
+        "post_stay",
         {
-          guestName: booking.guest?.full_name || 'Guest',
-          propertyName: booking.property?.title || 'Property',
-          hostName: booking.host?.full_name || 'Your Host'
+          guestName: booking.guest?.full_name || "Guest",
+          propertyName: booking.property?.title || "Property",
+          hostName: booking.host?.full_name || "Your Host",
         }
       );
-
     } catch (error) {
-      console.error('Error processing check-out:', error);
+      console.error("Error processing check-out:", error);
       throw error;
     }
   }
@@ -444,19 +502,28 @@ export class BookingManagementService {
     requestedData: Record<string, any>
   ): Promise<number> {
     switch (modificationType) {
-      case 'date_change':
-        const originalNights = differenceInDays(new Date(booking.check_out), new Date(booking.check_in));
-        const newNights = differenceInDays(new Date(requestedData.checkOut), new Date(requestedData.checkIn));
+      case "date_change":
+        const originalNights = differenceInDays(
+          new Date(booking.check_out),
+          new Date(booking.check_in)
+        );
+        const newNights = differenceInDays(
+          new Date(requestedData.checkOut),
+          new Date(requestedData.checkIn)
+        );
         const nightsDiff = newNights - originalNights;
         return nightsDiff * booking.property.price_per_night;
 
-      case 'guest_count_change':
+      case "guest_count_change":
         const guestDiff = requestedData.guests - booking.guests;
         // Assume $25 per additional guest per night
-        const nights = differenceInDays(new Date(booking.check_out), new Date(booking.check_in));
+        const nights = differenceInDays(
+          new Date(booking.check_out),
+          new Date(booking.check_in)
+        );
         return guestDiff > 0 ? guestDiff * 25 * nights : 0;
 
-      case 'cancellation':
+      case "cancellation":
         return -this.calculateRefundAmount(booking);
 
       default:
@@ -473,7 +540,7 @@ export class BookingManagementService {
     if (daysUntilCheckIn >= 7) {
       return booking.total_price * 0.95; // 95% refund
     } else if (daysUntilCheckIn >= 3) {
-      return booking.total_price * 0.50; // 50% refund
+      return booking.total_price * 0.5; // 50% refund
     } else if (daysUntilCheckIn >= 1) {
       return booking.total_price * 0.25; // 25% refund
     } else {
@@ -488,26 +555,27 @@ export class BookingManagementService {
     reason?: string,
     recipientRole?: string
   ): string {
-    const baseMessage = `I'd like to request a ${modificationType.replace('_', ' ')} for this booking.`;
-    
-    let details = '';
+    const baseMessage = `I'd like to request a ${modificationType.replace("_", " ")} for this booking.`;
+
+    let details = "";
     switch (modificationType) {
-      case 'date_change':
-        details = `New dates: ${format(new Date(requestedData.checkIn), 'MMM d')} - ${format(new Date(requestedData.checkOut), 'MMM d')}`;
+      case "date_change":
+        details = `New dates: ${format(new Date(requestedData.checkIn), "MMM d")} - ${format(new Date(requestedData.checkOut), "MMM d")}`;
         break;
-      case 'guest_count_change':
+      case "guest_count_change":
         details = `New guest count: ${requestedData.guests} guests`;
         break;
-      case 'cancellation':
-        details = 'I need to cancel this booking';
+      case "cancellation":
+        details = "I need to cancel this booking";
         break;
     }
 
-    const priceInfo = priceAdjustment !== 0 
-      ? `\n\nPrice adjustment: ${priceAdjustment > 0 ? '+' : ''}$${Math.abs(priceAdjustment)}`
-      : '';
+    const priceInfo =
+      priceAdjustment !== 0
+        ? `\n\nPrice adjustment: ${priceAdjustment > 0 ? "+" : ""}$${Math.abs(priceAdjustment)}`
+        : "";
 
-    const reasonText = reason ? `\n\nReason: ${reason}` : '';
+    const reasonText = reason ? `\n\nReason: ${reason}` : "";
 
     return `${baseMessage}\n\n${details}${priceInfo}${reasonText}\n\nPlease let me know if this works for you!`;
   }
@@ -520,11 +588,11 @@ export class BookingManagementService {
   ): Promise<string> {
     // Check if conversation exists
     const { data: existingConversation } = await supabase
-      .from('conversations')
-      .select('id')
-      .eq('host_id', hostId)
-      .eq('guest_id', guestId)
-      .eq('booking_id', bookingId)
+      .from("conversations")
+      .select("id")
+      .eq("host_id", hostId)
+      .eq("guest_id", guestId)
+      .eq("booking_id", bookingId)
       .single();
 
     if (existingConversation) {
@@ -533,15 +601,15 @@ export class BookingManagementService {
 
     // Create new conversation
     const { data: property } = await supabase
-      .from('properties')
-      .select('title')
-      .eq('id', propertyId)
+      .from("properties")
+      .select("title")
+      .eq("id", propertyId)
       .single();
 
     const conversation = await MessagingService.createConversation(
       hostId,
       guestId,
-      `Booking: ${property?.title || 'Property'}`,
+      `Booking: ${property?.title || "Property"}`,
       propertyId,
       bookingId
     );
@@ -549,56 +617,63 @@ export class BookingManagementService {
     return conversation.id;
   }
 
-  private static async applyModification(bookingId: string, modification: any): Promise<void> {
+  private static async applyModification(
+    bookingId: string,
+    modification: any
+  ): Promise<void> {
     const updateData: any = {};
-    
-    if (modification.modification_type === 'date_change') {
+
+    if (modification.modification_type === "date_change") {
       updateData.check_in = modification.requested_data.checkIn;
       updateData.check_out = modification.requested_data.checkOut;
     }
-    
-    if (modification.modification_type === 'guest_count_change') {
+
+    if (modification.modification_type === "guest_count_change") {
       updateData.guests = modification.requested_data.guests;
-      updateData.adults = modification.requested_data.adults || modification.requested_data.guests;
+      updateData.adults =
+        modification.requested_data.adults ||
+        modification.requested_data.guests;
       updateData.children = modification.requested_data.children || 0;
     }
 
     if (modification.price_adjustment !== 0) {
       const { data: currentBooking } = await supabase
-        .from('bookings')
-        .select('total_price')
-        .eq('id', bookingId)
+        .from("bookings")
+        .select("total_price")
+        .eq("id", bookingId)
         .single();
-      
+
       if (currentBooking) {
-        updateData.total_price = currentBooking.total_price + modification.price_adjustment;
+        updateData.total_price =
+          currentBooking.total_price + modification.price_adjustment;
       }
     }
 
     updateData.updated_at = new Date().toISOString();
 
-    await supabase
-      .from('bookings')
-      .update(updateData)
-      .eq('id', bookingId);
+    await supabase.from("bookings").update(updateData).eq("id", bookingId);
   }
 
   /**
    * Get booking modifications for a booking
    */
-  static async getBookingModifications(bookingId: string): Promise<BookingModification[]> {
+  static async getBookingModifications(
+    bookingId: string
+  ): Promise<BookingModification[]> {
     try {
       const { data: modifications, error } = await supabase
-        .from('booking_modifications')
-        .select('*')
-        .eq('booking_id', bookingId)
-        .order('created_at', { ascending: false });
+        .from("booking_modifications")
+        .select("*")
+        .eq("booking_id", bookingId)
+        .order("created_at", { ascending: false });
 
-      if (error) {throw error;}
+      if (error) {
+        throw error;
+      }
 
       return modifications || [];
     } catch (error) {
-      console.error('Error getting booking modifications:', error);
+      console.error("Error getting booking modifications:", error);
       throw error;
     }
   }
@@ -609,19 +684,23 @@ export class BookingManagementService {
   static async scheduleBookingCommunications(bookingId: string): Promise<void> {
     try {
       const { data: booking } = await supabase
-        .from('bookings')
-        .select('check_in, check_out, status')
-        .eq('id', bookingId)
+        .from("bookings")
+        .select("check_in, check_out, status")
+        .eq("id", bookingId)
         .single();
 
-      if (!booking || booking.status !== 'confirmed') {return;}
+      if (!booking || booking.status !== "confirmed") {
+        return;
+      }
 
       const checkInDate = new Date(booking.check_in);
       const checkOutDate = new Date(booking.check_out);
       const now = new Date();
 
       // Schedule check-in instructions (24 hours before)
-      const checkInReminderTime = new Date(checkInDate.getTime() - 24 * 60 * 60 * 1000);
+      const checkInReminderTime = new Date(
+        checkInDate.getTime() - 24 * 60 * 60 * 1000
+      );
       if (isAfter(checkInReminderTime, now)) {
         setTimeout(() => {
           this.sendCheckInInstructions(bookingId);
@@ -634,9 +713,8 @@ export class BookingManagementService {
           this.processCheckOut(bookingId);
         }, checkOutDate.getTime() - now.getTime());
       }
-
     } catch (error) {
-      console.error('Error scheduling booking communications:', error);
+      console.error("Error scheduling booking communications:", error);
     }
   }
 }
@@ -646,66 +724,66 @@ export class MockBookingManagementService {
   static getMockBookings(userId: string): Booking[] {
     return [
       {
-        id: '1',
-        propertyId: 'prop1',
-        hostId: 'host1',
-        guestId: 'guest1',
-        checkIn: '2024-12-15',
-        checkOut: '2024-12-18',
+        id: "1",
+        propertyId: "prop1",
+        hostId: "host1",
+        guestId: "guest1",
+        checkIn: "2024-12-15",
+        checkOut: "2024-12-18",
         guests: 4,
         adults: 2,
         children: 2,
         infants: 0,
         pets: 0,
         totalPrice: 1350,
-        status: 'confirmed',
-        paymentStatus: 'paid',
-        createdAt: '2024-12-01T10:00:00Z',
-        updatedAt: '2024-12-01T10:00:00Z',
+        status: "confirmed",
+        paymentStatus: "paid",
+        createdAt: "2024-12-01T10:00:00Z",
+        updatedAt: "2024-12-01T10:00:00Z",
         property: {
-          id: 'prop1',
-          title: 'Luxury Beach House',
-          address: '123 Ocean Drive, Malibu, CA',
-          images: ['/images/beach-house-1.jpg'],
+          id: "prop1",
+          title: "Luxury Beach House",
+          address: "123 Ocean Drive, Malibu, CA",
+          images: ["/images/beach-house-1.jpg"],
           pricePerNight: 450,
-          maxGuests: 8
+          maxGuests: 8,
         },
         host: {
-          id: 'host1',
-          full_name: 'Sarah Johnson',
-          email: 'sarah@example.com',
-          phone: '+1-555-0123'
+          id: "host1",
+          full_name: "Sarah Johnson",
+          email: "sarah@example.com",
+          phone: "+1-555-0123",
         },
         guest: {
-          id: 'guest1',
-          full_name: 'Mike Davis',
-          email: 'mike@example.com',
-          phone: '+1-555-0456'
-        }
-      }
+          id: "guest1",
+          full_name: "Mike Davis",
+          email: "mike@example.com",
+          phone: "+1-555-0456",
+        },
+      },
     ];
   }
 
   static getMockModifications(bookingId: string): BookingModification[] {
     return [
       {
-        id: '1',
+        id: "1",
         bookingId,
-        requestedBy: 'guest1',
-        modificationType: 'date_change',
+        requestedBy: "guest1",
+        modificationType: "date_change",
         originalData: {
-          checkIn: '2024-12-15',
-          checkOut: '2024-12-18'
+          checkIn: "2024-12-15",
+          checkOut: "2024-12-18",
         },
         requestedData: {
-          checkIn: '2024-12-16',
-          checkOut: '2024-12-19'
+          checkIn: "2024-12-16",
+          checkOut: "2024-12-19",
         },
         priceAdjustment: 0,
-        status: 'pending',
-        reason: 'Flight delay, need to arrive one day later',
-        createdAt: '2024-12-10T14:30:00Z'
-      }
+        status: "pending",
+        reason: "Flight delay, need to arrive one day later",
+        createdAt: "2024-12-10T14:30:00Z",
+      },
     ];
   }
 }

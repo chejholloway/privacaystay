@@ -1,26 +1,26 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
-import { ProtectedRoute } from '@/components/protected-route';
-import { useAuth } from '@/contexts/auth-context';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { 
-  Calendar, 
-  DollarSign, 
-  Home, 
-  Users, 
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { ProtectedRoute } from "@/components/protected-route";
+import { useAuth } from "@/contexts/auth-context";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import {
+  Calendar,
+  DollarSign,
+  Home,
+  Users,
   Bell,
   TrendingUp,
   AlertCircle,
   RefreshCw,
-  Zap
-} from 'lucide-react';
-import { useNotifications } from '@/hooks/use-notifications';
-import { useToast } from '@/hooks/use-toast';
-import Link from 'next/link';
+  Zap,
+} from "lucide-react";
+import { useNotifications } from "@/hooks/use-notifications";
+import { useToast } from "@/hooks/use-toast";
+import Link from "next/link";
 
 export default function HostDashboardPage() {
   const { user } = useAuth();
@@ -31,51 +31,53 @@ export default function HostDashboardPage() {
   const {
     notifications,
     unreadCount,
-    refresh: refreshNotifications
+    refresh: refreshNotifications,
   } = useNotifications({
-    userId: user?.id || '',
+    userId: user?.id || "",
     autoLoad: true,
-    realTimeUpdates: true
+    realTimeUpdates: true,
   });
 
   useEffect(() => {
     if (user && !user.is_host) {
-      router.push('/profile');
+      router.push("/profile");
     }
   }, [user, router]);
 
   const handleGenerateSmartNotifications = async () => {
     setGeneratingNotifications(true);
-    
+
     try {
-      const response = await fetch('/api/notifications/generate', {
-        method: 'POST',
+      const response = await fetch("/api/notifications/generate", {
+        method: "POST",
         headers: {
-          'Content-Type': 'application/json',
+          "Content-Type": "application/json",
         },
         body: JSON.stringify({ userId: user?.id }),
       });
 
       if (response.ok) {
         toast({
-          title: 'Smart Notifications Generated',
-          description: 'New insights and alerts have been created based on your property data.',
-          duration: 5000
+          title: "Smart Notifications Generated",
+          description:
+            "New insights and alerts have been created based on your property data.",
+          duration: 5000,
         });
-        
+
         // Refresh notifications to show new ones
         setTimeout(() => {
           refreshNotifications();
         }, 1000);
       } else {
-        throw new Error('Failed to generate notifications');
+        throw new Error("Failed to generate notifications");
       }
     } catch (error) {
-      console.error('Error generating notifications:', error);
+      console.error("Error generating notifications:", error);
       toast({
-        variant: 'destructive',
-        title: 'Error',
-        description: 'Failed to generate smart notifications. Please try again.'
+        variant: "destructive",
+        title: "Error",
+        description:
+          "Failed to generate smart notifications. Please try again.",
       });
     } finally {
       setGeneratingNotifications(false);
@@ -88,7 +90,9 @@ export default function HostDashboardPage() {
 
   // Get recent notifications for dashboard preview
   const recentNotifications = notifications.slice(0, 3);
-  const urgentNotifications = notifications.filter(n => n.priority === 'urgent' && !n.isRead);
+  const urgentNotifications = notifications.filter(
+    (n) => n.priority === "urgent" && !n.isRead
+  );
 
   return (
     <ProtectedRoute>
@@ -97,13 +101,16 @@ export default function HostDashboardPage() {
           {/* Header */}
           <div className="flex items-center justify-between mb-8">
             <div>
-              <h1 className="text-3xl font-bold text-slate-900">Host Dashboard</h1>
+              <h1 className="text-3xl font-bold text-slate-900">
+                Host Dashboard
+              </h1>
               <p className="text-slate-600 mt-1">
-                Welcome back! Here&apos;s what&apos;s happening with your properties.
+                Welcome back! Here&apos;s what&apos;s happening with your
+                properties.
               </p>
             </div>
-            
-            <Button 
+
+            <Button
               onClick={handleGenerateSmartNotifications}
               disabled={generatingNotifications}
               className="bg-blue-600 hover:bg-blue-700"
@@ -129,18 +136,25 @@ export default function HostDashboardPage() {
               <CardContent>
                 <div className="space-y-2">
                   {urgentNotifications.map((notification) => (
-                    <div key={notification.id} className="flex items-center justify-between p-3 bg-white rounded-lg border border-red-200">
+                    <div
+                      key={notification.id}
+                      className="flex items-center justify-between p-3 bg-white rounded-lg border border-red-200"
+                    >
                       <div>
-                        <p className="font-medium text-red-900">{notification.title}</p>
-                        <p className="text-sm text-red-700">{notification.message}</p>
+                        <p className="font-medium text-red-900">
+                          {notification.title}
+                        </p>
+                        <p className="text-sm text-red-700">
+                          {notification.message}
+                        </p>
                       </div>
                       {notification.actionUrl && (
-                        <Button 
-                          size="sm" 
+                        <Button
+                          size="sm"
                           variant="outline"
                           onClick={() => router.push(notification.actionUrl!)}
                         >
-                          {notification.actionLabel || 'View'}
+                          {notification.actionLabel || "View"}
                         </Button>
                       )}
                     </div>
@@ -156,7 +170,9 @@ export default function HostDashboardPage() {
               <CardContent className="p-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm font-medium text-slate-600">Active Properties</p>
+                    <p className="text-sm font-medium text-slate-600">
+                      Active Properties
+                    </p>
                     <p className="text-2xl font-bold text-slate-900">3</p>
                   </div>
                   <Home className="h-8 w-8 text-blue-500" />
@@ -168,7 +184,9 @@ export default function HostDashboardPage() {
               <CardContent className="p-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm font-medium text-slate-600">This Month&apos;s Revenue</p>
+                    <p className="text-sm font-medium text-slate-600">
+                      This Month&apos;s Revenue
+                    </p>
                     <p className="text-2xl font-bold text-slate-900">$8,450</p>
                   </div>
                   <DollarSign className="h-8 w-8 text-green-500" />
@@ -180,7 +198,9 @@ export default function HostDashboardPage() {
               <CardContent className="p-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm font-medium text-slate-600">Upcoming Check-ins</p>
+                    <p className="text-sm font-medium text-slate-600">
+                      Upcoming Check-ins
+                    </p>
                     <p className="text-2xl font-bold text-slate-900">5</p>
                   </div>
                   <Calendar className="h-8 w-8 text-purple-500" />
@@ -192,7 +212,9 @@ export default function HostDashboardPage() {
               <CardContent className="p-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm font-medium text-slate-600">Active Guests</p>
+                    <p className="text-sm font-medium text-slate-600">
+                      Active Guests
+                    </p>
                     <p className="text-2xl font-bold text-slate-900">7</p>
                   </div>
                   <Users className="h-8 w-8 text-orange-500" />
@@ -221,25 +243,37 @@ export default function HostDashboardPage() {
                   <div className="text-center py-8 text-slate-500">
                     <Bell className="h-8 w-8 mx-auto mb-2 text-slate-300" />
                     <p>No recent notifications</p>
-                    <p className="text-sm">Generate smart alerts to get insights about your properties</p>
+                    <p className="text-sm">
+                      Generate smart alerts to get insights about your
+                      properties
+                    </p>
                   </div>
                 ) : (
                   <div className="space-y-3">
                     {recentNotifications.map((notification) => (
-                      <div key={notification.id} className="flex items-start gap-3 p-3 bg-slate-50 rounded-lg">
-                        <div className={`w-2 h-2 rounded-full mt-2 ${!notification.isRead ? 'bg-blue-500' : 'bg-slate-300'}`} />
+                      <div
+                        key={notification.id}
+                        className="flex items-start gap-3 p-3 bg-slate-50 rounded-lg"
+                      >
+                        <div
+                          className={`w-2 h-2 rounded-full mt-2 ${!notification.isRead ? "bg-blue-500" : "bg-slate-300"}`}
+                        />
                         <div className="flex-1">
-                          <p className="font-medium text-sm">{notification.title}</p>
-                          <p className="text-xs text-slate-600 mt-1">{notification.message}</p>
+                          <p className="font-medium text-sm">
+                            {notification.title}
+                          </p>
+                          <p className="text-xs text-slate-600 mt-1">
+                            {notification.message}
+                          </p>
                           <Badge variant="outline" className="text-xs mt-2">
-                            {notification.category.replace('_', ' ')}
+                            {notification.category.replace("_", " ")}
                           </Badge>
                         </div>
                       </div>
                     ))}
                   </div>
                 )}
-                
+
                 <div className="mt-4 pt-4 border-t">
                   <Link href="/host/notifications">
                     <Button variant="outline" size="sm" className="w-full">
@@ -261,28 +295,37 @@ export default function HostDashboardPage() {
               <CardContent>
                 <div className="grid grid-cols-2 gap-3">
                   <Link href="/host/calendar">
-                    <Button variant="outline" className="w-full h-20 flex flex-col gap-2">
+                    <Button
+                      variant="outline"
+                      className="w-full h-20 flex flex-col gap-2"
+                    >
                       <Calendar className="h-6 w-6" />
                       <span className="text-sm">Manage Calendar</span>
                     </Button>
                   </Link>
-                  
+
                   <Link href="/host/earnings">
-                    <Button variant="outline" className="w-full h-20 flex flex-col gap-2">
+                    <Button
+                      variant="outline"
+                      className="w-full h-20 flex flex-col gap-2"
+                    >
                       <DollarSign className="h-6 w-6" />
                       <span className="text-sm">View Analytics</span>
                     </Button>
                   </Link>
-                  
+
                   <Link href="/host/properties">
-                    <Button variant="outline" className="w-full h-20 flex flex-col gap-2">
+                    <Button
+                      variant="outline"
+                      className="w-full h-20 flex flex-col gap-2"
+                    >
                       <Home className="h-6 w-6" />
                       <span className="text-sm">My Properties</span>
                     </Button>
                   </Link>
-                  
-                  <Button 
-                    variant="outline" 
+
+                  <Button
+                    variant="outline"
                     className="w-full h-20 flex flex-col gap-2"
                     onClick={handleGenerateSmartNotifications}
                     disabled={generatingNotifications}
@@ -307,10 +350,13 @@ export default function HostDashboardPage() {
                   <Zap className="h-6 w-6 text-blue-600" />
                 </div>
                 <div>
-                  <h3 className="font-semibold text-blue-900 mb-2">Smart Notifications & Alerts</h3>
+                  <h3 className="font-semibold text-blue-900 mb-2">
+                    Smart Notifications & Alerts
+                  </h3>
                   <p className="text-blue-800 text-sm mb-3">
-                    Get intelligent insights about your properties including price optimization suggestions, 
-                    calendar gap alerts, maintenance reminders, and revenue milestones.
+                    Get intelligent insights about your properties including
+                    price optimization suggestions, calendar gap alerts,
+                    maintenance reminders, and revenue milestones.
                   </p>
                   <ul className="text-blue-700 text-sm space-y-1">
                     <li>• Upcoming check-in and check-out reminders</li>

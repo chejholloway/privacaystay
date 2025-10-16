@@ -1,10 +1,17 @@
 // Hook for availability management
 
-import { useState, useEffect, useCallback } from 'react';
-import { AvailabilityManagementService, AvailabilityRecord, AvailabilityStats } from '@/lib/availability-management';
-import { MockAvailabilityService, shouldUseMockData } from '@/lib/mock-availability';
-import { useToast } from '@/hooks/use-toast';
-import { addMonths, startOfMonth, endOfMonth } from 'date-fns';
+import { useState, useEffect, useCallback } from "react";
+import {
+  AvailabilityManagementService,
+  AvailabilityRecord,
+  AvailabilityStats,
+} from "@/lib/availability-management";
+import {
+  MockAvailabilityService,
+  shouldUseMockData,
+} from "@/lib/mock-availability";
+import { useToast } from "@/hooks/use-toast";
+import { addMonths, startOfMonth, endOfMonth } from "date-fns";
 
 interface UseAvailabilityManagementOptions {
   propertyId?: string;
@@ -15,10 +22,10 @@ interface UseAvailabilityManagementOptions {
 interface UseAvailabilityManagementReturn {
   availability: AvailabilityRecord[];
   stats: AvailabilityStats | null;
-  upcomingBookings: any[];
+  upcomingBookings: unknown[];
   loading: boolean;
   error: string | null;
-  
+
   // Actions
   updateSingleDate: (
     date: Date,
@@ -26,7 +33,7 @@ interface UseAvailabilityManagementReturn {
     priceOverride?: number | null,
     minimumStay?: number
   ) => Promise<void>;
-  
+
   bulkUpdateDates: (
     startDate: Date,
     endDate: Date,
@@ -34,12 +41,17 @@ interface UseAvailabilityManagementReturn {
     priceOverride?: number | null,
     minimumStay?: number
   ) => Promise<void>;
-  
+
   blockDates: (startDate: Date, endDate: Date) => Promise<void>;
   unblockDates: (startDate: Date, endDate: Date) => Promise<void>;
-  setCustomPricing: (startDate: Date, endDate: Date, price: number, minimumStay?: number) => Promise<void>;
+  setCustomPricing: (
+    startDate: Date,
+    endDate: Date,
+    price: number,
+    minimumStay?: number
+  ) => Promise<void>;
   clearCustomPricing: (startDate: Date, endDate: Date) => Promise<void>;
-  
+
   // Data loading
   loadAvailability: (startDate?: Date, endDate?: Date) => Promise<void>;
   loadStats: (startDate?: Date, endDate?: Date) => Promise<void>;
@@ -50,11 +62,11 @@ interface UseAvailabilityManagementReturn {
 export function useAvailabilityManagement({
   propertyId,
   autoLoad = true,
-  monthsToLoad = 3
+  monthsToLoad = 3,
 }: UseAvailabilityManagementOptions = {}): UseAvailabilityManagementReturn {
   const [availability, setAvailability] = useState<AvailabilityRecord[]>([]);
   const [stats, setStats] = useState<AvailabilityStats | null>(null);
-  const [upcomingBookings, setUpcomingBookings] = useState<any[]>([]);
+  const [upcomingBookings, setUpcomingBookings] = useState<unknown[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const { toast } = useToast();
@@ -67,70 +79,82 @@ export function useAvailabilityManagement({
   }, [monthsToLoad]);
 
   // Load availability data
-  const loadAvailability = useCallback(async (startDate?: Date, endDate?: Date) => {
-    if (!propertyId) return;
+  const loadAvailability = useCallback(
+    async (startDate?: Date, endDate?: Date) => {
+      if (!propertyId) return;
 
-    const { start, end } = startDate && endDate 
-      ? { start: startDate, end: endDate }
-      : getDefaultDateRange();
+      const { start, end } =
+        startDate && endDate
+          ? { start: startDate, end: endDate }
+          : getDefaultDateRange();
 
-    try {
-      setLoading(true);
-      setError(null);
+      try {
+        setLoading(true);
+        setError(null);
 
-      const data = await AvailabilityManagementService.getAvailability(
-        propertyId,
-        start,
-        end
-      );
-
-      setAvailability(data);
-    } catch (err) {
-      const errorMessage = err instanceof Error ? err.message : 'Failed to load availability';
-      setError(errorMessage);
-      console.error('Error loading availability:', err);
-    } finally {
-      setLoading(false);
-    }
-  }, [propertyId, getDefaultDateRange]);
-
-  // Load statistics
-  const loadStats = useCallback(async (startDate?: Date, endDate?: Date) => {
-    if (!propertyId) return;
-
-    const { start, end } = startDate && endDate 
-      ? { start: startDate, end: endDate }
-      : getDefaultDateRange();
-
-    try {
-      let statsData: AvailabilityStats;
-      
-      if (shouldUseMockData()) {
-        statsData = MockAvailabilityService.getMockStats(propertyId) as AvailabilityStats;
-      } else {
-        statsData = await AvailabilityManagementService.getAvailabilityStats(
+        const data = await AvailabilityManagementService.getAvailability(
           propertyId,
           start,
           end
         );
-      }
 
-      setStats(statsData);
-    } catch (err) {
-      console.error('Error loading stats:', err);
-    }
-  }, [propertyId, getDefaultDateRange]);
+        setAvailability(data);
+      } catch (err) {
+        const errorMessage =
+          err instanceof Error ? err.message : "Failed to load availability";
+        setError(errorMessage);
+        console.error("Error loading availability:", err);
+      } finally {
+        setLoading(false);
+      }
+    },
+    [propertyId, getDefaultDateRange]
+  );
+
+  // Load statistics
+  const loadStats = useCallback(
+    async (startDate?: Date, endDate?: Date) => {
+      if (!propertyId) return;
+
+      const { start, end } =
+        startDate && endDate
+          ? { start: startDate, end: endDate }
+          : getDefaultDateRange();
+
+      try {
+        let statsData: AvailabilityStats;
+
+        if (shouldUseMockData()) {
+          statsData = MockAvailabilityService.getMockStats(
+            propertyId
+          ) as AvailabilityStats;
+        } else {
+          statsData = await AvailabilityManagementService.getAvailabilityStats(
+            propertyId,
+            start,
+            end
+          );
+        }
+
+        setStats(statsData);
+      } catch (err) {
+        console.error("Error loading stats:", err);
+      }
+    },
+    [propertyId, getDefaultDateRange]
+  );
 
   // Load upcoming bookings
   const loadUpcomingBookings = useCallback(async () => {
     if (!propertyId) return;
 
     try {
-      let bookings: any[];
-      
+      let bookings: unknown[];
+
       if (shouldUseMockData()) {
-        const mockBookings = MockAvailabilityService.getMockBookings(propertyId);
-        bookings = mockBookings.map(booking => ({
+        const mockBookings =
+          MockAvailabilityService.getMockBookings(propertyId);
+        bookings = mockBookings.map((booking) => ({
           id: booking.id,
           check_in: booking.checkIn,
           check_out: booking.checkOut,
@@ -138,258 +162,279 @@ export function useAvailabilityManagement({
           status: booking.status,
           total_price: booking.totalPrice,
           guest: {
-            full_name: booking.guestName
-          }
+            full_name: booking.guestName,
+          },
         }));
       } else {
-        bookings = await AvailabilityManagementService.getUpcomingBookings(propertyId);
+        bookings =
+          await AvailabilityManagementService.getUpcomingBookings(propertyId);
       }
-      
+
       setUpcomingBookings(bookings);
     } catch (err) {
-      console.error('Error loading upcoming bookings:', err);
+      console.error("Error loading upcoming bookings:", err);
     }
   }, [propertyId]);
 
   // Update single date
-  const updateSingleDate = useCallback(async (
-    date: Date,
-    isAvailable: boolean,
-    priceOverride?: number | null,
-    minimumStay: number = 1
-  ) => {
-    if (!propertyId) return;
+  const updateSingleDate = useCallback(
+    async (
+      date: Date,
+      isAvailable: boolean,
+      priceOverride?: number | null,
+      minimumStay: number = 1
+    ) => {
+      if (!propertyId) return;
 
-    try {
-      setLoading(true);
-      
-      await AvailabilityManagementService.updateSingleDate(
-        propertyId,
-        date,
-        isAvailable,
-        priceOverride,
-        minimumStay
-      );
+      try {
+        setLoading(true);
 
-      toast({
-        title: 'Success',
-        description: 'Availability updated successfully'
-      });
+        await AvailabilityManagementService.updateSingleDate(
+          propertyId,
+          date,
+          isAvailable,
+          priceOverride,
+          minimumStay
+        );
 
-      // Refresh data
-      await Promise.all([
-        loadAvailability(),
-        loadStats()
-      ]);
-    } catch (err) {
-      const errorMessage = err instanceof Error ? err.message : 'Failed to update availability';
-      setError(errorMessage);
-      
-      toast({
-        variant: 'destructive',
-        title: 'Error',
-        description: errorMessage
-      });
-    } finally {
-      setLoading(false);
-    }
-  }, [propertyId, loadAvailability, loadStats, toast]);
+        toast({
+          title: "Success",
+          description: "Availability updated successfully",
+        });
+
+        // Refresh data
+        await Promise.all([loadAvailability(), loadStats()]);
+      } catch (err) {
+        const errorMessage =
+          err instanceof Error ? err.message : "Failed to update availability";
+        setError(errorMessage);
+
+        toast({
+          variant: "destructive",
+          title: "Error",
+          description: errorMessage,
+        });
+      } finally {
+        setLoading(false);
+      }
+    },
+    [propertyId, loadAvailability, loadStats, toast]
+  );
 
   // Bulk update dates
-  const bulkUpdateDates = useCallback(async (
-    startDate: Date,
-    endDate: Date,
-    isAvailable: boolean,
-    priceOverride?: number | null,
-    minimumStay: number = 1
-  ) => {
-    if (!propertyId) return;
+  const bulkUpdateDates = useCallback(
+    async (
+      startDate: Date,
+      endDate: Date,
+      isAvailable: boolean,
+      priceOverride?: number | null,
+      minimumStay: number = 1
+    ) => {
+      if (!propertyId) return;
 
-    try {
-      setLoading(true);
+      try {
+        setLoading(true);
 
-      await AvailabilityManagementService.bulkUpdateAvailability({
-        property_id: propertyId,
-        start_date: startDate,
-        end_date: endDate,
-        is_available: isAvailable,
-        price_override: priceOverride,
-        minimum_stay: minimumStay
-      });
+        await AvailabilityManagementService.bulkUpdateAvailability({
+          property_id: propertyId,
+          start_date: startDate,
+          end_date: endDate,
+          is_available: isAvailable,
+          price_override: priceOverride,
+          minimum_stay: minimumStay,
+        });
 
-      toast({
-        title: 'Success',
-        description: 'Bulk availability update completed'
-      });
+        toast({
+          title: "Success",
+          description: "Bulk availability update completed",
+        });
 
-      // Refresh data
-      await Promise.all([
-        loadAvailability(),
-        loadStats()
-      ]);
-    } catch (err) {
-      const errorMessage = err instanceof Error ? err.message : 'Failed to bulk update availability';
-      setError(errorMessage);
-      
-      toast({
-        variant: 'destructive',
-        title: 'Error',
-        description: errorMessage
-      });
-    } finally {
-      setLoading(false);
-    }
-  }, [propertyId, loadAvailability, loadStats, toast]);
+        // Refresh data
+        await Promise.all([loadAvailability(), loadStats()]);
+      } catch (err) {
+        const errorMessage =
+          err instanceof Error
+            ? err.message
+            : "Failed to bulk update availability";
+        setError(errorMessage);
+
+        toast({
+          variant: "destructive",
+          title: "Error",
+          description: errorMessage,
+        });
+      } finally {
+        setLoading(false);
+      }
+    },
+    [propertyId, loadAvailability, loadStats, toast]
+  );
 
   // Block dates
-  const blockDates = useCallback(async (startDate: Date, endDate: Date) => {
-    if (!propertyId) return;
+  const blockDates = useCallback(
+    async (startDate: Date, endDate: Date) => {
+      if (!propertyId) return;
 
-    try {
-      setLoading(true);
+      try {
+        setLoading(true);
 
-      await AvailabilityManagementService.blockDates(propertyId, startDate, endDate);
+        await AvailabilityManagementService.blockDates(
+          propertyId,
+          startDate,
+          endDate
+        );
 
-      toast({
-        title: 'Success',
-        description: 'Dates blocked successfully'
-      });
+        toast({
+          title: "Success",
+          description: "Dates blocked successfully",
+        });
 
-      // Refresh data
-      await Promise.all([
-        loadAvailability(),
-        loadStats()
-      ]);
-    } catch (err) {
-      const errorMessage = err instanceof Error ? err.message : 'Failed to block dates';
-      setError(errorMessage);
-      
-      toast({
-        variant: 'destructive',
-        title: 'Error',
-        description: errorMessage
-      });
-    } finally {
-      setLoading(false);
-    }
-  }, [propertyId, loadAvailability, loadStats, toast]);
+        // Refresh data
+        await Promise.all([loadAvailability(), loadStats()]);
+      } catch (err) {
+        const errorMessage =
+          err instanceof Error ? err.message : "Failed to block dates";
+        setError(errorMessage);
+
+        toast({
+          variant: "destructive",
+          title: "Error",
+          description: errorMessage,
+        });
+      } finally {
+        setLoading(false);
+      }
+    },
+    [propertyId, loadAvailability, loadStats, toast]
+  );
 
   // Unblock dates
-  const unblockDates = useCallback(async (startDate: Date, endDate: Date) => {
-    if (!propertyId) return;
+  const unblockDates = useCallback(
+    async (startDate: Date, endDate: Date) => {
+      if (!propertyId) return;
 
-    try {
-      setLoading(true);
+      try {
+        setLoading(true);
 
-      await AvailabilityManagementService.unblockDates(propertyId, startDate, endDate);
+        await AvailabilityManagementService.unblockDates(
+          propertyId,
+          startDate,
+          endDate
+        );
 
-      toast({
-        title: 'Success',
-        description: 'Dates unblocked successfully'
-      });
+        toast({
+          title: "Success",
+          description: "Dates unblocked successfully",
+        });
 
-      // Refresh data
-      await Promise.all([
-        loadAvailability(),
-        loadStats()
-      ]);
-    } catch (err) {
-      const errorMessage = err instanceof Error ? err.message : 'Failed to unblock dates';
-      setError(errorMessage);
-      
-      toast({
-        variant: 'destructive',
-        title: 'Error',
-        description: errorMessage
-      });
-    } finally {
-      setLoading(false);
-    }
-  }, [propertyId, loadAvailability, loadStats, toast]);
+        // Refresh data
+        await Promise.all([loadAvailability(), loadStats()]);
+      } catch (err) {
+        const errorMessage =
+          err instanceof Error ? err.message : "Failed to unblock dates";
+        setError(errorMessage);
+
+        toast({
+          variant: "destructive",
+          title: "Error",
+          description: errorMessage,
+        });
+      } finally {
+        setLoading(false);
+      }
+    },
+    [propertyId, loadAvailability, loadStats, toast]
+  );
 
   // Set custom pricing
-  const setCustomPricing = useCallback(async (
-    startDate: Date,
-    endDate: Date,
-    price: number,
-    minimumStay: number = 1
-  ) => {
-    if (!propertyId) return;
+  const setCustomPricing = useCallback(
+    async (
+      startDate: Date,
+      endDate: Date,
+      price: number,
+      minimumStay: number = 1
+    ) => {
+      if (!propertyId) return;
 
-    try {
-      setLoading(true);
+      try {
+        setLoading(true);
 
-      await AvailabilityManagementService.setCustomPricing(
-        propertyId,
-        startDate,
-        endDate,
-        price,
-        minimumStay
-      );
+        await AvailabilityManagementService.setCustomPricing(
+          propertyId,
+          startDate,
+          endDate,
+          price,
+          minimumStay
+        );
 
-      toast({
-        title: 'Success',
-        description: 'Custom pricing set successfully'
-      });
+        toast({
+          title: "Success",
+          description: "Custom pricing set successfully",
+        });
 
-      // Refresh data
-      await Promise.all([
-        loadAvailability(),
-        loadStats()
-      ]);
-    } catch (err) {
-      const errorMessage = err instanceof Error ? err.message : 'Failed to set custom pricing';
-      setError(errorMessage);
-      
-      toast({
-        variant: 'destructive',
-        title: 'Error',
-        description: errorMessage
-      });
-    } finally {
-      setLoading(false);
-    }
-  }, [propertyId, loadAvailability, loadStats, toast]);
+        // Refresh data
+        await Promise.all([loadAvailability(), loadStats()]);
+      } catch (err) {
+        const errorMessage =
+          err instanceof Error ? err.message : "Failed to set custom pricing";
+        setError(errorMessage);
+
+        toast({
+          variant: "destructive",
+          title: "Error",
+          description: errorMessage,
+        });
+      } finally {
+        setLoading(false);
+      }
+    },
+    [propertyId, loadAvailability, loadStats, toast]
+  );
 
   // Clear custom pricing
-  const clearCustomPricing = useCallback(async (startDate: Date, endDate: Date) => {
-    if (!propertyId) return;
+  const clearCustomPricing = useCallback(
+    async (startDate: Date, endDate: Date) => {
+      if (!propertyId) return;
 
-    try {
-      setLoading(true);
+      try {
+        setLoading(true);
 
-      await AvailabilityManagementService.clearCustomPricing(propertyId, startDate, endDate);
+        await AvailabilityManagementService.clearCustomPricing(
+          propertyId,
+          startDate,
+          endDate
+        );
 
-      toast({
-        title: 'Success',
-        description: 'Custom pricing cleared successfully'
-      });
+        toast({
+          title: "Success",
+          description: "Custom pricing cleared successfully",
+        });
 
-      // Refresh data
-      await Promise.all([
-        loadAvailability(),
-        loadStats()
-      ]);
-    } catch (err) {
-      const errorMessage = err instanceof Error ? err.message : 'Failed to clear custom pricing';
-      setError(errorMessage);
-      
-      toast({
-        variant: 'destructive',
-        title: 'Error',
-        description: errorMessage
-      });
-    } finally {
-      setLoading(false);
-    }
-  }, [propertyId, loadAvailability, loadStats, toast]);
+        // Refresh data
+        await Promise.all([loadAvailability(), loadStats()]);
+      } catch (err) {
+        const errorMessage =
+          err instanceof Error ? err.message : "Failed to clear custom pricing";
+        setError(errorMessage);
+
+        toast({
+          variant: "destructive",
+          title: "Error",
+          description: errorMessage,
+        });
+      } finally {
+        setLoading(false);
+      }
+    },
+    [propertyId, loadAvailability, loadStats, toast]
+  );
 
   // Refresh all data
   const refresh = useCallback(async () => {
     await Promise.all([
       loadAvailability(),
       loadStats(),
-      loadUpcomingBookings()
+      loadUpcomingBookings(),
     ]);
   }, [loadAvailability, loadStats, loadUpcomingBookings]);
 
@@ -406,7 +451,7 @@ export function useAvailabilityManagement({
     upcomingBookings,
     loading,
     error,
-    
+
     // Actions
     updateSingleDate,
     bulkUpdateDates,
@@ -414,11 +459,11 @@ export function useAvailabilityManagement({
     unblockDates,
     setCustomPricing,
     clearCustomPricing,
-    
+
     // Data loading
     loadAvailability,
     loadStats,
     loadUpcomingBookings,
-    refresh
+    refresh,
   };
 }

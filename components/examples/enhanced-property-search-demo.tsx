@@ -3,22 +3,22 @@
  * This demonstrates all the features implemented in task 3
  */
 
-'use client';
+"use client";
 
-import React, { useState, useEffect } from 'react';
-import { 
-  usePropertySearch, 
-  useSearchSuggestions, 
+import React, { useState, useEffect } from "react";
+import {
+  usePropertySearch,
+  useSearchSuggestions,
   useSearchCacheManager,
   useAdvancedSearchCache,
-  useSearchPerformanceMonitor 
-} from '@/hooks/use-property-search';
-import { SearchFilters, DEFAULT_SEARCH_FILTERS } from '@/types/search';
+  useSearchPerformanceMonitor,
+} from "@/hooks/use-property-search";
+import { SearchFilters, DEFAULT_SEARCH_FILTERS } from "@/types/search";
 
 export function EnhancedPropertySearchDemo() {
   const [filters, setFilters] = useState<SearchFilters>(DEFAULT_SEARCH_FILTERS);
   const [currentPage, setCurrentPage] = useState(1);
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState("");
   const [showAnalytics, setShowAnalytics] = useState(false);
   const [isHydrated, setIsHydrated] = useState(false);
 
@@ -44,17 +44,13 @@ export function EnhancedPropertySearchDemo() {
   });
 
   // Search suggestions with debouncing (only after hydration)
-  const {
-    suggestions,
-    isDebouncing,
-    recentSearches,
-    clearRecentSearches,
-  } = useSearchSuggestions(searchQuery, {
-    enabled: isHydrated,
-    debounceMs: 300,
-    maxSuggestions: 8,
-    includeRecent: isHydrated,
-  });
+  const { suggestions, isDebouncing, recentSearches, clearRecentSearches } =
+    useSearchSuggestions(searchQuery, {
+      enabled: isHydrated,
+      debounceMs: 300,
+      maxSuggestions: 8,
+      includeRecent: isHydrated,
+    });
 
   // Cache management utilities
   const {
@@ -75,15 +71,12 @@ export function EnhancedPropertySearchDemo() {
   } = useAdvancedSearchCache();
 
   // Performance monitoring
-  const {
-    metrics,
-    recordSearchMetric,
-    getPerformanceReport,
-  } = useSearchPerformanceMonitor();
+  const { metrics, recordSearchMetric, getPerformanceReport } =
+    useSearchPerformanceMonitor();
 
   // Handle filter changes
   const handleFilterChange = (newFilters: Partial<SearchFilters>) => {
-    setFilters(prev => ({ ...prev, ...newFilters }));
+    setFilters((prev) => ({ ...prev, ...newFilters }));
     setCurrentPage(1); // Reset to first page
   };
 
@@ -96,7 +89,7 @@ export function EnhancedPropertySearchDemo() {
   // Handle pagination
   const handlePageChange = (page: number) => {
     setCurrentPage(page);
-    
+
     // Prefetch adjacent pages
     setTimeout(() => {
       prefetchAroundPage(filters, page, 9, 1);
@@ -114,7 +107,7 @@ export function EnhancedPropertySearchDemo() {
       const timer = setTimeout(() => {
         prefetchRelatedSearches(filters);
       }, 2000);
-      
+
       return () => clearTimeout(timer);
     }
     return undefined;
@@ -126,7 +119,7 @@ export function EnhancedPropertySearchDemo() {
       const timer = setTimeout(() => {
         prefetchNextPage();
       }, 1000);
-      
+
       return () => clearTimeout(timer);
     }
     return undefined;
@@ -135,32 +128,45 @@ export function EnhancedPropertySearchDemo() {
   // Warm up cache with popular searches on mount
   useEffect(() => {
     const popularFilters: SearchFilters[] = [
-      { ...DEFAULT_SEARCH_FILTERS, location: 'New York', guests: 2 },
-      { ...DEFAULT_SEARCH_FILTERS, location: 'San Francisco', guests: 4 },
-      { ...DEFAULT_SEARCH_FILTERS, location: 'Los Angeles', minPrice: 100, maxPrice: 300 },
+      { ...DEFAULT_SEARCH_FILTERS, location: "New York", guests: 2 },
+      { ...DEFAULT_SEARCH_FILTERS, location: "San Francisco", guests: 4 },
+      {
+        ...DEFAULT_SEARCH_FILTERS,
+        location: "Los Angeles",
+        minPrice: 100,
+        maxPrice: 300,
+      },
     ];
-    
+
     warmupCache(popularFilters);
   }, [warmupCache]);
 
   // Only get cache stats after hydration to avoid SSR mismatch
-  const cacheStats = isHydrated ? getCacheStats() : { totalCachedPages: 0, totalProperties: 0 };
-  const cacheAnalytics = isHydrated ? getCacheAnalytics() : { 
-    estimatedMemoryMB: 0, 
-    hitRate: 0, 
-    uniqueFilterCombinations: 0 
-  };
-  const performanceReport = isHydrated ? getPerformanceReport() : { 
-    averageSearchTime: 0, 
-    successRate: 0, 
-    totalSearches: 0 
-  };
+  const cacheStats = isHydrated
+    ? getCacheStats()
+    : { totalCachedPages: 0, totalProperties: 0 };
+  const cacheAnalytics = isHydrated
+    ? getCacheAnalytics()
+    : {
+        estimatedMemoryMB: 0,
+        hitRate: 0,
+        uniqueFilterCombinations: 0,
+      };
+  const performanceReport = isHydrated
+    ? getPerformanceReport()
+    : {
+        averageSearchTime: 0,
+        successRate: 0,
+        totalSearches: 0,
+      };
 
   return (
     <div className="max-w-6xl mx-auto p-6 space-y-6">
       <div className="bg-white rounded-lg shadow-lg p-6">
-        <h1 className="text-2xl font-bold mb-6">Enhanced Property Search Demo</h1>
-        
+        <h1 className="text-2xl font-bold mb-6">
+          Enhanced Property Search Demo
+        </h1>
+
         {/* Search Input with Suggestions */}
         <div className="relative mb-4">
           <input
@@ -170,13 +176,13 @@ export function EnhancedPropertySearchDemo() {
             placeholder="Search locations..."
             className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
           />
-          
+
           {isDebouncing && (
             <div className="absolute right-3 top-3">
               <div className="animate-spin h-5 w-5 border-2 border-blue-500 border-t-transparent rounded-full"></div>
             </div>
           )}
-          
+
           {/* Suggestions Dropdown */}
           {isHydrated && suggestions.length > 0 && (
             <div className="absolute z-10 w-full mt-1 bg-white border border-gray-300 rounded-lg shadow-lg max-h-60 overflow-y-auto">
@@ -197,7 +203,9 @@ export function EnhancedPropertySearchDemo() {
         {isHydrated && recentSearches.length > 0 && (
           <div className="mb-4">
             <div className="flex items-center justify-between mb-2">
-              <h3 className="text-sm font-medium text-gray-700">Recent Searches</h3>
+              <h3 className="text-sm font-medium text-gray-700">
+                Recent Searches
+              </h3>
               <button
                 onClick={clearRecentSearches}
                 className="text-xs text-blue-600 hover:text-blue-800"
@@ -222,45 +230,78 @@ export function EnhancedPropertySearchDemo() {
         {/* Filter Controls */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Guests</label>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Guests
+            </label>
             <select
               value={filters.guests}
-              onChange={(e) => handleFilterChange({ guests: parseInt(e.target.value) })}
+              onChange={(e) =>
+                handleFilterChange({ guests: parseInt(e.target.value) })
+              }
               className="w-full p-2 border border-gray-300 rounded-md"
             >
-              {[1, 2, 3, 4, 5, 6, 7, 8].map(num => (
-                <option key={num} value={num}>{num} guest{num > 1 ? 's' : ''}</option>
+              {[1, 2, 3, 4, 5, 6, 7, 8].map((num) => (
+                <option key={num} value={num}>
+                  {num} guest{num > 1 ? "s" : ""}
+                </option>
               ))}
             </select>
           </div>
-          
+
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Min Price</label>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Min Price
+            </label>
             <input
               type="number"
-              value={filters.minPrice || ''}
-              onChange={(e) => handleFilterChange({ minPrice: e.target.value ? parseInt(e.target.value) : undefined })}
+              value={filters.minPrice || ""}
+              onChange={(e) =>
+                handleFilterChange({
+                  minPrice: e.target.value
+                    ? parseInt(e.target.value)
+                    : undefined,
+                })
+              }
               placeholder="Min price"
               className="w-full p-2 border border-gray-300 rounded-md"
             />
           </div>
-          
+
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Max Price</label>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Max Price
+            </label>
             <input
               type="number"
-              value={filters.maxPrice || ''}
-              onChange={(e) => handleFilterChange({ maxPrice: e.target.value ? parseInt(e.target.value) : undefined })}
+              value={filters.maxPrice || ""}
+              onChange={(e) =>
+                handleFilterChange({
+                  maxPrice: e.target.value
+                    ? parseInt(e.target.value)
+                    : undefined,
+                })
+              }
               placeholder="Max price"
               className="w-full p-2 border border-gray-300 rounded-md"
             />
           </div>
-          
+
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Sort By</label>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Sort By
+            </label>
             <select
               value={filters.sortBy}
-              onChange={(e) => handleFilterChange({ sortBy: e.target.value as any })}
+              onChange={(e) =>
+                handleFilterChange({
+                  sortBy: e.target.value as
+                    | "relevance"
+                    | "price_low"
+                    | "price_high"
+                    | "rating"
+                    | "newest",
+                })
+              }
               className="w-full p-2 border border-gray-300 rounded-md"
             >
               <option value="relevance">Best Match</option>
@@ -275,7 +316,9 @@ export function EnhancedPropertySearchDemo() {
         {/* Validation Errors */}
         {!isValidParams && paramErrors.length > 0 && (
           <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-md">
-            <h4 className="text-sm font-medium text-red-800 mb-1">Please fix the following:</h4>
+            <h4 className="text-sm font-medium text-red-800 mb-1">
+              Please fix the following:
+            </h4>
             <ul className="text-sm text-red-700 list-disc list-inside">
               {paramErrors.map((error, index) => (
                 <li key={index}>{error}</li>
@@ -290,7 +333,7 @@ export function EnhancedPropertySearchDemo() {
             onClick={() => setShowAnalytics(!showAnalytics)}
             className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700"
           >
-            {showAnalytics ? 'Hide' : 'Show'} Cache Analytics
+            {showAnalytics ? "Hide" : "Show"} Cache Analytics
           </button>
         </div>
 
@@ -298,29 +341,48 @@ export function EnhancedPropertySearchDemo() {
         {showAnalytics && (
           <div className="mb-6 p-4 bg-gray-50 rounded-lg">
             <h3 className="text-lg font-semibold mb-3">Cache Analytics</h3>
-            
+
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
               <div className="bg-white p-3 rounded border">
                 <h4 className="font-medium text-gray-700">Basic Stats</h4>
-                <p className="text-sm">Cached Pages: {cacheStats.totalCachedPages}</p>
-                <p className="text-sm">Total Properties: {cacheStats.totalProperties}</p>
+                <p className="text-sm">
+                  Cached Pages: {cacheStats.totalCachedPages}
+                </p>
+                <p className="text-sm">
+                  Total Properties: {cacheStats.totalProperties}
+                </p>
               </div>
-              
+
               <div className="bg-white p-3 rounded border">
-                <h4 className="font-medium text-gray-700">Advanced Analytics</h4>
-                <p className="text-sm">Memory Usage: {cacheAnalytics.estimatedMemoryMB}MB</p>
-                <p className="text-sm">Hit Rate: {Math.round(cacheAnalytics.hitRate * 100)}%</p>
-                <p className="text-sm">Unique Filters: {cacheAnalytics.uniqueFilterCombinations}</p>
+                <h4 className="font-medium text-gray-700">
+                  Advanced Analytics
+                </h4>
+                <p className="text-sm">
+                  Memory Usage: {cacheAnalytics.estimatedMemoryMB}MB
+                </p>
+                <p className="text-sm">
+                  Hit Rate: {Math.round(cacheAnalytics.hitRate * 100)}%
+                </p>
+                <p className="text-sm">
+                  Unique Filters: {cacheAnalytics.uniqueFilterCombinations}
+                </p>
               </div>
-              
+
               <div className="bg-white p-3 rounded border">
                 <h4 className="font-medium text-gray-700">Performance</h4>
-                <p className="text-sm">Avg Search Time: {performanceReport.averageSearchTime}ms</p>
-                <p className="text-sm">Success Rate: {Math.round(performanceReport.successRate * 100)}%</p>
-                <p className="text-sm">Total Searches: {performanceReport.totalSearches}</p>
+                <p className="text-sm">
+                  Avg Search Time: {performanceReport.averageSearchTime}ms
+                </p>
+                <p className="text-sm">
+                  Success Rate:{" "}
+                  {Math.round(performanceReport.successRate * 100)}%
+                </p>
+                <p className="text-sm">
+                  Total Searches: {performanceReport.totalSearches}
+                </p>
               </div>
             </div>
-            
+
             <div className="flex gap-2">
               <button
                 onClick={() => performCacheCleanup()}
@@ -335,11 +397,13 @@ export function EnhancedPropertySearchDemo() {
                 Force Memory Cleanup
               </button>
               <button
-                onClick={() => prefetchWithStrategy(filters, currentPage, 9, {
-                  maxConcurrentRequests: 2,
-                  maxPrefetchRange: 3,
-                  enableRelatedSearches: true,
-                })}
+                onClick={() =>
+                  prefetchWithStrategy(filters, currentPage, 9, {
+                    maxConcurrentRequests: 2,
+                    maxPrefetchRange: 3,
+                    enableRelatedSearches: true,
+                  })
+                }
                 className="px-3 py-1 bg-green-600 text-white text-sm rounded hover:bg-green-700"
               >
                 Prefetch Strategy
@@ -353,9 +417,10 @@ export function EnhancedPropertySearchDemo() {
       <div className="bg-white rounded-lg shadow-lg p-6">
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-xl font-semibold">
-            Search Results {pagination && `(${pagination.totalCount} properties)`}
+            Search Results{" "}
+            {pagination && `(${pagination.totalCount} properties)`}
           </h2>
-          
+
           {isLoading && (
             <div className="flex items-center space-x-2">
               <div className="animate-spin h-5 w-5 border-2 border-blue-500 border-t-transparent rounded-full"></div>
@@ -382,11 +447,16 @@ export function EnhancedPropertySearchDemo() {
                 <span className="text-gray-500">Property Image</span>
               </div>
               <h3 className="font-semibold text-lg mb-1">{property.title}</h3>
-              <p className="text-gray-600 text-sm mb-2">{property.city}, {property.state}</p>
-              <p className="text-lg font-bold text-blue-600">${property.price_per_night}/night</p>
+              <p className="text-gray-600 text-sm mb-2">
+                {property.city}, {property.state}
+              </p>
+              <p className="text-lg font-bold text-blue-600">
+                ${property.price_per_night}/night
+              </p>
               <div className="flex items-center mt-2">
                 <span className="text-sm text-gray-500">
-                  {property.bedrooms} bed • {property.bathrooms} bath • {property.max_guests} guests
+                  {property.bedrooms} bed • {property.bathrooms} bath •{" "}
+                  {property.max_guests} guests
                 </span>
               </div>
             </div>
@@ -403,11 +473,11 @@ export function EnhancedPropertySearchDemo() {
             >
               Previous
             </button>
-            
+
             <span className="px-4 py-2 text-sm text-gray-700">
               Page {pagination.currentPage} of {pagination.totalPages}
             </span>
-            
+
             <button
               onClick={() => handlePageChange(currentPage + 1)}
               disabled={!pagination.hasNextPage}

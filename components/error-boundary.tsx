@@ -1,9 +1,9 @@
-'use client';
+"use client";
 
-import React from 'react';
-import { AlertTriangle, RefreshCw } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import React from "react";
+import { AlertTriangle, RefreshCw } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 interface ErrorBoundaryState {
   hasError: boolean;
@@ -25,7 +25,10 @@ interface ErrorFallbackProps {
   hasError: boolean;
 }
 
-class ErrorBoundaryClass extends React.Component<ErrorBoundaryProps, ErrorBoundaryState> {
+class ErrorBoundaryClass extends React.Component<
+  ErrorBoundaryProps,
+  ErrorBoundaryState
+> {
   private resetTimeoutId: number | null = null;
 
   constructor(props: ErrorBoundaryProps) {
@@ -50,8 +53,8 @@ class ErrorBoundaryClass extends React.Component<ErrorBoundaryProps, ErrorBounda
     this.props.onError?.(error, errorInfo);
 
     // Log error to console in development
-    if (process.env.NODE_ENV === 'development') {
-      console.error('ErrorBoundary caught an error:', error, errorInfo);
+    if (process.env.NODE_ENV === "development") {
+      console.error("ErrorBoundary caught an error:", error, errorInfo);
     }
   }
 
@@ -65,7 +68,11 @@ class ErrorBoundaryClass extends React.Component<ErrorBoundaryProps, ErrorBounda
       }
     }
 
-    if (hasError && resetOnPropsChange && prevProps.children !== this.props.children) {
+    if (
+      hasError &&
+      resetOnPropsChange &&
+      prevProps.children !== this.props.children
+    ) {
       this.resetError();
     }
   }
@@ -96,10 +103,22 @@ class ErrorBoundaryClass extends React.Component<ErrorBoundaryProps, ErrorBounda
 
     if (hasError && error) {
       if (Fallback) {
-        return <Fallback error={error} resetError={this.resetError} hasError={hasError} />;
+        return (
+          <Fallback
+            error={error}
+            resetError={this.resetError}
+            hasError={hasError}
+          />
+        );
       }
 
-      return <DefaultErrorFallback error={error} resetError={this.resetError} hasError={hasError} />;
+      return (
+        <DefaultErrorFallback
+          error={error}
+          resetError={this.resetError}
+          hasError={hasError}
+        />
+      );
     }
 
     return children;
@@ -121,7 +140,7 @@ function DefaultErrorFallback({ error, resetError }: ErrorFallbackProps) {
           <p className="text-sm text-slate-600">
             We encountered an unexpected error. Please try refreshing the page.
           </p>
-          {process.env.NODE_ENV === 'development' && (
+          {process.env.NODE_ENV === "development" && (
             <details className="text-left">
               <summary className="cursor-pointer text-sm font-medium text-slate-700 hover:text-slate-900">
                 Error Details (Development)
@@ -155,22 +174,23 @@ function LayoutErrorFallback({ error, resetError }: ErrorFallbackProps) {
         </CardHeader>
         <CardContent className="text-center space-y-4">
           <p className="text-slate-600">
-            The application encountered an error and couldn&apos;t load properly. This might be a temporary issue.
+            The application encountered an error and couldn&apos;t load
+            properly. This might be a temporary issue.
           </p>
           <div className="space-y-2">
             <Button onClick={resetError} className="w-full">
               <RefreshCw className="mr-2 h-4 w-4" />
               Retry
             </Button>
-            <Button 
-              variant="outline" 
-              onClick={() => window.location.reload()} 
+            <Button
+              variant="outline"
+              onClick={() => window.location.reload()}
               className="w-full"
             >
               Refresh Page
             </Button>
           </div>
-          {process.env.NODE_ENV === 'development' && (
+          {process.env.NODE_ENV === "development" && (
             <details className="text-left mt-4">
               <summary className="cursor-pointer text-sm font-medium text-slate-700 hover:text-slate-900">
                 Technical Details
@@ -218,7 +238,13 @@ export function ErrorBoundary(props: ErrorBoundaryProps) {
 }
 
 // Export specialized error boundaries
-export function LayoutErrorBoundary({ children, onError }: { children: React.ReactNode; onError?: (error: Error, errorInfo: React.ErrorInfo) => void }) {
+export function LayoutErrorBoundary({
+  children,
+  onError,
+}: {
+  children: React.ReactNode;
+  onError?: (error: Error, errorInfo: React.ErrorInfo) => void;
+}) {
   return (
     <ErrorBoundary fallback={LayoutErrorFallback} onError={onError}>
       {children}
@@ -226,7 +252,13 @@ export function LayoutErrorBoundary({ children, onError }: { children: React.Rea
   );
 }
 
-export function PropertyListErrorBoundary({ children, onError }: { children: React.ReactNode; onError?: (error: Error, errorInfo: React.ErrorInfo) => void }) {
+export function PropertyListErrorBoundary({
+  children,
+  onError,
+}: {
+  children: React.ReactNode;
+  onError?: (error: Error, errorInfo: React.ErrorInfo) => void;
+}) {
   return (
     <ErrorBoundary fallback={PropertyListErrorFallback} onError={onError}>
       {children}

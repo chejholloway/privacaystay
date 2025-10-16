@@ -1,10 +1,10 @@
-'use client';
+"use client";
 
-import { useQueryClient } from '@tanstack/react-query';
-import { useCallback, useEffect } from 'react';
-import { queryKeys } from '@/lib/query-keys';
-import { SearchFilters } from '@/types';
-import { searchProperties } from '@/lib/property-search-api';
+import { useQueryClient } from "@tanstack/react-query";
+import { useCallback, useEffect } from "react";
+import { queryKeys } from "@/lib/query-keys";
+import { SearchFilters } from "@/types";
+import { searchProperties } from "@/lib/property-search-api";
 
 // Cache management configuration
 const CACHE_CONFIG = {
@@ -22,11 +22,15 @@ export function useSearchCacheManagement() {
   const prefetchAdjacentPages = useCallback(
     (filters: SearchFilters, currentPage: number, pageSize: number = 9) => {
       const pagesToPrefetch = [currentPage - 1, currentPage + 1];
-      
-      pagesToPrefetch.forEach(page => {
+
+      pagesToPrefetch.forEach((page) => {
         if (page > 0) {
           queryClient.prefetchQuery({
-            queryKey: queryKeys.paginatedProperties.list(filters, page, pageSize),
+            queryKey: queryKeys.paginatedProperties.list(
+              filters,
+              page,
+              pageSize
+            ),
             queryFn: () => searchProperties({ filters, page, limit: pageSize }),
             staleTime: CACHE_CONFIG.prefetchStaleTime,
           });
@@ -40,10 +44,15 @@ export function useSearchCacheManagement() {
   const prefetchNextPage = useCallback(
     (filters: SearchFilters, currentPage: number, pageSize: number = 9) => {
       const nextPage = currentPage + 1;
-      
+
       queryClient.prefetchQuery({
-        queryKey: queryKeys.paginatedProperties.list(filters, nextPage, pageSize),
-        queryFn: () => searchProperties({ filters, page: nextPage, limit: pageSize }),
+        queryKey: queryKeys.paginatedProperties.list(
+          filters,
+          nextPage,
+          pageSize
+        ),
+        queryFn: () =>
+          searchProperties({ filters, page: nextPage, limit: pageSize }),
         staleTime: CACHE_CONFIG.prefetchStaleTime,
       });
     },
@@ -54,11 +63,16 @@ export function useSearchCacheManagement() {
   const prefetchPreviousPage = useCallback(
     (filters: SearchFilters, currentPage: number, pageSize: number = 9) => {
       const previousPage = currentPage - 1;
-      
+
       if (previousPage > 0) {
         queryClient.prefetchQuery({
-          queryKey: queryKeys.paginatedProperties.list(filters, previousPage, pageSize),
-          queryFn: () => searchProperties({ filters, page: previousPage, limit: pageSize }),
+          queryKey: queryKeys.paginatedProperties.list(
+            filters,
+            previousPage,
+            pageSize
+          ),
+          queryFn: () =>
+            searchProperties({ filters, page: previousPage, limit: pageSize }),
           staleTime: CACHE_CONFIG.prefetchStaleTime,
         });
       }
@@ -75,7 +89,11 @@ export function useSearchCacheManagement() {
           queryKey: queryKeys.paginatedProperties.all,
           predicate: (query) => {
             const queryKey = query.queryKey;
-            if (queryKey.length >= 3 && queryKey[0] === 'paginated-properties' && queryKey[1] === 'list') {
+            if (
+              queryKey.length >= 3 &&
+              queryKey[0] === "paginated-properties" &&
+              queryKey[1] === "list"
+            ) {
               const queryFilters = queryKey[2] as { filters: SearchFilters };
               return areFiltersEqual(queryFilters.filters, specificFilters);
             }
@@ -96,21 +114,26 @@ export function useSearchCacheManagement() {
   const cleanupStaleCache = useCallback(() => {
     const queryCache = queryClient.getQueryCache();
     const queries = queryCache.getAll();
-    
+
     // Find search result queries
-    const searchQueries = queries.filter(query => 
-      query.queryKey[0] === 'paginated-properties' && 
-      query.queryKey[1] === 'list'
+    const searchQueries = queries.filter(
+      (query) =>
+        query.queryKey[0] === "paginated-properties" &&
+        query.queryKey[1] === "list"
     );
 
     // Sort by last updated time and remove oldest if exceeding limit
     if (searchQueries.length > CACHE_CONFIG.maxCacheSize) {
-      const sortedQueries = searchQueries
-        .sort((a, b) => (a.state.dataUpdatedAt || 0) - (b.state.dataUpdatedAt || 0));
-      
-      const queriesToRemove = sortedQueries.slice(0, searchQueries.length - CACHE_CONFIG.maxCacheSize);
-      
-      queriesToRemove.forEach(query => {
+      const sortedQueries = searchQueries.sort(
+        (a, b) => (a.state.dataUpdatedAt || 0) - (b.state.dataUpdatedAt || 0)
+      );
+
+      const queriesToRemove = sortedQueries.slice(
+        0,
+        searchQueries.length - CACHE_CONFIG.maxCacheSize
+      );
+
+      queriesToRemove.forEach((query) => {
         queryClient.removeQueries({ queryKey: query.queryKey });
       });
     }
@@ -120,14 +143,14 @@ export function useSearchCacheManagement() {
   const resetPaginationCache = useCallback(
     (newFilters: SearchFilters, oldFilters?: SearchFilters) => {
       // If location, price range, or other major filters changed, clear cache
-      const majorFiltersChanged = oldFilters && (
-        newFilters.location !== oldFilters.location ||
-        newFilters.minPrice !== oldFilters.minPrice ||
-        newFilters.maxPrice !== oldFilters.maxPrice ||
-        newFilters.guests !== oldFilters.guests ||
-        newFilters.checkIn !== oldFilters.checkIn ||
-        newFilters.checkOut !== oldFilters.checkOut
-      );
+      const majorFiltersChanged =
+        oldFilters &&
+        (newFilters.location !== oldFilters.location ||
+          newFilters.minPrice !== oldFilters.minPrice ||
+          newFilters.maxPrice !== oldFilters.maxPrice ||
+          newFilters.guests !== oldFilters.guests ||
+          newFilters.checkIn !== oldFilters.checkIn ||
+          newFilters.checkOut !== oldFilters.checkOut);
 
       if (majorFiltersChanged || !oldFilters) {
         queryClient.removeQueries({
@@ -142,52 +165,52 @@ export function useSearchCacheManagement() {
   const preloadPopularSearches = useCallback(() => {
     const popularFilters: SearchFilters[] = [
       // Popular city searches
-      { 
-        location: 'San Francisco', 
-        guests: 2, 
-        adults: 2, 
-        children: 0, 
-        infants: 0, 
+      {
+        location: "San Francisco",
+        guests: 2,
+        adults: 2,
+        children: 0,
+        infants: 0,
         pets: 0,
-        priceType: 'per_night',
-        sortBy: 'relevance',
-        viewType: 'grid',
+        priceType: "per_night",
+        sortBy: "relevance",
+        viewType: "grid",
         flexibleDates: false,
         instantBook: false,
         superhost: false,
       },
-      { 
-        location: 'New York', 
-        guests: 2, 
-        adults: 2, 
-        children: 0, 
-        infants: 0, 
+      {
+        location: "New York",
+        guests: 2,
+        adults: 2,
+        children: 0,
+        infants: 0,
         pets: 0,
-        priceType: 'per_night',
-        sortBy: 'relevance',
-        viewType: 'grid',
+        priceType: "per_night",
+        sortBy: "relevance",
+        viewType: "grid",
         flexibleDates: false,
         instantBook: false,
         superhost: false,
       },
       // Price-based searches
-      { 
-        maxPrice: 200, 
-        guests: 2, 
-        adults: 2, 
-        children: 0, 
-        infants: 0, 
+      {
+        maxPrice: 200,
+        guests: 2,
+        adults: 2,
+        children: 0,
+        infants: 0,
         pets: 0,
-        priceType: 'per_night',
-        sortBy: 'price_low',
-        viewType: 'grid',
+        priceType: "per_night",
+        sortBy: "price_low",
+        viewType: "grid",
         flexibleDates: false,
         instantBook: false,
         superhost: false,
       },
     ];
 
-    popularFilters.forEach(filters => {
+    popularFilters.forEach((filters) => {
       queryClient.prefetchQuery({
         queryKey: queryKeys.paginatedProperties.list(filters, 1, 9),
         queryFn: () => searchProperties({ filters, page: 1, limit: 9 }),
@@ -214,22 +237,38 @@ export function useSearchCacheManagement() {
 }
 
 // Utility function to compare filters for cache invalidation
-function areFiltersEqual(filters1: SearchFilters, filters2: SearchFilters): boolean {
+function areFiltersEqual(
+  filters1: SearchFilters,
+  filters2: SearchFilters
+): boolean {
   // Compare key filter properties that affect search results
   const keyProps: (keyof SearchFilters)[] = [
-    'location', 'minPrice', 'maxPrice', 'guests', 'bedrooms', 'bathrooms',
-    'propertyTypes', 'instantBook', 'essentials', 'checkIn', 'checkOut', 'sortBy'
+    "location",
+    "minPrice",
+    "maxPrice",
+    "guests",
+    "bedrooms",
+    "bathrooms",
+    "propertyTypes",
+    "instantBook",
+    "essentials",
+    "checkIn",
+    "checkOut",
+    "sortBy",
   ];
 
-  return keyProps.every(prop => {
+  return keyProps.every((prop) => {
     const val1 = filters1[prop];
     const val2 = filters2[prop];
-    
+
     // Handle array comparison
     if (Array.isArray(val1) && Array.isArray(val2)) {
-      return val1.length === val2.length && val1.every((item, index) => item === val2[index]);
+      return (
+        val1.length === val2.length &&
+        val1.every((item, index) => item === val2[index])
+      );
     }
-    
+
     return val1 === val2;
   });
 }
@@ -240,7 +279,8 @@ export function useAutomaticPrefetching(
   currentPage: number,
   pageSize: number = 9
 ) {
-  const { prefetchAdjacentPages, prefetchNextPage, prefetchPreviousPage } = useSearchCacheManagement();
+  const { prefetchAdjacentPages, prefetchNextPage, prefetchPreviousPage } =
+    useSearchCacheManagement();
   const queryClient = useQueryClient();
 
   // Prefetch adjacent pages when current page loads
@@ -271,20 +311,28 @@ export function useAutomaticPrefetching(
   }, [filters, currentPage, pageSize, prefetchPreviousPage]);
 
   // Prefetch on page number hover for direct navigation
-  const handlePageNumberHover = useCallback((targetPage: number) => {
-    if (targetPage !== currentPage) {
-      const timer = setTimeout(() => {
-        queryClient.prefetchQuery({
-          queryKey: queryKeys.paginatedProperties.list(filters, targetPage, pageSize),
-          queryFn: () => searchProperties({ filters, page: targetPage, limit: pageSize }),
-          staleTime: CACHE_CONFIG.prefetchStaleTime,
-        });
-      }, 200); // Slightly longer delay for page numbers
+  const handlePageNumberHover = useCallback(
+    (targetPage: number) => {
+      if (targetPage !== currentPage) {
+        const timer = setTimeout(() => {
+          queryClient.prefetchQuery({
+            queryKey: queryKeys.paginatedProperties.list(
+              filters,
+              targetPage,
+              pageSize
+            ),
+            queryFn: () =>
+              searchProperties({ filters, page: targetPage, limit: pageSize }),
+            staleTime: CACHE_CONFIG.prefetchStaleTime,
+          });
+        }, 200); // Slightly longer delay for page numbers
 
-      return () => clearTimeout(timer);
-    }
-    return undefined;
-  }, [filters, currentPage, pageSize, queryClient]);
+        return () => clearTimeout(timer);
+      }
+      return undefined;
+    },
+    [filters, currentPage, pageSize, queryClient]
+  );
 
   // Set up background refetching for stale data (removed - causing too frequent invalidations)
 

@@ -1,22 +1,22 @@
-'use client';
+"use client";
 
-import React, { useState, useEffect, useMemo } from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { Separator } from '@/components/ui/separator';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { 
-  Calendar, 
-  Users, 
-  Info, 
-  TrendingUp, 
+import React, { useState, useEffect, useMemo } from "react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Separator } from "@/components/ui/separator";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import {
+  Calendar,
+  Users,
+  Info,
+  TrendingUp,
   TrendingDown,
   Calculator,
   Receipt,
-  Percent
-} from 'lucide-react';
-import { format, differenceInDays, isWeekend } from 'date-fns';
-import { Property } from '@/types';
+  Percent,
+} from "lucide-react";
+import { format, differenceInDays, isWeekend } from "date-fns";
+import { Property } from "@/types";
 
 interface PriceBreakdown {
   basePrice: number;
@@ -54,10 +54,34 @@ interface SeasonalRate {
 }
 
 const SEASONAL_RATES: SeasonalRate[] = [
-  { name: 'Peak Summer', startMonth: 6, endMonth: 8, multiplier: 1.3, color: 'bg-red-100 text-red-800' },
-  { name: 'Holiday Season', startMonth: 11, endMonth: 0, multiplier: 1.4, color: 'bg-purple-100 text-purple-800' },
-  { name: 'Spring Break', startMonth: 2, endMonth: 4, multiplier: 1.2, color: 'bg-green-100 text-green-800' },
-  { name: 'Off Season', startMonth: 1, endMonth: 1, multiplier: 0.9, color: 'bg-blue-100 text-blue-800' }
+  {
+    name: "Peak Summer",
+    startMonth: 6,
+    endMonth: 8,
+    multiplier: 1.3,
+    color: "bg-red-100 text-red-800",
+  },
+  {
+    name: "Holiday Season",
+    startMonth: 11,
+    endMonth: 0,
+    multiplier: 1.4,
+    color: "bg-purple-100 text-purple-800",
+  },
+  {
+    name: "Spring Break",
+    startMonth: 2,
+    endMonth: 4,
+    multiplier: 1.2,
+    color: "bg-green-100 text-green-800",
+  },
+  {
+    name: "Off Season",
+    startMonth: 1,
+    endMonth: 1,
+    multiplier: 0.9,
+    color: "bg-blue-100 text-blue-800",
+  },
 ];
 
 export function PriceCalculator({
@@ -67,31 +91,35 @@ export function PriceCalculator({
   guests,
   onPriceChange,
   showDetailedBreakdown = true,
-  className
+  className,
 }: PriceCalculatorProps) {
   const [breakdown, setBreakdown] = useState<PriceBreakdown | null>(null);
 
   // Calculate price breakdown
   const calculatePricing = useMemo(() => {
-    if (!checkIn || !checkOut || !property) {return null;}
+    if (!checkIn || !checkOut || !property) {
+      return null;
+    }
 
     const checkInDate = new Date(checkIn);
     const checkOutDate = new Date(checkOut);
     const totalNights = differenceInDays(checkOutDate, checkInDate);
 
-    if (totalNights <= 0) {return null;}
+    if (totalNights <= 0) {
+      return null;
+    }
 
     // Base pricing
     const basePrice = property.base_price || property.price_per_night;
-    
+
     // Count weekend vs weekday nights
     let weekendNights = 0;
     let weekdayNights = 0;
-    
+
     for (let i = 0; i < totalNights; i++) {
       const currentDate = new Date(checkInDate);
       currentDate.setDate(currentDate.getDate() + i);
-      
+
       if (isWeekend(currentDate)) {
         weekendNights++;
       } else {
@@ -104,7 +132,7 @@ export function PriceCalculator({
 
     // Seasonal adjustment
     const month = checkInDate.getMonth();
-    const seasonalRate = SEASONAL_RATES.find(rate => {
+    const seasonalRate = SEASONAL_RATES.find((rate) => {
       if (rate.startMonth <= rate.endMonth) {
         return month >= rate.startMonth && month <= rate.endMonth;
       } else {
@@ -112,12 +140,14 @@ export function PriceCalculator({
         return month >= rate.startMonth || month <= rate.endMonth;
       }
     });
-    
+
     const seasonalMultiplier = seasonalRate?.multiplier || 1;
-    const seasonalAdjustment = (basePrice * totalNights) * (seasonalMultiplier - 1);
+    const seasonalAdjustment =
+      basePrice * totalNights * (seasonalMultiplier - 1);
 
     // Calculate subtotal with adjustments
-    const subtotal = (basePrice * totalNights) + weekendPremium + seasonalAdjustment;
+    const subtotal =
+      basePrice * totalNights + weekendPremium + seasonalAdjustment;
 
     // Long stay discounts
     let longStayDiscount = 0;
@@ -130,14 +160,17 @@ export function PriceCalculator({
     // Fees
     const cleaningFee = property.cleaning_fee || 0;
     const serviceFeePercentage = property.service_fee_percentage || 12;
-    const serviceFee = (subtotal - longStayDiscount) * (serviceFeePercentage / 100);
-    
+    const serviceFee =
+      (subtotal - longStayDiscount) * (serviceFeePercentage / 100);
+
     // Taxes (simplified - would be location-based in real implementation)
     const taxRate = 0.08; // 8% tax rate
-    const taxes = (subtotal - longStayDiscount + cleaningFee + serviceFee) * taxRate;
+    const taxes =
+      (subtotal - longStayDiscount + cleaningFee + serviceFee) * taxRate;
 
     // Total calculation
-    const total = subtotal - longStayDiscount + cleaningFee + serviceFee + taxes;
+    const total =
+      subtotal - longStayDiscount + cleaningFee + serviceFee + taxes;
 
     return {
       basePrice,
@@ -153,7 +186,7 @@ export function PriceCalculator({
       weekdayNights,
       weekendPremium,
       longStayDiscount,
-      seasonalAdjustment
+      seasonalAdjustment,
     };
   }, [property, checkIn, checkOut]);
 
@@ -179,19 +212,19 @@ export function PriceCalculator({
   }
 
   const formatCurrency = (amount: number) => {
-    return new Intl.NumberFormat('en-US', {
-      style: 'currency',
-      currency: 'USD'
+    return new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "USD",
     }).format(amount);
   };
 
   const formatDateRange = () => {
-    return `${format(new Date(checkIn), 'MMM d')} - ${format(new Date(checkOut), 'MMM d, yyyy')}`;
+    return `${format(new Date(checkIn), "MMM d")} - ${format(new Date(checkOut), "MMM d, yyyy")}`;
   };
 
   const getCurrentSeason = () => {
     const month = new Date(checkIn).getMonth();
-    return SEASONAL_RATES.find(rate => {
+    return SEASONAL_RATES.find((rate) => {
       if (rate.startMonth <= rate.endMonth) {
         return month >= rate.startMonth && month <= rate.endMonth;
       } else {
@@ -214,7 +247,9 @@ export function PriceCalculator({
           <span>{formatDateRange()}</span>
           <span>•</span>
           <Users className="h-4 w-4" />
-          <span>{guests} guest{guests !== 1 ? 's' : ''}</span>
+          <span>
+            {guests} guest{guests !== 1 ? "s" : ""}
+          </span>
         </div>
       </CardHeader>
 
@@ -225,10 +260,12 @@ export function PriceCalculator({
             {formatCurrency(breakdown.total)}
           </div>
           <div className="text-sm text-slate-600">
-            Total for {breakdown.totalNights} night{breakdown.totalNights !== 1 ? 's' : ''}
+            Total for {breakdown.totalNights} night
+            {breakdown.totalNights !== 1 ? "s" : ""}
           </div>
           <div className="text-xs text-slate-500 mt-1">
-            Avg {formatCurrency(breakdown.total / breakdown.totalNights)} per night
+            Avg {formatCurrency(breakdown.total / breakdown.totalNights)} per
+            night
           </div>
         </div>
 
@@ -244,10 +281,13 @@ export function PriceCalculator({
               <div className="space-y-3">
                 <div className="flex justify-between items-center">
                   <span className="text-sm">
-                    {formatCurrency(breakdown.basePrice)} × {breakdown.totalNights} nights
+                    {formatCurrency(breakdown.basePrice)} ×{" "}
+                    {breakdown.totalNights} nights
                   </span>
                   <span className="font-medium">
-                    {formatCurrency(breakdown.basePrice * breakdown.totalNights)}
+                    {formatCurrency(
+                      breakdown.basePrice * breakdown.totalNights
+                    )}
                   </span>
                 </div>
 
@@ -268,7 +308,10 @@ export function PriceCalculator({
                 {breakdown.seasonalAdjustment !== 0 && currentSeason && (
                   <div className="flex justify-between items-center text-sm">
                     <span className="flex items-center gap-2">
-                      <Badge variant="secondary" className={currentSeason.color}>
+                      <Badge
+                        variant="secondary"
+                        className={currentSeason.color}
+                      >
                         {currentSeason.name}
                       </Badge>
                       {breakdown.seasonalAdjustment > 0 ? (
@@ -277,8 +320,14 @@ export function PriceCalculator({
                         <TrendingDown className="h-3 w-3 text-green-500" />
                       )}
                     </span>
-                    <span className={breakdown.seasonalAdjustment > 0 ? 'text-red-600' : 'text-green-600'}>
-                      {breakdown.seasonalAdjustment > 0 ? '+' : ''}
+                    <span
+                      className={
+                        breakdown.seasonalAdjustment > 0
+                          ? "text-red-600"
+                          : "text-green-600"
+                      }
+                    >
+                      {breakdown.seasonalAdjustment > 0 ? "+" : ""}
                       {formatCurrency(breakdown.seasonalAdjustment)}
                     </span>
                   </div>
@@ -296,7 +345,8 @@ export function PriceCalculator({
                 {breakdown.longStayDiscount > 0 && (
                   <div className="flex justify-between items-center text-sm">
                     <span className="flex items-center gap-1 text-green-600">
-                      {breakdown.totalNights >= 28 ? 'Monthly' : 'Weekly'} stay discount
+                      {breakdown.totalNights >= 28 ? "Monthly" : "Weekly"} stay
+                      discount
                       <TrendingDown className="h-3 w-3" />
                     </span>
                     <span className="text-green-600">
@@ -313,7 +363,7 @@ export function PriceCalculator({
                     <span>Cleaning fee</span>
                     <span>{formatCurrency(breakdown.cleaningFee)}</span>
                   </div>
-                  
+
                   <div className="flex justify-between items-center text-sm">
                     <span className="flex items-center gap-1">
                       Service fee
@@ -321,7 +371,7 @@ export function PriceCalculator({
                     </span>
                     <span>{formatCurrency(breakdown.serviceFee)}</span>
                   </div>
-                  
+
                   <div className="flex justify-between items-center text-sm">
                     <span className="flex items-center gap-1">
                       Taxes
@@ -393,12 +443,13 @@ export function PriceCalculator({
                 <div className="p-3 bg-green-50 border border-green-200 rounded-lg">
                   <div className="flex items-center gap-2 text-green-800 font-medium text-sm">
                     <TrendingDown className="h-4 w-4" />
-                    You&apos;re saving {formatCurrency(breakdown.longStayDiscount)}
+                    You&apos;re saving{" "}
+                    {formatCurrency(breakdown.longStayDiscount)}
                   </div>
                   <p className="text-xs text-green-700 mt-1">
-                    {breakdown.totalNights >= 28 
-                      ? 'Monthly stay discount applied' 
-                      : 'Weekly stay discount applied'}
+                    {breakdown.totalNights >= 28
+                      ? "Monthly stay discount applied"
+                      : "Weekly stay discount applied"}
                   </p>
                 </div>
               )}
@@ -412,7 +463,7 @@ export function PriceCalculator({
                     </Badge>
                   </div>
                   <p className="text-xs text-slate-600">
-                    {currentSeason.multiplier > 1 
+                    {currentSeason.multiplier > 1
                       ? `Peak season pricing (+${Math.round((currentSeason.multiplier - 1) * 100)}%)`
                       : `Off-season pricing (${Math.round((1 - currentSeason.multiplier) * 100)}% off)`}
                   </p>
@@ -426,7 +477,10 @@ export function PriceCalculator({
         {!showDetailedBreakdown && (
           <div className="space-y-2 text-sm">
             <div className="flex justify-between">
-              <span>{formatCurrency(breakdown.basePrice)} × {breakdown.totalNights} nights</span>
+              <span>
+                {formatCurrency(breakdown.basePrice)} × {breakdown.totalNights}{" "}
+                nights
+              </span>
               <span>{formatCurrency(breakdown.subtotal)}</span>
             </div>
             <div className="flex justify-between">

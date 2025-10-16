@@ -3,10 +3,10 @@
  * Central configuration file for all TanStack Query settings
  */
 
-import { QueryClient } from '@tanstack/react-query';
-import { queryKeys } from './query-keys';
-import { queryConfigs, createQueryClient } from './query-client';
-import { QueryErrorHandler, errorConfigs } from './query-error-handler';
+import { QueryClient } from "@tanstack/react-query";
+import { queryKeys } from "./query-keys";
+import { queryConfigs, createQueryClient } from "./query-client";
+import { QueryErrorHandler, errorConfigs } from "./query-error-handler";
 
 /**
  * Global TanStack Query configuration
@@ -14,16 +14,16 @@ import { QueryErrorHandler, errorConfigs } from './query-error-handler';
 export const tanstackQueryConfig = {
   // Query keys factory
   queryKeys,
-  
+
   // Query configurations for different data types
   queryConfigs,
-  
+
   // Error handling configurations
   errorConfigs,
-  
+
   // Error handler utilities
   errorHandler: QueryErrorHandler,
-  
+
   // Create configured QueryClient
   createClient: createQueryClient,
 } as const;
@@ -37,25 +37,25 @@ export const defaultQueryOptions = {
     ...queryConfigs.userSpecific,
     ...errorConfigs.critical,
   },
-  
+
   // Property search results with caching
   propertySearch: {
     ...queryConfigs.searchResults,
     ...errorConfigs.standard,
   },
-  
+
   // Property details with longer cache
   propertyDetails: {
     ...queryConfigs.propertyDetails,
     ...errorConfigs.standard,
   },
-  
+
   // Real-time data with frequent updates
   realTimeData: {
     ...queryConfigs.realtime,
     ...errorConfigs.critical,
   },
-  
+
   // Static configuration data
   staticConfig: {
     ...queryConfigs.staticData,
@@ -75,7 +75,7 @@ export const cacheInvalidationStrategies = {
       queryKey: queryKeys.properties.all,
     });
   },
-  
+
   /**
    * Invalidate specific property data
    */
@@ -89,7 +89,7 @@ export const cacheInvalidationStrategies = {
       }),
     ]);
   },
-  
+
   /**
    * Invalidate user-specific data
    */
@@ -106,7 +106,7 @@ export const cacheInvalidationStrategies = {
       }),
     ]);
   },
-  
+
   /**
    * Invalidate booking-related data
    */
@@ -120,7 +120,7 @@ export const cacheInvalidationStrategies = {
       queryKey: queryKeys.bookings.all,
     });
   },
-  
+
   /**
    * Invalidate search results
    */
@@ -129,7 +129,7 @@ export const cacheInvalidationStrategies = {
       queryKey: queryKeys.properties.lists(),
     });
   },
-  
+
   /**
    * Clear all cache data (nuclear option)
    */
@@ -150,12 +150,12 @@ export const prefetchingStrategies = {
       queryKey: queryKeys.properties.detail(propertyId),
       queryFn: () => {
         // This would be implemented with actual API call
-        throw new Error('Property API service not implemented yet');
+        throw new Error("Property API service not implemented yet");
       },
       ...defaultQueryOptions.propertyDetails,
     });
   },
-  
+
   /**
    * Prefetch next page of search results
    */
@@ -170,12 +170,12 @@ export const prefetchingStrategies = {
       queryKey: queryKeys.properties.list(filters, nextPage, limit),
       queryFn: () => {
         // This would be implemented with actual API call
-        throw new Error('Property search API service not implemented yet');
+        throw new Error("Property search API service not implemented yet");
       },
       ...defaultQueryOptions.propertySearch,
     });
   },
-  
+
   /**
    * Prefetch user favorites on login
    */
@@ -184,7 +184,7 @@ export const prefetchingStrategies = {
       queryKey: queryKeys.users.favorites(userId),
       queryFn: () => {
         // This would be implemented with actual API call
-        throw new Error('Favorites API service not implemented yet');
+        throw new Error("Favorites API service not implemented yet");
       },
       ...defaultQueryOptions.userCritical,
     });
@@ -210,12 +210,12 @@ export const optimisticUpdateHelpers = {
         if (isFavorite) {
           return [...oldFavorites, propertyId];
         } else {
-          return oldFavorites.filter(id => id !== propertyId);
+          return oldFavorites.filter((id) => id !== propertyId);
         }
       }
     );
   },
-  
+
   /**
    * Optimistically update booking status
    */
@@ -227,7 +227,9 @@ export const optimisticUpdateHelpers = {
     queryClient.setQueryData(
       queryKeys.bookings.detail(bookingId),
       (oldBooking: any) => {
-        if (!oldBooking) {return oldBooking;}
+        if (!oldBooking) {
+          return oldBooking;
+        }
         return {
           ...oldBooking,
           status: newStatus,
@@ -246,29 +248,29 @@ export const devUtils = {
    * Log current cache state (development only)
    */
   logCacheState: (queryClient: QueryClient) => {
-    if (process.env.NODE_ENV === 'development') {
-      console.log('TanStack Query Cache State:', {
+    if (process.env.NODE_ENV === "development") {
+      console.log("TanStack Query Cache State:", {
         queries: queryClient.getQueryCache().getAll(),
         mutations: queryClient.getMutationCache().getAll(),
       });
     }
   },
-  
+
   /**
    * Clear specific query from cache (development only)
    */
   clearQuery: (queryClient: QueryClient, queryKey: readonly unknown[]) => {
-    if (process.env.NODE_ENV === 'development') {
+    if (process.env.NODE_ENV === "development") {
       queryClient.removeQueries({ queryKey });
-      console.log('Cleared query:', queryKey);
+      console.log("Cleared query:", queryKey);
     }
   },
-  
+
   /**
    * Force refetch all queries (development only)
    */
   refetchAll: (queryClient: QueryClient) => {
-    if (process.env.NODE_ENV === 'development') {
+    if (process.env.NODE_ENV === "development") {
       return queryClient.refetchQueries();
     }
     return Promise.resolve();

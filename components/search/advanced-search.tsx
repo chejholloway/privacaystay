@@ -108,16 +108,30 @@ export function AdvancedSearch({
   useEffect(() => {
     const active: string[] = [];
 
-    if (filters.propertyTypes && filters.propertyTypes.length > 0)
-      {active.push("propertyTypes");}
-    if (filters.minPrice || filters.maxPrice) {active.push("price");}
-    if (filters.bedrooms) {active.push("bedrooms");}
-    if (filters.bathrooms) {active.push("bathrooms");}
-    if (filters.essentials && filters.essentials.length > 0)
-      {active.push("amenities");}
-    if (filters.instantBook) {active.push("instantBook");}
-    if (filters.superhost) {active.push("superhost");}
-    if (filters.checkIn && filters.checkOut) {active.push("dates");}
+    if (filters.propertyTypes && filters.propertyTypes.length > 0) {
+      active.push("propertyTypes");
+    }
+    if (filters.minPrice || filters.maxPrice) {
+      active.push("price");
+    }
+    if (filters.bedrooms) {
+      active.push("bedrooms");
+    }
+    if (filters.bathrooms) {
+      active.push("bathrooms");
+    }
+    if (filters.essentials && filters.essentials.length > 0) {
+      active.push("amenities");
+    }
+    if (filters.instantBook) {
+      active.push("instantBook");
+    }
+    if (filters.superhost) {
+      active.push("superhost");
+    }
+    if (filters.checkIn && filters.checkOut) {
+      active.push("dates");
+    }
 
     setActiveFilters(active);
   }, [filters]);
@@ -192,9 +206,9 @@ export function AdvancedSearch({
 
   const handlePropertyTypeToggle = (type: string) => {
     const currentTypes = filters.propertyTypes || [];
-    const newTypes = currentTypes.includes(type as any)
+    const newTypes = currentTypes.includes(type)
       ? currentTypes.filter((t) => t !== type)
-      : [...currentTypes, type as any];
+      : [...currentTypes, type];
 
     onFiltersChange({ ...filters, propertyTypes: newTypes });
   };

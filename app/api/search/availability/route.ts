@@ -1,20 +1,23 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { supabase } from '@/lib/supabase';
-import { validateAvailabilityRequest } from '@/lib/search-validation';
-import { AvailabilityResponse } from '@/types/search';
+import { NextRequest, NextResponse } from "next/server";
+import { supabase } from "@/lib/supabase";
+import { validateAvailabilityRequest } from "@/lib/search-validation";
+import { AvailabilityResponse } from "@/types/search";
 
 // Force dynamic rendering for this route
-export const dynamic = 'force-dynamic';
+export const dynamic = "force-dynamic";
 
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
-    
+
     // Validate request
     const validation = validateAvailabilityRequest(body);
     if (!validation.success) {
       return NextResponse.json(
-        { error: 'Invalid request parameters', details: validation.error.errors },
+        {
+          error: "Invalid request parameters",
+          details: validation.error.errors,
+        },
         { status: 400 }
       );
     }
@@ -23,18 +26,20 @@ export async function POST(request: NextRequest) {
 
     // Get property details
     const { data: property, error: propertyError } = await supabase
-      .from('properties')
-      .select(`
+      .from("properties")
+      .select(
+        `
         *,
         host:profiles!properties_host_id_fkey(id, full_name)
-      `)
-      .eq('id', propertyId)
-      .eq('is_active', true)
+      `
+      )
+      .eq("id", propertyId)
+      .eq("is_active", true)
       .single();
 
     if (propertyError || !property) {
       return NextResponse.json(
-        { error: 'Property not found' },
+        { error: "Property not found" },
         { status: 404 }
       );
     }
@@ -50,54 +55,55 @@ export async function POST(request: NextRequest) {
 
     // Check for booking conflicts
     const { data: conflictingBookings, error: bookingError } = await supabase
-      .from('bookings')
-      .select('check_in, check_out')
-      .eq('property_id', propertyId)
-      .in('status', ['confirmed', 'pending'])
-      .not('check_out', 'lte', checkIn)
-      .not('check_in', 'gte', checkOut);
+      .from("bookings")
+      .select("check_in, check_out")
+      .eq("property_id", propertyId)
+      .in("status", ["confirmed", "pending"])
+      .not("check_out", "lte", checkIn)
+      .not("check_in", "gte", checkOut);
 
     if (bookingError) {
-      console.error('Booking conflict check error:', bookingError);
+      console.error("Booking conflict check error:", bookingError);
       return NextResponse.json(
-        { error: 'Availability check failed' },
+        { error: "Availability check failed" },
         { status: 500 }
       );
     }
 
     // Check availability calendar
     const { data: unavailableDates, error: availabilityError } = await supabase
-      .from('property_availability')
-      .select('date, price_override')
-      .eq('property_id', propertyId)
-      .gte('date', checkIn)
-      .lt('date', checkOut)
-      .eq('is_available', false);
+      .from("property_availability")
+      .select("date, price_override")
+      .eq("property_id", propertyId)
+      .gte("date", checkIn)
+      .lt("date", checkOut)
+      .eq("is_available", false);
 
     if (availabilityError) {
-      console.error('Availability calendar check error:', availabilityError);
+      console.error("Availability calendar check error:", availabilityError);
       return NextResponse.json(
-        { error: 'Availability check failed' },
+        { error: "Availability check failed" },
         { status: 500 }
       );
     }
 
-    const hasConflicts = (conflictingBookings && conflictingBookings.length > 0) ||
-                        (unavailableDates && unavailableDates.length > 0);
+    const hasConflicts =
+      (conflictingBookings && conflictingBookings.length > 0) ||
+      (unavailableDates && unavailableDates.length > 0);
 
     if (hasConflicts) {
       const unavailableDatesList = [
-        ...(conflictingBookings || []).flatMap(booking => {
+        ...(conflictingBookings || []).flatMap((booking) => {
           const dates = [];
           const start = new Date(booking.check_in);
           const end = new Date(booking.check_out);
-          
+
           for (let d = new Date(start); d < end; d.setDate(d.getDate() + 1)) {
-            dates.push(d.toISOString().split('T')[0]);
+            dates.push(d.toISOString().split("T")[0]);
           }
           return dates;
         }),
-        ...(unavailableDates || []).map(item => item.date),
+        ...(unavailableDates || []).map((item) => item.date),
       ];
 
       return NextResponse.json({
@@ -108,15 +114,17 @@ export async function POST(request: NextRequest) {
     }
 
     // Calculate price breakdown using database function
-    const { data: priceData, error: priceError } = await supabase
-      .rpc('get_property_price_for_dates', {
+    const { data: priceData, error: priceError } = await supabase.rpc(
+      "get_property_price_for_dates",
+      {
         property_uuid: propertyId,
         check_in_date: checkIn,
         check_out_date: checkOut,
-      });
+      }
+    );
 
     if (priceError) {
-      console.error('Price calculation error:', priceError);
+      console.error("Price calculation error:", priceError);
       // Continue without price breakdown if calculation fails
     }
 
@@ -136,11 +144,14 @@ export async function POST(request: NextRequest) {
       // Fallback calculation
       const checkInDate = new Date(checkIn);
       const checkOutDate = new Date(checkOut);
-      const nights = Math.ceil((checkOutDate.getTime() - checkInDate.getTime()) / (1000 * 60 * 60 * 24));
-      
+      const nights = Math.ceil(
+        (checkOutDate.getTime() - checkInDate.getTime()) / (1000 * 60 * 60 * 24)
+      );
+
       const baseTotal = property.price_per_night * nights;
       const cleaningFee = property.cleaning_fee || 0;
-      const serviceFee = baseTotal * ((property.service_fee_percentage || 0) / 100);
+      const serviceFee =
+        baseTotal * ((property.service_fee_percentage || 0) / 100);
       const totalPrice = baseTotal + cleaningFee + serviceFee;
 
       priceBreakdown = {
@@ -162,11 +173,10 @@ export async function POST(request: NextRequest) {
     };
 
     return NextResponse.json(response);
-
   } catch (error) {
-    console.error('Availability API error:', error);
+    console.error("Availability API error:", error);
     return NextResponse.json(
-      { error: 'Internal server error' },
+      { error: "Internal server error" },
       { status: 500 }
     );
   }
@@ -175,28 +185,27 @@ export async function POST(request: NextRequest) {
 export async function GET(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url);
-    const propertyId = searchParams.get('propertyId');
-    const checkIn = searchParams.get('checkIn');
-    const checkOut = searchParams.get('checkOut');
-    const guests = parseInt(searchParams.get('guests') || '1', 10);
+    const propertyId = searchParams.get("propertyId");
+    const checkIn = searchParams.get("checkIn");
+    const checkOut = searchParams.get("checkOut");
+    const guests = parseInt(searchParams.get("guests") || "1", 10);
 
     if (!propertyId || !checkIn || !checkOut) {
       return NextResponse.json(
-        { error: 'Missing required parameters: propertyId, checkIn, checkOut' },
+        { error: "Missing required parameters: propertyId, checkIn, checkOut" },
         { status: 400 }
       );
     }
 
     // Redirect to POST method for consistency
     return NextResponse.json(
-      { error: 'Use POST method for availability checks' },
+      { error: "Use POST method for availability checks" },
       { status: 405 }
     );
-
   } catch (error) {
-    console.error('Availability GET API error:', error);
+    console.error("Availability GET API error:", error);
     return NextResponse.json(
-      { error: 'Internal server error' },
+      { error: "Internal server error" },
       { status: 500 }
     );
   }

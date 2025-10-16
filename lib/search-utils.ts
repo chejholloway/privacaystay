@@ -1,32 +1,35 @@
 // Search utility functions
 
-import { 
-  SearchFilters, 
-  MapBounds, 
-  PropertyMarker, 
-  PriceBreakdown
-} from '@/types';
 import {
-  DEFAULT_SEARCH_FILTERS,
-  SEARCH_VALIDATION 
-} from '@/types/search';
-import { Property } from '@/types';
+  SearchFilters,
+  MapBounds,
+  PropertyMarker,
+  PriceBreakdown,
+} from "@/types";
+import { DEFAULT_SEARCH_FILTERS, SEARCH_VALIDATION } from "@/types/search";
+import { Property } from "@/types";
 
 /**
  * Validates search filters and returns validation errors
  */
-export function validateSearchFilters(filters: Partial<SearchFilters>): string[] {
+export function validateSearchFilters(
+  filters: Partial<SearchFilters>
+): string[] {
   const errors: string[] = [];
 
   // Validate location
-  if (filters.location && filters.location.length < SEARCH_VALIDATION.location.minLength) {
-    errors.push('Location must be at least 2 characters long');
+  if (
+    filters.location &&
+    filters.location.length < SEARCH_VALIDATION.location.minLength
+  ) {
+    errors.push("Location must be at least 2 characters long");
   }
 
   // Validate guest count
-  const totalGuests = (filters.adults || 0) + (filters.children || 0) + (filters.infants || 0);
+  const totalGuests =
+    (filters.adults || 0) + (filters.children || 0) + (filters.infants || 0);
   if (totalGuests < SEARCH_VALIDATION.guests.min) {
-    errors.push('At least 1 guest is required');
+    errors.push("At least 1 guest is required");
   }
   if (totalGuests > SEARCH_VALIDATION.guests.max) {
     errors.push(`Maximum ${SEARCH_VALIDATION.guests.max} guests allowed`);
@@ -34,13 +37,17 @@ export function validateSearchFilters(filters: Partial<SearchFilters>): string[]
 
   // Validate price range
   if (filters.minPrice && filters.minPrice < SEARCH_VALIDATION.price.min) {
-    errors.push('Minimum price cannot be negative');
+    errors.push("Minimum price cannot be negative");
   }
   if (filters.maxPrice && filters.maxPrice > SEARCH_VALIDATION.price.max) {
     errors.push(`Maximum price cannot exceed $${SEARCH_VALIDATION.price.max}`);
   }
-  if (filters.minPrice && filters.maxPrice && filters.minPrice > filters.maxPrice) {
-    errors.push('Minimum price cannot be greater than maximum price');
+  if (
+    filters.minPrice &&
+    filters.maxPrice &&
+    filters.minPrice > filters.maxPrice
+  ) {
+    errors.push("Minimum price cannot be greater than maximum price");
   }
 
   // Validate dates
@@ -51,15 +58,19 @@ export function validateSearchFilters(filters: Partial<SearchFilters>): string[]
     today.setHours(0, 0, 0, 0);
 
     if (checkIn < today) {
-      errors.push('Check-in date cannot be in the past');
+      errors.push("Check-in date cannot be in the past");
     }
     if (checkOut <= checkIn) {
-      errors.push('Check-out date must be after check-in date');
+      errors.push("Check-out date must be after check-in date");
     }
 
-    const daysDiff = Math.ceil((checkOut.getTime() - checkIn.getTime()) / (1000 * 60 * 60 * 24));
+    const daysDiff = Math.ceil(
+      (checkOut.getTime() - checkIn.getTime()) / (1000 * 60 * 60 * 24)
+    );
     if (daysDiff > SEARCH_VALIDATION.dateRange.maxDays) {
-      errors.push(`Stay cannot exceed ${SEARCH_VALIDATION.dateRange.maxDays} days`);
+      errors.push(
+        `Stay cannot exceed ${SEARCH_VALIDATION.dateRange.maxDays} days`
+      );
     }
   }
 
@@ -69,7 +80,9 @@ export function validateSearchFilters(filters: Partial<SearchFilters>): string[]
 /**
  * Merges search filters with defaults
  */
-export function mergeSearchFilters(filters: Partial<SearchFilters>): SearchFilters {
+export function mergeSearchFilters(
+  filters: Partial<SearchFilters>
+): SearchFilters {
   return {
     ...DEFAULT_SEARCH_FILTERS,
     ...filters,
@@ -83,10 +96,10 @@ export function filtersToSearchParams(filters: SearchFilters): URLSearchParams {
   const params = new URLSearchParams();
 
   Object.entries(filters).forEach(([key, value]) => {
-    if (value !== undefined && value !== null && value !== '') {
+    if (value !== undefined && value !== null && value !== "") {
       if (Array.isArray(value)) {
         if (value.length > 0) {
-          params.set(key, value.join(','));
+          params.set(key, value.join(","));
         }
       } else {
         params.set(key, String(value));
@@ -100,42 +113,44 @@ export function filtersToSearchParams(filters: SearchFilters): URLSearchParams {
 /**
  * Converts URL search params to search filters
  */
-export function searchParamsToFilters(params: URLSearchParams): Partial<SearchFilters> {
+export function searchParamsToFilters(
+  params: URLSearchParams
+): Partial<SearchFilters> {
   const filters: Partial<SearchFilters> = {};
 
   params.forEach((value, key) => {
     switch (key) {
-      case 'guests':
-      case 'adults':
-      case 'children':
-      case 'infants':
-      case 'pets':
-      case 'bedrooms':
-      case 'bathrooms':
-      case 'minPrice':
-      case 'maxPrice':
-      case 'radius':
-      case 'latitude':
-      case 'longitude':
+      case "guests":
+      case "adults":
+      case "children":
+      case "infants":
+      case "pets":
+      case "bedrooms":
+      case "bathrooms":
+      case "minPrice":
+      case "maxPrice":
+      case "radius":
+      case "latitude":
+      case "longitude":
         filters[key as keyof SearchFilters] = parseInt(value, 10) as any;
         break;
-      
-      case 'flexibleDates':
-      case 'instantBook':
-      case 'superhost':
-        (filters as any)[key] = value === 'true';
+
+      case "flexibleDates":
+      case "instantBook":
+      case "superhost":
+        (filters as any)[key] = value === "true";
         break;
-      
-      case 'propertyTypes':
-      case 'essentials':
-      case 'features':
-      case 'locationFeatures':
-      case 'safety':
-      case 'accessibility':
-      case 'languages':
-        filters[key as keyof SearchFilters] = value.split(',') as any;
+
+      case "propertyTypes":
+      case "essentials":
+      case "features":
+      case "locationFeatures":
+      case "safety":
+      case "accessibility":
+      case "languages":
+        filters[key as keyof SearchFilters] = value.split(",") as any;
         break;
-      
+
       default:
         (filters as any)[key] = value;
     }
@@ -158,8 +173,10 @@ export function calculateDistance(
   const dLon = toRadians(lon2 - lon1);
   const a =
     Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-    Math.cos(toRadians(lat1)) * Math.cos(toRadians(lat2)) *
-    Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    Math.cos(toRadians(lat1)) *
+      Math.cos(toRadians(lat2)) *
+      Math.sin(dLon / 2) *
+      Math.sin(dLon / 2);
   const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
   return R * c;
 }
@@ -208,14 +225,14 @@ export function calculateBoundsFromRadius(
  */
 export function propertiesToMarkers(properties: Property[]): PropertyMarker[] {
   return properties
-    .filter(property => property.latitude && property.longitude)
-    .map(property => ({
+    .filter((property) => property.latitude && property.longitude)
+    .map((property) => ({
       id: property.id,
       latitude: property.latitude!,
       longitude: property.longitude!,
       price: property.price_per_night,
       title: property.title,
-      image: (property.images as string[])?.[0] || '',
+      image: (property.images as string[])?.[0] || "",
       rating: property.average_rating || undefined,
       isAvailable: property.is_active,
     }));
@@ -251,9 +268,9 @@ export function calculatePriceBreakdown(
 /**
  * Formats price for display
  */
-export function formatPrice(price: number, currency: string = 'USD'): string {
-  return new Intl.NumberFormat('en-US', {
-    style: 'currency',
+export function formatPrice(price: number, currency: string = "USD"): string {
+  return new Intl.NumberFormat("en-US", {
+    style: "currency",
     currency,
     minimumFractionDigits: 0,
     maximumFractionDigits: 0,
@@ -314,13 +331,18 @@ export function throttle<T extends (...args: any[]) => any>(
 export function createCacheKey(filters: SearchFilters): string {
   const sortedFilters = Object.keys(filters)
     .sort()
-    .reduce((result, key) => {
-      const value = (filters as any)[key];
-      if (value !== undefined && value !== null && value !== '') {
-        result[key] = Array.isArray(value) ? value.sort().join(',') : String(value);
-      }
-      return result;
-    }, {} as Record<string, string>);
+    .reduce(
+      (result, key) => {
+        const value = (filters as any)[key];
+        if (value !== undefined && value !== null && value !== "") {
+          result[key] = Array.isArray(value)
+            ? value.sort().join(",")
+            : String(value);
+        }
+        return result;
+      },
+      {} as Record<string, string>
+    );
 
   return btoa(JSON.stringify(sortedFilters));
 }
@@ -340,11 +362,19 @@ export function areFiltersEqual(
  */
 export function getPopularAmenities(amenities: string[]): string[] {
   const popularAmenityIds = [
-    'wifi', 'kitchen', 'air_conditioning', 'pool', 'parking',
-    'tv', 'washer', 'hot_tub', 'fireplace', 'gym'
+    "wifi",
+    "kitchen",
+    "air_conditioning",
+    "pool",
+    "parking",
+    "tv",
+    "washer",
+    "hot_tub",
+    "fireplace",
+    "gym",
   ];
-  
-  return amenities.filter(amenity => 
-    popularAmenityIds.includes(amenity.toLowerCase().replace(/\s+/g, '_'))
+
+  return amenities.filter((amenity) =>
+    popularAmenityIds.includes(amenity.toLowerCase().replace(/\s+/g, "_"))
   );
 }

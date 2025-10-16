@@ -1,16 +1,21 @@
-'use client';
+"use client";
 
-import React, { useState, useEffect } from 'react';
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Separator } from '@/components/ui/separator';
-import { Badge } from '@/components/ui/badge';
-import { Card, CardContent } from '@/components/ui/card';
-import { DollarSign, Calendar, TrendingUp, TrendingDown } from 'lucide-react';
-import { format, eachDayOfInterval, differenceInDays } from 'date-fns';
-import { cn } from '@/lib/utils';
+import React, { useState, useEffect } from "react";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Separator } from "@/components/ui/separator";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent } from "@/components/ui/card";
+import { DollarSign, Calendar, TrendingUp, TrendingDown } from "lucide-react";
+import { format, eachDayOfInterval, differenceInDays } from "date-fns";
+import { cn } from "@/lib/utils";
 
 interface PricingModalProps {
   open: boolean;
@@ -26,7 +31,7 @@ interface PricingModalProps {
 interface PricingSuggestion {
   price: number;
   reason: string;
-  type: 'increase' | 'decrease' | 'maintain';
+  type: "increase" | "decrease" | "maintain";
 }
 
 export function PricingModal({
@@ -37,9 +42,9 @@ export function PricingModal({
   propertyId,
   basePrice,
   onSave,
-  loading = false
+  loading = false,
 }: PricingModalProps) {
-  const [customPrice, setCustomPrice] = useState<string>('');
+  const [customPrice, setCustomPrice] = useState<string>("");
   const [minimumStay, setMinimumStay] = useState<number>(1);
   const [suggestions, setSuggestions] = useState<PricingSuggestion[]>([]);
 
@@ -53,20 +58,24 @@ export function PricingModal({
   }, [open, basePrice]);
 
   const generatePricingSuggestions = () => {
-    if (!startDate || !endDate) {return;}
+    if (!startDate || !endDate) {
+      return;
+    }
 
     const suggestions: PricingSuggestion[] = [];
     const nights = differenceInDays(endDate, startDate);
-    
+
     // Weekend pricing
     const dates = eachDayOfInterval({ start: startDate, end: endDate });
-    const hasWeekend = dates.some(date => date.getDay() === 5 || date.getDay() === 6);
-    
+    const hasWeekend = dates.some(
+      (date) => date.getDay() === 5 || date.getDay() === 6
+    );
+
     if (hasWeekend) {
       suggestions.push({
         price: Math.round(basePrice * 1.2),
-        reason: 'Weekend premium (+20%)',
-        type: 'increase'
+        reason: "Weekend premium (+20%)",
+        type: "increase",
       });
     }
 
@@ -74,34 +83,36 @@ export function PricingModal({
     if (nights >= 7) {
       suggestions.push({
         price: Math.round(basePrice * 0.9),
-        reason: 'Weekly stay discount (-10%)',
-        type: 'decrease'
+        reason: "Weekly stay discount (-10%)",
+        type: "decrease",
       });
     }
 
     if (nights >= 28) {
       suggestions.push({
         price: Math.round(basePrice * 0.8),
-        reason: 'Monthly stay discount (-20%)',
-        type: 'decrease'
+        reason: "Monthly stay discount (-20%)",
+        type: "decrease",
       });
     }
 
     // Seasonal adjustments (simplified)
     const month = startDate.getMonth();
-    if ([5, 6, 7].includes(month)) { // Summer months
+    if ([5, 6, 7].includes(month)) {
+      // Summer months
       suggestions.push({
         price: Math.round(basePrice * 1.3),
-        reason: 'Summer season (+30%)',
-        type: 'increase'
+        reason: "Summer season (+30%)",
+        type: "increase",
       });
     }
 
-    if ([11, 0].includes(month)) { // Winter holidays
+    if ([11, 0].includes(month)) {
+      // Winter holidays
       suggestions.push({
         price: Math.round(basePrice * 1.4),
-        reason: 'Holiday season (+40%)',
-        type: 'increase'
+        reason: "Holiday season (+40%)",
+        type: "increase",
       });
     }
 
@@ -110,8 +121,8 @@ export function PricingModal({
     if (daysUntilCheckIn <= 7 && daysUntilCheckIn >= 0) {
       suggestions.push({
         price: Math.round(basePrice * 0.85),
-        reason: 'Last minute discount (-15%)',
-        type: 'decrease'
+        reason: "Last minute discount (-15%)",
+        type: "decrease",
       });
     }
 
@@ -119,8 +130,8 @@ export function PricingModal({
     if (suggestions.length === 0) {
       suggestions.push({
         price: basePrice,
-        reason: 'Keep current price',
-        type: 'maintain'
+        reason: "Keep current price",
+        type: "maintain",
       });
     }
 
@@ -129,7 +140,9 @@ export function PricingModal({
 
   const handleSave = async () => {
     const price = parseFloat(customPrice);
-    if (isNaN(price) || price <= 0) {return;}
+    if (isNaN(price) || price <= 0) {
+      return;
+    }
 
     await onSave(price, minimumStay);
     onOpenChange(false);
@@ -140,18 +153,23 @@ export function PricingModal({
   };
 
   const calculateTotal = () => {
-    if (!startDate || !endDate) {return 0;}
+    if (!startDate || !endDate) {
+      return 0;
+    }
     const nights = differenceInDays(endDate, startDate);
     const price = parseFloat(customPrice) || 0;
     return nights * price;
   };
 
   const formatDateRange = () => {
-    if (!startDate || !endDate) {return '';}
-    return `${format(startDate, 'MMM d')} - ${format(endDate, 'MMM d, yyyy')}`;
+    if (!startDate || !endDate) {
+      return "";
+    }
+    return `${format(startDate, "MMM d")} - ${format(endDate, "MMM d, yyyy")}`;
   };
 
-  const nights = startDate && endDate ? differenceInDays(endDate, startDate) : 0;
+  const nights =
+    startDate && endDate ? differenceInDays(endDate, startDate) : 0;
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -172,7 +190,7 @@ export function PricingModal({
                 <span className="text-sm font-medium">{formatDateRange()}</span>
               </div>
               <p className="text-sm text-slate-600">
-                {nights} night{nights !== 1 ? 's' : ''}
+                {nights} night{nights !== 1 ? "s" : ""}
               </p>
             </CardContent>
           </Card>
@@ -187,21 +205,24 @@ export function PricingModal({
                     key={index}
                     onClick={() => applySuggestion(suggestion)}
                     className={cn(
-                      'flex items-center justify-between p-3 border rounded-lg text-left hover:bg-slate-50 transition-colors',
-                      customPrice === suggestion.price.toString() && 'border-primary bg-primary/5'
+                      "flex items-center justify-between p-3 border rounded-lg text-left hover:bg-slate-50 transition-colors",
+                      customPrice === suggestion.price.toString() &&
+                        "border-primary bg-primary/5"
                     )}
                   >
                     <div className="flex-1">
                       <div className="flex items-center gap-2">
                         <span className="font-medium">${suggestion.price}</span>
-                        {suggestion.type === 'increase' && (
+                        {suggestion.type === "increase" && (
                           <TrendingUp className="h-3 w-3 text-green-500" />
                         )}
-                        {suggestion.type === 'decrease' && (
+                        {suggestion.type === "decrease" && (
                           <TrendingDown className="h-3 w-3 text-red-500" />
                         )}
                       </div>
-                      <p className="text-xs text-slate-600">{suggestion.reason}</p>
+                      <p className="text-xs text-slate-600">
+                        {suggestion.reason}
+                      </p>
                     </div>
                   </button>
                 ))}
@@ -244,7 +265,9 @@ export function PricingModal({
             <Card>
               <CardContent className="p-4">
                 <div className="flex justify-between items-center">
-                  <span className="text-sm text-slate-600">Total for {nights} nights:</span>
+                  <span className="text-sm text-slate-600">
+                    Total for {nights} nights:
+                  </span>
                   <span className="font-bold text-lg">${calculateTotal()}</span>
                 </div>
                 <div className="flex justify-between items-center text-sm text-slate-500 mt-1">
@@ -271,7 +294,7 @@ export function PricingModal({
               disabled={loading || !customPrice || parseFloat(customPrice) <= 0}
               className="flex-1"
             >
-              {loading ? 'Saving...' : 'Save Pricing'}
+              {loading ? "Saving..." : "Save Pricing"}
             </Button>
           </div>
         </div>

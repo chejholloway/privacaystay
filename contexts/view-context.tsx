@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import React, { createContext, useContext, ReactNode } from 'react';
-import { ViewType } from '@/components/view-toggle';
-import { useViewPreference } from '@/hooks/use-view-preference';
+import React, { createContext, useContext, ReactNode } from "react";
+import { ViewType } from "@/components/view-toggle";
+import { useViewPreference } from "@/hooks/use-view-preference";
 
 interface ViewContextType {
   currentView: ViewType;
@@ -17,7 +17,10 @@ interface ViewProviderProps {
   defaultView?: ViewType;
 }
 
-export function ViewProvider({ children, defaultView = 'grid' }: ViewProviderProps) {
+export function ViewProvider({
+  children,
+  defaultView = "grid",
+}: ViewProviderProps) {
   const viewPreference = useViewPreference(defaultView);
 
   return (
@@ -30,17 +33,20 @@ export function ViewProvider({ children, defaultView = 'grid' }: ViewProviderPro
 export function useViewContext() {
   const context = useContext(ViewContext);
   if (context === undefined) {
-    throw new Error('useViewContext must be used within a ViewProvider');
+    throw new Error("useViewContext must be used within a ViewProvider");
   }
   return context;
 }
 
 // Optional: Hook that can work with or without context
-export function useView(defaultView: ViewType = 'grid') {
+export function useView(defaultView: ViewType = "grid") {
+  // Always call hooks at the top level
+  const fallbackView = useViewPreference(defaultView);
+
   try {
     return useViewContext();
   } catch {
     // Fallback to standalone hook if not within provider
-    return useViewPreference(defaultView);
+    return fallbackView;
   }
 }

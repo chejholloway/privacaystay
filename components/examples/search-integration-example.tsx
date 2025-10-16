@@ -3,16 +3,20 @@
  * This shows how to use the integrated search functionality in components
  */
 
-'use client';
+"use client";
 
-import React, { useState } from 'react';
-import { useSearchContextIntegration, useSimpleSearch } from '@/hooks/use-search-context-integration';
-import { SearchFilters } from '@/types';
+import React, { useState } from "react";
+import {
+  useSearchContextIntegration,
+  useSimpleSearch,
+} from "@/hooks/use-search-context-integration";
+import { SearchFilters } from "@/types";
 
 // Example 1: Basic search integration
 export function BasicSearchExample() {
-  const { filters, results, loading, search, updateFilters } = useSimpleSearch();
-  const [location, setLocation] = useState('');
+  const { filters, results, loading, search, updateFilters } =
+    useSimpleSearch();
+  const [location, setLocation] = useState("");
 
   const handleSearch = async () => {
     await search({ location });
@@ -25,7 +29,7 @@ export function BasicSearchExample() {
   return (
     <div className="p-4 border rounded-lg">
       <h3 className="text-lg font-semibold mb-4">Basic Search Integration</h3>
-      
+
       <div className="space-y-4">
         <div>
           <input
@@ -40,7 +44,7 @@ export function BasicSearchExample() {
             disabled={loading}
             className="mt-2 px-4 py-2 bg-blue-500 text-white rounded disabled:opacity-50"
           >
-            {loading ? 'Searching...' : 'Search'}
+            {loading ? "Searching..." : "Search"}
           </button>
         </div>
 
@@ -50,13 +54,21 @@ export function BasicSearchExample() {
             <input
               type="number"
               placeholder="Min price"
-              onChange={(e) => handleFilterUpdate({ minPrice: Number(e.target.value) || undefined })}
+              onChange={(e) =>
+                handleFilterUpdate({
+                  minPrice: Number(e.target.value) || undefined,
+                })
+              }
               className="flex-1 p-2 border rounded"
             />
             <input
               type="number"
               placeholder="Max price"
-              onChange={(e) => handleFilterUpdate({ maxPrice: Number(e.target.value) || undefined })}
+              onChange={(e) =>
+                handleFilterUpdate({
+                  maxPrice: Number(e.target.value) || undefined,
+                })
+              }
               className="flex-1 p-2 border rounded"
             />
           </div>
@@ -68,7 +80,9 @@ export function BasicSearchExample() {
             type="number"
             min="1"
             value={filters.guests}
-            onChange={(e) => handleFilterUpdate({ guests: Number(e.target.value) })}
+            onChange={(e) =>
+              handleFilterUpdate({ guests: Number(e.target.value) })
+            }
             className="w-full p-2 border rounded"
           />
         </div>
@@ -80,8 +94,12 @@ export function BasicSearchExample() {
           {results.slice(0, 3).map((property) => (
             <div key={property.id} className="mt-2 p-2 border rounded">
               <h4 className="font-medium">{property.title}</h4>
-              <p className="text-sm text-gray-600">{property.city}, {property.state}</p>
-              <p className="text-sm font-medium">${property.price_per_night}/night</p>
+              <p className="text-sm text-gray-600">
+                {property.city}, {property.state}
+              </p>
+              <p className="text-sm font-medium">
+                ${property.price_per_night}/night
+              </p>
             </div>
           ))}
         </div>
@@ -114,21 +132,25 @@ export function AdvancedSearchExample() {
     try {
       await integration.toggleFavorite(propertyId);
     } catch (error) {
-      console.error('Failed to toggle favorite:', error);
+      console.error("Failed to toggle favorite:", error);
     }
   };
 
   return (
     <div className="p-4 border rounded-lg">
-      <h3 className="text-lg font-semibold mb-4">Advanced Search with Pagination</h3>
-      
+      <h3 className="text-lg font-semibold mb-4">
+        Advanced Search with Pagination
+      </h3>
+
       <div className="space-y-4">
         {/* Search Status */}
         <div className="flex justify-between items-center">
           <p className="text-sm text-gray-600">
-            {paginatedSearch.isLoading ? 'Loading...' : 
-             paginatedSearch.error ? 'Error loading results' :
-             `Page ${currentPage} of ${paginatedSearch.pagination?.totalPages || 1}`}
+            {paginatedSearch.isLoading
+              ? "Loading..."
+              : paginatedSearch.error
+                ? "Error loading results"
+                : `Page ${currentPage} of ${paginatedSearch.pagination?.totalPages || 1}`}
           </p>
           <button
             onClick={() => integration.enhanced.invalidateSearchCache()}
@@ -143,8 +165,12 @@ export function AdvancedSearchExample() {
           {paginatedSearch.properties.map((property) => (
             <div key={property.id} className="border rounded-lg p-4">
               <h4 className="font-medium">{property.title}</h4>
-              <p className="text-sm text-gray-600">{property.city}, {property.state}</p>
-              <p className="text-sm font-medium">${property.price_per_night}/night</p>
+              <p className="text-sm text-gray-600">
+                {property.city}, {property.state}
+              </p>
+              <p className="text-sm font-medium">
+                ${property.price_per_night}/night
+              </p>
               <button
                 onClick={() => handleFavoriteToggle(property.id)}
                 className="mt-2 text-sm text-red-500 hover:underline"
@@ -165,11 +191,11 @@ export function AdvancedSearchExample() {
             >
               Previous
             </button>
-            
+
             <span className="px-3 py-1">
               {currentPage} / {paginatedSearch.pagination.totalPages}
             </span>
-            
+
             <button
               onClick={() => handlePageChange(currentPage + 1)}
               disabled={!paginatedSearch.pagination.hasNextPage}
@@ -195,7 +221,7 @@ export function AdvancedSearchExample() {
 // Example 3: Migration helper component
 export function SearchMigrationExample() {
   const [useNewSearch, setUseNewSearch] = useState(false);
-  
+
   const integration = useSearchContextIntegration({
     preferQuerySearch: useNewSearch,
     fallbackToLegacy: true,
@@ -204,7 +230,7 @@ export function SearchMigrationExample() {
   return (
     <div className="p-4 border rounded-lg">
       <h3 className="text-lg font-semibold mb-4">Search Migration Example</h3>
-      
+
       <div className="space-y-4">
         <div>
           <label className="flex items-center gap-2">
@@ -218,9 +244,11 @@ export function SearchMigrationExample() {
         </div>
 
         <div className="text-sm text-gray-600">
-          <p>Current mode: {useNewSearch ? 'TanStack Query' : 'Legacy Search'}</p>
+          <p>
+            Current mode: {useNewSearch ? "TanStack Query" : "Legacy Search"}
+          </p>
           <p>Results: {integration.state.results.length} properties</p>
-          <p>Loading: {integration.state.loading ? 'Yes' : 'No'}</p>
+          <p>Loading: {integration.state.loading ? "Yes" : "No"}</p>
         </div>
 
         <button
@@ -228,12 +256,18 @@ export function SearchMigrationExample() {
           disabled={integration.state.loading}
           className="px-4 py-2 bg-green-500 text-white rounded disabled:opacity-50"
         >
-          Search with {useNewSearch ? 'Query' : 'Legacy'} Method
+          Search with {useNewSearch ? "Query" : "Legacy"} Method
         </button>
 
         <div className="text-xs">
-          <p>This example shows how you can gradually migrate from legacy search to TanStack Query.</p>
-          <p>The integration automatically handles fallbacks and maintains compatibility.</p>
+          <p>
+            This example shows how you can gradually migrate from legacy search
+            to TanStack Query.
+          </p>
+          <p>
+            The integration automatically handles fallbacks and maintains
+            compatibility.
+          </p>
         </div>
       </div>
     </div>

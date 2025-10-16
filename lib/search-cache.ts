@@ -1,8 +1,8 @@
 // Search result caching utility
 
-import { SearchFilters } from '@/types/search';
-import { Property } from '@/types';
-import { createCacheKey } from '@/lib/search-utils';
+import { SearchFilters } from "@/types/search";
+import { Property } from "@/types";
+import { createCacheKey } from "@/lib/search-utils";
 
 interface CacheEntry {
   data: Property[];
@@ -97,8 +97,10 @@ class SearchCache {
   has(filters: SearchFilters): boolean {
     const key = createCacheKey(filters);
     const entry = this.cache.get(key);
-    
-    if (!entry) {return false;}
+
+    if (!entry) {
+      return false;
+    }
 
     // Check if expired
     const now = Date.now();
@@ -138,7 +140,7 @@ class SearchCache {
       }
     });
 
-    keysToDelete.forEach(key => this.cache.delete(key));
+    keysToDelete.forEach((key) => this.cache.delete(key));
     this.updateStats();
   }
 
@@ -161,7 +163,7 @@ class SearchCache {
    * Get all cached filters (for debugging)
    */
   getCachedFilters(): SearchFilters[] {
-    return Array.from(this.cache.values()).map(entry => entry.filters);
+    return Array.from(this.cache.values()).map((entry) => entry.filters);
   }
 
   /**
@@ -175,7 +177,7 @@ class SearchCache {
 
       // If a specific property was updated, invalidate searches that might include it
       if (propertyId) {
-        const hasProperty = entry.data.some(p => p.id === propertyId);
+        const hasProperty = entry.data.some((p) => p.id === propertyId);
         if (hasProperty) {
           shouldInvalidate = true;
         }
@@ -185,7 +187,10 @@ class SearchCache {
       if (location && entry.filters.location) {
         const entryLocation = entry.filters.location.toLowerCase();
         const targetLocation = location.toLowerCase();
-        if (entryLocation.includes(targetLocation) || targetLocation.includes(entryLocation)) {
+        if (
+          entryLocation.includes(targetLocation) ||
+          targetLocation.includes(entryLocation)
+        ) {
           shouldInvalidate = true;
         }
       }
@@ -195,7 +200,7 @@ class SearchCache {
       }
     });
 
-    keysToDelete.forEach(key => this.cache.delete(key));
+    keysToDelete.forEach((key) => this.cache.delete(key));
     this.updateStats();
   }
 
@@ -213,9 +218,11 @@ class SearchCache {
         { minPrice: 200, maxPrice: 300 },
       ];
 
-      priceRanges.forEach(range => {
-        if (range.minPrice !== currentFilters.minPrice || 
-            range.maxPrice !== currentFilters.maxPrice) {
+      priceRanges.forEach((range) => {
+        if (
+          range.minPrice !== currentFilters.minPrice ||
+          range.maxPrice !== currentFilters.maxPrice
+        ) {
           suggestions.push({
             ...currentFilters,
             ...range,
@@ -266,7 +273,7 @@ class SearchCache {
       this.updateStats();
       return true;
     } catch (error) {
-      console.error('Failed to import cache:', error);
+      console.error("Failed to import cache:", error);
       return false;
     }
   }
@@ -300,9 +307,13 @@ class SearchCache {
       let oldest = Date.now();
       let newest = 0;
 
-      this.cache.forEach(entry => {
-        if (entry.timestamp < oldest) {oldest = entry.timestamp;}
-        if (entry.timestamp > newest) {newest = entry.timestamp;}
+      this.cache.forEach((entry) => {
+        if (entry.timestamp < oldest) {
+          oldest = entry.timestamp;
+        }
+        if (entry.timestamp > newest) {
+          newest = entry.timestamp;
+        }
       });
 
       this.stats.oldestEntry = oldest;
@@ -318,27 +329,33 @@ class SearchCache {
 export const searchCache = new SearchCache();
 
 // Auto-cleanup every 5 minutes
-if (typeof window !== 'undefined') {
-  setInterval(() => {
-    searchCache.cleanup();
-  }, 5 * 60 * 1000);
+if (typeof window !== "undefined") {
+  setInterval(
+    () => {
+      searchCache.cleanup();
+    },
+    5 * 60 * 1000
+  );
 }
 
 // Persist cache to localStorage
-if (typeof window !== 'undefined') {
+if (typeof window !== "undefined") {
   // Load cache on startup
-  const savedCache = localStorage.getItem('search-cache');
+  const savedCache = localStorage.getItem("search-cache");
   if (savedCache) {
     searchCache.import(savedCache);
   }
 
   // Save cache periodically
-  setInterval(() => {
-    localStorage.setItem('search-cache', searchCache.export());
-  }, 2 * 60 * 1000); // Every 2 minutes
+  setInterval(
+    () => {
+      localStorage.setItem("search-cache", searchCache.export());
+    },
+    2 * 60 * 1000
+  ); // Every 2 minutes
 
   // Save cache on page unload
-  window.addEventListener('beforeunload', () => {
-    localStorage.setItem('search-cache', searchCache.export());
+  window.addEventListener("beforeunload", () => {
+    localStorage.setItem("search-cache", searchCache.export());
   });
 }

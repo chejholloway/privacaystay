@@ -1,10 +1,10 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { useRouter } from 'next/navigation';
-import { Property } from '@/types';
-import { supabase } from '@/lib/supabase';
-import { useAuth } from '@/contexts/auth-context';
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { Property } from "@/types";
+import { supabase } from "@/lib/supabase";
+import { useAuth } from "@/contexts/auth-context";
 import {
   Dialog,
   DialogContent,
@@ -12,15 +12,15 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from '@/components/ui/dialog';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Textarea } from '@/components/ui/textarea';
-import { Calendar } from '@/components/ui/calendar';
-import { PriceCalculator } from '@/components/price-calculator';
-import { useToast } from '@/hooks/use-toast';
-import { differenceInDays, format } from 'date-fns';
+} from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { Calendar } from "@/components/ui/calendar";
+import { PriceCalculator } from "@/components/price-calculator";
+import { useToast } from "@/hooks/use-toast";
+import { differenceInDays, format } from "date-fns";
 
 interface BookingModalProps {
   property: Property;
@@ -35,38 +35,38 @@ export function BookingModal({ property, open, onClose }: BookingModalProps) {
   const [checkIn, setCheckIn] = useState<Date>();
   const [checkOut, setCheckOut] = useState<Date>();
   const [guests, setGuests] = useState(1);
-  const [specialRequests, setSpecialRequests] = useState('');
+  const [specialRequests, setSpecialRequests] = useState("");
   const [loading, setLoading] = useState(false);
-  const [priceBreakdown, setPriceBreakdown] = useState<any>(null);
+  const [priceBreakdown, setPriceBreakdown] = useState<unknown>(null);
 
   const nights = checkIn && checkOut ? differenceInDays(checkOut, checkIn) : 0;
-  const totalPrice = priceBreakdown?.total || (nights * property.price_per_night);
+  const totalPrice = priceBreakdown?.total || nights * property.price_per_night;
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
 
     if (!checkIn || !checkOut) {
       toast({
-        variant: 'destructive',
-        title: 'Error',
-        description: 'Please select check-in and check-out dates',
+        variant: "destructive",
+        title: "Error",
+        description: "Please select check-in and check-out dates",
       });
       return;
     }
 
     if (checkOut <= checkIn) {
       toast({
-        variant: 'destructive',
-        title: 'Error',
-        description: 'Check-out date must be after check-in date',
+        variant: "destructive",
+        title: "Error",
+        description: "Check-out date must be after check-in date",
       });
       return;
     }
 
     if (guests > property.max_guests) {
       toast({
-        variant: 'destructive',
-        title: 'Error',
+        variant: "destructive",
+        title: "Error",
         description: `This property can accommodate a maximum of ${property.max_guests} guests`,
       });
       return;
@@ -76,49 +76,52 @@ export function BookingModal({ property, open, onClose }: BookingModalProps) {
 
     try {
       const { data: existingBookings } = await supabase
-        .from('bookings')
-        .select('*')
-        .eq('property_id', property.id)
-        .in('status', ['pending', 'confirmed'])
-        .or(`check_in.lte.${checkOut.toISOString().split('T')[0]},check_out.gte.${checkIn.toISOString().split('T')[0]}`);
+        .from("bookings")
+        .select("*")
+        .eq("property_id", property.id)
+        .in("status", ["pending", "confirmed"])
+        .or(
+          `check_in.lte.${checkOut.toISOString().split("T")[0]},check_out.gte.${checkIn.toISOString().split("T")[0]}`
+        );
 
       if (existingBookings && existingBookings.length > 0) {
         toast({
-          variant: 'destructive',
-          title: 'Error',
-          description: 'This property is not available for the selected dates',
+          variant: "destructive",
+          title: "Error",
+          description: "This property is not available for the selected dates",
         });
         setLoading(false);
         return;
       }
 
-      const { error } = await supabase
-        .from('bookings')
-        .insert({
-          property_id: property.id,
-          guest_id: user!.id,
-          check_in: checkIn.toISOString().split('T')[0],
-          check_out: checkOut.toISOString().split('T')[0],
-          guests,
-          total_price: totalPrice,
-          special_requests: specialRequests || null,
-          status: 'pending',
-        });
+      const { error } = await supabase.from("bookings").insert({
+        property_id: property.id,
+        guest_id: user!.id,
+        check_in: checkIn.toISOString().split("T")[0],
+        check_out: checkOut.toISOString().split("T")[0],
+        guests,
+        total_price: totalPrice,
+        special_requests: specialRequests || null,
+        status: "pending",
+      });
 
-      if (error) {throw error;}
+      if (error) {
+        throw error;
+      }
 
       toast({
-        title: 'Success',
-        description: 'Your booking request has been submitted',
+        title: "Success",
+        description: "Your booking request has been submitted",
       });
 
       onClose();
-      router.push('/bookings');
+      router.push("/bookings");
     } catch (error) {
       toast({
-        variant: 'destructive',
-        title: 'Error',
-        description: error instanceof Error ? error.message : 'Failed to create booking',
+        variant: "destructive",
+        title: "Error",
+        description:
+          error instanceof Error ? error.message : "Failed to create booking",
       });
     } finally {
       setLoading(false);
@@ -189,8 +192,8 @@ export function BookingModal({ property, open, onClose }: BookingModalProps) {
           {checkIn && checkOut && (
             <PriceCalculator
               property={property}
-              checkIn={format(checkIn, 'yyyy-MM-dd')}
-              checkOut={format(checkOut, 'yyyy-MM-dd')}
+              checkIn={format(checkIn, "yyyy-MM-dd")}
+              checkOut={format(checkOut, "yyyy-MM-dd")}
               guests={guests}
               onPriceChange={setPriceBreakdown}
               showDetailedBreakdown={false}
@@ -202,7 +205,7 @@ export function BookingModal({ property, open, onClose }: BookingModalProps) {
               Cancel
             </Button>
             <Button type="submit" disabled={loading || !checkIn || !checkOut}>
-              {loading ? 'Processing...' : 'Request Booking'}
+              {loading ? "Processing..." : "Request Booking"}
             </Button>
           </DialogFooter>
         </form>

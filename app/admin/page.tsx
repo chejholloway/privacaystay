@@ -1,16 +1,16 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
-import { ProtectedRoute } from '@/components/protected-route';
-import { useAuth } from '@/contexts/auth-context';
-import { supabase } from '@/lib/supabase';
-import { InviteCode } from '@/types';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Badge } from '@/components/ui/badge';
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { ProtectedRoute } from "@/components/protected-route";
+import { useAuth } from "@/contexts/auth-context";
+import { supabase } from "@/lib/supabase";
+import { InviteCode } from "@/types";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Badge } from "@/components/ui/badge";
 import {
   Dialog,
   DialogContent,
@@ -19,9 +19,9 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from '@/components/ui/dialog';
-import { useToast } from '@/hooks/use-toast';
-import { Copy, Plus, Trash2 } from 'lucide-react';
+} from "@/components/ui/dialog";
+import { useToast } from "@/hooks/use-toast";
+import { Copy, Plus, Trash2 } from "lucide-react";
 
 export default function AdminPage() {
   const { user } = useAuth();
@@ -31,14 +31,14 @@ export default function AdminPage() {
   const [loading, setLoading] = useState(true);
   const [showCreateDialog, setShowCreateDialog] = useState(false);
   const [newCode, setNewCode] = useState({
-    code: '',
+    code: "",
     max_uses: 1,
-    expires_at: '',
+    expires_at: "",
   });
 
   useEffect(() => {
     if (user && !user.is_admin) {
-      router.push('/');
+      router.push("/");
     } else if (user) {
       loadInviteCodes();
     }
@@ -47,14 +47,16 @@ export default function AdminPage() {
   async function loadInviteCodes() {
     try {
       const { data, error } = await supabase
-        .from('invite_codes')
-        .select('*')
-        .order('created_at', { ascending: false });
+        .from("invite_codes")
+        .select("*")
+        .order("created_at", { ascending: false });
 
-      if (error) {throw error;}
+      if (error) {
+        throw error;
+      }
       setInviteCodes(data as InviteCode[]);
     } catch (error) {
-      console.error('Error loading invite codes:', error);
+      console.error("Error loading invite codes:", error);
     } finally {
       setLoading(false);
     }
@@ -65,30 +67,33 @@ export default function AdminPage() {
       const codeValue = newCode.code || generateRandomCode();
       const expiresValue = newCode.expires_at || null;
 
-      const { error } = await supabase
-        .from('invite_codes')
-        .insert({
-          code: codeValue,
-          max_uses: newCode.max_uses,
-          expires_at: expiresValue,
-          created_by: user!.id,
-        });
+      const { error } = await supabase.from("invite_codes").insert({
+        code: codeValue,
+        max_uses: newCode.max_uses,
+        expires_at: expiresValue,
+        created_by: user!.id,
+      });
 
-      if (error) {throw error;}
+      if (error) {
+        throw error;
+      }
 
       toast({
-        title: 'Success',
-        description: 'Invite code created successfully',
+        title: "Success",
+        description: "Invite code created successfully",
       });
 
       setShowCreateDialog(false);
-      setNewCode({ code: '', max_uses: 1, expires_at: '' });
+      setNewCode({ code: "", max_uses: 1, expires_at: "" });
       loadInviteCodes();
     } catch (error) {
       toast({
-        variant: 'destructive',
-        title: 'Error',
-        description: error instanceof Error ? error.message : 'Failed to create invite code',
+        variant: "destructive",
+        title: "Error",
+        description:
+          error instanceof Error
+            ? error.message
+            : "Failed to create invite code",
       });
     }
   }
@@ -96,23 +101,28 @@ export default function AdminPage() {
   async function deleteInviteCode(id: string) {
     try {
       const { error } = await supabase
-        .from('invite_codes')
+        .from("invite_codes")
         .delete()
-        .eq('id', id);
+        .eq("id", id);
 
-      if (error) {throw error;}
+      if (error) {
+        throw error;
+      }
 
       toast({
-        title: 'Success',
-        description: 'Invite code deleted',
+        title: "Success",
+        description: "Invite code deleted",
       });
 
       loadInviteCodes();
     } catch (error) {
       toast({
-        variant: 'destructive',
-        title: 'Error',
-        description: error instanceof Error ? error.message : 'Failed to delete invite code',
+        variant: "destructive",
+        title: "Error",
+        description:
+          error instanceof Error
+            ? error.message
+            : "Failed to delete invite code",
       });
     }
   }
@@ -120,23 +130,28 @@ export default function AdminPage() {
   async function toggleCodeStatus(id: string, currentStatus: boolean) {
     try {
       const { error } = await supabase
-        .from('invite_codes')
+        .from("invite_codes")
         .update({ is_active: !currentStatus })
-        .eq('id', id);
+        .eq("id", id);
 
-      if (error) {throw error;}
+      if (error) {
+        throw error;
+      }
 
       toast({
-        title: 'Success',
-        description: `Invite code ${!currentStatus ? 'activated' : 'deactivated'}`,
+        title: "Success",
+        description: `Invite code ${!currentStatus ? "activated" : "deactivated"}`,
       });
 
       loadInviteCodes();
     } catch (error) {
       toast({
-        variant: 'destructive',
-        title: 'Error',
-        description: error instanceof Error ? error.message : 'Failed to update invite code',
+        variant: "destructive",
+        title: "Error",
+        description:
+          error instanceof Error
+            ? error.message
+            : "Failed to update invite code",
       });
     }
   }
@@ -148,8 +163,8 @@ export default function AdminPage() {
   function copyToClipboard(code: string) {
     navigator.clipboard.writeText(code);
     toast({
-      title: 'Copied',
-      description: 'Invite code copied to clipboard',
+      title: "Copied",
+      description: "Invite code copied to clipboard",
     });
   }
 
@@ -184,7 +199,12 @@ export default function AdminPage() {
                       id="code"
                       placeholder="Leave empty to auto-generate"
                       value={newCode.code}
-                      onChange={(e) => setNewCode({ ...newCode, code: e.target.value.toUpperCase() })}
+                      onChange={(e) =>
+                        setNewCode({
+                          ...newCode,
+                          code: e.target.value.toUpperCase(),
+                        })
+                      }
                     />
                   </div>
                   <div className="space-y-2">
@@ -194,21 +214,33 @@ export default function AdminPage() {
                       type="number"
                       min={1}
                       value={newCode.max_uses}
-                      onChange={(e) => setNewCode({ ...newCode, max_uses: Number(e.target.value) })}
+                      onChange={(e) =>
+                        setNewCode({
+                          ...newCode,
+                          max_uses: Number(e.target.value),
+                        })
+                      }
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="expires_at">Expiration Date (optional)</Label>
+                    <Label htmlFor="expires_at">
+                      Expiration Date (optional)
+                    </Label>
                     <Input
                       id="expires_at"
                       type="datetime-local"
                       value={newCode.expires_at}
-                      onChange={(e) => setNewCode({ ...newCode, expires_at: e.target.value })}
+                      onChange={(e) =>
+                        setNewCode({ ...newCode, expires_at: e.target.value })
+                      }
                     />
                   </div>
                 </div>
                 <DialogFooter>
-                  <Button variant="outline" onClick={() => setShowCreateDialog(false)}>
+                  <Button
+                    variant="outline"
+                    onClick={() => setShowCreateDialog(false)}
+                  >
                     Cancel
                   </Button>
                   <Button onClick={createInviteCode}>Create</Button>
@@ -225,14 +257,19 @@ export default function AdminPage() {
               {loading ? (
                 <div className="space-y-4">
                   {[...Array(5)].map((_, i) => (
-                    <div key={i} className="animate-pulse flex items-center justify-between p-4 border rounded">
+                    <div
+                      key={i}
+                      className="animate-pulse flex items-center justify-between p-4 border rounded"
+                    >
                       <div className="h-6 bg-slate-200 rounded w-1/4"></div>
                       <div className="h-6 bg-slate-200 rounded w-1/6"></div>
                     </div>
                   ))}
                 </div>
               ) : inviteCodes.length === 0 ? (
-                <p className="text-center text-slate-500 py-8">No invite codes yet</p>
+                <p className="text-center text-slate-500 py-8">
+                  No invite codes yet
+                </p>
               ) : (
                 <div className="space-y-4">
                   {inviteCodes.map((code) => (
@@ -242,7 +279,9 @@ export default function AdminPage() {
                     >
                       <div className="flex-1">
                         <div className="flex items-center gap-3 mb-2">
-                          <code className="text-lg font-mono font-bold">{code.code}</code>
+                          <code className="text-lg font-mono font-bold">
+                            {code.code}
+                          </code>
                           <Button
                             variant="ghost"
                             size="icon"
@@ -251,30 +290,40 @@ export default function AdminPage() {
                           >
                             <Copy className="h-4 w-4" />
                           </Button>
-                          <Badge variant={code.is_active ? 'default' : 'secondary'}>
-                            {code.is_active ? 'Active' : 'Inactive'}
+                          <Badge
+                            variant={code.is_active ? "default" : "secondary"}
+                          >
+                            {code.is_active ? "Active" : "Inactive"}
                           </Badge>
                           {code.current_uses >= code.max_uses && (
                             <Badge variant="destructive">Exhausted</Badge>
                           )}
                         </div>
                         <div className="text-sm text-slate-600 space-x-4">
-                          <span>Used: {code.current_uses}/{code.max_uses}</span>
+                          <span>
+                            Used: {code.current_uses}/{code.max_uses}
+                          </span>
                           {code.expires_at && (
                             <span>
-                              Expires: {new Date(code.expires_at).toLocaleDateString()}
+                              Expires:{" "}
+                              {new Date(code.expires_at).toLocaleDateString()}
                             </span>
                           )}
-                          <span>Created: {new Date(code.created_at).toLocaleDateString()}</span>
+                          <span>
+                            Created:{" "}
+                            {new Date(code.created_at).toLocaleDateString()}
+                          </span>
                         </div>
                       </div>
                       <div className="flex gap-2">
                         <Button
                           variant="outline"
                           size="sm"
-                          onClick={() => toggleCodeStatus(code.id, code.is_active)}
+                          onClick={() =>
+                            toggleCodeStatus(code.id, code.is_active)
+                          }
                         >
-                          {code.is_active ? 'Deactivate' : 'Activate'}
+                          {code.is_active ? "Deactivate" : "Activate"}
                         </Button>
                         <Button
                           variant="destructive"

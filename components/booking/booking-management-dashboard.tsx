@@ -1,26 +1,44 @@
 "use client";
 
-import { useState } from 'react';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Calendar, Clock, Users, DollarSign, MessageSquare, Settings } from 'lucide-react';
-import { useBookingManagement } from '@/hooks/use-booking-management';
-import { BookingCard } from './booking-card';
-import { ModificationRequestDialog } from './modification-request-dialog';
-import { BookingModifications } from './booking-modifications';
-import { format } from 'date-fns';
+import { useState } from "react";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import {
+  Calendar,
+  Clock,
+  Users,
+  DollarSign,
+  MessageSquare,
+  Settings,
+} from "lucide-react";
+import { useBookingManagement } from "@/hooks/use-booking-management";
+import { BookingCard } from "./booking-card";
+import { ModificationRequestDialog } from "./modification-request-dialog";
+import { BookingModifications } from "./booking-modifications";
+import { format } from "date-fns";
 
 interface BookingManagementDashboardProps {
   userId: string;
-  userRole: 'host' | 'guest';
+  userRole: "host" | "guest";
 }
 
-export function BookingManagementDashboard({ userId, userRole }: BookingManagementDashboardProps) {
-  const [selectedBookingId, setSelectedBookingId] = useState<string | null>(null);
+export function BookingManagementDashboard({
+  userId,
+  userRole,
+}: BookingManagementDashboardProps) {
+  const [selectedBookingId, setSelectedBookingId] = useState<string | null>(
+    null
+  );
   const [showModificationDialog, setShowModificationDialog] = useState(false);
-  
+
   const {
     bookings,
     modifications,
@@ -33,7 +51,7 @@ export function BookingManagementDashboard({ userId, userRole }: BookingManageme
     cancelBooking,
     sendCheckInInstructions,
     processCheckOut,
-    refresh
+    refresh,
   } = useBookingManagement({ userId });
 
   const handleBookingSelect = (bookingId: string) => {
@@ -45,27 +63,30 @@ export function BookingManagementDashboard({ userId, userRole }: BookingManageme
     setShowModificationDialog(true);
   };
 
-  const selectedBooking = bookings.find(b => b.id === selectedBookingId);
+  const selectedBooking = bookings.find((b) => b.id === selectedBookingId);
 
   // Filter bookings by status
-  const upcomingBookings = bookings.filter(b => 
-    ['confirmed', 'pending'].includes(b.status) && 
-    new Date(b.checkIn) > new Date()
-  );
-  
-  const currentBookings = bookings.filter(b => 
-    b.status === 'checked_in' ||
-    (b.status === 'confirmed' && 
-     new Date(b.checkIn) <= new Date() && 
-     new Date(b.checkOut) > new Date())
-  );
-  
-  const pastBookings = bookings.filter(b => 
-    ['checked_out', 'completed'].includes(b.status) ||
-    (new Date(b.checkOut) <= new Date() && !['cancelled'].includes(b.status))
+  const upcomingBookings = bookings.filter(
+    (b) =>
+      ["confirmed", "pending"].includes(b.status) &&
+      new Date(b.checkIn) > new Date()
   );
 
-  const cancelledBookings = bookings.filter(b => b.status === 'cancelled');
+  const currentBookings = bookings.filter(
+    (b) =>
+      b.status === "checked_in" ||
+      (b.status === "confirmed" &&
+        new Date(b.checkIn) <= new Date() &&
+        new Date(b.checkOut) > new Date())
+  );
+
+  const pastBookings = bookings.filter(
+    (b) =>
+      ["checked_out", "completed"].includes(b.status) ||
+      (new Date(b.checkOut) <= new Date() && !["cancelled"].includes(b.status))
+  );
+
+  const cancelledBookings = bookings.filter((b) => b.status === "cancelled");
 
   if (loading) {
     return (
@@ -105,7 +126,7 @@ export function BookingManagementDashboard({ userId, userRole }: BookingManageme
             </div>
           </CardContent>
         </Card>
-        
+
         <Card>
           <CardContent className="pt-6">
             <div className="flex items-center space-x-2">
@@ -117,7 +138,7 @@ export function BookingManagementDashboard({ userId, userRole }: BookingManageme
             </div>
           </CardContent>
         </Card>
-        
+
         <Card>
           <CardContent className="pt-6">
             <div className="flex items-center space-x-2">
@@ -129,15 +150,24 @@ export function BookingManagementDashboard({ userId, userRole }: BookingManageme
             </div>
           </CardContent>
         </Card>
-        
+
         <Card>
           <CardContent className="pt-6">
             <div className="flex items-center space-x-2">
               <DollarSign className="h-4 w-4 text-orange-600" />
               <div>
-                <p className="text-sm font-medium text-gray-600">Total Revenue</p>
+                <p className="text-sm font-medium text-gray-600">
+                  Total Revenue
+                </p>
                 <p className="text-2xl font-bold">
-                  ${bookings.reduce((sum, b) => sum + (b.status !== 'cancelled' ? b.totalPrice : 0), 0).toLocaleString()}
+                  $
+                  {bookings
+                    .reduce(
+                      (sum, b) =>
+                        sum + (b.status !== "cancelled" ? b.totalPrice : 0),
+                      0
+                    )
+                    .toLocaleString()}
                 </p>
               </div>
             </div>
@@ -152,7 +182,8 @@ export function BookingManagementDashboard({ userId, userRole }: BookingManageme
             <CardHeader>
               <CardTitle>Bookings</CardTitle>
               <CardDescription>
-                Manage your {userRole === 'host' ? 'property bookings' : 'reservations'}
+                Manage your{" "}
+                {userRole === "host" ? "property bookings" : "reservations"}
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -171,9 +202,9 @@ export function BookingManagementDashboard({ userId, userRole }: BookingManageme
                     Cancelled ({cancelledBookings.length})
                   </TabsTrigger>
                 </TabsList>
-                
+
                 <TabsContent value="upcoming" className="space-y-4">
-                  {upcomingBookings.map(booking => (
+                  {upcomingBookings.map((booking) => (
                     <BookingCard
                       key={booking.id}
                       booking={booking}
@@ -182,7 +213,9 @@ export function BookingManagementDashboard({ userId, userRole }: BookingManageme
                       onSelect={() => handleBookingSelect(booking.id)}
                       onModificationRequest={handleModificationRequest}
                       onSendCheckIn={() => sendCheckInInstructions(booking.id)}
-                      onCancel={(reason: string) => cancelBooking(booking.id, reason)}
+                      onCancel={(reason: string) =>
+                        cancelBooking(booking.id, reason)
+                      }
                     />
                   ))}
                   {upcomingBookings.length === 0 && (
@@ -191,9 +224,9 @@ export function BookingManagementDashboard({ userId, userRole }: BookingManageme
                     </p>
                   )}
                 </TabsContent>
-                
+
                 <TabsContent value="current" className="space-y-4">
-                  {currentBookings.map(booking => (
+                  {currentBookings.map((booking) => (
                     <BookingCard
                       key={booking.id}
                       booking={booking}
@@ -209,9 +242,9 @@ export function BookingManagementDashboard({ userId, userRole }: BookingManageme
                     </p>
                   )}
                 </TabsContent>
-                
+
                 <TabsContent value="past" className="space-y-4">
-                  {pastBookings.map(booking => (
+                  {pastBookings.map((booking) => (
                     <BookingCard
                       key={booking.id}
                       booking={booking}
@@ -226,9 +259,9 @@ export function BookingManagementDashboard({ userId, userRole }: BookingManageme
                     </p>
                   )}
                 </TabsContent>
-                
+
                 <TabsContent value="cancelled" className="space-y-4">
-                  {cancelledBookings.map(booking => (
+                  {cancelledBookings.map((booking) => (
                     <BookingCard
                       key={booking.id}
                       booking={booking}
@@ -257,30 +290,49 @@ export function BookingManagementDashboard({ userId, userRole }: BookingManageme
                 <CardHeader>
                   <CardTitle className="flex items-center justify-between">
                     Booking Details
-                    <Badge variant={
-                      selectedBooking.status === 'confirmed' ? 'default' :
-                      selectedBooking.status === 'checked_in' ? 'secondary' :
-                      selectedBooking.status === 'cancelled' ? 'destructive' :
-                      'outline'
-                    }>
-                      {selectedBooking.status.replace('_', ' ')}
+                    <Badge
+                      variant={
+                        selectedBooking.status === "confirmed"
+                          ? "default"
+                          : selectedBooking.status === "checked_in"
+                            ? "secondary"
+                            : selectedBooking.status === "cancelled"
+                              ? "destructive"
+                              : "outline"
+                      }
+                    >
+                      {selectedBooking.status.replace("_", " ")}
                     </Badge>
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div>
-                    <h4 className="font-medium">{selectedBooking.property?.title}</h4>
-                    <p className="text-sm text-gray-600">{selectedBooking.property?.address}</p>
+                    <h4 className="font-medium">
+                      {selectedBooking.property?.title}
+                    </h4>
+                    <p className="text-sm text-gray-600">
+                      {selectedBooking.property?.address}
+                    </p>
                   </div>
-                  
+
                   <div className="grid grid-cols-2 gap-4 text-sm">
                     <div>
                       <p className="font-medium">Check-in</p>
-                      <p>{format(new Date(selectedBooking.checkIn), 'MMM d, yyyy')}</p>
+                      <p>
+                        {format(
+                          new Date(selectedBooking.checkIn),
+                          "MMM d, yyyy"
+                        )}
+                      </p>
                     </div>
                     <div>
                       <p className="font-medium">Check-out</p>
-                      <p>{format(new Date(selectedBooking.checkOut), 'MMM d, yyyy')}</p>
+                      <p>
+                        {format(
+                          new Date(selectedBooking.checkOut),
+                          "MMM d, yyyy"
+                        )}
+                      </p>
                     </div>
                     <div>
                       <p className="font-medium">Guests</p>
@@ -288,7 +340,9 @@ export function BookingManagementDashboard({ userId, userRole }: BookingManageme
                     </div>
                     <div>
                       <p className="font-medium">Total</p>
-                      <p className="font-semibold">${selectedBooking.totalPrice}</p>
+                      <p className="font-semibold">
+                        ${selectedBooking.totalPrice}
+                      </p>
                     </div>
                   </div>
 
@@ -296,7 +350,9 @@ export function BookingManagementDashboard({ userId, userRole }: BookingManageme
                     <Button
                       size="sm"
                       variant="outline"
-                      onClick={() => {/* Open messaging */}}
+                      onClick={() => {
+                        /* Open messaging */
+                      }}
                       className="flex-1"
                     >
                       <MessageSquare className="h-4 w-4 mr-2" />

@@ -1,16 +1,21 @@
-'use client';
+"use client";
 
-import { createContext, useContext, useEffect, useState } from 'react';
-import { User as SupabaseUser } from '@supabase/supabase-js';
-import { supabase } from '@/lib/supabase';
-import { User } from '@/types';
-import { mockUsers, mockInviteCodes } from '@/lib/mock-auth';
+import { createContext, useContext, useEffect, useState } from "react";
+import { User as SupabaseUser } from "@supabase/supabase-js";
+import { supabase } from "@/lib/supabase";
+import { User } from "@/types";
+import { mockUsers, mockInviteCodes } from "@/lib/mock-auth";
 
 interface AuthContextType {
   user: User | null;
   loading: boolean;
   signIn: (email: string, password: string) => Promise<void>;
-  signUp: (email: string, password: string, fullName: string, inviteCode: string) => Promise<void>;
+  signUp: (
+    email: string,
+    password: string,
+    fullName: string,
+    inviteCode: string
+  ) => Promise<void>;
   signOut: () => Promise<void>;
 }
 
@@ -22,7 +27,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     // Check for mock user first
-    const mockUser = localStorage.getItem('mock_user');
+    const mockUser = localStorage.getItem("mock_user");
     if (mockUser) {
       setUser(JSON.parse(mockUser));
       setLoading(false);
@@ -39,7 +44,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       })();
     });
 
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
       (async () => {
         if (session?.user) {
           await loadUserProfile(session.user.id);
@@ -55,9 +62,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   async function loadUserProfile(userId: string) {
     const { data: profile, error } = await supabase
-      .from('profiles')
-      .select('*')
-      .eq('id', userId)
+      .from("profiles")
+      .select("*")
+      .eq("id", userId)
       .maybeSingle();
 
     if (error || !profile) {
@@ -81,7 +88,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       }
     } catch (error) {
       // Fallback to mock authentication for development
-      console.log('Supabase auth failed, using mock auth for development');
+      console.log("Supabase auth failed, using mock auth for development");
       const mockUser = mockUsers[email as keyof typeof mockUsers];
       if (mockUser && mockUser.password === password) {
         const user: User = {
@@ -97,32 +104,37 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           updated_at: new Date().toISOString(),
         };
         setUser(user);
-        localStorage.setItem('mock_user', JSON.stringify(user));
+        localStorage.setItem("mock_user", JSON.stringify(user));
         return;
       }
-      throw new Error('Invalid credentials');
+      throw new Error("Invalid credentials");
     }
   }
 
-  async function handleSignUp(email: string, password: string, fullName: string, inviteCode: string) {
+  async function handleSignUp(
+    email: string,
+    password: string,
+    fullName: string,
+    inviteCode: string
+  ) {
     try {
       const { data: invite, error: inviteError } = await supabase
-        .from('invite_codes')
-        .select('*')
-        .eq('code', inviteCode)
-        .eq('is_active', true)
+        .from("invite_codes")
+        .select("*")
+        .eq("code", inviteCode)
+        .eq("is_active", true)
         .maybeSingle();
 
       if (inviteError || !invite) {
-        throw new Error('Invalid invite code');
+        throw new Error("Invalid invite code");
       }
 
       if (invite.current_uses >= invite.max_uses) {
-        throw new Error('This invite code has reached its maximum uses');
+        throw new Error("This invite code has reached its maximum uses");
       }
 
       if (invite.expires_at && new Date(invite.expires_at) < new Date()) {
-        throw new Error('This invite code has expired');
+        throw new Error("This invite code has expired");
       }
 
       const { data: authData, error: authError } = await supabase.auth.signUp({
@@ -136,49 +148,47 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       });
 
       if (authError) throw authError;
-      if (!authData.user) throw new Error('Failed to create user');
+      if (!authData.user) throw new Error("Failed to create user");
 
-      const { error: profileError } = await supabase
-        .from('profiles')
-        .insert({
-          id: authData.user.id,
-          email,
-          full_name: fullName,
-        });
+      const { error: profileError } = await supabase.from("profiles").insert({
+        id: authData.user.id,
+        email,
+        full_name: fullName,
+      });
 
       if (profileError) throw profileError;
 
       const { error: updateInviteError } = await supabase
-        .from('invite_codes')
+        .from("invite_codes")
         .update({
           current_uses: invite.current_uses + 1,
         })
-        .eq('id', invite.id);
+        .eq("id", invite.id);
 
       if (updateInviteError) throw updateInviteError;
 
       await loadUserProfile(authData.user.id);
     } catch (error) {
       // Fallback to mock authentication for development
-      console.log('Supabase signup failed, using mock auth for development');
+      console.log("Supabase signup failed, using mock auth for development");
       if (!mockInviteCodes.includes(inviteCode)) {
-        throw new Error('Invalid invite code');
+        throw new Error("Invalid invite code");
       }
 
       const user: User = {
         id: crypto.randomUUID(),
         email,
         full_name: fullName,
-        is_admin: inviteCode === 'ADMIN2024',
-        is_host: inviteCode === 'ADMIN2024' || inviteCode === 'HOST2024',
-        bio: 'Demo user created in development mode',
+        is_admin: inviteCode === "ADMIN2024",
+        is_host: inviteCode === "ADMIN2024" || inviteCode === "HOST2024",
+        bio: "Demo user created in development mode",
         avatar_url: null,
         phone: null,
         created_at: new Date().toISOString(),
         updated_at: new Date().toISOString(),
       };
       setUser(user);
-      localStorage.setItem('mock_user', JSON.stringify(user));
+      localStorage.setItem("mock_user", JSON.stringify(user));
     }
   }
 
@@ -188,7 +198,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       if (error) throw error;
     } catch (error) {
       // Handle mock auth logout
-      localStorage.removeItem('mock_user');
+      localStorage.removeItem("mock_user");
     }
     setUser(null);
   }
@@ -211,7 +221,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 export function useAuth() {
   const context = useContext(AuthContext);
   if (context === undefined) {
-    throw new Error('useAuth must be used within an AuthProvider');
+    throw new Error("useAuth must be used within an AuthProvider");
   }
   return context;
 }

@@ -3,7 +3,7 @@
  * Provides paginated search functionality with proper error handling and response typing
  */
 
-import { SearchFilters, SearchResponse, Property } from '@/types';
+import { SearchFilters, SearchResponse, Property } from "@/types";
 
 // Enhanced search response for pagination
 export interface PaginatedSearchResponse extends SearchResponse {
@@ -33,7 +33,7 @@ export class SearchAPIError extends Error {
     public details?: any
   ) {
     super(message);
-    this.name = 'SearchAPIError';
+    this.name = "SearchAPIError";
   }
 }
 
@@ -49,13 +49,13 @@ export async function searchProperties(
   try {
     // Build query parameters
     const searchParams = new URLSearchParams();
-    
+
     // Add filters to search params
     Object.entries(filters).forEach(([key, value]) => {
-      if (value !== undefined && value !== null && value !== '') {
+      if (value !== undefined && value !== null && value !== "") {
         if (Array.isArray(value)) {
           if (value.length > 0) {
-            searchParams.set(key, value.join(','));
+            searchParams.set(key, value.join(","));
           }
         } else {
           searchParams.set(key, String(value));
@@ -64,25 +64,28 @@ export async function searchProperties(
     });
 
     // Add pagination parameters
-    searchParams.set('page', String(page));
-    searchParams.set('limit', String(limit));
-    
+    searchParams.set("page", String(page));
+    searchParams.set("limit", String(limit));
+
     if (includeUnavailable) {
-      searchParams.set('includeUnavailable', 'true');
+      searchParams.set("includeUnavailable", "true");
     }
 
     // Make API request
-    const response = await fetch(`/api/search/properties?${searchParams.toString()}`, {
-      method: 'GET',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-    });
+    const response = await fetch(
+      `/api/search/properties?${searchParams.toString()}`,
+      {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+        },
+      }
+    );
 
     if (!response.ok) {
       const errorData = await response.json().catch(() => ({}));
       throw new SearchAPIError(
-        errorData.error || 'Search request failed',
+        errorData.error || "Search request failed",
         response.status,
         errorData.details
       );
@@ -108,7 +111,6 @@ export async function searchProperties(
         hasPreviousPage,
       },
     };
-
   } catch (error) {
     // Re-throw SearchAPIError as-is
     if (error instanceof SearchAPIError) {
@@ -116,13 +118,16 @@ export async function searchProperties(
     }
 
     // Handle network errors
-    if (error instanceof TypeError && error.message.includes('fetch')) {
-      throw new SearchAPIError('Network error - please check your connection', 0);
+    if (error instanceof TypeError && error.message.includes("fetch")) {
+      throw new SearchAPIError(
+        "Network error - please check your connection",
+        0
+      );
     }
 
     // Handle other errors
     throw new SearchAPIError(
-      error instanceof Error ? error.message : 'Unknown search error',
+      error instanceof Error ? error.message : "Unknown search error",
       500
     );
   }
@@ -148,12 +153,15 @@ export async function getSearchSuggestions(query: string): Promise<string[]> {
   }
 
   try {
-    const response = await fetch(`/api/search/suggestions?q=${encodeURIComponent(query)}`, {
-      method: 'GET',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-    });
+    const response = await fetch(
+      `/api/search/suggestions?q=${encodeURIComponent(query)}`,
+      {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+        },
+      }
+    );
 
     if (!response.ok) {
       // Don't throw for suggestions - just return empty array
@@ -162,9 +170,8 @@ export async function getSearchSuggestions(query: string): Promise<string[]> {
 
     const data = await response.json();
     return data.suggestions || [];
-
   } catch (error) {
-    console.warn('Failed to fetch search suggestions:', error);
+    console.warn("Failed to fetch search suggestions:", error);
     return [];
   }
 }
@@ -192,13 +199,18 @@ export function getSearchCacheKey(
 ): string {
   const sortedFilters = Object.keys(filters)
     .sort()
-    .reduce((result, key) => {
-      const value = (filters as any)[key];
-      if (value !== undefined && value !== null && value !== '') {
-        result[key] = Array.isArray(value) ? value.sort().join(',') : String(value);
-      }
-      return result;
-    }, {} as Record<string, string>);
+    .reduce(
+      (result, key) => {
+        const value = (filters as any)[key];
+        if (value !== undefined && value !== null && value !== "") {
+          result[key] = Array.isArray(value)
+            ? value.sort().join(",")
+            : String(value);
+        }
+        return result;
+      },
+      {} as Record<string, string>
+    );
 
   return JSON.stringify({ filters: sortedFilters, page, limit });
 }
@@ -215,26 +227,31 @@ export function validateSearchParams(params: SearchPropertiesParams): {
 
   // Validate page
   if (page < 1) {
-    errors.push('Page must be greater than 0');
+    errors.push("Page must be greater than 0");
   }
 
   // Validate limit
   if (limit < 1 || limit > 100) {
-    errors.push('Limit must be between 1 and 100');
+    errors.push("Limit must be between 1 and 100");
   }
 
   // Validate guest count
-  const totalGuests = (filters.adults || 0) + (filters.children || 0) + (filters.infants || 0);
+  const totalGuests =
+    (filters.adults || 0) + (filters.children || 0) + (filters.infants || 0);
   if (totalGuests < 1) {
-    errors.push('At least 1 guest is required');
+    errors.push("At least 1 guest is required");
   }
   if (totalGuests > 20) {
-    errors.push('Maximum 20 guests allowed');
+    errors.push("Maximum 20 guests allowed");
   }
 
   // Validate price range
-  if (filters.minPrice && filters.maxPrice && filters.minPrice > filters.maxPrice) {
-    errors.push('Minimum price cannot be greater than maximum price');
+  if (
+    filters.minPrice &&
+    filters.maxPrice &&
+    filters.minPrice > filters.maxPrice
+  ) {
+    errors.push("Minimum price cannot be greater than maximum price");
   }
 
   // Validate dates
@@ -245,10 +262,10 @@ export function validateSearchParams(params: SearchPropertiesParams): {
     today.setHours(0, 0, 0, 0);
 
     if (checkIn < today) {
-      errors.push('Check-in date cannot be in the past');
+      errors.push("Check-in date cannot be in the past");
     }
     if (checkOut <= checkIn) {
-      errors.push('Check-out date must be after check-in date');
+      errors.push("Check-out date must be after check-in date");
     }
   }
 

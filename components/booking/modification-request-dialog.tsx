@@ -1,18 +1,35 @@
 "use client";
 
-import { useState } from 'react';
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Textarea } from '@/components/ui/textarea';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Calendar } from '@/components/ui/calendar';
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
-import { CalendarIcon, Users, DollarSign } from 'lucide-react';
-import { format, differenceInDays } from 'date-fns';
-import { cn } from '@/lib/utils';
-import { Booking, ModificationType } from '@/lib/booking-management';
+import { useState } from "react";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Calendar } from "@/components/ui/calendar";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+import { CalendarIcon, Users, DollarSign } from "lucide-react";
+import { format, differenceInDays } from "date-fns";
+import { cn } from "@/lib/utils";
+import { Booking, ModificationType } from "@/lib/booking-management";
 
 interface ModificationRequestDialogProps {
   open: boolean;
@@ -21,7 +38,7 @@ interface ModificationRequestDialogProps {
   onSubmit: (
     bookingId: string,
     modificationType: ModificationType,
-    requestedData: Record<string, any>,
+    requestedData: Record<string, unknown>,
     reason?: string
   ) => Promise<void>;
   loading?: boolean;
@@ -32,76 +49,87 @@ export function ModificationRequestDialog({
   onOpenChange,
   booking,
   onSubmit,
-  loading = false
+  loading = false,
 }: ModificationRequestDialogProps) {
-  const [modificationType, setModificationType] = useState<ModificationType>('date_change');
-  const [checkInDate, setCheckInDate] = useState<Date>(new Date(booking.checkIn));
-  const [checkOutDate, setCheckOutDate] = useState<Date>(new Date(booking.checkOut));
+  const [modificationType, setModificationType] =
+    useState<ModificationType>("date_change");
+  const [checkInDate, setCheckInDate] = useState<Date>(
+    new Date(booking.checkIn)
+  );
+  const [checkOutDate, setCheckOutDate] = useState<Date>(
+    new Date(booking.checkOut)
+  );
   const [guests, setGuests] = useState(booking.guests);
   const [adults, setAdults] = useState(booking.adults);
   const [children, setChildren] = useState(booking.children);
-  const [reason, setReason] = useState('');
+  const [reason, setReason] = useState("");
 
   const handleSubmit = async () => {
-    let requestedData: Record<string, any> = {};
+    let requestedData: Record<string, unknown> = {};
 
     switch (modificationType) {
-      case 'date_change':
+      case "date_change":
         requestedData = {
-          checkIn: checkInDate.toISOString().split('T')[0],
-          checkOut: checkOutDate.toISOString().split('T')[0]
+          checkIn: checkInDate.toISOString().split("T")[0],
+          checkOut: checkOutDate.toISOString().split("T")[0],
         };
         break;
-      case 'guest_count_change':
+      case "guest_count_change":
         requestedData = {
           guests,
           adults,
-          children
+          children,
         };
         break;
-      case 'cancellation':
+      case "cancellation":
         requestedData = {};
         break;
-      case 'early_checkout':
+      case "early_checkout":
         requestedData = {
-          checkOut: checkOutDate.toISOString().split('T')[0]
+          checkOut: checkOutDate.toISOString().split("T")[0],
         };
         break;
-      case 'late_checkout':
+      case "late_checkout":
         requestedData = {
-          checkOut: checkOutDate.toISOString().split('T')[0]
+          checkOut: checkOutDate.toISOString().split("T")[0],
         };
         break;
     }
 
     await onSubmit(booking.id, modificationType, requestedData, reason);
     onOpenChange(false);
-    
+
     // Reset form
-    setModificationType('date_change');
+    setModificationType("date_change");
     setCheckInDate(new Date(booking.checkIn));
     setCheckOutDate(new Date(booking.checkOut));
     setGuests(booking.guests);
     setAdults(booking.adults);
     setChildren(booking.children);
-    setReason('');
+    setReason("");
   };
 
   const calculatePriceChange = () => {
-    if (modificationType === 'date_change') {
-      const originalNights = differenceInDays(new Date(booking.checkOut), new Date(booking.checkIn));
+    if (modificationType === "date_change") {
+      const originalNights = differenceInDays(
+        new Date(booking.checkOut),
+        new Date(booking.checkIn)
+      );
       const newNights = differenceInDays(checkOutDate, checkInDate);
       const nightsDiff = newNights - originalNights;
       const pricePerNight = booking.property?.pricePerNight || 0;
       return nightsDiff * pricePerNight;
     }
-    
-    if (modificationType === 'guest_count_change') {
+
+    if (modificationType === "guest_count_change") {
       const guestDiff = guests - booking.guests;
-      const nights = differenceInDays(new Date(booking.checkOut), new Date(booking.checkIn));
+      const nights = differenceInDays(
+        new Date(booking.checkOut),
+        new Date(booking.checkIn)
+      );
       return guestDiff > 0 ? guestDiff * 25 * nights : 0; // $25 per additional guest per night
     }
-    
+
     return 0;
   };
 
@@ -123,14 +151,18 @@ export function ModificationRequestDialog({
             <Label htmlFor="modification-type">Modification Type</Label>
             <Select
               value={modificationType}
-              onValueChange={(value) => setModificationType(value as ModificationType)}
+              onValueChange={(value) =>
+                setModificationType(value as ModificationType)
+              }
             >
               <SelectTrigger>
                 <SelectValue placeholder="Select modification type" />
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="date_change">Change Dates</SelectItem>
-                <SelectItem value="guest_count_change">Change Guest Count</SelectItem>
+                <SelectItem value="guest_count_change">
+                  Change Guest Count
+                </SelectItem>
                 <SelectItem value="early_checkout">Early Check-out</SelectItem>
                 <SelectItem value="late_checkout">Late Check-out</SelectItem>
                 <SelectItem value="cancellation">Cancel Booking</SelectItem>
@@ -139,9 +171,11 @@ export function ModificationRequestDialog({
           </div>
 
           {/* Date Change Fields */}
-          {(modificationType === 'date_change' || modificationType === 'early_checkout' || modificationType === 'late_checkout') && (
+          {(modificationType === "date_change" ||
+            modificationType === "early_checkout" ||
+            modificationType === "late_checkout") && (
             <div className="space-y-4">
-              {(modificationType === 'date_change') && (
+              {modificationType === "date_change" && (
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-2">
                     <Label>Check-in Date</Label>
@@ -155,7 +189,11 @@ export function ModificationRequestDialog({
                           )}
                         >
                           <CalendarIcon className="mr-2 h-4 w-4" />
-                          {checkInDate ? format(checkInDate, "PPP") : <span>Pick a date</span>}
+                          {checkInDate ? (
+                            format(checkInDate, "PPP")
+                          ) : (
+                            <span>Pick a date</span>
+                          )}
                         </Button>
                       </PopoverTrigger>
                       <PopoverContent className="w-auto p-0">
@@ -182,7 +220,11 @@ export function ModificationRequestDialog({
                           )}
                         >
                           <CalendarIcon className="mr-2 h-4 w-4" />
-                          {checkOutDate ? format(checkOutDate, "PPP") : <span>Pick a date</span>}
+                          {checkOutDate ? (
+                            format(checkOutDate, "PPP")
+                          ) : (
+                            <span>Pick a date</span>
+                          )}
                         </Button>
                       </PopoverTrigger>
                       <PopoverContent className="w-auto p-0">
@@ -199,7 +241,8 @@ export function ModificationRequestDialog({
                 </div>
               )}
 
-              {(modificationType === 'early_checkout' || modificationType === 'late_checkout') && (
+              {(modificationType === "early_checkout" ||
+                modificationType === "late_checkout") && (
                 <div className="space-y-2">
                   <Label>New Check-out Date</Label>
                   <Popover>
@@ -212,7 +255,11 @@ export function ModificationRequestDialog({
                         )}
                       >
                         <CalendarIcon className="mr-2 h-4 w-4" />
-                        {checkOutDate ? format(checkOutDate, "PPP") : <span>Pick a date</span>}
+                        {checkOutDate ? (
+                          format(checkOutDate, "PPP")
+                        ) : (
+                          <span>Pick a date</span>
+                        )}
                       </Button>
                     </PopoverTrigger>
                     <PopoverContent className="w-auto p-0">
@@ -222,8 +269,11 @@ export function ModificationRequestDialog({
                         onSelect={(date) => date && setCheckOutDate(date)}
                         disabled={(date) => {
                           const originalCheckOut = new Date(booking.checkOut);
-                          if (modificationType === 'early_checkout') {
-                            return date >= originalCheckOut || date <= new Date(booking.checkIn);
+                          if (modificationType === "early_checkout") {
+                            return (
+                              date >= originalCheckOut ||
+                              date <= new Date(booking.checkIn)
+                            );
                           } else {
                             return date <= originalCheckOut;
                           }
@@ -238,7 +288,7 @@ export function ModificationRequestDialog({
           )}
 
           {/* Guest Count Change Fields */}
-          {modificationType === 'guest_count_change' && (
+          {modificationType === "guest_count_change" && (
             <div className="space-y-4">
               <div className="grid grid-cols-3 gap-4">
                 <div className="space-y-2">
@@ -296,11 +346,14 @@ export function ModificationRequestDialog({
               <span className="text-sm font-medium">Price Adjustment:</span>
               <div className="flex items-center">
                 <DollarSign className="h-4 w-4 mr-1" />
-                <span className={cn(
-                  "font-semibold",
-                  priceChange > 0 ? "text-red-600" : "text-green-600"
-                )}>
-                  {priceChange > 0 ? '+' : ''}{priceChange}
+                <span
+                  className={cn(
+                    "font-semibold",
+                    priceChange > 0 ? "text-red-600" : "text-green-600"
+                  )}
+                >
+                  {priceChange > 0 ? "+" : ""}
+                  {priceChange}
                 </span>
               </div>
             </div>
@@ -318,11 +371,12 @@ export function ModificationRequestDialog({
             />
           </div>
 
-          {modificationType === 'cancellation' && (
+          {modificationType === "cancellation" && (
             <div className="p-4 bg-red-50 border border-red-200 rounded-lg">
               <p className="text-sm text-red-800">
-                <strong>Cancellation Policy:</strong> Refund amount will depend on how far in advance you cancel.
-                You may be eligible for a partial refund based on the property's cancellation policy.
+                <strong>Cancellation Policy:</strong> Refund amount will depend
+                on how far in advance you cancel. You may be eligible for a
+                partial refund based on the property's cancellation policy.
               </p>
             </div>
           )}
@@ -332,11 +386,8 @@ export function ModificationRequestDialog({
           <Button variant="outline" onClick={() => onOpenChange(false)}>
             Cancel
           </Button>
-          <Button 
-            onClick={handleSubmit} 
-            disabled={loading || !reason.trim()}
-          >
-            {loading ? 'Submitting...' : 'Submit Request'}
+          <Button onClick={handleSubmit} disabled={loading || !reason.trim()}>
+            {loading ? "Submitting..." : "Submit Request"}
           </Button>
         </DialogFooter>
       </DialogContent>

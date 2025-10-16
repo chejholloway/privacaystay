@@ -1,54 +1,58 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
-import { ProtectedRoute } from '@/components/protected-route';
-import { useAuth } from '@/contexts/auth-context';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Textarea } from '@/components/ui/textarea';
-import { Badge } from '@/components/ui/badge';
-import { 
-  FileText as Template, 
-  Plus, 
-  Edit, 
-  Trash2, 
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { ProtectedRoute } from "@/components/protected-route";
+import { useAuth } from "@/contexts/auth-context";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { Badge } from "@/components/ui/badge";
+import {
+  FileText as Template,
+  Plus,
+  Edit,
+  Trash2,
   Copy,
   Search,
   Star,
-  BarChart3
-} from 'lucide-react';
-import { 
+  BarChart3,
+} from "lucide-react";
+import {
   Dialog,
   DialogContent,
   DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from '@/components/ui/dialog';
-import { 
+} from "@/components/ui/dialog";
+import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '@/components/ui/select';
-import { useMessaging } from '@/hooks/use-messaging';
-import { MessageTemplate, TemplateCategory, DEFAULT_TEMPLATES } from '@/lib/messaging-service';
-import { useToast } from '@/hooks/use-toast';
+} from "@/components/ui/select";
+import { useMessaging } from "@/hooks/use-messaging";
+import {
+  MessageTemplate,
+  TemplateCategory,
+  DEFAULT_TEMPLATES,
+} from "@/lib/messaging-service";
+import { useToast } from "@/hooks/use-toast";
 
 const categoryLabels = {
-  booking_confirmation: 'Booking Confirmation',
-  pre_arrival: 'Pre-Arrival',
-  check_in: 'Check-In',
-  during_stay: 'During Stay',
-  check_out: 'Check-Out',
-  post_stay: 'Post-Stay',
-  inquiry_response: 'Inquiry Response',
-  cancellation: 'Cancellation',
-  general: 'General'
+  booking_confirmation: "Booking Confirmation",
+  pre_arrival: "Pre-Arrival",
+  check_in: "Check-In",
+  during_stay: "During Stay",
+  check_out: "Check-Out",
+  post_stay: "Post-Stay",
+  inquiry_response: "Inquiry Response",
+  cancellation: "Cancellation",
+  general: "General",
 };
 
 interface TemplateFormData {
@@ -58,12 +62,12 @@ interface TemplateFormData {
   category: TemplateCategory;
 }
 
-function TemplateCard({ 
-  template, 
-  onEdit, 
-  onDelete, 
-  onDuplicate 
-}: { 
+function TemplateCard({
+  template,
+  onEdit,
+  onDelete,
+  onDuplicate,
+}: {
   template: MessageTemplate;
   onEdit: () => void;
   onDelete: () => void;
@@ -77,17 +81,15 @@ function TemplateCard({
             <CardTitle className="text-lg">{template.name}</CardTitle>
             <p className="text-sm text-slate-600 mt-1">{template.subject}</p>
           </div>
-          <Badge variant="outline">
-            {categoryLabels[template.category]}
-          </Badge>
+          <Badge variant="outline">{categoryLabels[template.category]}</Badge>
         </div>
       </CardHeader>
-      
+
       <CardContent>
         <p className="text-sm text-slate-700 mb-4 line-clamp-3">
           {template.content}
         </p>
-        
+
         <div className="flex items-center justify-between text-xs text-slate-500 mb-4">
           <div className="flex items-center gap-4">
             <span className="flex items-center gap-1">
@@ -97,7 +99,7 @@ function TemplateCard({
             <span>{template.variables.length} variables</span>
           </div>
         </div>
-        
+
         <div className="flex items-center gap-2">
           <Button variant="outline" size="sm" onClick={onEdit}>
             <Edit className="h-3 w-3 mr-1" />
@@ -121,7 +123,7 @@ function TemplateFormModal({
   template,
   isOpen,
   onSave,
-  onClose
+  onClose,
 }: {
   template?: MessageTemplate;
   isOpen: boolean;
@@ -129,10 +131,10 @@ function TemplateFormModal({
   onClose: () => void;
 }) {
   const [formData, setFormData] = useState<TemplateFormData>({
-    name: '',
-    subject: '',
-    content: '',
-    category: 'general'
+    name: "",
+    subject: "",
+    content: "",
+    category: "general",
   });
 
   useEffect(() => {
@@ -141,28 +143,32 @@ function TemplateFormModal({
         name: template.name,
         subject: template.subject,
         content: template.content,
-        category: template.category
+        category: template.category,
       });
     } else {
       setFormData({
-        name: '',
-        subject: '',
-        content: '',
-        category: 'general'
+        name: "",
+        subject: "",
+        content: "",
+        category: "general",
       });
     }
   }, [template, isOpen]);
 
   const handleSave = () => {
-    if (!formData.name.trim() || !formData.content.trim()) {return;}
+    if (!formData.name.trim() || !formData.content.trim()) {
+      return;
+    }
     onSave(formData);
   };
 
   const extractVariables = (content: string): string[] => {
     const matches = content.match(/\{(\w+)\}/g);
-    if (!matches) {return [];}
-    
-    const uniqueMatches = new Set(matches.map(match => match.slice(1, -1)));
+    if (!matches) {
+      return [];
+    }
+
+    const uniqueMatches = new Set(matches.map((match) => match.slice(1, -1)));
     return Array.from(uniqueMatches);
   };
 
@@ -173,10 +179,11 @@ function TemplateFormModal({
       <DialogContent className="max-w-2xl max-h-[80vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>
-            {template ? 'Edit Template' : 'Create New Template'}
+            {template ? "Edit Template" : "Create New Template"}
           </DialogTitle>
           <DialogDescription>
-            Create reusable message templates with variables like {'{guestName}'} and {'{propertyName}'}
+            Create reusable message templates with variables like{" "}
+            {"{guestName}"} and {"{propertyName}"}
           </DialogDescription>
         </DialogHeader>
 
@@ -187,16 +194,20 @@ function TemplateFormModal({
               <Input
                 id="name"
                 value={formData.name}
-                onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
+                onChange={(e) =>
+                  setFormData((prev) => ({ ...prev, name: e.target.value }))
+                }
                 placeholder="e.g., Welcome Message"
               />
             </div>
-            
+
             <div>
               <Label htmlFor="category">Category</Label>
-              <Select 
-                value={formData.category} 
-                onValueChange={(value: TemplateCategory) => setFormData(prev => ({ ...prev, category: value }))}
+              <Select
+                value={formData.category}
+                onValueChange={(value: TemplateCategory) =>
+                  setFormData((prev) => ({ ...prev, category: value }))
+                }
               >
                 <SelectTrigger>
                   <SelectValue />
@@ -217,7 +228,9 @@ function TemplateFormModal({
             <Input
               id="subject"
               value={formData.subject}
-              onChange={(e) => setFormData(prev => ({ ...prev, subject: e.target.value }))}
+              onChange={(e) =>
+                setFormData((prev) => ({ ...prev, subject: e.target.value }))
+              }
               placeholder="e.g., Welcome to {propertyName}!"
             />
           </div>
@@ -227,7 +240,9 @@ function TemplateFormModal({
             <Textarea
               id="content"
               value={formData.content}
-              onChange={(e) => setFormData(prev => ({ ...prev, content: e.target.value }))}
+              onChange={(e) =>
+                setFormData((prev) => ({ ...prev, content: e.target.value }))
+              }
               placeholder="Write your message template here. Use {variableName} for dynamic content."
               rows={8}
             />
@@ -237,9 +252,9 @@ function TemplateFormModal({
             <div>
               <Label>Variables Found ({variables.length})</Label>
               <div className="flex flex-wrap gap-2 mt-2">
-                {variables.map(variable => (
+                {variables.map((variable) => (
                   <Badge key={variable} variant="secondary">
-                    {'{' + variable + '}'}
+                    {"{" + variable + "}"}
                   </Badge>
                 ))}
               </div>
@@ -247,17 +262,19 @@ function TemplateFormModal({
           )}
 
           <div className="bg-blue-50 p-4 rounded-lg">
-            <h4 className="font-medium text-blue-900 mb-2">Common Variables:</h4>
+            <h4 className="font-medium text-blue-900 mb-2">
+              Common Variables:
+            </h4>
             <div className="grid grid-cols-3 gap-2 text-sm text-blue-800">
-              <span>{'{guestName}'}</span>
-              <span>{'{hostName}'}</span>
-              <span>{'{propertyName}'}</span>
-              <span>{'{checkInDate}'}</span>
-              <span>{'{checkOutDate}'}</span>
-              <span>{'{checkInTime}'}</span>
-              <span>{'{propertyAddress}'}</span>
-              <span>{'{wifiName}'}</span>
-              <span>{'{wifiPassword}'}</span>
+              <span>{"{guestName}"}</span>
+              <span>{"{hostName}"}</span>
+              <span>{"{propertyName}"}</span>
+              <span>{"{checkInDate}"}</span>
+              <span>{"{checkOutDate}"}</span>
+              <span>{"{checkInTime}"}</span>
+              <span>{"{propertyAddress}"}</span>
+              <span>{"{wifiName}"}</span>
+              <span>{"{wifiPassword}"}</span>
             </div>
           </div>
         </div>
@@ -266,11 +283,11 @@ function TemplateFormModal({
           <Button variant="outline" onClick={onClose}>
             Cancel
           </Button>
-          <Button 
+          <Button
             onClick={handleSave}
             disabled={!formData.name.trim() || !formData.content.trim()}
           >
-            {template ? 'Update Template' : 'Create Template'}
+            {template ? "Update Template" : "Create Template"}
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -282,31 +299,36 @@ export default function HostTemplatesPage() {
   const { user } = useAuth();
   const router = useRouter();
   const { toast } = useToast();
-  const [searchQuery, setSearchQuery] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState<TemplateCategory | 'all'>('all');
+  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState<
+    TemplateCategory | "all"
+  >("all");
   const [showForm, setShowForm] = useState(false);
-  const [editingTemplate, setEditingTemplate] = useState<MessageTemplate | null>(null);
+  const [editingTemplate, setEditingTemplate] =
+    useState<MessageTemplate | null>(null);
 
   const { templates, loadTemplates } = useMessaging({
-    userId: user?.id || '',
-    autoLoad: true
+    userId: user?.id || "",
+    autoLoad: true,
   });
 
   useEffect(() => {
     if (user && !user.is_host) {
-      router.push('/profile');
+      router.push("/profile");
     }
   }, [user, router]);
 
-  const categories = Array.from(new Set(templates.map(t => t.category)));
+  const categories = Array.from(new Set(templates.map((t) => t.category)));
 
-  const filteredTemplates = templates.filter(template => {
-    const matchesSearch = !searchQuery || 
+  const filteredTemplates = templates.filter((template) => {
+    const matchesSearch =
+      !searchQuery ||
       template.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
       template.content.toLowerCase().includes(searchQuery.toLowerCase());
-    
-    const matchesCategory = selectedCategory === 'all' || template.category === selectedCategory;
-    
+
+    const matchesCategory =
+      selectedCategory === "all" || template.category === selectedCategory;
+
     return matchesSearch && matchesCategory;
   });
 
@@ -323,9 +345,9 @@ export default function HostTemplatesPage() {
   const handleDuplicateTemplate = (template: MessageTemplate) => {
     setEditingTemplate({
       ...template,
-      id: '',
+      id: "",
       name: `${template.name} (Copy)`,
-      usageCount: 0
+      usageCount: 0,
     });
     setShowForm(true);
   };
@@ -333,16 +355,16 @@ export default function HostTemplatesPage() {
   const handleDeleteTemplate = (template: MessageTemplate) => {
     // In a real implementation, this would call the API
     toast({
-      title: 'Template deleted',
-      description: `"${template.name}" has been deleted.`
+      title: "Template deleted",
+      description: `"${template.name}" has been deleted.`,
     });
   };
 
   const handleSaveTemplate = (data: TemplateFormData) => {
     // In a real implementation, this would call the API
     toast({
-      title: editingTemplate ? 'Template updated' : 'Template created',
-      description: `"${data.name}" has been ${editingTemplate ? 'updated' : 'created'}.`
+      title: editingTemplate ? "Template updated" : "Template created",
+      description: `"${data.name}" has been ${editingTemplate ? "updated" : "created"}.`,
     });
     setShowForm(false);
     setEditingTemplate(null);
@@ -351,8 +373,8 @@ export default function HostTemplatesPage() {
   const handleLoadDefaults = () => {
     // In a real implementation, this would initialize default templates
     toast({
-      title: 'Default templates loaded',
-      description: `${DEFAULT_TEMPLATES.length} default templates have been added to your account.`
+      title: "Default templates loaded",
+      description: `${DEFAULT_TEMPLATES.length} default templates have been added to your account.`,
     });
   };
 
@@ -372,10 +394,11 @@ export default function HostTemplatesPage() {
                 Message Templates
               </h1>
               <p className="text-slate-600 mt-1">
-                Create and manage reusable message templates for faster communication
+                Create and manage reusable message templates for faster
+                communication
               </p>
             </div>
-            
+
             <div className="flex items-center gap-2">
               {templates.length === 0 && (
                 <Button variant="outline" onClick={handleLoadDefaults}>
@@ -383,7 +406,7 @@ export default function HostTemplatesPage() {
                   Load Defaults
                 </Button>
               )}
-              
+
               <Button onClick={handleCreateTemplate}>
                 <Plus className="w-4 h-4 mr-2" />
                 New Template
@@ -402,18 +425,24 @@ export default function HostTemplatesPage() {
                 className="pl-10"
               />
             </div>
-            
-            <Select 
-              value={selectedCategory} 
-              onValueChange={(value: TemplateCategory | 'all') => setSelectedCategory(value)}
+
+            <Select
+              value={selectedCategory}
+              onValueChange={(value: TemplateCategory | "all") =>
+                setSelectedCategory(value)
+              }
             >
               <SelectTrigger className="w-48">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="all">All Categories ({templates.length})</SelectItem>
-                {categories.map(category => {
-                  const count = templates.filter(t => t.category === category).length;
+                <SelectItem value="all">
+                  All Categories ({templates.length})
+                </SelectItem>
+                {categories.map((category) => {
+                  const count = templates.filter(
+                    (t) => t.category === category
+                  ).length;
                   return (
                     <SelectItem key={category} value={category}>
                       {categoryLabels[category]} ({count})
@@ -430,13 +459,14 @@ export default function HostTemplatesPage() {
               <CardContent className="p-12 text-center">
                 <Template className="h-16 w-16 mx-auto mb-4 text-slate-300" />
                 <h3 className="text-xl font-semibold mb-2">
-                  {templates.length === 0 ? 'No templates yet' : 'No templates found'}
+                  {templates.length === 0
+                    ? "No templates yet"
+                    : "No templates found"}
                 </h3>
                 <p className="text-slate-600 mb-6">
-                  {templates.length === 0 
-                    ? 'Create your first message template to speed up guest communication'
-                    : 'Try adjusting your search or filter criteria'
-                  }
+                  {templates.length === 0
+                    ? "Create your first message template to speed up guest communication"
+                    : "Try adjusting your search or filter criteria"}
                 </p>
                 {templates.length === 0 && (
                   <div className="flex items-center justify-center gap-3">

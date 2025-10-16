@@ -28,7 +28,7 @@ import { useMessaging } from "@/hooks/use-messaging";
 import { useEffect, useState } from "react";
 
 interface HeaderProps {
-  user?: any;
+  user?: unknown;
   currentPath?: string;
 }
 

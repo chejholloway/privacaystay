@@ -1,18 +1,18 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
-import Link from 'next/link';
-import { ProtectedRoute } from '@/components/protected-route';
-import { useAuth } from '@/contexts/auth-context';
-import { supabase } from '@/lib/supabase';
-import { Property } from '@/types';
-import { Card, CardContent } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { Plus, CreditCard as Edit, Eye, EyeOff, Heart } from 'lucide-react';
-import { useToast } from '@/hooks/use-toast';
-import { FavoritesService } from '@/lib/favorites';
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import Link from "next/link";
+import { ProtectedRoute } from "@/components/protected-route";
+import { useAuth } from "@/contexts/auth-context";
+import { supabase } from "@/lib/supabase";
+import { Property } from "@/types";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Plus, CreditCard as Edit, Eye, EyeOff, Heart } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
+import { FavoritesService } from "@/lib/favorites";
 
 export default function HostPropertiesPage() {
   const { user } = useAuth();
@@ -20,11 +20,13 @@ export default function HostPropertiesPage() {
   const { toast } = useToast();
   const [properties, setProperties] = useState<Property[]>([]);
   const [loading, setLoading] = useState(true);
-  const [favoriteCounts, setFavoriteCounts] = useState<Record<string, number>>({});
+  const [favoriteCounts, setFavoriteCounts] = useState<Record<string, number>>(
+    {}
+  );
 
   useEffect(() => {
     if (user && !user.is_host) {
-      router.push('/profile');
+      router.push("/profile");
     } else if (user) {
       loadProperties();
     }
@@ -33,12 +35,14 @@ export default function HostPropertiesPage() {
   async function loadProperties() {
     try {
       const { data, error } = await supabase
-        .from('properties')
-        .select('*')
-        .eq('host_id', user!.id)
-        .order('created_at', { ascending: false });
+        .from("properties")
+        .select("*")
+        .eq("host_id", user!.id)
+        .order("created_at", { ascending: false });
 
-      if (error) {throw error;}
+      if (error) {
+        throw error;
+      }
       setProperties(data as Property[]);
 
       // Load favorite counts for each property
@@ -48,38 +52,47 @@ export default function HostPropertiesPage() {
           const count = await FavoritesService.getFavoriteCount(property.id);
           counts[property.id] = count;
         } catch (error) {
-          console.error(`Error loading favorite count for property ${property.id}:`, error);
+          console.error(
+            `Error loading favorite count for property ${property.id}:`,
+            error
+          );
           counts[property.id] = 0;
         }
       }
       setFavoriteCounts(counts);
     } catch (error) {
-      console.error('Error loading properties:', error);
+      console.error("Error loading properties:", error);
     } finally {
       setLoading(false);
     }
   }
 
-  async function togglePropertyStatus(propertyId: string, currentStatus: boolean) {
+  async function togglePropertyStatus(
+    propertyId: string,
+    currentStatus: boolean
+  ) {
     try {
       const { error } = await supabase
-        .from('properties')
+        .from("properties")
         .update({ is_active: !currentStatus })
-        .eq('id', propertyId);
+        .eq("id", propertyId);
 
-      if (error) {throw error;}
+      if (error) {
+        throw error;
+      }
 
       toast({
-        title: 'Success',
-        description: `Property ${!currentStatus ? 'activated' : 'deactivated'}`,
+        title: "Success",
+        description: `Property ${!currentStatus ? "activated" : "deactivated"}`,
       });
 
       loadProperties();
     } catch (error) {
       toast({
-        variant: 'destructive',
-        title: 'Error',
-        description: error instanceof Error ? error.message : 'Failed to update property',
+        variant: "destructive",
+        title: "Error",
+        description:
+          error instanceof Error ? error.message : "Failed to update property",
       });
     }
   }
@@ -117,7 +130,9 @@ export default function HostPropertiesPage() {
           ) : properties.length === 0 ? (
             <Card>
               <CardContent className="p-12 text-center">
-                <p className="text-slate-500 mb-4">You haven&apos;t listed any properties yet</p>
+                <p className="text-slate-500 mb-4">
+                  You haven&apos;t listed any properties yet
+                </p>
                 <Link href="/host/properties/new">
                   <Button>
                     <Plus className="mr-2 h-4 w-4" />
@@ -130,9 +145,10 @@ export default function HostPropertiesPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {properties.map((property) => {
                 const images = property.images as string[];
-                const mainImage = images && images.length > 0
-                  ? images[0]
-                  : 'https://images.pexels.com/photos/1396122/pexels-photo-1396122.jpeg?auto=compress&cs=tinysrgb&w=800';
+                const mainImage =
+                  images && images.length > 0
+                    ? images[0]
+                    : "https://images.pexels.com/photos/1396122/pexels-photo-1396122.jpeg?auto=compress&cs=tinysrgb&w=800";
 
                 return (
                   <Card key={property.id} className="overflow-hidden">
@@ -141,8 +157,10 @@ export default function HostPropertiesPage() {
                       style={{ backgroundImage: `url(${mainImage})` }}
                     >
                       <div className="p-4 flex justify-end">
-                        <Badge variant={property.is_active ? 'default' : 'secondary'}>
-                          {property.is_active ? 'Active' : 'Inactive'}
+                        <Badge
+                          variant={property.is_active ? "default" : "secondary"}
+                        >
+                          {property.is_active ? "Active" : "Inactive"}
                         </Badge>
                       </div>
                     </div>
@@ -163,13 +181,19 @@ export default function HostPropertiesPage() {
                         </div>
                       </div>
                       <div className="flex gap-2">
-                        <Link href={`/properties/${property.id}`} className="flex-1">
+                        <Link
+                          href={`/properties/${property.id}`}
+                          className="flex-1"
+                        >
                           <Button variant="outline" className="w-full">
                             <Eye className="mr-2 h-4 w-4" />
                             View
                           </Button>
                         </Link>
-                        <Link href={`/host/properties/${property.id}/edit`} className="flex-1">
+                        <Link
+                          href={`/host/properties/${property.id}/edit`}
+                          className="flex-1"
+                        >
                           <Button variant="outline" className="w-full">
                             <Edit className="mr-2 h-4 w-4" />
                             Edit
@@ -178,7 +202,12 @@ export default function HostPropertiesPage() {
                         <Button
                           variant="outline"
                           size="icon"
-                          onClick={() => togglePropertyStatus(property.id, property.is_active)}
+                          onClick={() =>
+                            togglePropertyStatus(
+                              property.id,
+                              property.is_active
+                            )
+                          }
                         >
                           {property.is_active ? (
                             <EyeOff className="h-4 w-4" />

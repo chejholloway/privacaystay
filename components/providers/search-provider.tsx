@@ -3,13 +3,13 @@
  * Provides backward compatibility while enabling new query-based features
  */
 
-'use client';
+"use client";
 
-import React from 'react';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
-import { SearchProvider } from '@/contexts/search-context';
-import { EnhancedSearchProvider } from '@/contexts/enhanced-search-context';
+import React from "react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
+import { SearchProvider } from "@/contexts/search-context";
+import { EnhancedSearchProvider } from "@/contexts/enhanced-search-context";
 // Note: queryClient is now created in the QueryProvider component
 
 interface UnifiedSearchProviderProps {
@@ -21,21 +21,23 @@ interface UnifiedSearchProviderProps {
 /**
  * Unified provider that sets up both legacy and enhanced search contexts
  */
-export function UnifiedSearchProvider({ 
-  children, 
+export function UnifiedSearchProvider({
+  children,
   customQueryClient,
-  enableDevtools = process.env.NODE_ENV === 'development'
+  enableDevtools = process.env.NODE_ENV === "development",
 }: UnifiedSearchProviderProps) {
   // Create a new query client if none provided
-  const client = customQueryClient || new QueryClient({
-    defaultOptions: {
-      queries: {
-        staleTime: 5 * 60 * 1000,
-        gcTime: 10 * 60 * 1000,
-        refetchOnWindowFocus: false,
+  const client =
+    customQueryClient ||
+    new QueryClient({
+      defaultOptions: {
+        queries: {
+          staleTime: 5 * 60 * 1000,
+          gcTime: 10 * 60 * 1000,
+          refetchOnWindowFocus: false,
+        },
       },
-    },
-  });
+    });
 
   return (
     <QueryClientProvider client={client}>
@@ -53,32 +55,34 @@ export function UnifiedSearchProvider({
  * Legacy-compatible provider for gradual migration
  * Use this when you want to keep existing search functionality unchanged
  */
-export function LegacySearchProvider({ children }: { children: React.ReactNode }) {
-  return (
-    <SearchProvider>
-      {children}
-    </SearchProvider>
-  );
+export function LegacySearchProvider({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return <SearchProvider>{children}</SearchProvider>;
 }
 
 /**
  * Query-only provider for new components that only use TanStack Query
  */
-export function QuerySearchProvider({ 
+export function QuerySearchProvider({
   children,
   customQueryClient,
-  enableDevtools = process.env.NODE_ENV === 'development'
+  enableDevtools = process.env.NODE_ENV === "development",
 }: UnifiedSearchProviderProps) {
   // Create a new query client if none provided
-  const client = customQueryClient || new QueryClient({
-    defaultOptions: {
-      queries: {
-        staleTime: 5 * 60 * 1000,
-        gcTime: 10 * 60 * 1000,
-        refetchOnWindowFocus: false,
+  const client =
+    customQueryClient ||
+    new QueryClient({
+      defaultOptions: {
+        queries: {
+          staleTime: 5 * 60 * 1000,
+          gcTime: 10 * 60 * 1000,
+          refetchOnWindowFocus: false,
+        },
       },
-    },
-  });
+    });
 
   return (
     <QueryClientProvider client={client}>
@@ -99,7 +103,7 @@ export function useSearchProviderInfo() {
   React.useEffect(() => {
     // Check for legacy search context
     try {
-      require('@/contexts/search-context');
+      require("@/contexts/search-context");
       setHasLegacy(true);
     } catch {
       setHasLegacy(false);
@@ -107,7 +111,7 @@ export function useSearchProviderInfo() {
 
     // Check for enhanced search context
     try {
-      require('@/contexts/enhanced-search-context');
+      require("@/contexts/enhanced-search-context");
       setHasEnhanced(true);
     } catch {
       setHasEnhanced(false);
@@ -115,7 +119,7 @@ export function useSearchProviderInfo() {
 
     // Check for query client
     try {
-      require('@tanstack/react-query');
+      require("@tanstack/react-query");
       setHasQuery(true);
     } catch {
       setHasQuery(false);

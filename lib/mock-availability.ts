@@ -1,6 +1,13 @@
 // Mock availability data for development
 
-import { format, addDays, eachDayOfInterval, startOfMonth, endOfMonth, addMonths } from 'date-fns';
+import {
+  format,
+  addDays,
+  eachDayOfInterval,
+  startOfMonth,
+  endOfMonth,
+  addMonths,
+} from "date-fns";
 
 export interface MockAvailabilityDay {
   date: string;
@@ -8,7 +15,7 @@ export interface MockAvailabilityDay {
   priceOverride?: number;
   minimumStay: number;
   hasBooking: boolean;
-  bookingStatus?: 'confirmed' | 'pending';
+  bookingStatus?: "confirmed" | "pending";
 }
 
 export interface MockBooking {
@@ -17,25 +24,29 @@ export interface MockBooking {
   checkOut: string;
   guestName: string;
   guests: number;
-  status: 'confirmed' | 'pending' | 'cancelled';
+  status: "confirmed" | "pending" | "cancelled";
   totalPrice: number;
 }
 
 export class MockAvailabilityService {
-  private static generateMockAvailability(propertyId: string, startDate: Date, endDate: Date): MockAvailabilityDay[] {
+  private static generateMockAvailability(
+    propertyId: string,
+    startDate: Date,
+    endDate: Date
+  ): MockAvailabilityDay[] {
     const days = eachDayOfInterval({ start: startDate, end: endDate });
     const mockData: MockAvailabilityDay[] = [];
 
     days.forEach((date, index) => {
-      const dateStr = format(date, 'yyyy-MM-dd');
+      const dateStr = format(date, "yyyy-MM-dd");
       const dayOfWeek = date.getDay();
-      
+
       // Create some realistic patterns
       const isWeekend = dayOfWeek === 5 || dayOfWeek === 6;
       const isHoliday = Math.random() < 0.05; // 5% chance of being a holiday
       const hasBooking = Math.random() < 0.3; // 30% chance of being booked
       const isBlocked = !hasBooking && Math.random() < 0.1; // 10% chance of being blocked
-      
+
       let priceOverride: number | undefined;
       if (isWeekend) {
         priceOverride = Math.random() < 0.7 ? 180 : undefined; // 70% chance of weekend pricing
@@ -50,14 +61,22 @@ export class MockAvailabilityService {
         priceOverride,
         minimumStay: isHoliday ? 3 : 1,
         hasBooking,
-        bookingStatus: hasBooking ? (Math.random() < 0.9 ? 'confirmed' : 'pending') : undefined
+        bookingStatus: hasBooking
+          ? Math.random() < 0.9
+            ? "confirmed"
+            : "pending"
+          : undefined,
       });
     });
 
     return mockData;
   }
 
-  static getMockAvailability(propertyId: string, startDate: Date, endDate: Date): MockAvailabilityDay[] {
+  static getMockAvailability(
+    propertyId: string,
+    startDate: Date,
+    endDate: Date
+  ): MockAvailabilityDay[] {
     // In a real app, this would be cached or stored
     return this.generateMockAvailability(propertyId, startDate, endDate);
   }
@@ -74,16 +93,24 @@ export class MockAvailabilityService {
 
       bookings.push({
         id: `booking-${i + 1}`,
-        checkIn: format(checkIn, 'yyyy-MM-dd'),
-        checkOut: format(checkOut, 'yyyy-MM-dd'),
-        guestName: ['John Smith', 'Sarah Johnson', 'Mike Wilson', 'Emma Davis', 'Alex Brown'][i],
+        checkIn: format(checkIn, "yyyy-MM-dd"),
+        checkOut: format(checkOut, "yyyy-MM-dd"),
+        guestName: [
+          "John Smith",
+          "Sarah Johnson",
+          "Mike Wilson",
+          "Emma Davis",
+          "Alex Brown",
+        ][i],
         guests: Math.floor(Math.random() * 4) + 1,
-        status: Math.random() < 0.8 ? 'confirmed' : 'pending',
-        totalPrice: nights * (150 + Math.floor(Math.random() * 100))
+        status: Math.random() < 0.8 ? "confirmed" : "pending",
+        totalPrice: nights * (150 + Math.floor(Math.random() * 100)),
       });
     }
 
-    return bookings.sort((a, b) => new Date(a.checkIn).getTime() - new Date(b.checkIn).getTime());
+    return bookings.sort(
+      (a, b) => new Date(a.checkIn).getTime() - new Date(b.checkIn).getTime()
+    );
   }
 
   static getMockStats(propertyId: string): {
@@ -108,7 +135,7 @@ export class MockAvailabilityService {
       blocked_days: blockedDays,
       booked_days: bookedDays,
       custom_price_days: customPriceDays,
-      occupancy_rate: occupancyRate
+      occupancy_rate: occupancyRate,
     };
   }
 }
@@ -116,7 +143,9 @@ export class MockAvailabilityService {
 // Fallback function to check if we should use mock data
 export function shouldUseMockData(): boolean {
   // Check if we're in development mode or if Supabase is not configured
-  return process.env.NODE_ENV === 'development' || 
-         !process.env.NEXT_PUBLIC_SUPABASE_URL ||
-         process.env.NEXT_PUBLIC_SUPABASE_URL.includes('localhost');
+  return (
+    process.env.NODE_ENV === "development" ||
+    !process.env.NEXT_PUBLIC_SUPABASE_URL ||
+    process.env.NEXT_PUBLIC_SUPABASE_URL.includes("localhost")
+  );
 }

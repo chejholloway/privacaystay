@@ -1,15 +1,15 @@
-'use client';
+"use client";
 
-import { useEffect } from 'react';
-import { useRouter } from 'next/navigation';
-import { ProtectedRoute } from '@/components/protected-route';
-import { useAuth } from '@/contexts/auth-context';
-import { MessagingInterface } from '@/components/messaging/messaging-interface';
-import { useMessaging } from '@/hooks/use-messaging';
-import { Card, CardContent } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { RefreshCw, MessageSquare, Plus } from 'lucide-react';
-import { useToast } from '@/hooks/use-toast';
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
+import { ProtectedRoute } from "@/components/protected-route";
+import { useAuth } from "@/contexts/auth-context";
+import { MessagingInterface } from "@/components/messaging/messaging-interface";
+import { useMessaging } from "@/hooks/use-messaging";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { RefreshCw, MessageSquare, Plus } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
 
 export default function MessagesPage() {
   const { user } = useAuth();
@@ -30,42 +30,62 @@ export default function MessagesPage() {
     sendTemplateMessage,
     markAsRead,
     setCurrentConversation,
-    refresh
+    refresh,
   } = useMessaging({
-    userId: user?.id || '',
+    userId: user?.id || "",
     autoLoad: true,
-    realTimeUpdates: true
+    realTimeUpdates: true,
   });
 
   useEffect(() => {
     if (!user) {
-      router.push('/login');
+      router.push("/login");
     }
   }, [user, router]);
 
-  const handleConversationSelect = async (conversation: any) => {
+  const handleConversationSelect = async (conversation: unknown) => {
     setCurrentConversation(conversation);
     await loadMessages(conversation.id);
   };
 
   const handleSendMessage = async (content: string, attachments?: File[]) => {
-    if (!currentConversation) {return;}
-    
-    const receiverId = currentConversation.hostId === user?.id 
-      ? currentConversation.guestId 
-      : currentConversation.hostId;
-    
-    await sendMessage(currentConversation.id, receiverId, content, 'text', attachments);
+    if (!currentConversation) {
+      return;
+    }
+
+    const receiverId =
+      currentConversation.hostId === user?.id
+        ? currentConversation.guestId
+        : currentConversation.hostId;
+
+    await sendMessage(
+      currentConversation.id,
+      receiverId,
+      content,
+      "text",
+      attachments
+    );
   };
 
-  const handleSendTemplateMessage = async (templateId: string, variables: Record<string, string>) => {
-    if (!currentConversation) {return;}
-    
-    const receiverId = currentConversation.hostId === user?.id 
-      ? currentConversation.guestId 
-      : currentConversation.hostId;
-    
-    await sendTemplateMessage(currentConversation.id, receiverId, templateId, variables);
+  const handleSendTemplateMessage = async (
+    templateId: string,
+    variables: Record<string, string>
+  ) => {
+    if (!currentConversation) {
+      return;
+    }
+
+    const receiverId =
+      currentConversation.hostId === user?.id
+        ? currentConversation.guestId
+        : currentConversation.hostId;
+
+    await sendTemplateMessage(
+      currentConversation.id,
+      receiverId,
+      templateId,
+      variables
+    );
   };
 
   const handleMarkAsRead = async (conversationId: string) => {
@@ -75,8 +95,8 @@ export default function MessagesPage() {
   const handleRefresh = async () => {
     await refresh();
     toast({
-      title: 'Messages refreshed',
-      duration: 2000
+      title: "Messages refreshed",
+      duration: 2000,
     });
   };
 
@@ -91,7 +111,9 @@ export default function MessagesPage() {
           <Card>
             <CardContent className="p-8 text-center">
               <MessageSquare className="h-12 w-12 mx-auto mb-4 text-slate-300" />
-              <h2 className="text-xl font-semibold mb-2">Error Loading Messages</h2>
+              <h2 className="text-xl font-semibold mb-2">
+                Error Loading Messages
+              </h2>
               <p className="text-slate-600 mb-4">{error}</p>
               <Button onClick={handleRefresh}>
                 <RefreshCw className="w-4 h-4 mr-2" />
@@ -121,18 +143,24 @@ export default function MessagesPage() {
                 )}
               </h1>
               <p className="text-slate-600 mt-1">
-                Communicate with your {user.is_host ? 'guests' : 'hosts'}
+                Communicate with your {user.is_host ? "guests" : "hosts"}
               </p>
             </div>
-            
+
             <div className="flex items-center gap-2">
-              <Button variant="outline" onClick={handleRefresh} disabled={loading}>
-                <RefreshCw className={`w-4 h-4 mr-2 ${loading ? 'animate-spin' : ''}`} />
+              <Button
+                variant="outline"
+                onClick={handleRefresh}
+                disabled={loading}
+              >
+                <RefreshCw
+                  className={`w-4 h-4 mr-2 ${loading ? "animate-spin" : ""}`}
+                />
                 Refresh
               </Button>
-              
+
               {user.is_host && (
-                <Button onClick={() => router.push('/host/properties')}>
+                <Button onClick={() => router.push("/host/properties")}>
                   <Plus className="w-4 h-4 mr-2" />
                   New Conversation
                 </Button>
@@ -157,10 +185,9 @@ export default function MessagesPage() {
           {/* Help Text */}
           <div className="mt-6 text-center text-slate-500">
             <p className="text-sm">
-              {user.is_host 
-                ? 'Use message templates to quickly respond to common guest inquiries'
-                : 'Contact your host for any questions about your booking or stay'
-              }
+              {user.is_host
+                ? "Use message templates to quickly respond to common guest inquiries"
+                : "Contact your host for any questions about your booking or stay"}
             </p>
           </div>
         </div>

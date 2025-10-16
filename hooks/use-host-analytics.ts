@@ -1,19 +1,19 @@
 // Hook for host analytics data management
 
-import { useState, useEffect, useCallback } from 'react';
-import { 
-  HostAnalyticsService, 
+import { useState, useEffect, useCallback } from "react";
+import {
+  HostAnalyticsService,
   MockHostAnalyticsService,
-  BookingStats, 
-  RevenueData, 
-  PropertyPerformance, 
-  GuestAnalytics, 
+  BookingStats,
+  RevenueData,
+  PropertyPerformance,
+  GuestAnalytics,
   MarketInsights,
   AnalyticsPeriod,
-  ANALYTICS_PERIODS
-} from '@/lib/host-analytics';
-import { Property } from '@/types';
-import { useToast } from '@/hooks/use-toast';
+  ANALYTICS_PERIODS,
+} from "@/lib/host-analytics";
+import { Property } from "@/types";
+import { useToast } from "@/hooks/use-toast";
 
 interface UseHostAnalyticsOptions {
   hostId: string;
@@ -28,15 +28,18 @@ interface UseHostAnalyticsReturn {
   propertyPerformance: PropertyPerformance[];
   guestAnalytics: GuestAnalytics | null;
   marketInsights: MarketInsights | null;
-  
+
   // State
   loading: boolean;
   error: string | null;
   selectedPeriod: AnalyticsPeriod;
   selectedPropertyId: string | null;
-  
+
   // Actions
-  loadAnalytics: (period?: AnalyticsPeriod, propertyId?: string | null | undefined) => Promise<void>;
+  loadAnalytics: (
+    period?: AnalyticsPeriod,
+    propertyId?: string | null | undefined
+  ) => Promise<void>;
   setPeriod: (period: AnalyticsPeriod) => void;
   setPropertyId: (propertyId: string | null) => void;
   refresh: () => Promise<void>;
@@ -45,93 +48,120 @@ interface UseHostAnalyticsReturn {
 
 // Check if we should use mock data
 function shouldUseMockData(): boolean {
-  return process.env.NODE_ENV === 'development' || 
-         !process.env.NEXT_PUBLIC_SUPABASE_URL ||
-         process.env.NEXT_PUBLIC_SUPABASE_URL.includes('localhost');
+  return (
+    process.env.NODE_ENV === "development" ||
+    !process.env.NEXT_PUBLIC_SUPABASE_URL ||
+    process.env.NEXT_PUBLIC_SUPABASE_URL.includes("localhost")
+  );
 }
 
 export function useHostAnalytics({
   hostId,
   autoLoad = true,
-  useMockData = shouldUseMockData()
+  useMockData = shouldUseMockData(),
 }: UseHostAnalyticsOptions): UseHostAnalyticsReturn {
   const [bookingStats, setBookingStats] = useState<BookingStats | null>(null);
   const [revenueData, setRevenueData] = useState<RevenueData[]>([]);
-  const [propertyPerformance, setPropertyPerformance] = useState<PropertyPerformance[]>([]);
-  const [guestAnalytics, setGuestAnalytics] = useState<GuestAnalytics | null>(null);
-  const [marketInsights, setMarketInsights] = useState<MarketInsights | null>(null);
-  
+  const [propertyPerformance, setPropertyPerformance] = useState<
+    PropertyPerformance[]
+  >([]);
+  const [guestAnalytics, setGuestAnalytics] = useState<GuestAnalytics | null>(
+    null
+  );
+  const [marketInsights, setMarketInsights] = useState<MarketInsights | null>(
+    null
+  );
+
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [selectedPeriod, setSelectedPeriod] = useState<AnalyticsPeriod>(ANALYTICS_PERIODS[1]); // Last 30 days
-  const [selectedPropertyId, setSelectedPropertyId] = useState<string | null>(null);
-  
+  const [selectedPeriod, setSelectedPeriod] = useState<AnalyticsPeriod>(
+    ANALYTICS_PERIODS[1]
+  ); // Last 30 days
+  const [selectedPropertyId, setSelectedPropertyId] = useState<string | null>(
+    null
+  );
+
   const { toast } = useToast();
 
-  const loadAnalytics = useCallback(async (
-    period: AnalyticsPeriod = selectedPeriod,
-    propertyId: string | null | undefined = selectedPropertyId
-  ) => {
-    if (!hostId) return;
+  const loadAnalytics = useCallback(
+    async (
+      period: AnalyticsPeriod = selectedPeriod,
+      propertyId: string | null | undefined = selectedPropertyId
+    ) => {
+      if (!hostId) return;
 
-    setLoading(true);
-    setError(null);
+      setLoading(true);
+      setError(null);
 
-    try {
-      if (useMockData) {
-        // Use mock data for development
-        const mockBookingStats = MockHostAnalyticsService.getMockBookingStats();
-        const mockRevenueData = MockHostAnalyticsService.getMockRevenueData(30);
-        const mockPropertyPerformance = MockHostAnalyticsService.getMockPropertyPerformance();
-        const mockGuestAnalytics = MockHostAnalyticsService.getMockGuestAnalytics();
-        const mockMarketInsights = MockHostAnalyticsService.getMockMarketInsights();
+      try {
+        if (useMockData) {
+          // Use mock data for development
+          const mockBookingStats =
+            MockHostAnalyticsService.getMockBookingStats();
+          const mockRevenueData =
+            MockHostAnalyticsService.getMockRevenueData(30);
+          const mockPropertyPerformance =
+            MockHostAnalyticsService.getMockPropertyPerformance();
+          const mockGuestAnalytics =
+            MockHostAnalyticsService.getMockGuestAnalytics();
+          const mockMarketInsights =
+            MockHostAnalyticsService.getMockMarketInsights();
 
-        // Simulate API delay
-        await new Promise(resolve => setTimeout(resolve, 1000));
+          // Simulate API delay
+          await new Promise((resolve) => setTimeout(resolve, 1000));
 
-        setBookingStats(mockBookingStats);
-        setRevenueData(mockRevenueData);
-        setPropertyPerformance(mockPropertyPerformance);
-        setGuestAnalytics(mockGuestAnalytics);
-        setMarketInsights(mockMarketInsights);
-      } else {
-        // Use real data
-        const analyticsReport = await HostAnalyticsService.getAnalyticsReport(
-          hostId,
-          period,
-          propertyId || undefined
-        );
+          setBookingStats(mockBookingStats);
+          setRevenueData(mockRevenueData);
+          setPropertyPerformance(mockPropertyPerformance);
+          setGuestAnalytics(mockGuestAnalytics);
+          setMarketInsights(mockMarketInsights);
+        } else {
+          // Use real data
+          const analyticsReport = await HostAnalyticsService.getAnalyticsReport(
+            hostId,
+            period,
+            propertyId || undefined
+          );
 
-        setBookingStats(analyticsReport.bookingStats);
-        setRevenueData(analyticsReport.revenueData);
-        setPropertyPerformance(analyticsReport.propertyPerformance);
-        setGuestAnalytics(analyticsReport.guestAnalytics);
-        setMarketInsights(analyticsReport.marketInsights);
+          setBookingStats(analyticsReport.bookingStats);
+          setRevenueData(analyticsReport.revenueData);
+          setPropertyPerformance(analyticsReport.propertyPerformance);
+          setGuestAnalytics(analyticsReport.guestAnalytics);
+          setMarketInsights(analyticsReport.marketInsights);
+        }
+      } catch (err) {
+        const errorMessage =
+          err instanceof Error ? err.message : "Failed to load analytics data";
+        setError(errorMessage);
+        console.error("Error loading analytics:", err);
+
+        toast({
+          variant: "destructive",
+          title: "Analytics Error",
+          description: errorMessage,
+        });
+      } finally {
+        setLoading(false);
       }
-    } catch (err) {
-      const errorMessage = err instanceof Error ? err.message : 'Failed to load analytics data';
-      setError(errorMessage);
-      console.error('Error loading analytics:', err);
-      
-      toast({
-        variant: 'destructive',
-        title: 'Analytics Error',
-        description: errorMessage
-      });
-    } finally {
-      setLoading(false);
-    }
-  }, [hostId, selectedPeriod, selectedPropertyId, useMockData, toast]);
+    },
+    [hostId, selectedPeriod, selectedPropertyId, useMockData, toast]
+  );
 
-  const setPeriod = useCallback((period: AnalyticsPeriod) => {
-    setSelectedPeriod(period);
-    loadAnalytics(period, selectedPropertyId);
-  }, [loadAnalytics, selectedPropertyId]);
+  const setPeriod = useCallback(
+    (period: AnalyticsPeriod) => {
+      setSelectedPeriod(period);
+      loadAnalytics(period, selectedPropertyId);
+    },
+    [loadAnalytics, selectedPropertyId]
+  );
 
-  const setPropertyId = useCallback((propertyId: string | null) => {
-    setSelectedPropertyId(propertyId);
-    loadAnalytics(selectedPeriod, propertyId);
-  }, [loadAnalytics, selectedPeriod]);
+  const setPropertyId = useCallback(
+    (propertyId: string | null) => {
+      setSelectedPropertyId(propertyId);
+      loadAnalytics(selectedPeriod, propertyId);
+    },
+    [loadAnalytics, selectedPeriod]
+  );
 
   const refresh = useCallback(() => {
     return loadAnalytics(selectedPeriod, selectedPropertyId);
@@ -140,9 +170,9 @@ export function useHostAnalytics({
   const exportData = useCallback(() => {
     if (!bookingStats || !revenueData.length) {
       toast({
-        variant: 'destructive',
-        title: 'Export Error',
-        description: 'No data available to export'
+        variant: "destructive",
+        title: "Export Error",
+        description: "No data available to export",
       });
       return;
     }
@@ -156,34 +186,43 @@ export function useHostAnalytics({
         revenueData,
         propertyPerformance,
         guestAnalytics,
-        marketInsights
+        marketInsights,
       };
 
       const dataStr = JSON.stringify(exportData, null, 2);
-      const dataBlob = new Blob([dataStr], { type: 'application/json' });
+      const dataBlob = new Blob([dataStr], { type: "application/json" });
       const url = URL.createObjectURL(dataBlob);
-      
-      const link = document.createElement('a');
+
+      const link = document.createElement("a");
       link.href = url;
-      link.download = `analytics-${selectedPeriod.label.toLowerCase().replace(/\s+/g, '-')}-${new Date().toISOString().split('T')[0]}.json`;
+      link.download = `analytics-${selectedPeriod.label.toLowerCase().replace(/\s+/g, "-")}-${new Date().toISOString().split("T")[0]}.json`;
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
       URL.revokeObjectURL(url);
 
       toast({
-        title: 'Export Successful',
-        description: 'Analytics data has been exported successfully'
+        title: "Export Successful",
+        description: "Analytics data has been exported successfully",
       });
     } catch (err) {
-      console.error('Export error:', err);
+      console.error("Export error:", err);
       toast({
-        variant: 'destructive',
-        title: 'Export Error',
-        description: 'Failed to export analytics data'
+        variant: "destructive",
+        title: "Export Error",
+        description: "Failed to export analytics data",
       });
     }
-  }, [bookingStats, revenueData, propertyPerformance, guestAnalytics, marketInsights, selectedPeriod, selectedPropertyId, toast]);
+  }, [
+    bookingStats,
+    revenueData,
+    propertyPerformance,
+    guestAnalytics,
+    marketInsights,
+    selectedPeriod,
+    selectedPropertyId,
+    toast,
+  ]);
 
   // Auto-load data on mount
   useEffect(() => {
@@ -199,19 +238,19 @@ export function useHostAnalytics({
     propertyPerformance,
     guestAnalytics,
     marketInsights,
-    
+
     // State
     loading,
     error,
     selectedPeriod,
     selectedPropertyId,
-    
+
     // Actions
     loadAnalytics,
     setPeriod,
     setPropertyId,
     refresh,
-    exportData
+    exportData,
   };
 }
 
@@ -226,7 +265,7 @@ export function useRealTimeAnalytics(hostId: string, enabled: boolean = false) {
     // Set up real-time updates (would use WebSocket or Server-Sent Events in production)
     const interval = setInterval(() => {
       setLastUpdate(new Date());
-      setUpdateCount(prev => prev + 1);
+      setUpdateCount((prev) => prev + 1);
     }, 30000); // Update every 30 seconds
 
     return () => clearInterval(interval);
@@ -235,7 +274,7 @@ export function useRealTimeAnalytics(hostId: string, enabled: boolean = false) {
   return {
     lastUpdate,
     updateCount,
-    isRealTimeEnabled: enabled
+    isRealTimeEnabled: enabled,
   };
 }
 
@@ -246,52 +285,65 @@ export function useAnalyticsComparison(hostId: string) {
     previous: BookingStats | null;
     percentageChanges: Record<string, number>;
   }>({ current: null, previous: null, percentageChanges: {} });
-  
+
   const [loading, setLoading] = useState(false);
 
-  const loadComparison = useCallback(async (
-    currentPeriod: AnalyticsPeriod,
-    previousPeriod: AnalyticsPeriod
-  ) => {
-    setLoading(true);
-    
-    try {
-      const [currentStats, previousStats] = await Promise.all([
-        shouldUseMockData() 
-          ? MockHostAnalyticsService.getMockBookingStats()
-          : HostAnalyticsService.getBookingStats(hostId, currentPeriod.startDate, currentPeriod.endDate),
-        shouldUseMockData()
-          ? MockHostAnalyticsService.getMockBookingStats()
-          : HostAnalyticsService.getBookingStats(hostId, previousPeriod.startDate, previousPeriod.endDate)
-      ]);
+  const loadComparison = useCallback(
+    async (currentPeriod: AnalyticsPeriod, previousPeriod: AnalyticsPeriod) => {
+      setLoading(true);
 
-      // Calculate percentage changes
-      const percentageChanges: Record<string, number> = {};
-      
-      Object.keys(currentStats).forEach(key => {
-        const currentValue = (currentStats as any)[key];
-        const previousValue = (previousStats as any)[key];
-        
-        if (typeof currentValue === 'number' && typeof previousValue === 'number' && previousValue !== 0) {
-          percentageChanges[key] = ((currentValue - previousValue) / previousValue) * 100;
-        }
-      });
+      try {
+        const [currentStats, previousStats] = await Promise.all([
+          shouldUseMockData()
+            ? MockHostAnalyticsService.getMockBookingStats()
+            : HostAnalyticsService.getBookingStats(
+                hostId,
+                currentPeriod.startDate,
+                currentPeriod.endDate
+              ),
+          shouldUseMockData()
+            ? MockHostAnalyticsService.getMockBookingStats()
+            : HostAnalyticsService.getBookingStats(
+                hostId,
+                previousPeriod.startDate,
+                previousPeriod.endDate
+              ),
+        ]);
 
-      setComparisonData({
-        current: currentStats,
-        previous: previousStats,
-        percentageChanges
-      });
-    } catch (error) {
-      console.error('Error loading comparison data:', error);
-    } finally {
-      setLoading(false);
-    }
-  }, [hostId]);
+        // Calculate percentage changes
+        const percentageChanges: Record<string, number> = {};
+
+        Object.keys(currentStats).forEach((key) => {
+          const currentValue = (currentStats as Record<string, unknown>)[key];
+          const previousValue = (previousStats as Record<string, unknown>)[key];
+
+          if (
+            typeof currentValue === "number" &&
+            typeof previousValue === "number" &&
+            previousValue !== 0
+          ) {
+            percentageChanges[key] =
+              ((currentValue - previousValue) / previousValue) * 100;
+          }
+        });
+
+        setComparisonData({
+          current: currentStats,
+          previous: previousStats,
+          percentageChanges,
+        });
+      } catch (error) {
+        console.error("Error loading comparison data:", error);
+      } finally {
+        setLoading(false);
+      }
+    },
+    [hostId]
+  );
 
   return {
     comparisonData,
     loading,
-    loadComparison
+    loadComparison,
   };
 }

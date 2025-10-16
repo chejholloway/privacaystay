@@ -1,23 +1,26 @@
-'use client';
+"use client";
 
-import { useEffect, useMemo } from 'react';
-import { Property, SearchFilters } from '@/types';
-import { PropertyGrid } from './property-grid';
-import { PaginationControls } from './pagination-controls';
-import { usePropertySearch } from '@/hooks/use-property-search';
-import { useAutomaticPrefetching } from '@/hooks/use-search-cache-management';
-import { useOptimisticSearchFilters } from '@/hooks/use-optimistic-search-filters';
-import { usePaginationRouter } from '@/hooks/use-pagination-router';
-import { PropertySearchErrorBoundary, PaginationErrorBoundary } from './query-error-boundary';
-import { 
-  PropertyGridSkeleton, 
-  PaginationLoadingOverlay, 
+import { useEffect, useMemo } from "react";
+import { Property, SearchFilters } from "@/types";
+import { PropertyGrid } from "./property-grid";
+import { PaginationControls } from "./pagination-controls";
+import { usePropertySearch } from "@/hooks/use-property-search";
+import { useAutomaticPrefetching } from "@/hooks/use-search-cache-management";
+import { useOptimisticSearchFilters } from "@/hooks/use-optimistic-search-filters";
+import { usePaginationRouter } from "@/hooks/use-pagination-router";
+import {
+  PropertySearchErrorBoundary,
+  PaginationErrorBoundary,
+} from "./query-error-boundary";
+import {
+  PropertyGridSkeleton,
+  PaginationLoadingOverlay,
   InitialLoadingState,
-  StaleDataIndicator 
-} from './query-loading-states';
-import { Alert, AlertDescription } from '@/components/ui/alert';
-import { AlertCircle, Loader2 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+  StaleDataIndicator,
+} from "./query-loading-states";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { AlertCircle, Loader2 } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 interface PaginatedPropertyGridProps {
   initialProperties?: Property[];
@@ -41,12 +44,12 @@ export function PaginatedPropertyGrid({
   onFiltersChange,
 }: PaginatedPropertyGridProps) {
   const { getCurrentPage, goToPage, handleInvalidPage } = usePaginationRouter();
-  
+
   // Get current page from URL or props
   const currentPage = useMemo(() => {
     const page = getCurrentPage();
-    if (process.env.NODE_ENV === 'development') {
-      console.log('Current page from URL:', page);
+    if (process.env.NODE_ENV === "development") {
+      console.log("Current page from URL:", page);
     }
     return page;
   }, [getCurrentPage]);
@@ -67,10 +70,15 @@ export function PaginatedPropertyGrid({
   } = query;
 
   // Set up automatic prefetching
-  const { handleNextPageHover, handlePreviousPageHover, handlePageNumberHover } = useAutomaticPrefetching(filters, currentPage, pageSize);
-  
+  const {
+    handleNextPageHover,
+    handlePreviousPageHover,
+    handlePageNumberHover,
+  } = useAutomaticPrefetching(filters, currentPage, pageSize);
+
   // Set up optimistic updates
-  const { optimisticPageChange, prefetchRelatedSearches } = useOptimisticSearchFilters();
+  const { optimisticPageChange, prefetchRelatedSearches } =
+    useOptimisticSearchFilters();
 
   // Use initial data if available and no cached data exists
   const displayProperties = useMemo(() => {
@@ -118,13 +126,13 @@ export function PaginatedPropertyGrid({
 
     // Announce page change to screen readers
     const announcement = `Loading page ${page} of ${paginationInfo?.totalPages || 1}`;
-    const announcer = document.createElement('div');
-    announcer.setAttribute('aria-live', 'polite');
-    announcer.setAttribute('aria-atomic', 'true');
-    announcer.className = 'sr-only';
+    const announcer = document.createElement("div");
+    announcer.setAttribute("aria-live", "polite");
+    announcer.setAttribute("aria-atomic", "true");
+    announcer.className = "sr-only";
     announcer.textContent = announcement;
     document.body.appendChild(announcer);
-    
+
     // Clean up announcement after screen reader has time to read it
     setTimeout(() => {
       document.body.removeChild(announcer);
@@ -148,7 +156,13 @@ export function PaginatedPropertyGrid({
       return () => clearTimeout(timer);
     }
     return undefined;
-  }, [isLoading, isError, paginationInfo, prefetchNextPage, prefetchPreviousPage]);
+  }, [
+    isLoading,
+    isError,
+    paginationInfo,
+    prefetchNextPage,
+    prefetchPreviousPage,
+  ]);
 
   // Invalidate cache when filters change significantly (removed - causing constant refreshing)
   // The usePropertySearch hook already handles cache invalidation properly
@@ -191,9 +205,12 @@ export function PaginatedPropertyGrid({
     <PropertySearchErrorBoundary>
       <div className={className}>
         {/* Stale data indicator - temporarily disabled to prevent constant refreshing */}
-        {false && query.isStale && !isLoading && displayProperties.length > 0 && (
-          <StaleDataIndicator onRefresh={refetch} />
-        )}
+        {false &&
+          query.isStale &&
+          !isLoading &&
+          displayProperties.length > 0 && (
+            <StaleDataIndicator onRefresh={refetch} />
+          )}
 
         {/* Properties Grid */}
         <div className="relative">
@@ -201,9 +218,9 @@ export function PaginatedPropertyGrid({
           {isPlaceholderData && (
             <PaginationLoadingOverlay currentPage={currentPage} />
           )}
-          
-          <div 
-            role="region" 
+
+          <div
+            role="region"
             aria-label={`Property listings, page ${currentPage} of ${paginationInfo?.totalPages || 1}`}
             aria-live="polite"
             aria-busy={isLoading || isPlaceholderData}
@@ -216,8 +233,6 @@ export function PaginatedPropertyGrid({
             />
           </div>
         </div>
-
-
 
         {/* Pagination Controls */}
         {paginationInfo && paginationInfo.totalPages > 1 && (
@@ -239,13 +254,15 @@ export function PaginatedPropertyGrid({
         )}
 
         {/* Show pagination even if only 1 page for debugging */}
-        {process.env.NODE_ENV === 'development' && paginationInfo && paginationInfo.totalPages === 1 && (
-          <div className="flex justify-center">
-            <div className="text-sm text-gray-500 p-4">
-              Only 1 page ({paginationInfo.totalCount} items)
+        {process.env.NODE_ENV === "development" &&
+          paginationInfo &&
+          paginationInfo.totalPages === 1 && (
+            <div className="flex justify-center">
+              <div className="text-sm text-gray-500 p-4">
+                Only 1 page ({paginationInfo.totalCount} items)
+              </div>
             </div>
-          </div>
-        )}
+          )}
 
         {/* Error banner for page transition errors */}
         {isError && displayProperties.length > 0 && (
@@ -253,7 +270,9 @@ export function PaginatedPropertyGrid({
             <Alert variant="destructive">
               <AlertCircle className="h-4 w-4" />
               <AlertDescription className="flex items-center justify-between">
-                <span>Failed to load page {currentPage}. Showing cached results.</span>
+                <span>
+                  Failed to load page {currentPage}. Showing cached results.
+                </span>
                 <Button variant="outline" size="sm" onClick={handleRetry}>
                   Retry
                 </Button>
@@ -269,16 +288,25 @@ export function PaginatedPropertyGrid({
 // Remove the local PropertyGridSkeleton - using the one from query-loading-states
 
 // Error state component
-function PropertyGridError({ error, onRetry }: { error: Error | null; onRetry: () => void }) {
+function PropertyGridError({
+  error,
+  onRetry,
+}: {
+  error: Error | null;
+  onRetry: () => void;
+}) {
   return (
     <div className="text-center py-12">
       <div className="max-w-md mx-auto">
         <div className="w-16 h-16 mx-auto mb-4 bg-red-100 rounded-full flex items-center justify-center">
           <AlertCircle className="w-8 h-8 text-red-600" />
         </div>
-        <h3 className="text-lg font-semibold text-slate-900 mb-2">Failed to load properties</h3>
+        <h3 className="text-lg font-semibold text-slate-900 mb-2">
+          Failed to load properties
+        </h3>
         <p className="text-slate-500 mb-4">
-          {error?.message || 'Something went wrong while loading properties. Please try again.'}
+          {error?.message ||
+            "Something went wrong while loading properties. Please try again."}
         </p>
         <Button onClick={onRetry} variant="outline">
           Try Again
@@ -294,11 +322,23 @@ function PropertyGridEmpty() {
     <div className="text-center py-12">
       <div className="max-w-md mx-auto">
         <div className="w-16 h-16 mx-auto mb-4 bg-slate-100 rounded-full flex items-center justify-center">
-          <svg className="w-8 h-8 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+          <svg
+            className="w-8 h-8 text-slate-400"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"
+            />
           </svg>
         </div>
-        <h3 className="text-lg font-semibold text-slate-900 mb-2">No properties found</h3>
+        <h3 className="text-lg font-semibold text-slate-900 mb-2">
+          No properties found
+        </h3>
         <p className="text-slate-500">
           Try adjusting your search criteria or filters to find more properties.
         </p>

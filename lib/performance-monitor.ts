@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 
 // Performance monitoring utilities
 export class PerformanceMonitor {
@@ -14,7 +14,9 @@ export class PerformanceMonitor {
 
   // Measure Core Web Vitals
   measureCLS() {
-    if (typeof window === 'undefined') {return;}
+    if (typeof window === "undefined") {
+      return;
+    }
 
     let clsValue = 0;
     const clsEntries: LayoutShift[] = [];
@@ -26,49 +28,57 @@ export class PerformanceMonitor {
           clsValue += entry.value;
         }
       }
-      this.metrics.set('CLS', clsValue);
+      this.metrics.set("CLS", clsValue);
     });
 
-    observer.observe({ type: 'layout-shift', buffered: true });
+    observer.observe({ type: "layout-shift", buffered: true });
   }
 
   measureLCP() {
-    if (typeof window === 'undefined') {return;}
+    if (typeof window === "undefined") {
+      return;
+    }
 
     const observer = new PerformanceObserver((list) => {
       const entries = list.getEntries();
       const lastEntry = entries[entries.length - 1] as PerformanceEntry;
-      this.metrics.set('LCP', lastEntry.startTime);
+      this.metrics.set("LCP", lastEntry.startTime);
     });
 
-    observer.observe({ type: 'largest-contentful-paint', buffered: true });
+    observer.observe({ type: "largest-contentful-paint", buffered: true });
   }
 
   measureFID() {
-    if (typeof window === 'undefined') {return;}
+    if (typeof window === "undefined") {
+      return;
+    }
 
     const observer = new PerformanceObserver((list) => {
       for (const entry of list.getEntries() as PerformanceEventTiming[]) {
         const fid = entry.processingStart - entry.startTime;
-        this.metrics.set('FID', fid);
+        this.metrics.set("FID", fid);
       }
     });
 
-    observer.observe({ type: 'first-input', buffered: true });
+    observer.observe({ type: "first-input", buffered: true });
   }
 
   // Measure custom metrics
   startTiming(name: string) {
-    if (typeof window === 'undefined') {return;}
+    if (typeof window === "undefined") {
+      return;
+    }
     performance.mark(`${name}-start`);
   }
 
   endTiming(name: string) {
-    if (typeof window === 'undefined') {return;}
-    
+    if (typeof window === "undefined") {
+      return;
+    }
+
     performance.mark(`${name}-end`);
     performance.measure(name, `${name}-start`, `${name}-end`);
-    
+
     const measure = performance.getEntriesByName(name)[0];
     this.metrics.set(name, measure.duration);
   }
@@ -81,28 +91,30 @@ export class PerformanceMonitor {
   // Report metrics (you can send to analytics service)
   reportMetrics() {
     const metrics = this.getMetrics();
-    
+
     // Log to console in development
-    if (process.env.NODE_ENV === 'development') {
+    if (process.env.NODE_ENV === "development") {
       console.table(metrics);
     }
 
     // In production, you would send to your analytics service
     // Example: analytics.track('performance_metrics', metrics);
-    
+
     return metrics;
   }
 
   // Initialize all monitoring
   init() {
-    if (typeof window === 'undefined') {return;}
+    if (typeof window === "undefined") {
+      return;
+    }
 
     this.measureCLS();
     this.measureLCP();
     this.measureFID();
 
     // Report metrics after page load
-    window.addEventListener('load', () => {
+    window.addEventListener("load", () => {
       setTimeout(() => this.reportMetrics(), 1000);
     });
   }
@@ -111,7 +123,7 @@ export class PerformanceMonitor {
 // Utility functions for React components
 export const usePerformanceMonitor = () => {
   const monitor = PerformanceMonitor.getInstance();
-  
+
   return {
     startTiming: monitor.startTiming.bind(monitor),
     endTiming: monitor.endTiming.bind(monitor),
@@ -126,7 +138,7 @@ export function withPerformanceMonitoring<T extends object>(
 ) {
   return function PerformanceMonitoredComponent(props: T) {
     const monitor = PerformanceMonitor.getInstance();
-    
+
     React.useEffect(() => {
       monitor.startTiming(`${componentName}-render`);
       return () => {

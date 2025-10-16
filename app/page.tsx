@@ -1,11 +1,11 @@
-'use client';
+"use client";
 
-import { useState, useMemo } from 'react';
-import { SearchFilters } from '@/types';
-import { DEFAULT_SEARCH_FILTERS } from '@/types/search';
-import { Input } from '@/components/ui/input';
-import { Button } from '@/components/ui/button';
-import { Search, SlidersHorizontal } from 'lucide-react';
+import { useState, useMemo } from "react";
+import { SearchFilters } from "@/types";
+import { DEFAULT_SEARCH_FILTERS } from "@/types/search";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import { Search, SlidersHorizontal } from "lucide-react";
 import {
   Sheet,
   SheetContent,
@@ -13,17 +13,17 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger,
-} from '@/components/ui/sheet';
-import { Label } from '@/components/ui/label';
-import { Slider } from '@/components/ui/slider';
-import { ViewToggle } from '@/components/view-toggle';
-import { SuspensePaginatedPropertyGrid } from '@/components/suspense-wrappers';
-import { PropertyList } from '@/components/property-list';
-import { useViewPreference } from '@/hooks/use-view-preference';
-import { useEffect } from 'react';
+} from "@/components/ui/sheet";
+import { Label } from "@/components/ui/label";
+import { Slider } from "@/components/ui/slider";
+import { ViewToggle } from "@/components/view-toggle";
+import { SuspensePaginatedPropertyGrid } from "@/components/suspense-wrappers";
+import { PropertyList } from "@/components/property-list";
+import { useViewPreference } from "@/hooks/use-view-preference";
+import { useEffect } from "react";
 
 export default function HomePage() {
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState("");
   const [localFilters, setLocalFilters] = useState({
     minPrice: 0,
     maxPrice: 1000,
@@ -33,7 +33,8 @@ export default function HomePage() {
   });
   const [isHydrated, setIsHydrated] = useState(false);
 
-  const { currentView, setViewPreference, isLoaded } = useViewPreference('grid');
+  const { currentView, setViewPreference, isLoaded } =
+    useViewPreference("grid");
 
   // Prevent hydration mismatch
   useEffect(() => {
@@ -41,18 +42,23 @@ export default function HomePage() {
   }, []);
 
   // Convert local filters to SearchFilters format for TanStack Query
-  const searchFilters: SearchFilters = useMemo(() => ({
-    ...DEFAULT_SEARCH_FILTERS,
-    location: searchQuery || undefined,
-    minPrice: localFilters.minPrice > 0 ? localFilters.minPrice : undefined,
-    maxPrice: localFilters.maxPrice < 1000 ? localFilters.maxPrice : undefined,
-    bedrooms: localFilters.bedrooms > 0 ? localFilters.bedrooms : undefined,
-    bathrooms: localFilters.bathrooms > 0 ? localFilters.bathrooms : undefined,
-    guests: localFilters.guests,
-    adults: localFilters.guests,
-    sortBy: 'relevance',
-    viewType: currentView,
-  }), [searchQuery, localFilters, currentView]);
+  const searchFilters: SearchFilters = useMemo(
+    () => ({
+      ...DEFAULT_SEARCH_FILTERS,
+      location: searchQuery || undefined,
+      minPrice: localFilters.minPrice > 0 ? localFilters.minPrice : undefined,
+      maxPrice:
+        localFilters.maxPrice < 1000 ? localFilters.maxPrice : undefined,
+      bedrooms: localFilters.bedrooms > 0 ? localFilters.bedrooms : undefined,
+      bathrooms:
+        localFilters.bathrooms > 0 ? localFilters.bathrooms : undefined,
+      guests: localFilters.guests,
+      adults: localFilters.guests,
+      sortBy: "relevance",
+      viewType: currentView,
+    }),
+    [searchQuery, localFilters, currentView]
+  );
 
   // Handle filter changes
   const handleFiltersChange = (newFilters: SearchFilters) => {
@@ -64,9 +70,9 @@ export default function HomePage() {
       bathrooms: newFilters.bathrooms || 0,
       guests: newFilters.guests,
     });
-    
+
     if (newFilters.location !== searchQuery) {
-      setSearchQuery(newFilters.location || '');
+      setSearchQuery(newFilters.location || "");
     }
   };
 
@@ -76,7 +82,9 @@ export default function HomePage() {
         {/* Hero Section */}
         <div className="mb-8">
           <h1 className="text-4xl font-bold mb-2">Discover Your Next Stay</h1>
-          <p className="text-slate-600">Exclusive vacation rentals for our private community</p>
+          <p className="text-slate-600">
+            Exclusive vacation rentals for our private community
+          </p>
         </div>
 
         {/* Search and Filters */}
@@ -100,9 +108,7 @@ export default function HomePage() {
             <SheetContent>
               <SheetHeader>
                 <SheetTitle>Filters</SheetTitle>
-                <SheetDescription>
-                  Refine your search results
-                </SheetDescription>
+                <SheetDescription>Refine your search results</SheetDescription>
               </SheetHeader>
               <div className="space-y-6 mt-6">
                 <div className="space-y-2">
@@ -112,14 +118,24 @@ export default function HomePage() {
                       type="number"
                       placeholder="Min"
                       value={localFilters.minPrice}
-                      onChange={(e) => setLocalFilters({ ...localFilters, minPrice: Number(e.target.value) })}
+                      onChange={(e) =>
+                        setLocalFilters({
+                          ...localFilters,
+                          minPrice: Number(e.target.value),
+                        })
+                      }
                     />
                     <span>-</span>
                     <Input
                       type="number"
                       placeholder="Max"
                       value={localFilters.maxPrice}
-                      onChange={(e) => setLocalFilters({ ...localFilters, maxPrice: Number(e.target.value) })}
+                      onChange={(e) =>
+                        setLocalFilters({
+                          ...localFilters,
+                          maxPrice: Number(e.target.value),
+                        })
+                      }
                     />
                   </div>
                 </div>
@@ -128,7 +144,9 @@ export default function HomePage() {
                   <Label>Guests: {localFilters.guests}</Label>
                   <Slider
                     value={[localFilters.guests]}
-                    onValueChange={(value) => setLocalFilters({ ...localFilters, guests: value[0] })}
+                    onValueChange={(value) =>
+                      setLocalFilters({ ...localFilters, guests: value[0] })
+                    }
                     max={20}
                     min={1}
                     step={1}
@@ -136,10 +154,17 @@ export default function HomePage() {
                 </div>
 
                 <div className="space-y-2">
-                  <Label>Bedrooms: {localFilters.bedrooms === 0 ? 'Any' : localFilters.bedrooms}</Label>
+                  <Label>
+                    Bedrooms:{" "}
+                    {localFilters.bedrooms === 0
+                      ? "Any"
+                      : localFilters.bedrooms}
+                  </Label>
                   <Slider
                     value={[localFilters.bedrooms]}
-                    onValueChange={(value) => setLocalFilters({ ...localFilters, bedrooms: value[0] })}
+                    onValueChange={(value) =>
+                      setLocalFilters({ ...localFilters, bedrooms: value[0] })
+                    }
                     max={10}
                     min={0}
                     step={1}
@@ -147,10 +172,17 @@ export default function HomePage() {
                 </div>
 
                 <div className="space-y-2">
-                  <Label>Bathrooms: {localFilters.bathrooms === 0 ? 'Any' : localFilters.bathrooms}</Label>
+                  <Label>
+                    Bathrooms:{" "}
+                    {localFilters.bathrooms === 0
+                      ? "Any"
+                      : localFilters.bathrooms}
+                  </Label>
                   <Slider
                     value={[localFilters.bathrooms]}
-                    onValueChange={(value) => setLocalFilters({ ...localFilters, bathrooms: value[0] })}
+                    onValueChange={(value) =>
+                      setLocalFilters({ ...localFilters, bathrooms: value[0] })
+                    }
                     max={10}
                     min={0}
                     step={0.5}
@@ -168,7 +200,7 @@ export default function HomePage() {
                       bathrooms: 0,
                       guests: 1,
                     });
-                    setSearchQuery('');
+                    setSearchQuery("");
                   }}
                 >
                   Reset Filters
@@ -181,8 +213,8 @@ export default function HomePage() {
         {/* Results Header with View Toggle */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
           {isHydrated && isLoaded && (
-            <ViewToggle 
-              currentView={currentView} 
+            <ViewToggle
+              currentView={currentView}
               onViewChange={setViewPreference}
             />
           )}
@@ -190,15 +222,15 @@ export default function HomePage() {
 
         {/* Property Display */}
         {isHydrated ? (
-          currentView === 'grid' ? (
-            <SuspensePaginatedPropertyGrid 
+          currentView === "grid" ? (
+            <SuspensePaginatedPropertyGrid
               filters={searchFilters}
               pageSize={9}
               onFiltersChange={handleFiltersChange}
               className="mb-8"
             />
           ) : (
-            <PropertyList 
+            <PropertyList
               properties={[]} // TODO: Implement paginated list view
               loading={false}
             />

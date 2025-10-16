@@ -1,11 +1,11 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import Image from 'next/image';
-import { Button } from '@/components/ui/button';
-import { Dialog, DialogContent } from '@/components/ui/dialog';
-import { ChevronLeft, ChevronRight, X, ZoomIn, Grid3X3 } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import { useState } from "react";
+import Image from "next/image";
+import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent } from "@/components/ui/dialog";
+import { ChevronLeft, ChevronRight, X, ZoomIn, Grid3X3 } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 interface ImageGalleryProps {
   images: string[];
@@ -20,7 +20,12 @@ export function ImageGallery({ images, title, className }: ImageGalleryProps) {
 
   if (!images || images.length === 0) {
     return (
-      <div className={cn("relative h-96 bg-slate-200 rounded-lg flex items-center justify-center", className)}>
+      <div
+        className={cn(
+          "relative h-96 bg-slate-200 rounded-lg flex items-center justify-center",
+          className
+        )}
+      >
         <p className="text-slate-500">No images available</p>
       </div>
     );
@@ -203,7 +208,9 @@ export function ImageGallery({ images, title, className }: ImageGalleryProps) {
         <DialogContent className="max-w-6xl w-full max-h-[90vh] overflow-y-auto">
           <div className="p-6">
             <div className="flex items-center justify-between mb-6">
-              <h2 className="text-2xl font-bold">All Photos ({images.length})</h2>
+              <h2 className="text-2xl font-bold">
+                All Photos ({images.length})
+              </h2>
               <Button
                 variant="ghost"
                 size="icon"

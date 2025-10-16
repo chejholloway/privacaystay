@@ -62,7 +62,9 @@ export function MapSearch({
       longitude: property.longitude!,
       price: property.price_per_night,
       title: property.title,
-      image: property.images?.[0] || 'https://images.pexels.com/photos/1396122/pexels-photo-1396122.jpeg?auto=compress&cs=tinysrgb&w=800',
+      image:
+        property.images?.[0] ||
+        "https://images.pexels.com/photos/1396122/pexels-photo-1396122.jpeg?auto=compress&cs=tinysrgb&w=800",
       rating: property.average_rating || undefined,
       isAvailable: true, // Would be calculated based on filters
     }));
@@ -338,7 +340,9 @@ export function MapSearch({
                 const property = properties.find(
                   (p) => p.id === selectedProperty
                 );
-                if (!property) {return null;}
+                if (!property) {
+                  return null;
+                }
 
                 const images = property.images as string[];
                 const mainImage =

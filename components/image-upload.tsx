@@ -1,13 +1,13 @@
-'use client';
+"use client";
 
-import { useState, useCallback } from 'react';
-import { useDropzone } from 'react-dropzone';
-import Image from 'next/image';
-import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
-import { Progress } from '@/components/ui/progress';
-import { X, Upload, Image as ImageIcon, AlertCircle } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import { useState, useCallback } from "react";
+import { useDropzone } from "react-dropzone";
+import Image from "next/image";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Progress } from "@/components/ui/progress";
+import { X, Upload, Image as ImageIcon, AlertCircle } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 interface ImageUploadProps {
   images: string[];
@@ -24,50 +24,57 @@ interface UploadingImage {
   error?: string;
 }
 
-export function ImageUpload({ 
-  images, 
-  onImagesChange, 
+export function ImageUpload({
+  images,
+  onImagesChange,
   maxImages = 10,
-  className 
+  className,
 }: ImageUploadProps) {
   const [uploadingImages, setUploadingImages] = useState<UploadingImage[]>([]);
   const [draggedIndex, setDraggedIndex] = useState<number | null>(null);
 
-  const onDrop = useCallback(async (acceptedFiles: File[]) => {
-    const remainingSlots = maxImages - images.length;
-    const filesToProcess = acceptedFiles.slice(0, remainingSlots);
+  const onDrop = useCallback(
+    async (acceptedFiles: File[]) => {
+      const remainingSlots = maxImages - images.length;
+      const filesToProcess = acceptedFiles.slice(0, remainingSlots);
 
-    const newUploadingImages: UploadingImage[] = filesToProcess.map(file => ({
-      id: Math.random().toString(36).substr(2, 9),
-      file,
-      preview: URL.createObjectURL(file),
-      progress: 0,
-    }));
+      const newUploadingImages: UploadingImage[] = filesToProcess.map(
+        (file) => ({
+          id: Math.random().toString(36).substr(2, 9),
+          file,
+          preview: URL.createObjectURL(file),
+          progress: 0,
+        })
+      );
 
-    setUploadingImages(prev => [...prev, ...newUploadingImages]);
+      setUploadingImages((prev) => [...prev, ...newUploadingImages]);
 
-    // Simulate upload process (replace with actual upload logic)
-    for (const uploadingImage of newUploadingImages) {
-      try {
-        await simulateUpload(uploadingImage.id);
-        
-        // Add to images array when upload completes
-        onImagesChange([...images, uploadingImage.preview]);
-        
-        // Remove from uploading
-        setUploadingImages(prev => prev.filter(img => img.id !== uploadingImage.id));
-      } catch (error) {
-        // Handle upload error
-        setUploadingImages(prev => 
-          prev.map(img => 
-            img.id === uploadingImage.id 
-              ? { ...img, error: 'Upload failed' }
-              : img
-          )
-        );
+      // Simulate upload process (replace with actual upload logic)
+      for (const uploadingImage of newUploadingImages) {
+        try {
+          await simulateUpload(uploadingImage.id);
+
+          // Add to images array when upload completes
+          onImagesChange([...images, uploadingImage.preview]);
+
+          // Remove from uploading
+          setUploadingImages((prev) =>
+            prev.filter((img) => img.id !== uploadingImage.id)
+          );
+        } catch (error) {
+          // Handle upload error
+          setUploadingImages((prev) =>
+            prev.map((img) =>
+              img.id === uploadingImage.id
+                ? { ...img, error: "Upload failed" }
+                : img
+            )
+          );
+        }
       }
-    }
-  }, [images, maxImages, onImagesChange]);
+    },
+    [images, maxImages, onImagesChange]
+  );
 
   const simulateUpload = async (imageId: string) => {
     return new Promise<void>((resolve, reject) => {
@@ -79,22 +86,20 @@ export function ImageUpload({
           clearInterval(interval);
           resolve();
         }
-        
-        setUploadingImages(prev => 
-          prev.map(img => 
-            img.id === imageId ? { ...img, progress } : img
-          )
+
+        setUploadingImages((prev) =>
+          prev.map((img) => (img.id === imageId ? { ...img, progress } : img))
         );
       }, 200);
     });
-  };  
-const { getRootProps, getInputProps, isDragActive } = useDropzone({
+  };
+  const { getRootProps, getInputProps, isDragActive } = useDropzone({
     onDrop,
     accept: {
-      'image/*': ['.jpeg', '.jpg', '.png', '.webp']
+      "image/*": [".jpeg", ".jpg", ".png", ".webp"],
     },
     maxFiles: maxImages - images.length,
-    disabled: images.length >= maxImages
+    disabled: images.length >= maxImages,
   });
 
   const removeImage = (index: number) => {
@@ -103,12 +108,12 @@ const { getRootProps, getInputProps, isDragActive } = useDropzone({
   };
 
   const removeUploadingImage = (id: string) => {
-    setUploadingImages(prev => {
-      const imageToRemove = prev.find(img => img.id === id);
+    setUploadingImages((prev) => {
+      const imageToRemove = prev.find((img) => img.id === id);
       if (imageToRemove) {
         URL.revokeObjectURL(imageToRemove.preview);
       }
-      return prev.filter(img => img.id !== id);
+      return prev.filter((img) => img.id !== id);
     });
   };
 
@@ -143,8 +148,8 @@ const { getRootProps, getInputProps, isDragActive } = useDropzone({
           {...getRootProps()}
           className={cn(
             "border-2 border-dashed p-8 text-center cursor-pointer transition-colors",
-            isDragActive 
-              ? "border-blue-500 bg-blue-50" 
+            isDragActive
+              ? "border-blue-500 bg-blue-50"
               : "border-slate-300 hover:border-slate-400"
           )}
         >
@@ -235,8 +240,8 @@ const { getRootProps, getInputProps, isDragActive } = useDropzone({
                   </div>
                 ) : (
                   <div className="text-center text-white w-full px-4">
-                    <Progress 
-                      value={uploadingImage.progress} 
+                    <Progress
+                      value={uploadingImage.progress}
                       className="mb-2"
                     />
                     <p className="text-xs">

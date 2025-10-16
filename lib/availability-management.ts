@@ -1,7 +1,7 @@
 // Availability management service for hosts
 
-import { supabase } from '@/lib/supabase';
-import { format, eachDayOfInterval, startOfDay, endOfDay } from 'date-fns';
+import { supabase } from "@/lib/supabase";
+import { format, eachDayOfInterval, startOfDay, endOfDay } from "date-fns";
 
 export interface AvailabilityRecord {
   id?: string;
@@ -42,17 +42,19 @@ export class AvailabilityManagementService {
   ): Promise<AvailabilityRecord[]> {
     try {
       const { data, error } = await supabase
-        .from('property_availability')
-        .select('*')
-        .eq('property_id', propertyId)
-        .gte('date', format(startDate, 'yyyy-MM-dd'))
-        .lte('date', format(endDate, 'yyyy-MM-dd'))
-        .order('date', { ascending: true });
+        .from("property_availability")
+        .select("*")
+        .eq("property_id", propertyId)
+        .gte("date", format(startDate, "yyyy-MM-dd"))
+        .lte("date", format(endDate, "yyyy-MM-dd"))
+        .order("date", { ascending: true });
 
-      if (error) {throw error;}
+      if (error) {
+        throw error;
+      }
       return data || [];
     } catch (error) {
-      console.error('Error fetching availability:', error);
+      console.error("Error fetching availability:", error);
       throw error;
     }
   }
@@ -68,26 +70,28 @@ export class AvailabilityManagementService {
     minimumStay: number = 1
   ): Promise<void> {
     try {
-      const dateStr = format(date, 'yyyy-MM-dd');
-      
+      const dateStr = format(date, "yyyy-MM-dd");
+
       const updateData: Partial<AvailabilityRecord> = {
         property_id: propertyId,
         date: dateStr,
         is_available: isAvailable,
         price_override: priceOverride,
-        minimum_stay: minimumStay
+        minimum_stay: minimumStay,
       };
 
       const { error } = await supabase
-        .from('property_availability')
-        .upsert(updateData, { 
-          onConflict: 'property_id,date',
-          ignoreDuplicates: false 
+        .from("property_availability")
+        .upsert(updateData, {
+          onConflict: "property_id,date",
+          ignoreDuplicates: false,
         });
 
-      if (error) {throw error;}
+      if (error) {
+        throw error;
+      }
     } catch (error) {
-      console.error('Error updating single date availability:', error);
+      console.error("Error updating single date availability:", error);
       throw error;
     }
   }
@@ -101,35 +105,37 @@ export class AvailabilityManagementService {
     end_date,
     is_available,
     price_override,
-    minimum_stay = 1
+    minimum_stay = 1,
   }: BulkAvailabilityUpdate): Promise<void> {
     try {
       const dates = eachDayOfInterval({ start: start_date, end: end_date });
-      
-      const updates = dates.map(date => ({
+
+      const updates = dates.map((date) => ({
         property_id,
-        date: format(date, 'yyyy-MM-dd'),
+        date: format(date, "yyyy-MM-dd"),
         is_available,
         price_override,
-        minimum_stay
+        minimum_stay,
       }));
 
       // Process in batches to avoid overwhelming the database
       const batchSize = 50;
       for (let i = 0; i < updates.length; i += batchSize) {
         const batch = updates.slice(i, i + batchSize);
-        
+
         const { error } = await supabase
-          .from('property_availability')
-          .upsert(batch, { 
-            onConflict: 'property_id,date',
-            ignoreDuplicates: false 
+          .from("property_availability")
+          .upsert(batch, {
+            onConflict: "property_id,date",
+            ignoreDuplicates: false,
           });
 
-        if (error) {throw error;}
+        if (error) {
+          throw error;
+        }
       }
     } catch (error) {
-      console.error('Error bulk updating availability:', error);
+      console.error("Error bulk updating availability:", error);
       throw error;
     }
   }
@@ -147,7 +153,7 @@ export class AvailabilityManagementService {
       property_id: propertyId,
       start_date: startDate,
       end_date: endDate,
-      is_available: false
+      is_available: false,
     });
   }
 
@@ -163,7 +169,7 @@ export class AvailabilityManagementService {
       property_id: propertyId,
       start_date: startDate,
       end_date: endDate,
-      is_available: true
+      is_available: true,
     });
   }
 
@@ -183,7 +189,7 @@ export class AvailabilityManagementService {
       end_date: endDate,
       is_available: true,
       price_override: pricePerNight,
-      minimum_stay: minimumStay
+      minimum_stay: minimumStay,
     });
   }
 
@@ -200,7 +206,7 @@ export class AvailabilityManagementService {
       start_date: startDate,
       end_date: endDate,
       is_available: true,
-      price_override: null
+      price_override: null,
     });
   }
 
@@ -218,18 +224,24 @@ export class AvailabilityManagementService {
       const totalDays = allDates.length;
 
       // Get availability records
-      const availability = await this.getAvailability(propertyId, startDate, endDate);
-      
+      const availability = await this.getAvailability(
+        propertyId,
+        startDate,
+        endDate
+      );
+
       // Get bookings for the period
       const { data: bookings, error: bookingError } = await supabase
-        .from('bookings')
-        .select('check_in, check_out, status')
-        .eq('property_id', propertyId)
-        .in('status', ['confirmed', 'pending'])
-        .gte('check_out', format(startDate, 'yyyy-MM-dd'))
-        .lte('check_in', format(endDate, 'yyyy-MM-dd'));
+        .from("bookings")
+        .select("check_in, check_out, status")
+        .eq("property_id", propertyId)
+        .in("status", ["confirmed", "pending"])
+        .gte("check_out", format(startDate, "yyyy-MM-dd"))
+        .lte("check_in", format(endDate, "yyyy-MM-dd"));
 
-      if (bookingError) {throw bookingError;}
+      if (bookingError) {
+        throw bookingError;
+      }
 
       // Calculate stats
       let availableDays = 0;
@@ -237,12 +249,12 @@ export class AvailabilityManagementService {
       let bookedDays = 0;
       let customPriceDays = 0;
 
-      allDates.forEach(date => {
-        const dateStr = format(date, 'yyyy-MM-dd');
-        const availabilityRecord = availability.find(a => a.date === dateStr);
-        
+      allDates.forEach((date) => {
+        const dateStr = format(date, "yyyy-MM-dd");
+        const availabilityRecord = availability.find((a) => a.date === dateStr);
+
         // Check if date is booked
-        const isBooked = bookings?.some(booking => {
+        const isBooked = bookings?.some((booking) => {
           const checkIn = new Date(booking.check_in);
           const checkOut = new Date(booking.check_out);
           return date >= checkIn && date < checkOut;
@@ -269,10 +281,10 @@ export class AvailabilityManagementService {
         blocked_days: blockedDays,
         booked_days: bookedDays,
         custom_price_days: customPriceDays,
-        occupancy_rate: Math.round(occupancyRate * 100) / 100
+        occupancy_rate: Math.round(occupancyRate * 100) / 100,
       };
     } catch (error) {
-      console.error('Error calculating availability stats:', error);
+      console.error("Error calculating availability stats:", error);
       throw error;
     }
   }
@@ -286,21 +298,25 @@ export class AvailabilityManagementService {
   ): Promise<any[]> {
     try {
       const { data, error } = await supabase
-        .from('bookings')
-        .select(`
+        .from("bookings")
+        .select(
+          `
           *,
           guest:profiles!bookings_guest_id_fkey(id, full_name, email)
-        `)
-        .eq('property_id', propertyId)
-        .in('status', ['confirmed', 'pending'])
-        .gte('check_in', format(new Date(), 'yyyy-MM-dd'))
-        .order('check_in', { ascending: true })
+        `
+        )
+        .eq("property_id", propertyId)
+        .in("status", ["confirmed", "pending"])
+        .gte("check_in", format(new Date(), "yyyy-MM-dd"))
+        .order("check_in", { ascending: true })
         .limit(limit);
 
-      if (error) {throw error;}
+      if (error) {
+        throw error;
+      }
       return data || [];
     } catch (error) {
-      console.error('Error fetching upcoming bookings:', error);
+      console.error("Error fetching upcoming bookings:", error);
       throw error;
     }
   }
@@ -315,17 +331,19 @@ export class AvailabilityManagementService {
   ): Promise<any[]> {
     try {
       const { data: conflicts, error } = await supabase
-        .from('bookings')
-        .select('*')
-        .eq('property_id', propertyId)
-        .in('status', ['confirmed', 'pending'])
-        .not('check_out', 'lte', format(startDate, 'yyyy-MM-dd'))
-        .not('check_in', 'gte', format(endDate, 'yyyy-MM-dd'));
+        .from("bookings")
+        .select("*")
+        .eq("property_id", propertyId)
+        .in("status", ["confirmed", "pending"])
+        .not("check_out", "lte", format(startDate, "yyyy-MM-dd"))
+        .not("check_in", "gte", format(endDate, "yyyy-MM-dd"));
 
-      if (error) {throw error;}
+      if (error) {
+        throw error;
+      }
       return conflicts || [];
     } catch (error) {
-      console.error('Error checking booking conflicts:', error);
+      console.error("Error checking booking conflicts:", error);
       throw error;
     }
   }
@@ -339,7 +357,7 @@ export class AvailabilityManagementService {
   ): Promise<void> {
     // This would integrate with external calendar services
     // For now, we'll just throw a not implemented error
-    throw new Error('External calendar sync not implemented yet');
+    throw new Error("External calendar sync not implemented yet");
   }
 
   /**
@@ -359,32 +377,38 @@ export class AvailabilityManagementService {
       const [stats, availability, bookings] = await Promise.all([
         this.getAvailabilityStats(propertyId, startDate, endDate),
         this.getAvailability(propertyId, startDate, endDate),
-        this.getUpcomingBookings(propertyId)
+        this.getUpcomingBookings(propertyId),
       ]);
 
       // Generate recommendations based on data
       const recommendations: string[] = [];
-      
+
       if (stats.occupancy_rate < 30) {
-        recommendations.push('Consider lowering prices or improving listing visibility');
+        recommendations.push(
+          "Consider lowering prices or improving listing visibility"
+        );
       }
-      
+
       if (stats.blocked_days > stats.available_days) {
-        recommendations.push('You have many blocked dates - consider opening more availability');
+        recommendations.push(
+          "You have many blocked dates - consider opening more availability"
+        );
       }
-      
+
       if (stats.custom_price_days === 0) {
-        recommendations.push('Consider setting higher prices for peak dates and holidays');
+        recommendations.push(
+          "Consider setting higher prices for peak dates and holidays"
+        );
       }
 
       return {
         stats,
         availability,
         bookings,
-        recommendations
+        recommendations,
       };
     } catch (error) {
-      console.error('Error generating availability report:', error);
+      console.error("Error generating availability report:", error);
       throw error;
     }
   }
@@ -396,23 +420,26 @@ export class AvailabilityManagementService {
     try {
       const yesterday = new Date();
       yesterday.setDate(yesterday.getDate() - 1);
-      
-      // Block all dates before today
-      const { error } = await supabase
-        .from('property_availability')
-        .upsert({
-          property_id: propertyId,
-          date: format(yesterday, 'yyyy-MM-dd'),
-          is_available: false,
-          minimum_stay: 1
-        }, { 
-          onConflict: 'property_id,date',
-          ignoreDuplicates: false 
-        });
 
-      if (error) {throw error;}
+      // Block all dates before today
+      const { error } = await supabase.from("property_availability").upsert(
+        {
+          property_id: propertyId,
+          date: format(yesterday, "yyyy-MM-dd"),
+          is_available: false,
+          minimum_stay: 1,
+        },
+        {
+          onConflict: "property_id,date",
+          ignoreDuplicates: false,
+        }
+      );
+
+      if (error) {
+        throw error;
+      }
     } catch (error) {
-      console.error('Error auto-blocking past dates:', error);
+      console.error("Error auto-blocking past dates:", error);
       throw error;
     }
   }
@@ -432,19 +459,21 @@ export class AvailabilityManagementService {
     try {
       // Get property base price
       const { data: property, error: propertyError } = await supabase
-        .from('properties')
-        .select('price_per_night, base_price')
-        .eq('id', propertyId)
+        .from("properties")
+        .select("price_per_night, base_price")
+        .eq("id", propertyId)
         .single();
 
-      if (propertyError) {throw propertyError;}
+      if (propertyError) {
+        throw propertyError;
+      }
 
       const basePrice = property.base_price || property.price_per_night;
 
       // Apply each rule
       for (const rule of rules) {
         const customPrice = Math.round(basePrice * rule.priceMultiplier);
-        
+
         await this.setCustomPricing(
           propertyId,
           rule.startDate,
@@ -454,7 +483,7 @@ export class AvailabilityManagementService {
         );
       }
     } catch (error) {
-      console.error('Error setting seasonal pricing:', error);
+      console.error("Error setting seasonal pricing:", error);
       throw error;
     }
   }

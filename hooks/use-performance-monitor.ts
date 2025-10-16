@@ -1,6 +1,6 @@
-'use client';
+"use client";
 
-import { useEffect, useRef, useCallback } from 'react';
+import { useEffect, useRef, useCallback } from "react";
 
 interface PerformanceMetrics {
   renderTime: number;
@@ -48,7 +48,8 @@ export function usePerformanceMonitor({
 
     // Only log slow renders occasionally to avoid spam
     const now = Date.now();
-    if (renderTime > threshold && now - lastLogTime.current > 5000) { // Max once per 5 seconds
+    if (renderTime > threshold && now - lastLogTime.current > 5000) {
+      // Max once per 5 seconds
       console.warn(
         `🐌 Slow render detected in ${componentName}: ${renderTime.toFixed(2)}ms (threshold: ${threshold}ms)`
       );
@@ -80,30 +81,37 @@ export function usePerformanceMonitor({
     startTiming,
     endTiming,
     renderCount: renderCount.current,
-    averageRenderTime: renderCount.current > 0 ? totalRenderTime.current / renderCount.current : 0,
+    averageRenderTime:
+      renderCount.current > 0
+        ? totalRenderTime.current / renderCount.current
+        : 0,
   };
 }
 
 // Hook for monitoring list performance specifically
 export function useListPerformanceMonitor(
   itemCount: number,
-  componentName: string = 'PropertyList'
+  componentName: string = "PropertyList"
 ) {
-  const { startTiming, endTiming, renderCount, averageRenderTime } = usePerformanceMonitor({
-    componentName: `${componentName}(${itemCount} items)`,
-    threshold: itemCount > 50 ? 32 : 16, // Higher threshold for large lists
-  });
+  const { startTiming, endTiming, renderCount, averageRenderTime } =
+    usePerformanceMonitor({
+      componentName: `${componentName}(${itemCount} items)`,
+      threshold: itemCount > 50 ? 32 : 16, // Higher threshold for large lists
+    });
 
   // Monitor memory usage for large lists
   useEffect(() => {
-    if (itemCount > 100 && 'memory' in performance) {
-      const memoryInfo = (performance as any).memory;
+    if (itemCount > 100 && "memory" in performance) {
+      const memoryInfo = (performance as { memory?: unknown }).memory;
       if (memoryInfo) {
-        console.log(`💾 Memory usage for ${componentName} with ${itemCount} items:`, {
-          used: `${(memoryInfo.usedJSHeapSize / 1024 / 1024).toFixed(2)}MB`,
-          total: `${(memoryInfo.totalJSHeapSize / 1024 / 1024).toFixed(2)}MB`,
-          limit: `${(memoryInfo.jsHeapSizeLimit / 1024 / 1024).toFixed(2)}MB`,
-        });
+        console.log(
+          `💾 Memory usage for ${componentName} with ${itemCount} items:`,
+          {
+            used: `${(memoryInfo.usedJSHeapSize / 1024 / 1024).toFixed(2)}MB`,
+            total: `${(memoryInfo.totalJSHeapSize / 1024 / 1024).toFixed(2)}MB`,
+            limit: `${(memoryInfo.jsHeapSizeLimit / 1024 / 1024).toFixed(2)}MB`,
+          }
+        );
       }
     }
   }, [itemCount, componentName]);
@@ -122,8 +130,9 @@ export function useImagePerformanceMonitor() {
 
   const trackImageLoad = useCallback((src: string, loadTime: number) => {
     imageLoadTimes.current.set(src, loadTime);
-    
-    if (loadTime > 1000) { // Warn for images taking longer than 1s
+
+    if (loadTime > 1000) {
+      // Warn for images taking longer than 1s
       console.warn(`🖼️ Slow image load: ${src} took ${loadTime.toFixed(2)}ms`);
     }
   }, []);

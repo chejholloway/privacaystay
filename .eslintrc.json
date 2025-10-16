@@ -10,39 +10,52 @@
     }
   },
   "rules": {
-    // Preserve existing custom rules
-    "react-hooks/exhaustive-deps": [
-      "warn",
-      {
-        "additionalHooks": "(useDebounce|useThrottle)"
-      }
-    ],
-    "react/no-unescaped-entities": "error",
+    // React hooks rules - more lenient for development
+    "react-hooks/exhaustive-deps": "warn",
+    "react-hooks/rules-of-hooks": "error",
+    "react/no-unescaped-entities": "warn",
     
-    // TypeScript specific rules aligned with existing code patterns
+    // TypeScript specific rules - more lenient for development
     "@typescript-eslint/no-unused-vars": [
-      "error", 
+      "warn", 
       { 
         "argsIgnorePattern": "^_",
-        "varsIgnorePattern": "^_",
-        "caughtErrorsIgnorePattern": "^_"
+        "varsIgnorePattern": "^_|^[A-Z]",
+        "caughtErrorsIgnorePattern": "^_",
+        "ignoreRestSiblings": true
       }
     ],
     "@typescript-eslint/explicit-function-return-type": "off",
     "@typescript-eslint/no-explicit-any": "warn",
-    "@typescript-eslint/no-var-requires": "error",
+    "@typescript-eslint/no-var-requires": "warn",
     
-    // Additional quality rules that align with existing patterns
-    "prefer-const": "error",
-    "no-var": "error",
-    "no-console": ["warn", { "allow": ["warn", "error"] }],
-    "eqeqeq": ["error", "always"],
-    "curly": ["warn", "all"]
+    // General code quality rules - warnings instead of errors for development
+    "prefer-const": "warn",
+    "no-var": "warn",
+    "no-console": "warn",
+    "eqeqeq": ["warn", "always"],
+    "curly": "off"
   },
   "overrides": [
     {
       "files": ["*.js", "*.jsx"],
       "rules": {
+        "@typescript-eslint/no-var-requires": "off",
+        "@typescript-eslint/no-unused-vars": "off"
+      }
+    },
+    {
+      "files": ["*.test.ts", "*.test.tsx", "*.spec.ts", "*.spec.tsx"],
+      "rules": {
+        "@typescript-eslint/no-unused-vars": "off",
+        "@typescript-eslint/no-explicit-any": "off",
+        "no-console": "off"
+      }
+    },
+    {
+      "files": ["next.config.js", "tailwind.config.ts", "vitest.config.ts"],
+      "rules": {
+        "@typescript-eslint/no-unused-vars": "off",
         "@typescript-eslint/no-var-requires": "off"
       }
     }

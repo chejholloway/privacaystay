@@ -1,19 +1,19 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { useRouter } from 'next/navigation';
-import { ProtectedRoute } from '@/components/protected-route';
-import { useAuth } from '@/contexts/auth-context';
-import { supabase } from '@/lib/supabase';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Textarea } from '@/components/ui/textarea';
-import { Badge } from '@/components/ui/badge';
-import { useToast } from '@/hooks/use-toast';
-import { X } from 'lucide-react';
-import { ImageUpload } from '@/components/image-upload';
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { ProtectedRoute } from "@/components/protected-route";
+import { useAuth } from "@/contexts/auth-context";
+import { supabase } from "@/lib/supabase";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { Badge } from "@/components/ui/badge";
+import { useToast } from "@/hooks/use-toast";
+import { X } from "lucide-react";
+import { ImageUpload } from "@/components/image-upload";
 
 export default function NewPropertyPage() {
   const { user } = useAuth();
@@ -21,13 +21,13 @@ export default function NewPropertyPage() {
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({
-    title: '',
-    description: '',
-    address: '',
-    city: '',
-    state: '',
-    country: '',
-    postal_code: '',
+    title: "",
+    description: "",
+    address: "",
+    city: "",
+    state: "",
+    country: "",
+    postal_code: "",
     price_per_night: 0,
     max_guests: 1,
     bedrooms: 1,
@@ -35,13 +35,13 @@ export default function NewPropertyPage() {
     images: [] as string[],
     amenities: [] as string[],
   });
-  const [newImage, setNewImage] = useState('');
-  const [newAmenity, setNewAmenity] = useState('');
+  const [newImage, setNewImage] = useState("");
+  const [newAmenity, setNewAmenity] = useState("");
 
   function addImage() {
     if (newImage.trim() && !formData.images.includes(newImage)) {
       setFormData({ ...formData, images: [...formData.images, newImage] });
-      setNewImage('');
+      setNewImage("");
     }
   }
 
@@ -54,8 +54,11 @@ export default function NewPropertyPage() {
 
   function addAmenity() {
     if (newAmenity.trim() && !formData.amenities.includes(newAmenity)) {
-      setFormData({ ...formData, amenities: [...formData.amenities, newAmenity] });
-      setNewAmenity('');
+      setFormData({
+        ...formData,
+        amenities: [...formData.amenities, newAmenity],
+      });
+      setNewAmenity("");
     }
   }
 
@@ -71,38 +74,39 @@ export default function NewPropertyPage() {
     setLoading(true);
 
     try {
-      const { error } = await supabase
-        .from('properties')
-        .insert({
-          host_id: user!.id,
-          title: formData.title,
-          description: formData.description,
-          address: formData.address,
-          city: formData.city,
-          state: formData.state,
-          country: formData.country,
-          postal_code: formData.postal_code,
-          price_per_night: formData.price_per_night,
-          max_guests: formData.max_guests,
-          bedrooms: formData.bedrooms,
-          bathrooms: formData.bathrooms,
-          images: formData.images,
-          amenities: formData.amenities,
-        });
-
-      if (error) {throw error;}
-
-      toast({
-        title: 'Success',
-        description: 'Property created successfully',
+      const { error } = await supabase.from("properties").insert({
+        host_id: user!.id,
+        title: formData.title,
+        description: formData.description,
+        address: formData.address,
+        city: formData.city,
+        state: formData.state,
+        country: formData.country,
+        postal_code: formData.postal_code,
+        price_per_night: formData.price_per_night,
+        max_guests: formData.max_guests,
+        bedrooms: formData.bedrooms,
+        bathrooms: formData.bathrooms,
+        images: formData.images,
+        amenities: formData.amenities,
       });
 
-      router.push('/host/properties');
+      if (error) {
+        throw error;
+      }
+
+      toast({
+        title: "Success",
+        description: "Property created successfully",
+      });
+
+      router.push("/host/properties");
     } catch (error) {
       toast({
-        variant: 'destructive',
-        title: 'Error',
-        description: error instanceof Error ? error.message : 'Failed to create property',
+        variant: "destructive",
+        title: "Error",
+        description:
+          error instanceof Error ? error.message : "Failed to create property",
       });
     } finally {
       setLoading(false);
@@ -127,7 +131,9 @@ export default function NewPropertyPage() {
                     id="title"
                     placeholder="Cozy Beachfront Villa"
                     value={formData.title}
-                    onChange={(e) => setFormData({ ...formData, title: e.target.value })}
+                    onChange={(e) =>
+                      setFormData({ ...formData, title: e.target.value })
+                    }
                     required
                   />
                 </div>
@@ -138,7 +144,9 @@ export default function NewPropertyPage() {
                     id="description"
                     placeholder="Describe your property..."
                     value={formData.description}
-                    onChange={(e) => setFormData({ ...formData, description: e.target.value })}
+                    onChange={(e) =>
+                      setFormData({ ...formData, description: e.target.value })
+                    }
                     rows={6}
                     required
                   />
@@ -157,7 +165,9 @@ export default function NewPropertyPage() {
                     id="address"
                     placeholder="123 Main St"
                     value={formData.address}
-                    onChange={(e) => setFormData({ ...formData, address: e.target.value })}
+                    onChange={(e) =>
+                      setFormData({ ...formData, address: e.target.value })
+                    }
                     required
                   />
                 </div>
@@ -169,7 +179,9 @@ export default function NewPropertyPage() {
                       id="city"
                       placeholder="San Francisco"
                       value={formData.city}
-                      onChange={(e) => setFormData({ ...formData, city: e.target.value })}
+                      onChange={(e) =>
+                        setFormData({ ...formData, city: e.target.value })
+                      }
                       required
                     />
                   </div>
@@ -179,7 +191,9 @@ export default function NewPropertyPage() {
                       id="state"
                       placeholder="CA"
                       value={formData.state}
-                      onChange={(e) => setFormData({ ...formData, state: e.target.value })}
+                      onChange={(e) =>
+                        setFormData({ ...formData, state: e.target.value })
+                      }
                       required
                     />
                   </div>
@@ -192,7 +206,9 @@ export default function NewPropertyPage() {
                       id="country"
                       placeholder="USA"
                       value={formData.country}
-                      onChange={(e) => setFormData({ ...formData, country: e.target.value })}
+                      onChange={(e) =>
+                        setFormData({ ...formData, country: e.target.value })
+                      }
                       required
                     />
                   </div>
@@ -202,7 +218,12 @@ export default function NewPropertyPage() {
                       id="postal_code"
                       placeholder="94102"
                       value={formData.postal_code}
-                      onChange={(e) => setFormData({ ...formData, postal_code: e.target.value })}
+                      onChange={(e) =>
+                        setFormData({
+                          ...formData,
+                          postal_code: e.target.value,
+                        })
+                      }
                       required
                     />
                   </div>
@@ -222,7 +243,12 @@ export default function NewPropertyPage() {
                     type="number"
                     min={1}
                     value={formData.price_per_night}
-                    onChange={(e) => setFormData({ ...formData, price_per_night: Number(e.target.value) })}
+                    onChange={(e) =>
+                      setFormData({
+                        ...formData,
+                        price_per_night: Number(e.target.value),
+                      })
+                    }
                     required
                   />
                 </div>
@@ -235,7 +261,12 @@ export default function NewPropertyPage() {
                       type="number"
                       min={1}
                       value={formData.max_guests}
-                      onChange={(e) => setFormData({ ...formData, max_guests: Number(e.target.value) })}
+                      onChange={(e) =>
+                        setFormData({
+                          ...formData,
+                          max_guests: Number(e.target.value),
+                        })
+                      }
                       required
                     />
                   </div>
@@ -246,7 +277,12 @@ export default function NewPropertyPage() {
                       type="number"
                       min={1}
                       value={formData.bedrooms}
-                      onChange={(e) => setFormData({ ...formData, bedrooms: Number(e.target.value) })}
+                      onChange={(e) =>
+                        setFormData({
+                          ...formData,
+                          bedrooms: Number(e.target.value),
+                        })
+                      }
                       required
                     />
                   </div>
@@ -258,7 +294,12 @@ export default function NewPropertyPage() {
                       min={0.5}
                       step={0.5}
                       value={formData.bathrooms}
-                      onChange={(e) => setFormData({ ...formData, bathrooms: Number(e.target.value) })}
+                      onChange={(e) =>
+                        setFormData({
+                          ...formData,
+                          bathrooms: Number(e.target.value),
+                        })
+                      }
                       required
                     />
                   </div>
@@ -273,20 +314,26 @@ export default function NewPropertyPage() {
               <CardContent className="space-y-4">
                 <ImageUpload
                   images={formData.images}
-                  onImagesChange={(images) => setFormData({ ...formData, images })}
+                  onImagesChange={(images) =>
+                    setFormData({ ...formData, images })
+                  }
                   maxImages={15}
                 />
-                
+
                 {/* Fallback URL input for development */}
                 <div className="border-t pt-4">
-                  <p className="text-sm text-slate-600 mb-2">Or add image URLs manually:</p>
+                  <p className="text-sm text-slate-600 mb-2">
+                    Or add image URLs manually:
+                  </p>
                   <div className="flex gap-2">
                     <Input
                       placeholder="https://example.com/image.jpg"
                       value={newImage}
                       onChange={(e) => setNewImage(e.target.value)}
                     />
-                    <Button type="button" onClick={addImage}>Add URL</Button>
+                    <Button type="button" onClick={addImage}>
+                      Add URL
+                    </Button>
                   </div>
                 </div>
               </CardContent>
@@ -303,13 +350,15 @@ export default function NewPropertyPage() {
                     value={newAmenity}
                     onChange={(e) => setNewAmenity(e.target.value)}
                     onKeyPress={(e) => {
-                      if (e.key === 'Enter') {
+                      if (e.key === "Enter") {
                         e.preventDefault();
                         addAmenity();
                       }
                     }}
                   />
-                  <Button type="button" onClick={addAmenity}>Add</Button>
+                  <Button type="button" onClick={addAmenity}>
+                    Add
+                  </Button>
                 </div>
                 {formData.amenities.length > 0 && (
                   <div className="flex flex-wrap gap-2">
@@ -340,7 +389,7 @@ export default function NewPropertyPage() {
                 Cancel
               </Button>
               <Button type="submit" className="flex-1" disabled={loading}>
-                {loading ? 'Creating...' : 'Create Property'}
+                {loading ? "Creating..." : "Create Property"}
               </Button>
             </div>
           </form>

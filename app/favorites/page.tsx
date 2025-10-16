@@ -1,24 +1,24 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
-import Link from 'next/link';
-import { ProtectedRoute } from '@/components/protected-route';
-import { PropertyCard } from '@/components/property-card';
-import { useAuth } from '@/contexts/auth-context';
-import { FavoritesService, mockFavorites } from '@/lib/favorites';
-import { Property } from '@/types';
-import { Card, CardContent } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Heart, Search } from 'lucide-react';
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { ProtectedRoute } from "@/components/protected-route";
+import { PropertyCard } from "@/components/property-card";
+import { useAuth } from "@/contexts/auth-context";
+import { FavoritesService, mockFavorites } from "@/lib/favorites";
+import { Property } from "@/types";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Heart, Search } from "lucide-react";
 
 export default function FavoritesPage() {
   const { user } = useAuth();
-  const [favoriteProperties, setFavoriteProperties] = useState<any[]>([]);
+  const [favoriteProperties, setFavoriteProperties] = useState<unknown[]>([]);
   const [loading, setLoading] = useState(true);
 
   // Check if we're in development mode with mock auth
   const isUsingMockAuth = () => {
-    return localStorage.getItem('mock_user') !== null;
+    return localStorage.getItem("mock_user") !== null;
   };
 
   useEffect(() => {
@@ -28,7 +28,9 @@ export default function FavoritesPage() {
   }, [user]); // loadFavoriteProperties is stable, no need to include
 
   const loadFavoriteProperties = async () => {
-    if (!user) {return;}
+    if (!user) {
+      return;
+    }
 
     try {
       setLoading(true);
@@ -42,7 +44,7 @@ export default function FavoritesPage() {
 
       setFavoriteProperties(favorites);
     } catch (error) {
-      console.error('Error loading favorite properties:', error);
+      console.error("Error loading favorite properties:", error);
     } finally {
       setLoading(false);
     }
@@ -58,10 +60,9 @@ export default function FavoritesPage() {
               <h1 className="text-4xl font-bold">Your Wishlist</h1>
             </div>
             <p className="text-slate-600">
-              {favoriteProperties.length === 0 
+              {favoriteProperties.length === 0
                 ? "Save properties you love to view them later"
-                : `${favoriteProperties.length} saved ${favoriteProperties.length === 1 ? 'property' : 'properties'}`
-              }
+                : `${favoriteProperties.length} saved ${favoriteProperties.length === 1 ? "property" : "properties"}`}
             </p>
           </div>
 
@@ -82,9 +83,12 @@ export default function FavoritesPage() {
               <CardContent className="p-12 text-center">
                 <div className="max-w-md mx-auto">
                   <Heart className="h-16 w-16 text-slate-300 mx-auto mb-4" />
-                  <h3 className="text-xl font-semibold mb-2">No favorites yet</h3>
+                  <h3 className="text-xl font-semibold mb-2">
+                    No favorites yet
+                  </h3>
                   <p className="text-slate-500 mb-6">
-                    Start exploring properties and save the ones you love by clicking the heart icon.
+                    Start exploring properties and save the ones you love by
+                    clicking the heart icon.
                   </p>
                   <Link href="/">
                     <Button className="gap-2">
@@ -100,11 +104,14 @@ export default function FavoritesPage() {
               <div className="mb-6 flex items-center justify-between">
                 <div className="flex items-center gap-4">
                   <p className="text-slate-600">
-                    Showing {favoriteProperties.length} saved {favoriteProperties.length === 1 ? 'property' : 'properties'}
+                    Showing {favoriteProperties.length} saved{" "}
+                    {favoriteProperties.length === 1
+                      ? "property"
+                      : "properties"}
                   </p>
                 </div>
-                <Button 
-                  variant="outline" 
+                <Button
+                  variant="outline"
                   onClick={loadFavoriteProperties}
                   className="gap-2"
                 >
@@ -119,7 +126,8 @@ export default function FavoritesPage() {
                     <PropertyCard property={favorite.property as Property} />
                     <div className="absolute top-2 right-2 bg-white/90 backdrop-blur-sm rounded-full p-1">
                       <div className="text-xs text-slate-500 px-2 py-1">
-                        Saved {new Date(favorite.created_at).toLocaleDateString()}
+                        Saved{" "}
+                        {new Date(favorite.created_at).toLocaleDateString()}
                       </div>
                     </div>
                   </div>

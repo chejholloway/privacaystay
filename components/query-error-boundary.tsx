@@ -1,15 +1,18 @@
-'use client';
+"use client";
 
 /**
  * Query Error Boundary Components
  * Provides user-friendly error handling for TanStack Query errors
  */
 
-import React from 'react';
-import { QueryErrorResetBoundary, useQueryErrorResetBoundary } from '@tanstack/react-query';
-import { AlertTriangle, RefreshCw, Home, Wifi, WifiOff } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Alert, AlertDescription } from '@/components/ui/alert';
+import React from "react";
+import {
+  QueryErrorResetBoundary,
+  useQueryErrorResetBoundary,
+} from "@tanstack/react-query";
+import { AlertTriangle, RefreshCw, Home, Wifi, WifiOff } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Alert, AlertDescription } from "@/components/ui/alert";
 
 interface QueryError extends Error {
   status?: number;
@@ -35,61 +38,62 @@ function ErrorFallback({ error, resetErrorBoundary }: ErrorFallbackProps) {
   // Determine error type and appropriate message
   const getErrorInfo = (error: QueryError) => {
     // Network errors
-    if (error.name === 'NetworkError' || !navigator.onLine) {
+    if (error.name === "NetworkError" || !navigator.onLine) {
       return {
-        title: 'Connection Problem',
-        message: 'Please check your internet connection and try again.',
+        title: "Connection Problem",
+        message: "Please check your internet connection and try again.",
         icon: WifiOff,
-        variant: 'destructive' as const,
+        variant: "destructive" as const,
       };
     }
 
     // Server errors (5xx)
     if (error.status && error.status >= 500) {
       return {
-        title: 'Server Error',
-        message: 'Our servers are experiencing issues. Please try again in a few moments.',
+        title: "Server Error",
+        message:
+          "Our servers are experiencing issues. Please try again in a few moments.",
         icon: AlertTriangle,
-        variant: 'destructive' as const,
+        variant: "destructive" as const,
       };
     }
 
     // Authentication errors (401)
     if (error.status === 401) {
       return {
-        title: 'Authentication Required',
-        message: 'Please log in to access this content.',
+        title: "Authentication Required",
+        message: "Please log in to access this content.",
         icon: AlertTriangle,
-        variant: 'destructive' as const,
+        variant: "destructive" as const,
       };
     }
 
     // Not found errors (404)
     if (error.status === 404) {
       return {
-        title: 'Content Not Found',
-        message: 'The requested content could not be found.',
+        title: "Content Not Found",
+        message: "The requested content could not be found.",
         icon: AlertTriangle,
-        variant: 'destructive' as const,
+        variant: "destructive" as const,
       };
     }
 
     // Rate limiting (429)
     if (error.status === 429) {
       return {
-        title: 'Too Many Requests',
-        message: 'Please wait a moment before trying again.',
+        title: "Too Many Requests",
+        message: "Please wait a moment before trying again.",
         icon: AlertTriangle,
-        variant: 'destructive' as const,
+        variant: "destructive" as const,
       };
     }
 
     // Generic error
     return {
-      title: 'Something Went Wrong',
-      message: 'An unexpected error occurred. Please try again.',
+      title: "Something Went Wrong",
+      message: "An unexpected error occurred. Please try again.",
       icon: AlertTriangle,
-      variant: 'destructive' as const,
+      variant: "destructive" as const,
     };
   };
 
@@ -114,7 +118,11 @@ function ErrorFallback({ error, resetErrorBoundary }: ErrorFallbackProps) {
           </Button>
 
           {error.status === 404 && (
-            <Button onClick={() => window.location.href = '/'} size="sm" variant="outline">
+            <Button
+              onClick={() => (window.location.href = "/")}
+              size="sm"
+              variant="outline"
+            >
               <Home className="h-4 w-4 mr-2" />
               Go Home
             </Button>
@@ -122,7 +130,7 @@ function ErrorFallback({ error, resetErrorBoundary }: ErrorFallbackProps) {
         </div>
       </Alert>
 
-      {process.env.NODE_ENV === 'development' && (
+      {process.env.NODE_ENV === "development" && (
         <details className="mt-4 max-w-md">
           <summary className="cursor-pointer text-sm text-muted-foreground">
             Error Details (Development)
@@ -139,7 +147,10 @@ function ErrorFallback({ error, resetErrorBoundary }: ErrorFallbackProps) {
 /**
  * Compact error fallback for inline errors
  */
-function CompactErrorFallback({ error, resetErrorBoundary }: ErrorFallbackProps) {
+function CompactErrorFallback({
+  error,
+  resetErrorBoundary,
+}: ErrorFallbackProps) {
   const { reset } = useQueryErrorResetBoundary();
 
   const handleReset = () => {
@@ -151,7 +162,7 @@ function CompactErrorFallback({ error, resetErrorBoundary }: ErrorFallbackProps)
     <div className="flex items-center justify-center p-4 text-center">
       <div className="space-y-2">
         <p className="text-sm text-muted-foreground">
-          {error.status === 404 ? 'Content not found' : 'Failed to load data'}
+          {error.status === 404 ? "Content not found" : "Failed to load data"}
         </p>
         <Button onClick={handleReset} size="sm" variant="outline">
           <RefreshCw className="h-4 w-4 mr-2" />
@@ -172,16 +183,18 @@ function NetworkStatus() {
     const handleOnline = () => setIsOnline(true);
     const handleOffline = () => setIsOnline(false);
 
-    window.addEventListener('online', handleOnline);
-    window.addEventListener('offline', handleOffline);
+    window.addEventListener("online", handleOnline);
+    window.addEventListener("offline", handleOffline);
 
     return () => {
-      window.removeEventListener('online', handleOnline);
-      window.removeEventListener('offline', handleOffline);
+      window.removeEventListener("online", handleOnline);
+      window.removeEventListener("offline", handleOffline);
     };
   }, []);
 
-  if (isOnline) {return null;}
+  if (isOnline) {
+    return null;
+  }
 
   return (
     <div className="fixed top-0 left-0 right-0 z-50 bg-destructive text-destructive-foreground p-2 text-center text-sm">
@@ -208,7 +221,7 @@ class SimpleErrorBoundary extends React.Component<
   },
   ErrorBoundaryState
 > {
-  constructor(props: any) {
+  constructor(props: unknown) {
     super(props);
     this.state = { hasError: false };
   }
@@ -251,7 +264,7 @@ interface QueryErrorBoundaryProps {
 export function QueryErrorBoundary({
   children,
   fallback: FallbackComponent = ErrorFallback,
-  onError
+  onError,
 }: QueryErrorBoundaryProps) {
   return (
     <QueryErrorResetBoundary>
@@ -273,13 +286,10 @@ export function QueryErrorBoundary({
  */
 export function CompactQueryErrorBoundary({
   children,
-  onError
-}: Omit<QueryErrorBoundaryProps, 'fallback'>) {
+  onError,
+}: Omit<QueryErrorBoundaryProps, "fallback">) {
   return (
-    <QueryErrorBoundary
-      fallback={CompactErrorFallback}
-      onError={onError}
-    >
+    <QueryErrorBoundary fallback={CompactErrorFallback} onError={onError}>
       {children}
     </QueryErrorBoundary>
   );
@@ -295,9 +305,7 @@ export function QueryErrorBoundaryWithNetwork({
   return (
     <>
       <NetworkStatus />
-      <QueryErrorBoundary {...props}>
-        {children}
-      </QueryErrorBoundary>
+      <QueryErrorBoundary {...props}>{children}</QueryErrorBoundary>
     </>
   );
 }
@@ -315,13 +323,10 @@ export function useErrorBoundaryReset() {
  */
 export function PropertySearchErrorBoundary({
   children,
-  onError
-}: Omit<QueryErrorBoundaryProps, 'fallback'>) {
+  onError,
+}: Omit<QueryErrorBoundaryProps, "fallback">) {
   return (
-    <QueryErrorBoundary
-      fallback={ErrorFallback}
-      onError={onError}
-    >
+    <QueryErrorBoundary fallback={ErrorFallback} onError={onError}>
       {children}
     </QueryErrorBoundary>
   );
@@ -332,13 +337,10 @@ export function PropertySearchErrorBoundary({
  */
 export function PaginationErrorBoundary({
   children,
-  onError
-}: Omit<QueryErrorBoundaryProps, 'fallback'>) {
+  onError,
+}: Omit<QueryErrorBoundaryProps, "fallback">) {
   return (
-    <QueryErrorBoundary
-      fallback={CompactErrorFallback}
-      onError={onError}
-    >
+    <QueryErrorBoundary fallback={CompactErrorFallback} onError={onError}>
       {children}
     </QueryErrorBoundary>
   );
@@ -349,15 +351,15 @@ export function PaginationErrorBoundary({
  */
 export function logQueryError(error: Error, errorInfo?: React.ErrorInfo) {
   // In development, log to console
-  if (process.env.NODE_ENV === 'development') {
-    console.error('Query Error:', error);
+  if (process.env.NODE_ENV === "development") {
+    console.error("Query Error:", error);
     if (errorInfo) {
-      console.error('Error Info:', errorInfo);
+      console.error("Error Info:", errorInfo);
     }
   }
 
   // In production, send to error tracking service
-  if (process.env.NODE_ENV === 'production') {
+  if (process.env.NODE_ENV === "production") {
     // TODO: Integrate with error tracking service (e.g., Sentry)
     // Example: Sentry.captureException(error, { extra: errorInfo });
   }

@@ -1,11 +1,11 @@
-'use client';
+"use client";
 
-import React, { useState } from 'react';
-import { Card, CardContent } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { Separator } from '@/components/ui/separator';
-import { 
+import React, { useState } from "react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Separator } from "@/components/ui/separator";
+import {
   Heart,
   Star,
   MapPin,
@@ -17,15 +17,15 @@ import {
   Utensils,
   ChevronLeft,
   ChevronRight,
-  ExternalLink
-} from 'lucide-react';
-import { cn } from '@/lib/utils';
-import { Property } from '@/types';
-import { SearchFilters } from '@/types/search';
-import { FavoritesButton } from '@/components/favorites-button';
-import { PropertyAmenities } from '@/components/property-amenities';
-import { MapSearch } from './map-search';
-import Link from 'next/link';
+  ExternalLink,
+} from "lucide-react";
+import { cn } from "@/lib/utils";
+import { Property } from "@/types";
+import { SearchFilters } from "@/types/search";
+import { FavoritesButton } from "@/components/favorites-button";
+import { PropertyAmenities } from "@/components/property-amenities";
+import { MapSearch } from "./map-search";
+import Link from "next/link";
 
 interface SearchResultsProps {
   properties: Property[];
@@ -40,16 +40,19 @@ interface SearchResultsProps {
 
 interface PropertyCardProps {
   property: Property & { total_price?: number };
-  viewType: 'grid' | 'list';
+  viewType: "grid" | "list";
   showFullDetails?: boolean;
 }
 
 function PropertyCard({ property, viewType }: PropertyCardProps) {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const images = property.images as string[];
-  const propertyImages = images && images.length > 0 
-    ? images 
-    : ['https://images.pexels.com/photos/1396122/pexels-photo-1396122.jpeg?auto=compress&cs=tinysrgb&w=800'];
+  const propertyImages =
+    images && images.length > 0
+      ? images
+      : [
+          "https://images.pexels.com/photos/1396122/pexels-photo-1396122.jpeg?auto=compress&cs=tinysrgb&w=800",
+        ];
 
   const nextImage = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -60,13 +63,15 @@ function PropertyCard({ property, viewType }: PropertyCardProps) {
   const prevImage = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    setCurrentImageIndex((prev) => (prev - 1 + propertyImages.length) % propertyImages.length);
+    setCurrentImageIndex(
+      (prev) => (prev - 1 + propertyImages.length) % propertyImages.length
+    );
   };
 
   const amenities = property.amenities as string[];
   const topAmenities = amenities?.slice(0, 3) || [];
 
-  if (viewType === 'list') {
+  if (viewType === "list") {
     return (
       <Card className="overflow-hidden hover:shadow-lg transition-shadow">
         <CardContent className="p-0">
@@ -75,9 +80,11 @@ function PropertyCard({ property, viewType }: PropertyCardProps) {
             <div className="relative md:w-80 h-48 md:h-auto group">
               <div
                 className="w-full h-full bg-cover bg-center"
-                style={{ backgroundImage: `url(${propertyImages[currentImageIndex]})` }}
+                style={{
+                  backgroundImage: `url(${propertyImages[currentImageIndex]})`,
+                }}
               />
-              
+
               {propertyImages.length > 1 && (
                 <>
                   <Button
@@ -96,21 +103,23 @@ function PropertyCard({ property, viewType }: PropertyCardProps) {
                   >
                     <ChevronRight className="h-4 w-4" />
                   </Button>
-                  
+
                   <div className="absolute bottom-2 left-1/2 transform -translate-x-1/2 flex gap-1">
                     {propertyImages.map((_, index) => (
                       <div
                         key={index}
                         className={cn(
-                          'w-1.5 h-1.5 rounded-full transition-colors',
-                          index === currentImageIndex ? 'bg-white' : 'bg-white/50'
+                          "w-1.5 h-1.5 rounded-full transition-colors",
+                          index === currentImageIndex
+                            ? "bg-white"
+                            : "bg-white/50"
                         )}
                       />
                     ))}
                   </div>
                 </>
               )}
-              
+
               <div className="absolute top-3 right-3">
                 <FavoritesButton propertyId={property.id} />
               </div>
@@ -127,15 +136,21 @@ function PropertyCard({ property, viewType }: PropertyCardProps) {
                   </Link>
                   <div className="flex items-center gap-1 text-slate-600 mt-1">
                     <MapPin className="h-4 w-4" />
-                    <span className="text-sm">{property.city}, {property.state}</span>
+                    <span className="text-sm">
+                      {property.city}, {property.state}
+                    </span>
                   </div>
                 </div>
-                
+
                 {property.average_rating && (
                   <div className="flex items-center gap-1 ml-4">
                     <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" />
-                    <span className="text-sm font-medium">{property.average_rating.toFixed(1)}</span>
-                    <span className="text-sm text-slate-500">({property.review_count})</span>
+                    <span className="text-sm font-medium">
+                      {property.average_rating.toFixed(1)}
+                    </span>
+                    <span className="text-sm text-slate-500">
+                      ({property.review_count})
+                    </span>
                   </div>
                 )}
               </div>
@@ -147,11 +162,16 @@ function PropertyCard({ property, viewType }: PropertyCardProps) {
                 </div>
                 <div className="flex items-center gap-1">
                   <Bed className="h-4 w-4" />
-                  <span>{property.bedrooms} bed{property.bedrooms !== 1 ? 's' : ''}</span>
+                  <span>
+                    {property.bedrooms} bed{property.bedrooms !== 1 ? "s" : ""}
+                  </span>
                 </div>
                 <div className="flex items-center gap-1">
                   <Bath className="h-4 w-4" />
-                  <span>{property.bathrooms} bath{property.bathrooms !== 1 ? 's' : ''}</span>
+                  <span>
+                    {property.bathrooms} bath
+                    {property.bathrooms !== 1 ? "s" : ""}
+                  </span>
                 </div>
               </div>
 
@@ -176,7 +196,9 @@ function PropertyCard({ property, viewType }: PropertyCardProps) {
 
               <div className="flex items-center justify-between">
                 <div>
-                  <span className="text-lg font-bold">${property.price_per_night}</span>
+                  <span className="text-lg font-bold">
+                    ${property.price_per_night}
+                  </span>
                   <span className="text-sm text-slate-500"> / night</span>
                   {property.total_price && (
                     <div className="text-sm text-slate-500">
@@ -184,7 +206,7 @@ function PropertyCard({ property, viewType }: PropertyCardProps) {
                     </div>
                   )}
                 </div>
-                
+
                 <Link href={`/properties/${property.id}`}>
                   <Button>
                     View Details
@@ -207,9 +229,11 @@ function PropertyCard({ property, viewType }: PropertyCardProps) {
         <div className="relative h-48 group">
           <div
             className="w-full h-full bg-cover bg-center"
-            style={{ backgroundImage: `url(${propertyImages[currentImageIndex]})` }}
+            style={{
+              backgroundImage: `url(${propertyImages[currentImageIndex]})`,
+            }}
           />
-          
+
           {propertyImages.length > 1 && (
             <>
               <Button
@@ -228,21 +252,21 @@ function PropertyCard({ property, viewType }: PropertyCardProps) {
               >
                 <ChevronRight className="h-4 w-4" />
               </Button>
-              
+
               <div className="absolute bottom-2 left-1/2 transform -translate-x-1/2 flex gap-1">
                 {propertyImages.map((_, index) => (
                   <div
                     key={index}
                     className={cn(
-                      'w-1.5 h-1.5 rounded-full transition-colors',
-                      index === currentImageIndex ? 'bg-white' : 'bg-white/50'
+                      "w-1.5 h-1.5 rounded-full transition-colors",
+                      index === currentImageIndex ? "bg-white" : "bg-white/50"
                     )}
                   />
                 ))}
               </div>
             </>
           )}
-          
+
           <div className="absolute top-3 right-3">
             <FavoritesButton propertyId={property.id} />
           </div>
@@ -256,18 +280,22 @@ function PropertyCard({ property, viewType }: PropertyCardProps) {
                 {property.title}
               </h3>
             </Link>
-            
+
             {property.average_rating && (
               <div className="flex items-center gap-1 ml-2">
                 <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" />
-                <span className="text-sm font-medium">{property.average_rating.toFixed(1)}</span>
+                <span className="text-sm font-medium">
+                  {property.average_rating.toFixed(1)}
+                </span>
               </div>
             )}
           </div>
 
           <div className="flex items-center gap-1 text-slate-600 mb-2">
             <MapPin className="h-4 w-4" />
-            <span className="text-sm">{property.city}, {property.state}</span>
+            <span className="text-sm">
+              {property.city}, {property.state}
+            </span>
           </div>
 
           <div className="flex items-center gap-3 text-sm text-slate-600 mb-3">
@@ -325,17 +353,19 @@ export function SearchResults({
   hasMore = false,
   onLoadMore,
   totalCount = 0,
-  className
+  className,
 }: SearchResultsProps) {
-  const [selectedProperty, setSelectedProperty] = useState<Property | null>(null);
+  const [selectedProperty, setSelectedProperty] = useState<Property | null>(
+    null
+  );
 
   const handlePropertySelect = (property: Property) => {
     setSelectedProperty(property);
   };
 
-  if (filters.viewType === 'map') {
+  if (filters.viewType === "map") {
     return (
-      <div className={cn('space-y-4', className)}>
+      <div className={cn("space-y-4", className)}>
         <MapSearch
           properties={properties}
           filters={filters}
@@ -344,15 +374,12 @@ export function SearchResults({
           loading={loading}
           className="h-[600px]"
         />
-        
+
         {selectedProperty && (
           <Card>
             <CardContent className="p-6">
               <h3 className="text-lg font-semibold mb-4">Selected Property</h3>
-              <PropertyCard 
-                property={selectedProperty} 
-                viewType="list"
-              />
+              <PropertyCard property={selectedProperty} viewType="list" />
             </CardContent>
           </Card>
         )}
@@ -362,19 +389,25 @@ export function SearchResults({
 
   if (loading && properties.length === 0) {
     return (
-      <div className={cn('space-y-4', className)}>
+      <div className={cn("space-y-4", className)}>
         {/* Loading Skeleton */}
         {Array.from({ length: 6 }).map((_, index) => (
           <Card key={index} className="overflow-hidden">
             <CardContent className="p-0">
-              <div className={cn(
-                'animate-pulse',
-                filters.viewType === 'list' ? 'flex flex-col md:flex-row' : ''
-              )}>
-                <div className={cn(
-                  'bg-slate-200',
-                  filters.viewType === 'list' ? 'md:w-80 h-48 md:h-auto' : 'h-48'
-                )} />
+              <div
+                className={cn(
+                  "animate-pulse",
+                  filters.viewType === "list" ? "flex flex-col md:flex-row" : ""
+                )}
+              >
+                <div
+                  className={cn(
+                    "bg-slate-200",
+                    filters.viewType === "list"
+                      ? "md:w-80 h-48 md:h-auto"
+                      : "h-48"
+                  )}
+                />
                 <div className="p-4 space-y-3 flex-1">
                   <div className="h-4 bg-slate-200 rounded w-3/4"></div>
                   <div className="h-3 bg-slate-200 rounded w-1/2"></div>
@@ -391,28 +424,33 @@ export function SearchResults({
 
   if (properties.length === 0 && !loading) {
     return (
-      <div className={cn('text-center py-12', className)}>
+      <div className={cn("text-center py-12", className)}>
         <div className="max-w-md mx-auto">
           <div className="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-4">
             <MapPin className="h-8 w-8 text-slate-400" />
           </div>
-          <h3 className="text-lg font-semibold text-slate-900 mb-2">No properties found</h3>
+          <h3 className="text-lg font-semibold text-slate-900 mb-2">
+            No properties found
+          </h3>
           <p className="text-slate-500 mb-6">
-            Try adjusting your search criteria or filters to find more properties.
+            Try adjusting your search criteria or filters to find more
+            properties.
           </p>
           <Button
             variant="outline"
-            onClick={() => onFiltersChange({
-              location: '',
-              guests: 1,
-              adults: 1,
-              children: 0,
-              infants: 0,
-              pets: 0,
-              priceType: 'per_night',
-              sortBy: 'relevance',
-              viewType: filters.viewType || 'grid'
-            })}
+            onClick={() =>
+              onFiltersChange({
+                location: "",
+                guests: 1,
+                adults: 1,
+                children: 0,
+                infants: 0,
+                pets: 0,
+                priceType: "per_night",
+                sortBy: "relevance",
+                viewType: filters.viewType || "grid",
+              })
+            }
           >
             Clear all filters
           </Button>
@@ -422,29 +460,38 @@ export function SearchResults({
   }
 
   return (
-    <div className={cn('space-y-4', className)}>
+    <div className={cn("space-y-4", className)}>
       {/* Results Header */}
       <div className="flex items-center justify-between">
         <p className="text-sm text-slate-600">
           {totalCount > 0 ? (
-            <>Showing {properties.length} of {totalCount} properties</>
+            <>
+              Showing {properties.length} of {totalCount} properties
+            </>
           ) : (
-            <>{properties.length} {properties.length === 1 ? 'property' : 'properties'} found</>
+            <>
+              {properties.length}{" "}
+              {properties.length === 1 ? "property" : "properties"} found
+            </>
           )}
         </p>
       </div>
 
       {/* Property Grid/List */}
-      <div className={cn(
-        filters.viewType === 'list' 
-          ? 'space-y-4'
-          : 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6'
-      )}>
+      <div
+        className={cn(
+          filters.viewType === "list"
+            ? "space-y-4"
+            : "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
+        )}
+      >
         {properties.map((property) => (
           <PropertyCard
             key={property.id}
             property={property}
-            viewType={filters.viewType === 'map' ? 'grid' : (filters.viewType || 'grid')}
+            viewType={
+              filters.viewType === "map" ? "grid" : filters.viewType || "grid"
+            }
           />
         ))}
       </div>
@@ -458,7 +505,7 @@ export function SearchResults({
             variant="outline"
             size="lg"
           >
-            {loading ? 'Loading...' : 'Load More Properties'}
+            {loading ? "Loading..." : "Load More Properties"}
           </Button>
         </div>
       )}

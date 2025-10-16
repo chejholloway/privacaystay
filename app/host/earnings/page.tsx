@@ -1,18 +1,18 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
-import { ProtectedRoute } from '@/components/protected-route';
-import { useAuth } from '@/contexts/auth-context';
-import { AnalyticsDashboard } from '@/components/analytics/analytics-dashboard';
-import { useHostAnalytics } from '@/hooks/use-host-analytics';
-import { supabase } from '@/lib/supabase';
-import { Property } from '@/types';
-import { AnalyticsPeriod } from '@/lib/host-analytics';
-import { Card, CardContent } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Download, RefreshCw } from 'lucide-react';
-import { useToast } from '@/hooks/use-toast';
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { ProtectedRoute } from "@/components/protected-route";
+import { useAuth } from "@/contexts/auth-context";
+import { AnalyticsDashboard } from "@/components/analytics/analytics-dashboard";
+import { useHostAnalytics } from "@/hooks/use-host-analytics";
+import { supabase } from "@/lib/supabase";
+import { Property } from "@/types";
+import { AnalyticsPeriod } from "@/lib/host-analytics";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Download, RefreshCw } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
 
 export default function HostEarningsPage() {
   const { user } = useAuth();
@@ -34,15 +34,15 @@ export default function HostEarningsPage() {
     setPeriod,
     setPropertyId,
     refresh,
-    exportData
+    exportData,
   } = useHostAnalytics({
-    hostId: user?.id || '',
-    autoLoad: true
+    hostId: user?.id || "",
+    autoLoad: true,
   });
 
   useEffect(() => {
     if (user && !user.is_host) {
-      router.push('/profile');
+      router.push("/profile");
     } else if (user) {
       loadProperties();
     }
@@ -51,21 +51,23 @@ export default function HostEarningsPage() {
   async function loadProperties() {
     try {
       const { data, error } = await supabase
-        .from('properties')
-        .select('*')
-        .eq('host_id', user!.id)
-        .eq('is_active', true)
-        .order('created_at', { ascending: false });
+        .from("properties")
+        .select("*")
+        .eq("host_id", user!.id)
+        .eq("is_active", true)
+        .order("created_at", { ascending: false });
 
-      if (error) {throw error;}
-      
+      if (error) {
+        throw error;
+      }
+
       setProperties(data as Property[]);
     } catch (error) {
-      console.error('Error loading properties:', error);
+      console.error("Error loading properties:", error);
       toast({
-        variant: 'destructive',
-        title: 'Error',
-        description: 'Failed to load properties'
+        variant: "destructive",
+        title: "Error",
+        description: "Failed to load properties",
       });
     } finally {
       setLoadingProperties(false);
@@ -83,8 +85,8 @@ export default function HostEarningsPage() {
   const handleRefresh = async () => {
     await refresh();
     toast({
-      title: 'Data Refreshed',
-      description: 'Analytics data has been updated'
+      title: "Data Refreshed",
+      description: "Analytics data has been updated",
     });
   };
 
@@ -120,7 +122,7 @@ export default function HostEarningsPage() {
             <p className="text-slate-600 mb-6">
               You need to have active properties to view analytics and earnings.
             </p>
-            <Button onClick={() => router.push('/host/properties')}>
+            <Button onClick={() => router.push("/host/properties")}>
               Manage Properties
             </Button>
           </div>
@@ -135,7 +137,9 @@ export default function HostEarningsPage() {
         <div className="container mx-auto px-4 py-8">
           <Card>
             <CardContent className="p-8 text-center">
-              <h2 className="text-xl font-semibold mb-2">Error Loading Analytics</h2>
+              <h2 className="text-xl font-semibold mb-2">
+                Error Loading Analytics
+              </h2>
               <p className="text-slate-600 mb-4">{error}</p>
               <Button onClick={handleRefresh}>
                 <RefreshCw className="w-4 h-4 mr-2" />
@@ -154,8 +158,14 @@ export default function HostEarningsPage() {
         <div className="container mx-auto px-4 py-8">
           {/* Header Actions */}
           <div className="flex justify-end gap-2 mb-6">
-            <Button variant="outline" onClick={handleRefresh} disabled={loading}>
-              <RefreshCw className={`w-4 h-4 mr-2 ${loading ? 'animate-spin' : ''}`} />
+            <Button
+              variant="outline"
+              onClick={handleRefresh}
+              disabled={loading}
+            >
+              <RefreshCw
+                className={`w-4 h-4 mr-2 ${loading ? "animate-spin" : ""}`}
+              />
               Refresh
             </Button>
             <Button variant="outline" onClick={exportData}>

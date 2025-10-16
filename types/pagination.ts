@@ -50,7 +50,7 @@ export interface PaginationConfig {
 
 // Page size options
 export const PAGE_SIZE_OPTIONS = [10, 20, 50, 100] as const;
-export type PageSize = typeof PAGE_SIZE_OPTIONS[number];
+export type PageSize = (typeof PAGE_SIZE_OPTIONS)[number];
 
 // Default pagination configuration
 export const DEFAULT_PAGINATION_CONFIG: PaginationConfig = {
@@ -78,14 +78,14 @@ export interface UsePaginationReturn {
   page: number;
   limit: number;
   offset: number;
-  
+
   // Computed values
   totalPages: number;
   hasNextPage: boolean;
   hasPreviousPage: boolean;
   isFirstPage: boolean;
   isLastPage: boolean;
-  
+
   // Actions
   setPage: (page: number) => void;
   setLimit: (limit: number) => void;
@@ -94,7 +94,7 @@ export interface UsePaginationReturn {
   firstPage: () => void;
   lastPage: () => void;
   goToPage: (page: number) => void;
-  
+
   // Validation
   isValidPage: (page: number) => boolean;
   getValidatedPage: (page: number) => number;
@@ -106,7 +106,7 @@ export interface PaginationUrlParams {
   page?: string;
   limit?: string;
   sort?: string;
-  order?: 'asc' | 'desc';
+  order?: "asc" | "desc";
 }
 
 // Pagination metadata for analytics

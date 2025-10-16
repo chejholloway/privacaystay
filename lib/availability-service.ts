@@ -72,10 +72,12 @@ export class AvailabilityService {
       // Get property details
       const { data: property, error: propertyError } = await supabase
         .from("properties")
-        .select(`
+        .select(
+          `
           *,
           host:profiles!properties_host_id_fkey(id, full_name)
-        `)
+        `
+        )
         .eq("id", propertyId)
         .eq("is_active", true)
         .single();
@@ -120,20 +122,17 @@ export class AvailabilityService {
       const bookingConflicts = await this.checkBookingConflicts(
         propertyId,
         checkIn,
-        checkOut,
+        checkOut
       );
 
       // Check availability calendar
       const calendarConflicts = await this.checkCalendarAvailability(
         propertyId,
         checkIn,
-        checkOut,
+        checkOut
       );
 
-      const allUnavailableDates = [
-        ...bookingConflicts,
-        ...calendarConflicts,
-      ];
+      const allUnavailableDates = [...bookingConflicts, ...calendarConflicts];
 
       const isAvailable = allUnavailableDates.length === 0;
 
@@ -149,7 +148,7 @@ export class AvailabilityService {
       const priceBreakdown = await this.calculatePriceBreakdown(
         typedProperty,
         checkIn,
-        checkOut,
+        checkOut
       );
 
       return {
@@ -170,7 +169,7 @@ export class AvailabilityService {
   private static async checkBookingConflicts(
     propertyId: string,
     checkIn: string,
-    checkOut: string,
+    checkOut: string
   ): Promise<string[]> {
     const { data: conflictingBookings, error } = await supabase
       .from("bookings")
@@ -205,7 +204,7 @@ export class AvailabilityService {
   private static async checkCalendarAvailability(
     propertyId: string,
     checkIn: string,
-    checkOut: string,
+    checkOut: string
   ): Promise<string[]> {
     const { data: unavailableDates, error } = await supabase
       .from("property_availability")
@@ -229,16 +228,18 @@ export class AvailabilityService {
   private static async calculatePriceBreakdown(
     property: PropertyWithPricing,
     checkIn: string,
-    checkOut: string,
+    checkOut: string
   ): Promise<PriceBreakdown> {
     try {
       // Try to use database function for accurate pricing
-      const { data: priceData, error } = await supabase
-        .rpc("get_property_price_for_dates", {
+      const { data: priceData, error } = await supabase.rpc(
+        "get_property_price_for_dates",
+        {
           property_uuid: property.id,
           check_in_date: checkIn,
           check_out_date: checkOut,
-        });
+        }
+      );
 
       if (!error && priceData && priceData.length > 0) {
         const price = priceData[0] as DatabasePriceResponse;
@@ -265,7 +266,7 @@ export class AvailabilityService {
       nights,
       property.cleaning_fee || 0,
       property.service_fee_percentage || 0,
-      0, // tax percentage
+      0 // tax percentage
     );
   }
 
@@ -277,7 +278,7 @@ export class AvailabilityService {
     originalCheckIn: string,
     originalCheckOut: string,
     guests: number,
-    flexibleDays: number = 3,
+    flexibleDays: number = 3
   ): Promise<DateSuggestion[]> {
     const suggestions: DateSuggestion[] = [];
     const originalNights = calculateNights(originalCheckIn, originalCheckOut);
@@ -290,7 +291,9 @@ export class AvailabilityService {
         .eq("id", propertyId)
         .single();
 
-      if (!property) {return suggestions;}
+      if (!property) {
+        return suggestions;
+      }
 
       const minimumStay = property.minimum_stay || 1;
       const nights = Math.max(originalNights, minimumStay);
@@ -319,7 +322,9 @@ export class AvailabilityService {
           checkOutDate.setDate(checkOutDate.getDate() + stayNights);
 
           // Skip if in the past
-          if (checkInDate < new Date()) {continue;}
+          if (checkInDate < new Date()) {
+            continue;
+          }
 
           const checkInStr = checkInDate.toISOString().split("T")[0];
           const checkOutStr = checkOutDate.toISOString().split("T")[0];
@@ -339,35 +344,43 @@ export class AvailabilityService {
             } else if (dayOffset > 0) {
               reason = `${dayOffset} days later`;
             } else if (stayNights !== originalNights) {
-              reason = stayNights > originalNights
-                ? "Longer stay"
-                : "Shorter stay";
+              reason =
+                stayNights > originalNights ? "Longer stay" : "Shorter stay";
             }
 
             suggestions.push({
               checkIn: checkInStr,
               checkOut: checkOutStr,
-              price: availability.priceBreakdown?.totalPrice ||
+              price:
+                availability.priceBreakdown?.totalPrice ||
                 property.price_per_night * stayNights,
               available: availability.available,
               reason,
             });
 
             // Limit suggestions
-            if (suggestions.length >= 10) {break;}
+            if (suggestions.length >= 10) {
+              break;
+            }
           } catch (error) {
             // Skip this suggestion if check fails
             continue;
           }
         }
 
-        if (suggestions.length >= 10) {break;}
+        if (suggestions.length >= 10) {
+          break;
+        }
       }
 
       // Sort by availability first, then by price
       return suggestions.sort((a, b) => {
-        if (a.available && !b.available) {return -1;}
-        if (!a.available && b.available) {return 1;}
+        if (a.available && !b.available) {
+          return -1;
+        }
+        if (!a.available && b.available) {
+          return 1;
+        }
         return a.price - b.price;
       });
     } catch (error) {
@@ -381,7 +394,7 @@ export class AvailabilityService {
    */
   static async getAvailabilityCalendar(
     propertyId: string,
-    startDate?: string,
+    startDate?: string
   ): Promise<{ date: string; available: boolean; price?: number }[]> {
     const start = startDate ? new Date(startDate) : new Date();
     const calendar = [];
@@ -434,7 +447,7 @@ export class AvailabilityService {
     propertyIds: string[],
     checkIn: string,
     checkOut: string,
-    guests: number,
+    guests: number
   ): Promise<Record<string, boolean>> {
     const results: Record<string, boolean> = {};
 
@@ -478,7 +491,7 @@ export class AvailabilityService {
       minPrice?: number;
       maxPrice?: number;
       propertyTypes?: string[];
-    },
+    }
   ): Promise<string[]> {
     try {
       // First get properties that match basic criteria
@@ -516,7 +529,7 @@ export class AvailabilityService {
         propertyIds,
         checkIn,
         checkOut,
-        guests,
+        guests
       );
 
       return propertyIds.filter((id) => availabilityResults[id]);

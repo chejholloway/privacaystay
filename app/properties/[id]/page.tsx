@@ -1,23 +1,23 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
-import { useParams, useRouter } from 'next/navigation';
-import Image from 'next/image';
-import { ProtectedRoute } from '@/components/protected-route';
-import { Property, Review } from '@/types';
-import { supabase } from '@/lib/supabase';
-import { useAuth } from '@/contexts/auth-context';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Separator } from '@/components/ui/separator';
-import { MapPin, Users, Bed, Bath, Star, Calendar } from 'lucide-react';
-import { BookingModal } from '@/components/booking-modal';
-import { FavoritesButton } from '@/components/favorites-button';
-import { ImageGallery } from '@/components/image-gallery';
-import { PropertyAmenities } from '@/components/property-amenities';
-import { PriceCalculator } from '@/components/price-calculator';
+import { useEffect, useState } from "react";
+import { useParams, useRouter } from "next/navigation";
+import Image from "next/image";
+import { ProtectedRoute } from "@/components/protected-route";
+import { Property, Review } from "@/types";
+import { supabase } from "@/lib/supabase";
+import { useAuth } from "@/contexts/auth-context";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Separator } from "@/components/ui/separator";
+import { MapPin, Users, Bed, Bath, Star, Calendar } from "lucide-react";
+import { BookingModal } from "@/components/booking-modal";
+import { FavoritesButton } from "@/components/favorites-button";
+import { ImageGallery } from "@/components/image-gallery";
+import { PropertyAmenities } from "@/components/property-amenities";
+import { PriceCalculator } from "@/components/price-calculator";
 
 export default function PropertyDetailsPage() {
   const params = useParams();
@@ -37,16 +37,16 @@ export default function PropertyDetailsPage() {
 
   async function loadProperty(id: string) {
     // Check if we're in development mode with mock auth
-    const mockUser = localStorage.getItem('mock_user');
-    
+    const mockUser = localStorage.getItem("mock_user");
+
     if (mockUser) {
       // Use mock data directly
-      const { mockProperties } = await import('@/lib/mock-auth');
-      const mockProperty = mockProperties.find(p => p.id === id);
+      const { mockProperties } = await import("@/lib/mock-auth");
+      const mockProperty = mockProperties.find((p) => p.id === id);
       if (mockProperty) {
         setProperty(mockProperty as Property);
       } else {
-        router.push('/');
+        router.push("/");
       }
       setLoading(false);
       return;
@@ -54,30 +54,35 @@ export default function PropertyDetailsPage() {
 
     try {
       const { data, error } = await supabase
-        .from('properties')
-        .select(`
+        .from("properties")
+        .select(
+          `
           *,
           host:profiles!properties_host_id_fkey(*)
-        `)
-        .eq('id', id)
+        `
+        )
+        .eq("id", id)
         .maybeSingle();
 
-      if (error) {throw error;}
+      if (error) {
+        throw error;
+      }
       if (!data) {
-        router.push('/');
+        router.push("/");
         return;
       }
 
       const { data: reviewsData } = await supabase
-        .from('reviews')
-        .select('rating')
-        .eq('property_id', id)
-        .eq('review_type', 'guest_to_host');
+        .from("reviews")
+        .select("rating")
+        .eq("property_id", id)
+        .eq("review_type", "guest_to_host");
 
       const ratings = reviewsData || [];
-      const average_rating = ratings.length > 0
-        ? ratings.reduce((sum, r) => sum + r.rating, 0) / ratings.length
-        : null;
+      const average_rating =
+        ratings.length > 0
+          ? ratings.reduce((sum, r) => sum + r.rating, 0) / ratings.length
+          : null;
 
       setProperty({
         ...data,
@@ -85,14 +90,14 @@ export default function PropertyDetailsPage() {
         review_count: ratings.length,
       } as Property);
     } catch (error) {
-      console.error('Error loading property:', error);
+      console.error("Error loading property:", error);
       // Fallback to mock data
-      const { mockProperties } = await import('@/lib/mock-auth');
-      const mockProperty = mockProperties.find(p => p.id === id);
+      const { mockProperties } = await import("@/lib/mock-auth");
+      const mockProperty = mockProperties.find((p) => p.id === id);
       if (mockProperty) {
         setProperty(mockProperty as Property);
       } else {
-        router.push('/');
+        router.push("/");
       }
     } finally {
       setLoading(false);
@@ -101,31 +106,31 @@ export default function PropertyDetailsPage() {
 
   async function loadReviews(propertyId: string) {
     // Check if we're in development mode with mock auth
-    const mockUser = localStorage.getItem('mock_user');
-    
+    const mockUser = localStorage.getItem("mock_user");
+
     if (mockUser) {
       // Use mock reviews data
       const mockReviews = [
         {
-          id: '1',
+          id: "1",
           rating: 5,
-          comment: 'Amazing property! Perfect location and great amenities.',
+          comment: "Amazing property! Perfect location and great amenities.",
           created_at: new Date().toISOString(),
           reviewer: {
-            full_name: 'Demo Guest',
-            avatar_url: null
-          }
+            full_name: "Demo Guest",
+            avatar_url: null,
+          },
         },
         {
-          id: '2',
+          id: "2",
           rating: 4,
-          comment: 'Really enjoyed our stay. Would definitely come back!',
+          comment: "Really enjoyed our stay. Would definitely come back!",
           created_at: new Date(Date.now() - 86400000).toISOString(),
           reviewer: {
-            full_name: 'Another Guest',
-            avatar_url: null
-          }
-        }
+            full_name: "Another Guest",
+            avatar_url: null,
+          },
+        },
       ];
       setReviews(mockReviews as Review[]);
       return;
@@ -133,31 +138,35 @@ export default function PropertyDetailsPage() {
 
     try {
       const { data, error } = await supabase
-        .from('reviews')
-        .select(`
+        .from("reviews")
+        .select(
+          `
           *,
           reviewer:profiles!reviews_reviewer_id_fkey(*)
-        `)
-        .eq('property_id', propertyId)
-        .eq('review_type', 'guest_to_host')
-        .order('created_at', { ascending: false });
+        `
+        )
+        .eq("property_id", propertyId)
+        .eq("review_type", "guest_to_host")
+        .order("created_at", { ascending: false });
 
-      if (error) {throw error;}
+      if (error) {
+        throw error;
+      }
       setReviews(data as Review[]);
     } catch (error) {
-      console.error('Error loading reviews:', error);
+      console.error("Error loading reviews:", error);
       // Fallback to mock reviews
       const mockReviews = [
         {
-          id: '1',
+          id: "1",
           rating: 5,
-          comment: 'Amazing property! Perfect location and great amenities.',
+          comment: "Amazing property! Perfect location and great amenities.",
           created_at: new Date().toISOString(),
           reviewer: {
-            full_name: 'Demo Guest',
-            avatar_url: null
-          }
-        }
+            full_name: "Demo Guest",
+            avatar_url: null,
+          },
+        },
       ];
       setReviews(mockReviews as Review[]);
     }
@@ -194,8 +203,8 @@ export default function PropertyDetailsPage() {
           <div className="mb-6">
             <div className="flex items-start justify-between mb-2">
               <h1 className="text-4xl font-bold">{property.title}</h1>
-              <FavoritesButton 
-                propertyId={property.id} 
+              <FavoritesButton
+                propertyId={property.id}
                 size="lg"
                 showText
                 variant="outline"
@@ -210,7 +219,8 @@ export default function PropertyDetailsPage() {
               {property.average_rating && (
                 <div className="flex items-center">
                   <Star className="h-5 w-5 mr-1 fill-yellow-400 text-yellow-400" />
-                  {property.average_rating.toFixed(1)} ({property.review_count} reviews)
+                  {property.average_rating.toFixed(1)} ({property.review_count}{" "}
+                  reviews)
                 </div>
               )}
             </div>
@@ -218,10 +228,14 @@ export default function PropertyDetailsPage() {
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             <div className="lg:col-span-2 space-y-6">
-              <ImageGallery 
-                images={images && images.length > 0 ? images : [
-                  "https://images.pexels.com/photos/1396122/pexels-photo-1396122.jpeg?auto=compress&cs=tinysrgb&w=1200"
-                ]} 
+              <ImageGallery
+                images={
+                  images && images.length > 0
+                    ? images
+                    : [
+                        "https://images.pexels.com/photos/1396122/pexels-photo-1396122.jpeg?auto=compress&cs=tinysrgb&w=1200",
+                      ]
+                }
                 title={property.title}
               />
 
@@ -256,13 +270,15 @@ export default function PropertyDetailsPage() {
                   <Separator className="my-6" />
                   <div>
                     <h3 className="font-semibold mb-2">Description</h3>
-                    <p className="text-slate-600 whitespace-pre-line">{property.description}</p>
+                    <p className="text-slate-600 whitespace-pre-line">
+                      {property.description}
+                    </p>
                   </div>
                 </CardContent>
               </Card>
 
               {amenities && amenities.length > 0 && (
-                <PropertyAmenities 
+                <PropertyAmenities
                   amenities={amenities}
                   showCategories={true}
                   showDescriptions={true}
@@ -275,31 +291,43 @@ export default function PropertyDetailsPage() {
                     <h2 className="text-2xl font-semibold mb-4">Reviews</h2>
                     <div className="space-y-4">
                       {reviews.map((review) => (
-                        <div key={review.id} className="border-b pb-4 last:border-b-0">
+                        <div
+                          key={review.id}
+                          className="border-b pb-4 last:border-b-0"
+                        >
                           <div className="flex items-center gap-3 mb-2">
                             <Avatar>
-                              <AvatarImage src={review.reviewer?.avatar_url || ''} />
+                              <AvatarImage
+                                src={review.reviewer?.avatar_url || ""}
+                              />
                               <AvatarFallback>
-                                {review.reviewer?.full_name.split(' ').map(n => n[0]).join('')}
+                                {review.reviewer?.full_name
+                                  .split(" ")
+                                  .map((n) => n[0])
+                                  .join("")}
                               </AvatarFallback>
                             </Avatar>
                             <div>
-                              <p className="font-semibold">{review.reviewer?.full_name}</p>
+                              <p className="font-semibold">
+                                {review.reviewer?.full_name}
+                              </p>
                               <div className="flex items-center">
                                 {[...Array(5)].map((_, i) => (
                                   <Star
                                     key={i}
                                     className={`h-4 w-4 ${
                                       i < review.rating
-                                        ? 'fill-yellow-400 text-yellow-400'
-                                        : 'text-slate-300'
+                                        ? "fill-yellow-400 text-yellow-400"
+                                        : "text-slate-300"
                                     }`}
                                   />
                                 ))}
                               </div>
                             </div>
                           </div>
-                          {review.comment && <p className="text-slate-600">{review.comment}</p>}
+                          {review.comment && (
+                            <p className="text-slate-600">{review.comment}</p>
+                          )}
                           <p className="text-sm text-slate-400 mt-2">
                             {new Date(review.created_at).toLocaleDateString()}
                           </p>
@@ -317,7 +345,9 @@ export default function PropertyDetailsPage() {
                   <div className="mb-4">
                     <p className="text-3xl font-bold">
                       ${property.price_per_night}
-                      <span className="text-lg font-normal text-slate-500">/night</span>
+                      <span className="text-lg font-normal text-slate-500">
+                        /night
+                      </span>
                     </p>
                   </div>
 
@@ -338,15 +368,22 @@ export default function PropertyDetailsPage() {
                     <h3 className="font-semibold">Hosted by</h3>
                     <div className="flex items-center gap-3">
                       <Avatar>
-                        <AvatarImage src={property.host?.avatar_url || ''} />
+                        <AvatarImage src={property.host?.avatar_url || ""} />
                         <AvatarFallback>
-                          {property.host?.full_name.split(' ').map(n => n[0]).join('')}
+                          {property.host?.full_name
+                            .split(" ")
+                            .map((n) => n[0])
+                            .join("")}
                         </AvatarFallback>
                       </Avatar>
                       <div>
-                        <p className="font-semibold">{property.host?.full_name}</p>
+                        <p className="font-semibold">
+                          {property.host?.full_name}
+                        </p>
                         {property.host?.bio && (
-                          <p className="text-sm text-slate-500">{property.host.bio}</p>
+                          <p className="text-sm text-slate-500">
+                            {property.host.bio}
+                          </p>
                         )}
                       </div>
                     </div>
@@ -354,7 +391,11 @@ export default function PropertyDetailsPage() {
                       <Button
                         variant="outline"
                         className="w-full"
-                        onClick={() => router.push(`/messages?userId=${property.host_id}&propertyId=${property.id}`)}
+                        onClick={() =>
+                          router.push(
+                            `/messages?userId=${property.host_id}&propertyId=${property.id}`
+                          )
+                        }
                       >
                         Contact Host
                       </Button>

@@ -1,9 +1,13 @@
 // Real-time availability hook
 
-import { useState, useEffect, useCallback, useRef } from 'react';
-import { AvailabilityService, AvailabilityCheck, DateSuggestion } from '@/lib/availability-service';
-import { AvailabilityResponse } from '@/types/search';
-import { debounce } from '@/lib/search-utils';
+import { useState, useEffect, useCallback, useRef } from "react";
+import {
+  AvailabilityService,
+  AvailabilityCheck,
+  DateSuggestion,
+} from "@/lib/availability-service";
+import { AvailabilityResponse } from "@/types/search";
+import { debounce } from "@/lib/search-utils";
 
 interface UseAvailabilityOptions {
   propertyId?: string;
@@ -34,14 +38,16 @@ export function useAvailability({
   autoCheck = true,
   debounceMs = 500,
 }: UseAvailabilityOptions = {}): UseAvailabilityReturn {
-  const [availability, setAvailability] = useState<AvailabilityResponse | null>(null);
+  const [availability, setAvailability] = useState<AvailabilityResponse | null>(
+    null
+  );
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [suggestions, setSuggestions] = useState<DateSuggestion[]>([]);
   const [loadingSuggestions, setLoadingSuggestions] = useState(false);
-  
+
   const abortControllerRef = useRef<AbortController | null>(null);
-  const lastCheckRef = useRef<string>('');
+  const lastCheckRef = useRef<string>("");
 
   // Debounced availability check
   const debouncedCheck = useCallback(
@@ -73,14 +79,14 @@ export function useAvailability({
 
     try {
       const result = await AvailabilityService.checkAvailability(params);
-      
+
       // Check if request was aborted
       if (abortControllerRef.current?.signal.aborted) {
         return;
       }
 
       setAvailability(result);
-      
+
       // Auto-generate suggestions if not available
       if (!result.available && params.checkIn && params.checkOut) {
         getSuggestions(3);
@@ -89,8 +95,9 @@ export function useAvailability({
       if (abortControllerRef.current?.signal.aborted) {
         return; // Ignore aborted requests
       }
-      
-      const errorMessage = err instanceof Error ? err.message : 'Availability check failed';
+
+      const errorMessage =
+        err instanceof Error ? err.message : "Availability check failed";
       setError(errorMessage);
       setAvailability(null);
     } finally {
@@ -101,44 +108,54 @@ export function useAvailability({
   };
 
   // Manual availability check
-  const checkAvailability = useCallback(async (params: Partial<AvailabilityCheck> = {}) => {
-    const checkParams = {
-      propertyId: params.propertyId || propertyId,
-      checkIn: params.checkIn || checkIn,
-      checkOut: params.checkOut || checkOut,
-      guests: params.guests || guests,
-    };
+  const checkAvailability = useCallback(
+    async (params: Partial<AvailabilityCheck> = {}) => {
+      const checkParams = {
+        propertyId: params.propertyId || propertyId,
+        checkIn: params.checkIn || checkIn,
+        checkOut: params.checkOut || checkOut,
+        guests: params.guests || guests,
+      };
 
-    if (!checkParams.propertyId || !checkParams.checkIn || !checkParams.checkOut) {
-      setError('Missing required parameters for availability check');
-      return;
-    }
+      if (
+        !checkParams.propertyId ||
+        !checkParams.checkIn ||
+        !checkParams.checkOut
+      ) {
+        setError("Missing required parameters for availability check");
+        return;
+      }
 
-    await performAvailabilityCheck(checkParams as AvailabilityCheck);
-  }, [propertyId, checkIn, checkOut, guests]);
+      await performAvailabilityCheck(checkParams as AvailabilityCheck);
+    },
+    [propertyId, checkIn, checkOut, guests]
+  );
 
   // Get date suggestions
-  const getSuggestions = useCallback(async (flexibleDays: number = 3) => {
-    if (!propertyId || !checkIn || !checkOut) {
-      return;
-    }
+  const getSuggestions = useCallback(
+    async (flexibleDays: number = 3) => {
+      if (!propertyId || !checkIn || !checkOut) {
+        return;
+      }
 
-    setLoadingSuggestions(true);
-    try {
-      const dateSuggestions = await AvailabilityService.getDateSuggestions(
-        propertyId,
-        checkIn,
-        checkOut,
-        guests,
-        flexibleDays
-      );
-      setSuggestions(dateSuggestions);
-    } catch (err) {
-      console.error('Error getting date suggestions:', err);
-    } finally {
-      setLoadingSuggestions(false);
-    }
-  }, [propertyId, checkIn, checkOut, guests]);
+      setLoadingSuggestions(true);
+      try {
+        const dateSuggestions = await AvailabilityService.getDateSuggestions(
+          propertyId,
+          checkIn,
+          checkOut,
+          guests,
+          flexibleDays
+        );
+        setSuggestions(dateSuggestions);
+      } catch (err) {
+        console.error("Error getting date suggestions:", err);
+      } finally {
+        setLoadingSuggestions(false);
+      }
+    },
+    [propertyId, checkIn, checkOut, guests]
+  );
 
   // Clear error
   const clearError = useCallback(() => {
@@ -200,7 +217,9 @@ export function useBulkAvailability(
   checkOut?: string,
   guests: number = 1
 ) {
-  const [availabilityMap, setAvailabilityMap] = useState<Record<string, boolean>>({});
+  const [availabilityMap, setAvailabilityMap] = useState<
+    Record<string, boolean>
+  >({});
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -221,7 +240,8 @@ export function useBulkAvailability(
       );
       setAvailabilityMap(results);
     } catch (err) {
-      const errorMessage = err instanceof Error ? err.message : 'Bulk availability check failed';
+      const errorMessage =
+        err instanceof Error ? err.message : "Bulk availability check failed";
       setError(errorMessage);
     } finally {
       setLoading(false);
@@ -241,7 +261,10 @@ export function useBulkAvailability(
 }
 
 // Hook for availability calendar
-export function useAvailabilityCalendar(propertyId?: string, startDate?: string) {
+export function useAvailabilityCalendar(
+  propertyId?: string,
+  startDate?: string
+) {
   const [calendar, setCalendar] = useState<
     { date: string; available: boolean; price?: number }[]
   >([]);
@@ -264,7 +287,10 @@ export function useAvailabilityCalendar(propertyId?: string, startDate?: string)
       );
       setCalendar(calendarData);
     } catch (err) {
-      const errorMessage = err instanceof Error ? err.message : 'Failed to load availability calendar';
+      const errorMessage =
+        err instanceof Error
+          ? err.message
+          : "Failed to load availability calendar";
       setError(errorMessage);
     } finally {
       setLoading(false);
@@ -291,7 +317,9 @@ export function useRealTimeAvailability(
   guests: number = 1,
   pollInterval: number = 30000 // 30 seconds
 ) {
-  const [availability, setAvailability] = useState<AvailabilityResponse | null>(null);
+  const [availability, setAvailability] = useState<AvailabilityResponse | null>(
+    null
+  );
   const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
 
@@ -307,11 +335,11 @@ export function useRealTimeAvailability(
         checkOut,
         guests,
       });
-      
+
       setAvailability(result);
       setLastUpdated(new Date());
     } catch (error) {
-      console.error('Real-time availability update failed:', error);
+      console.error("Real-time availability update failed:", error);
     }
   }, [propertyId, checkIn, checkOut, guests]);
 

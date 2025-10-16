@@ -3,7 +3,7 @@
  * Provides standardized error handling, request/response transformation, and common functionality
  */
 
-import { supabase } from '@/lib/supabase';
+import { supabase } from "@/lib/supabase";
 
 // Base API Error class
 export class APIError extends Error {
@@ -11,36 +11,36 @@ export class APIError extends Error {
     message: string,
     public status: number,
     public code?: string,
-    public details?: any
+    public details?: unknown
   ) {
     super(message);
-    this.name = 'APIError';
+    this.name = "APIError";
   }
 
-  static fromSupabaseError(error: any): APIError {
+  static fromSupabaseError(error: unknown): APIError {
     return new APIError(
-      error.message || 'An error occurred',
+      error.message || "An error occurred",
       error.status || 500,
       error.code,
       error.details
     );
   }
 
-  static fromFetchError(error: any, response?: Response): APIError {
+  static fromFetchError(error: unknown, response?: Response): APIError {
     if (response) {
       return new APIError(
-        error.message || 'Request failed',
+        error.message || "Request failed",
         response.status,
         undefined,
         { url: response.url, statusText: response.statusText }
       );
     }
-    
+
     // Network error
     return new APIError(
-      'Network error - please check your connection',
+      "Network error - please check your connection",
       0,
-      'NETWORK_ERROR'
+      "NETWORK_ERROR"
     );
   }
 }
@@ -54,7 +54,7 @@ export interface RequestConfig {
 }
 
 // Response wrapper interface
-export interface APIResponse<T = any> {
+export interface APIResponse<T = unknown> {
   data: T;
   status: number;
   message?: string;
@@ -66,7 +66,7 @@ export interface APIResponse<T = any> {
 }
 
 // Pagination interface
-export interface PaginatedResponse<T = any> extends APIResponse<T[]> {
+export interface PaginatedResponse<T = unknown> extends APIResponse<T[]> {
   pagination: {
     currentPage: number;
     totalPages: number;
@@ -88,7 +88,10 @@ export abstract class BaseAPIService {
    * Get current user session for authentication
    */
   protected static async getCurrentSession() {
-    const { data: { session }, error } = await supabase.auth.getSession();
+    const {
+      data: { session },
+      error,
+    } = await supabase.auth.getSession();
     if (error) {
       throw APIError.fromSupabaseError(error);
     }
@@ -101,11 +104,11 @@ export abstract class BaseAPIService {
   protected static async getAuthHeaders(): Promise<Record<string, string>> {
     const session = await this.getCurrentSession();
     if (!session?.access_token) {
-      throw new APIError('Authentication required', 401, 'AUTH_REQUIRED');
+      throw new APIError("Authentication required", 401, "AUTH_REQUIRED");
     }
 
     return {
-      'Authorization': `Bearer ${session.access_token}`,
+      Authorization: `Bearer ${session.access_token}`,
     };
   }
 
@@ -124,20 +127,21 @@ export abstract class BaseAPIService {
     } = options;
 
     const startTime = Date.now();
-    const method = fetchOptions.method || 'GET';
+    const method = fetchOptions.method || "GET";
 
     try {
       // Apply request interceptor
-      const { url: interceptedUrl, options: interceptedOptions } = await this.requestInterceptor(url, {
-        ...fetchOptions,
-        headers,
-        timeout,
-        requireAuth,
-      });
+      const { url: interceptedUrl, options: interceptedOptions } =
+        await this.requestInterceptor(url, {
+          ...fetchOptions,
+          headers,
+          timeout,
+          requireAuth,
+        });
 
       // Prepare headers
       const requestHeaders: Record<string, string> = {
-        'Content-Type': 'application/json',
+        "Content-Type": "application/json",
       };
 
       // Add custom headers
@@ -162,7 +166,7 @@ export abstract class BaseAPIService {
       clearTimeout(timeoutId);
 
       if (!response.ok) {
-        let errorData: any = {};
+        let errorData: unknown = {};
         try {
           errorData = await response.json();
         } catch {
@@ -170,7 +174,9 @@ export abstract class BaseAPIService {
         }
 
         const apiError = new APIError(
-          errorData.error || errorData.message || `Request failed with status ${response.status}`,
+          errorData.error ||
+            errorData.message ||
+            `Request failed with status ${response.status}`,
           response.status,
           errorData.code,
           { ...errorData.details, executionTime: Date.now() - startTime }
@@ -192,19 +198,33 @@ export abstract class BaseAPIService {
       };
 
       // Apply response interceptor
-      return await this.responseInterceptor(apiResponse, startTime, url, method);
-
+      return await this.responseInterceptor(
+        apiResponse,
+        startTime,
+        url,
+        method
+      );
     } catch (error) {
       if (error instanceof APIError) {
         throw error;
       }
 
-      if (error instanceof Error && error.name === 'AbortError') {
-        const timeoutError = new APIError('Request timeout', 408, 'TIMEOUT');
-        return await this.errorInterceptor(timeoutError, startTime, url, method);
+      if (error instanceof Error && error.name === "AbortError") {
+        const timeoutError = new APIError("Request timeout", 408, "TIMEOUT");
+        return await this.errorInterceptor(
+          timeoutError,
+          startTime,
+          url,
+          method
+        );
       }
 
-      return await this.errorInterceptor(error as Error, startTime, url, method);
+      return await this.errorInterceptor(
+        error as Error,
+        startTime,
+        url,
+        method
+      );
     }
   }
 
@@ -212,17 +232,17 @@ export abstract class BaseAPIService {
    * Make Supabase query with standardized error handling
    */
   protected static async makeSupabaseQuery<T>(
-    queryBuilder: any,
+    queryBuilder: unknown,
     options: { requireAuth?: boolean; operation?: string } = {}
   ): Promise<APIResponse<T>> {
-    const { requireAuth = false, operation = 'supabase_query' } = options;
+    const { requireAuth = false, operation = "supabase_query" } = options;
     const startTime = Date.now();
 
     try {
       if (requireAuth) {
         const session = await this.getCurrentSession();
         if (!session) {
-          throw new APIError('Authentication required', 401, 'AUTH_REQUIRED');
+          throw new APIError("Authentication required", 401, "AUTH_REQUIRED");
         }
       }
 
@@ -230,7 +250,7 @@ export abstract class BaseAPIService {
 
       if (error) {
         const apiError = APIError.fromSupabaseError(error);
-        await this.errorInterceptor(apiError, startTime, operation, 'SUPABASE');
+        await this.errorInterceptor(apiError, startTime, operation, "SUPABASE");
         return Promise.reject(apiError); // This will never be reached but satisfies TypeScript
       }
 
@@ -244,15 +264,24 @@ export abstract class BaseAPIService {
       };
 
       // Apply response interceptor
-      return await this.responseInterceptor(apiResponse, startTime, operation, 'SUPABASE');
-
+      return await this.responseInterceptor(
+        apiResponse,
+        startTime,
+        operation,
+        "SUPABASE"
+      );
     } catch (error) {
       if (error instanceof APIError) {
         throw error;
       }
 
       const supabaseError = APIError.fromSupabaseError(error);
-      await this.errorInterceptor(supabaseError, startTime, operation, 'SUPABASE');
+      await this.errorInterceptor(
+        supabaseError,
+        startTime,
+        operation,
+        "SUPABASE"
+      );
       return Promise.reject(supabaseError); // This will never be reached but satisfies TypeScript
     }
   }
@@ -268,7 +297,7 @@ export abstract class BaseAPIService {
     executionTime?: number
   ): PaginatedResponse<T> {
     const totalPages = Math.ceil(totalCount / limit);
-    
+
     return {
       data,
       status: 200,
@@ -292,11 +321,15 @@ export abstract class BaseAPIService {
    */
   protected static validatePagination(page: number, limit: number): void {
     if (page < 1) {
-      throw new APIError('Page must be greater than 0', 400, 'INVALID_PAGE');
+      throw new APIError("Page must be greater than 0", 400, "INVALID_PAGE");
     }
 
     if (limit < 1 || limit > 100) {
-      throw new APIError('Limit must be between 1 and 100', 400, 'INVALID_LIMIT');
+      throw new APIError(
+        "Limit must be between 1 and 100",
+        400,
+        "INVALID_LIMIT"
+      );
     }
   }
 
@@ -317,10 +350,12 @@ export abstract class BaseAPIService {
         lastError = error as Error;
 
         // Don't retry on client errors (4xx) except 429 (rate limit)
-        if (error instanceof APIError && 
-            error.status >= 400 && 
-            error.status < 500 && 
-            error.status !== 429) {
+        if (
+          error instanceof APIError &&
+          error.status >= 400 &&
+          error.status < 500 &&
+          error.status !== 429
+        ) {
           throw error;
         }
 
@@ -330,7 +365,7 @@ export abstract class BaseAPIService {
 
         // Exponential backoff
         const backoffDelay = delay * Math.pow(2, attempt - 1);
-        await new Promise(resolve => setTimeout(resolve, backoffDelay));
+        await new Promise((resolve) => setTimeout(resolve, backoffDelay));
       }
     }
 
@@ -345,19 +380,19 @@ export abstract class BaseAPIService {
     options: RequestInit & RequestConfig
   ): Promise<{ url: string; options: RequestInit & RequestConfig }> {
     // Log request start
-    console.log(`API Request: ${options.method || 'GET'} ${url}`);
-    
+    console.log(`API Request: ${options.method || "GET"} ${url}`);
+
     // Add request ID for tracking
     const requestId = this.generateRequestId();
     const headers: Record<string, string> = {
-      'X-Request-ID': requestId,
+      "X-Request-ID": requestId,
     };
-    
+
     // Add existing headers
     if (options.headers) {
       Object.assign(headers, options.headers);
     }
-    
+
     return {
       url,
       options: {
@@ -366,7 +401,7 @@ export abstract class BaseAPIService {
       },
     };
   }
-  
+
   /**
    * Response interceptor for logging and error handling
    */
@@ -377,18 +412,18 @@ export abstract class BaseAPIService {
     method: string
   ): Promise<APIResponse<T>> {
     const duration = Date.now() - requestStart;
-    
+
     // Log successful response
     this.logRequest(method, url, duration, response.status);
-    
+
     // Add performance metrics
     if (response.meta) {
       response.meta.executionTime = duration;
     }
-    
+
     return response;
   }
-  
+
   /**
    * Error interceptor for standardized error handling
    */
@@ -399,18 +434,18 @@ export abstract class BaseAPIService {
     method: string
   ): Promise<never> {
     const duration = Date.now() - requestStart;
-    
+
     // Log error
     this.logRequest(method, url, duration, 0, error);
-    
+
     // Transform error if needed
     if (error instanceof APIError) {
       throw error;
     }
-    
+
     throw APIError.fromFetchError(error);
   }
-  
+
   /**
    * Log API request for debugging and monitoring
    */
@@ -431,12 +466,12 @@ export abstract class BaseAPIService {
     };
 
     if (error) {
-      console.error('API Request Failed:', logData);
-    } else if (process.env.NODE_ENV === 'development') {
-      console.log('API Request:', logData);
+      console.error("API Request Failed:", logData);
+    } else if (process.env.NODE_ENV === "development") {
+      console.log("API Request:", logData);
     }
   }
-  
+
   /**
    * Generate unique request ID for tracking
    */

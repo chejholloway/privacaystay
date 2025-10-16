@@ -1,24 +1,30 @@
-import type { 
-  PaginationState, 
-  PaginationParams, 
+import type {
+  PaginationState,
+  PaginationParams,
   PaginatedResponse,
   PaginationConfig,
-  PageSize 
-} from '@/types/pagination';
-import { PAGINATION_CONSTRAINTS, DEFAULT_PAGINATION_CONFIG } from '@/types/pagination';
+  PageSize,
+} from "@/types/pagination";
+import {
+  PAGINATION_CONSTRAINTS,
+  DEFAULT_PAGINATION_CONFIG,
+} from "@/types/pagination";
 
 /**
  * Validates and normalizes page number
  */
 export function validatePage(page: number, totalPages?: number): number {
   // Ensure page is a positive integer
-  const normalizedPage = Math.max(PAGINATION_CONSTRAINTS.MIN_PAGE, Math.floor(Math.abs(page)));
-  
+  const normalizedPage = Math.max(
+    PAGINATION_CONSTRAINTS.MIN_PAGE,
+    Math.floor(Math.abs(page))
+  );
+
   // If totalPages is provided, ensure page doesn't exceed it
   if (totalPages && totalPages > 0) {
     return Math.min(normalizedPage, totalPages);
   }
-  
+
   // Otherwise, just ensure it doesn't exceed max allowed
   return Math.min(normalizedPage, PAGINATION_CONSTRAINTS.MAX_PAGE);
 }
@@ -44,7 +50,7 @@ export function calculatePaginationState(
   const validatedPage = validatePage(page);
   const validatedLimit = validateLimit(limit);
   const totalPages = Math.ceil(total / validatedLimit);
-  
+
   return {
     page: validatedPage,
     limit: validatedLimit,
@@ -73,7 +79,7 @@ export function createPaginationParams(
 ): PaginationParams {
   const validatedPage = validatePage(page);
   const validatedLimit = validateLimit(limit);
-  
+
   return {
     page: validatedPage,
     limit: validatedLimit,
@@ -84,28 +90,36 @@ export function createPaginationParams(
 /**
  * Checks if pagination parameters are within bounds
  */
-export function isPaginationValid(page: number, limit: number, total?: number): boolean {
+export function isPaginationValid(
+  page: number,
+  limit: number,
+  total?: number
+): boolean {
   const validatedPage = validatePage(page);
   const validatedLimit = validateLimit(limit);
-  
+
   // Check basic constraints
   if (validatedPage !== page || validatedLimit !== limit) {
     return false;
   }
-  
+
   // If total is provided, check if page is within range
   if (total !== undefined) {
     const totalPages = Math.ceil(total / validatedLimit);
     return validatedPage <= totalPages;
   }
-  
+
   return true;
 }
 
 /**
  * Gets the range of items being displayed (e.g., "1-20 of 100")
  */
-export function getItemRange(page: number, limit: number, total: number): {
+export function getItemRange(
+  page: number,
+  limit: number,
+  total: number
+): {
   start: number;
   end: number;
   total: number;
@@ -114,7 +128,7 @@ export function getItemRange(page: number, limit: number, total: number): {
   const validatedLimit = validateLimit(limit);
   const start = (validatedPage - 1) * validatedLimit + 1;
   const end = Math.min(validatedPage * validatedLimit, total);
-  
+
   return { start, end, total };
 }
 
@@ -129,16 +143,16 @@ export function generatePageNumbers(
   if (totalPages <= maxVisible) {
     return Array.from({ length: totalPages }, (_, i) => i + 1);
   }
-  
+
   const half = Math.floor(maxVisible / 2);
   let start = Math.max(1, currentPage - half);
   const end = Math.min(totalPages, start + maxVisible - 1);
-  
+
   // Adjust start if we're near the end
   if (end - start + 1 < maxVisible) {
     start = Math.max(1, end - maxVisible + 1);
   }
-  
+
   return Array.from({ length: end - start + 1 }, (_, i) => start + i);
 }
 
@@ -166,9 +180,12 @@ export function extractPaginationFromUrl(searchParams: URLSearchParams): {
   page: number;
   limit: number;
 } {
-  const page = parseInt(searchParams.get('page') || '1', 10);
-  const limit = parseInt(searchParams.get('limit') || String(PAGINATION_CONSTRAINTS.DEFAULT_LIMIT), 10);
-  
+  const page = parseInt(searchParams.get("page") || "1", 10);
+  const limit = parseInt(
+    searchParams.get("limit") || String(PAGINATION_CONSTRAINTS.DEFAULT_LIMIT),
+    10
+  );
+
   return {
     page: validatePage(page),
     limit: validateLimit(limit),
@@ -184,8 +201,8 @@ export function updateUrlWithPagination(
   limit: number
 ): URL {
   const newUrl = new URL(url);
-  newUrl.searchParams.set('page', String(validatePage(page)));
-  newUrl.searchParams.set('limit', String(validateLimit(limit)));
+  newUrl.searchParams.set("page", String(validatePage(page)));
+  newUrl.searchParams.set("limit", String(validateLimit(limit)));
   return newUrl;
 }
 
@@ -220,7 +237,9 @@ export function mergePaginatedData<T>(
   keyExtractor: (item: T) => string | number
 ): T[] {
   const existingKeys = new Set(existingData.map(keyExtractor));
-  const uniqueNewData = newData.filter(item => !existingKeys.has(keyExtractor(item)));
+  const uniqueNewData = newData.filter(
+    (item) => !existingKeys.has(keyExtractor(item))
+  );
   return [...existingData, ...uniqueNewData];
 }
 
@@ -243,7 +262,7 @@ export function isValidPageSize(size: number): size is PageSize {
  */
 export function getClosestValidPageSize(size: number): PageSize {
   const sizes: PageSize[] = [10, 20, 50, 100];
-  return sizes.reduce((closest, current) => 
+  return sizes.reduce((closest, current) =>
     Math.abs(current - size) < Math.abs(closest - size) ? current : closest
   );
 }
