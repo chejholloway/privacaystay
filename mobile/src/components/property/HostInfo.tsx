@@ -1,6 +1,7 @@
 import React from "react";
 import { View, Text, StyleSheet, TouchableOpacity, Image } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
+import log from "../../utils/logger";
 
 interface Host {
   id: string;
@@ -109,6 +110,7 @@ export const HostInfo = ({ hostId: _hostId }: HostInfoProps) => {
           {
             style: styles.contactButton,
             onPress: () => {
+              log.info("Contact host pressed", { hostId: host.id });
               // TODO: Implement contact host functionality
             },
           },
@@ -191,6 +193,7 @@ export const HostInfo = ({ hostId: _hostId }: HostInfoProps) => {
         {
           style: styles.viewProfileButton,
           onPress: () => {
+            log.info("View host profile pressed", { hostId: host.id });
             // TODO: Implement view host profile functionality
           },
         },

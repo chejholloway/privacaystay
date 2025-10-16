@@ -3,6 +3,7 @@ import { TouchableOpacity, Text, StyleSheet, Alert } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useAuth } from "../../hooks/useAuth";
 import { AuthService } from "../../services/auth/AuthService";
+import log from "../../utils/logger";
 
 export const BiometricLoginButton: React.FC = () => {
   const { loginWithBiometric, biometricEnabled, clearError } = useAuth();
@@ -27,7 +28,7 @@ export const BiometricLoginButton: React.FC = () => {
         setBiometricType(type);
       }
     } catch (error) {
-      console.error("Error checking biometric availability:", error);
+      log.error("Error checking biometric availability:", error);
       setIsAvailable(false);
     }
   };

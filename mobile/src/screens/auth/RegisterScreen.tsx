@@ -15,6 +15,7 @@ import { LoadingSpinner } from "../../components/common/LoadingSpinner";
 import { useAuth } from "../../hooks/useAuth";
 import { AuthService } from "../../services/auth/AuthService";
 import { AuthStackParamList } from "../../navigation/types";
+import log from "../../utils/logger";
 
 type RegisterScreenNavigationProp = StackNavigationProp<
   AuthStackParamList,
@@ -133,7 +134,7 @@ export const RegisterScreen: React.FC<Props> = ({ navigation }) => {
       // Otherwise, navigation will be handled by the auth state change
     } catch (err) {
       // Error is handled by the useAuth hook and displayed via Alert
-      console.error("Registration error:", err);
+      log.error("Registration error:", err);
     }
   };
 

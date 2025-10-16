@@ -8,16 +8,18 @@ import {
   Dimensions,
   Share,
 } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+
 import { Ionicons } from "@expo/vector-icons";
 import { useNavigation, useRoute, RouteProp } from "@react-navigation/native";
 import { ImageGallery } from "../../components/property/ImageGallery";
 import { PropertyAmenities } from "../../components/property/PropertyAmenities";
+import log from "../../utils/logger";
 import { PropertyReviews } from "../../components/property/PropertyReviews";
 import { HostInfo } from "../../components/property/HostInfo";
 import { BookingCard } from "../../components/property/BookingCard";
 import { useLocation } from "../../hooks/useLocation";
-import { Property, RootStackParamList } from "../../navigation/types";
+import { RootStackParamList } from "../../navigation/types";
+import { Property } from "../../types";
 
 type PropertyDetailsRouteProp = RouteProp<
   RootStackParamList,
@@ -94,19 +96,22 @@ export const PropertyDetailsScreen: React.FC = () => {
         message: `Check out this amazing property: ${property.title}`,
       });
     } catch (error) {
-      console.error("Error sharing:", error);
+      log.error("Error sharing property:", error);
     }
   };
 
   const handleBookPress = () => {
+    log.info("Book property pressed", { propertyId: property.id });
     // TODO: Navigate to booking screen
   };
 
   const handleContactHost = () => {
+    log.info("Contact host pressed", { propertyId: property.id });
     // TODO: Implement contact host functionality
   };
 
   const handleCallHost = () => {
+    log.info("Call host pressed", { propertyId: property.id });
     // TODO: Implement call host functionality
   };
 

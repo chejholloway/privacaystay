@@ -8,6 +8,7 @@ import {
 } from "@vacation-rental/shared-types";
 import { ApiClient } from "@vacation-rental/api-client";
 import { BiometricService } from "./BiometricService";
+import log from "../../utils/logger";
 
 const TOKEN_KEY = "auth_tokens";
 const USER_KEY = "user_data";
@@ -53,7 +54,7 @@ export class AuthService {
     try {
       await SecureStore.setItemAsync(TOKEN_KEY, JSON.stringify(tokens));
     } catch (error) {
-      console.error("Failed to store tokens:", error);
+      log.error("Failed to store tokens:", error);
       throw new Error("Failed to store authentication tokens");
     }
   }
@@ -73,7 +74,7 @@ export class AuthService {
 
       return tokens;
     } catch (error) {
-      console.error("Failed to retrieve tokens:", error);
+      log.error("Failed to retrieve tokens:", error);
       return null;
     }
   }
@@ -82,7 +83,7 @@ export class AuthService {
     try {
       await SecureStore.deleteItemAsync(TOKEN_KEY);
     } catch (error) {
-      console.error("Failed to clear tokens:", error);
+      log.error("Failed to clear tokens:", error);
     }
   }
 
@@ -91,7 +92,7 @@ export class AuthService {
     try {
       await SecureStore.setItemAsync(USER_KEY, JSON.stringify(user));
     } catch (error) {
-      console.error("Failed to store user data:", error);
+      log.error("Failed to store user data:", error);
       throw new Error("Failed to store user data");
     }
   }
@@ -101,7 +102,7 @@ export class AuthService {
       const userString = await SecureStore.getItemAsync(USER_KEY);
       return userString ? JSON.parse(userString) : null;
     } catch (error) {
-      console.error("Failed to retrieve user data:", error);
+      log.error("Failed to retrieve user data:", error);
       return null;
     }
   }
@@ -110,7 +111,7 @@ export class AuthService {
     try {
       await SecureStore.deleteItemAsync(USER_KEY);
     } catch (error) {
-      console.error("Failed to clear user data:", error);
+      log.error("Failed to clear user data:", error);
     }
   }
 
@@ -119,7 +120,7 @@ export class AuthService {
     try {
       await SecureStore.setItemAsync(BIOMETRIC_KEY, enabled.toString());
     } catch (error) {
-      console.error("Failed to store biometric setting:", error);
+      log.error("Failed to store biometric setting:", error);
     }
   }
 
@@ -128,7 +129,7 @@ export class AuthService {
       const enabled = await SecureStore.getItemAsync(BIOMETRIC_KEY);
       return enabled === "true";
     } catch (error) {
-      console.error("Failed to retrieve biometric setting:", error);
+      log.error("Failed to retrieve biometric setting:", error);
       return false;
     }
   }
@@ -154,7 +155,7 @@ export class AuthService {
         tokens,
       };
     } catch (error) {
-      console.error("Login error:", error);
+      log.error("Login error:", error);
       throw error;
     }
   }
@@ -179,7 +180,7 @@ export class AuthService {
         tokens,
       };
     } catch (error) {
-      console.error("Registration error:", error);
+      log.error("Registration error:", error);
       throw error;
     }
   }
@@ -199,7 +200,7 @@ export class AuthService {
       await this.storeTokens(tokens);
       return tokens;
     } catch (error) {
-      console.error("Token refresh error:", error);
+      log.error("Token refresh error:", error);
       await this.clearTokens();
       throw error;
     }
@@ -209,7 +210,7 @@ export class AuthService {
     try {
       await this.apiClient.logout();
     } catch (error) {
-      console.error("Logout API call failed:", error);
+      log.error("Logout API call failed:", error);
       // Continue with local cleanup even if API call fails
     } finally {
       // Always clear local data
@@ -229,7 +230,7 @@ export class AuthService {
       try {
         return await this.refreshToken(tokens.refreshToken);
       } catch (error) {
-        console.error("Failed to refresh tokens:", error);
+        log.error("Failed to refresh tokens:", error);
         return null;
       }
     }
@@ -262,7 +263,7 @@ export class AuthService {
         JSON.stringify(credentials)
       );
     } catch (error) {
-      console.error("Failed to store biometric credentials:", error);
+      log.error("Failed to store biometric credentials:", error);
       throw new Error("Failed to store biometric credentials");
     }
   }
@@ -274,7 +275,7 @@ export class AuthService {
       );
       return credentialsString ? JSON.parse(credentialsString) : null;
     } catch (error) {
-      console.error("Failed to retrieve biometric credentials:", error);
+      log.error("Failed to retrieve biometric credentials:", error);
       return null;
     }
   }
@@ -283,7 +284,7 @@ export class AuthService {
     try {
       await SecureStore.deleteItemAsync(BIOMETRIC_CREDENTIALS_KEY);
     } catch (error) {
-      console.error("Failed to clear biometric credentials:", error);
+      log.error("Failed to clear biometric credentials:", error);
     }
   }
 
@@ -347,7 +348,7 @@ export class AuthService {
         };
       }
     } catch (error) {
-      console.error("Biometric authentication error:", error);
+      log.error("Biometric authentication error:", error);
       return {
         success: false,
         error:
@@ -387,7 +388,7 @@ export class AuthService {
 
       return { success: true };
     } catch (error) {
-      console.error("Error enabling biometric auth:", error);
+      log.error("Error enabling biometric auth:", error);
       return {
         success: false,
         error:
@@ -405,7 +406,7 @@ export class AuthService {
         this.setBiometricEnabled(false),
       ]);
     } catch (error) {
-      console.error("Error disabling biometric auth:", error);
+      log.error("Error disabling biometric auth:", error);
       throw new Error("Failed to disable biometric authentication");
     }
   }

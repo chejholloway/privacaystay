@@ -4,12 +4,10 @@ import {
   Text,
   StyleSheet,
   ScrollView,
-  TextInput,
   TouchableOpacity,
   FlatList,
   ActivityIndicator,
   RefreshControl,
-  Alert,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
@@ -113,7 +111,9 @@ export const SearchScreen: React.FC = () => {
 
   const handlePropertyPress = useCallback(
     (property: Property) => {
-      navigation.navigate("PropertyDetails", { propertyId: property.id });
+      (navigation as any).navigate("PropertyDetails", {
+        propertyId: property.id,
+      });
     },
     [navigation]
   );
@@ -306,7 +306,9 @@ export const SearchScreen: React.FC = () => {
         <TouchableOpacity
           style={[
             styles.quickFilter,
-            (filters.minPrice || filters.maxPrice) && styles.quickFilterActive,
+            filters.minPrice || filters.maxPrice
+              ? styles.quickFilterActive
+              : null,
           ]}
           onPress={() => setShowFilters(true)}
         >
@@ -318,8 +320,9 @@ export const SearchScreen: React.FC = () => {
           <Text
             style={[
               styles.quickFilterText,
-              (filters.minPrice || filters.maxPrice) &&
-                styles.quickFilterTextActive,
+              filters.minPrice || filters.maxPrice
+                ? styles.quickFilterTextActive
+                : null,
             ]}
           >
             Price

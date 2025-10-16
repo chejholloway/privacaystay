@@ -1,5 +1,6 @@
 import * as Location from "expo-location";
 import { Alert } from "react-native";
+import log from "../utils/logger";
 
 export interface LocationCoordinates {
   latitude: number;
@@ -68,7 +69,7 @@ export class LocationService {
       this.permissionGranted = true;
       return true;
     } catch (error) {
-      // Error requesting location permission
+      log.error("Error requesting location permission:", error);
       return false;
     }
   }
@@ -116,13 +117,13 @@ export class LocationService {
           locationInfo.country = address.country || undefined;
         }
       } catch (geocodeError) {
-        // Failed to reverse geocode location
+        log.warn("Failed to reverse geocode location:", geocodeError);
       }
 
       this.currentLocation = locationInfo;
       return locationInfo;
     } catch (error) {
-      // Error getting current location
+      log.error("Error getting current location:", error);
       Alert.alert(
         "Location Error",
         "Unable to get your current location. Please try again or enter your location manually.",
@@ -209,7 +210,7 @@ export class LocationService {
         longitude: result.longitude,
       }));
     } catch (error) {
-      // Error searching locations
+      log.error("Error searching locations:", error);
       return [];
     }
   }
@@ -238,7 +239,7 @@ export class LocationService {
 
       return null;
     } catch (error) {
-      // Error reverse geocoding
+      log.error("Error reverse geocoding:", error);
       return null;
     }
   }
@@ -251,7 +252,7 @@ export class LocationService {
       const { status } = await Location.getForegroundPermissionsAsync();
       return status === "granted";
     } catch (error) {
-      // Error checking location permission
+      log.error("Error checking location permission:", error);
       return false;
     }
   }
@@ -290,7 +291,7 @@ export class LocationService {
         }
       );
     } catch (error) {
-      // Error watching location
+      log.error("Error watching location:", error);
       return null;
     }
   }

@@ -16,6 +16,7 @@ import { BiometricLoginButton } from "../../components/auth/BiometricLoginButton
 import { useAuth } from "../../hooks/useAuth";
 import { AuthService } from "../../services/auth/AuthService";
 import { AuthStackParamList } from "../../navigation/types";
+import log from "../../utils/logger";
 
 type LoginScreenNavigationProp = StackNavigationProp<
   AuthStackParamList,
@@ -94,7 +95,7 @@ export const LoginScreen: React.FC<Props> = ({ navigation }) => {
       // Otherwise, navigation will be handled by the auth state change
     } catch (err) {
       // Error is handled by the useAuth hook and displayed via Alert
-      console.error("Login error:", err);
+      log.error("Login error:", err);
     }
   };
 

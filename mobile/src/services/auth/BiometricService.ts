@@ -1,5 +1,6 @@
 import * as LocalAuthentication from "expo-local-authentication";
 import { BiometricAuthResult } from "@vacation-rental/shared-types";
+import log from "../../utils/logger";
 
 export class BiometricService {
   private static instance: BiometricService;
@@ -20,7 +21,7 @@ export class BiometricService {
       const isEnrolled = await LocalAuthentication.isEnrolledAsync();
       return hasHardware && isEnrolled;
     } catch (error) {
-      console.error("Error checking biometric availability:", error);
+      log.error("Error checking biometric availability:", error);
       return false;
     }
   }
@@ -30,7 +31,7 @@ export class BiometricService {
     try {
       return await LocalAuthentication.supportedAuthenticationTypesAsync();
     } catch (error) {
-      console.error("Error getting supported biometric types:", error);
+      log.error("Error getting supported biometric types:", error);
       return [];
     }
   }
@@ -56,7 +57,7 @@ export class BiometricService {
         return "Biometric Authentication";
       }
     } catch (error) {
-      console.error("Error getting biometric type description:", error);
+      log.error("Error getting biometric type description:", error);
       return "Biometric Authentication";
     }
   }
@@ -137,7 +138,7 @@ export class BiometricService {
         };
       }
     } catch (error) {
-      console.error("Biometric authentication error:", error);
+      log.error("Biometric authentication error:", error);
       return {
         success: false,
         error: "An unexpected error occurred during authentication",
@@ -155,7 +156,7 @@ export class BiometricService {
       // This would be stored in AuthService
       return true; // For now, always prompt if available
     } catch (error) {
-      console.error("Error checking if should prompt for biometric:", error);
+      log.error("Error checking if should prompt for biometric:", error);
       return false;
     }
   }
@@ -165,7 +166,7 @@ export class BiometricService {
     try {
       return await LocalAuthentication.getEnrolledLevelAsync();
     } catch (error) {
-      console.error("Error getting security level:", error);
+      log.error("Error getting security level:", error);
       return LocalAuthentication.SecurityLevel.NONE;
     }
   }

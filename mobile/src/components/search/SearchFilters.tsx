@@ -6,9 +6,7 @@ import {
   Modal,
   ScrollView,
   TouchableOpacity,
-  TextInput,
   Switch,
-  Alert,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
@@ -299,24 +297,24 @@ export const SearchFilters: React.FC<SearchFiltersProps> = ({
             minimumValue={0}
             maximumValue={1000}
             value={localFilters.minPrice || 0}
-            onValueChange={(value) =>
+            onValueChange={(value: number) =>
               handleLocalFilterChange("minPrice", Math.round(value))
             }
             minimumTrackTintColor="#007AFF"
             maximumTrackTintColor="#e0e0e0"
-            thumbStyle={styles.sliderThumb}
+            thumbTintColor="#007AFF"
           />
           <Slider
             style={styles.slider}
             minimumValue={0}
             maximumValue={1000}
             value={localFilters.maxPrice || 1000}
-            onValueChange={(value) =>
+            onValueChange={(value: number) =>
               handleLocalFilterChange("maxPrice", Math.round(value))
             }
             minimumTrackTintColor="#007AFF"
             maximumTrackTintColor="#e0e0e0"
-            thumbStyle={styles.sliderThumb}
+            thumbTintColor="#007AFF"
           />
         </View>
       </View>
@@ -338,7 +336,7 @@ export const SearchFilters: React.FC<SearchFiltersProps> = ({
                   onPress={() =>
                     handleLocalFilterChange(
                       "bedrooms",
-                      localFilters.bedrooms === num ? undefined : num
+                      localFilters.bedrooms === num ? 0 : num
                     )
                   }
                 >
@@ -369,7 +367,7 @@ export const SearchFilters: React.FC<SearchFiltersProps> = ({
                   onPress={() =>
                     handleLocalFilterChange(
                       "bathrooms",
-                      localFilters.bathrooms === num ? undefined : num
+                      localFilters.bathrooms === num ? 0 : num
                     )
                   }
                 >
@@ -713,11 +711,6 @@ const styles = StyleSheet.create({
     width: "100%",
     height: 40,
     marginVertical: 8,
-  },
-  sliderThumb: {
-    backgroundColor: "#007AFF",
-    width: 20,
-    height: 20,
   },
   roomsContainer: {
     gap: 16,

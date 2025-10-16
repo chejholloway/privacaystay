@@ -12,6 +12,7 @@ import { Button } from "../../components/common/Button";
 import { LoadingSpinner } from "../../components/common/LoadingSpinner";
 import { useAuth } from "../../hooks/useAuth";
 import { AuthService } from "../../services/auth/AuthService";
+import log from "../../utils/logger";
 
 export const BiometricSettingsScreen: React.FC = () => {
   const { biometricEnabled, disableBiometricAuth, error, clearError } =
@@ -44,7 +45,7 @@ export const BiometricSettingsScreen: React.FC = () => {
         setBiometricType(type);
       }
     } catch (error) {
-      console.error("Error checking biometric availability:", error);
+      log.error("Error checking biometric availability:", error);
       setIsAvailable(false);
     } finally {
       setIsInitializing(false);
@@ -68,7 +69,7 @@ export const BiometricSettingsScreen: React.FC = () => {
                 await disableBiometricAuth();
                 Alert.alert("Success", `${biometricType} has been disabled.`);
               } catch (err) {
-                console.error("Failed to disable biometric auth:", err);
+                log.error("Failed to disable biometric auth:", err);
               } finally {
                 setIsLoading(false);
               }

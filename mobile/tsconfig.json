@@ -4,8 +4,9 @@
     "allowSyntheticDefaultImports": true,
     "esModuleInterop": true,
     "isolatedModules": true,
-    "jsx": "react-native",
-    "lib": ["es2017"],
+    "jsx": "react-jsx",
+    "jsxImportSource": "react",
+    "lib": ["es2017", "es2018", "es2019", "es2020"],
     "moduleResolution": "node",
     "noEmit": true,
     "strict": true,
@@ -15,7 +16,8 @@
     "paths": {
       "@/*": ["./src/*"],
       "@/shared/*": ["../packages/shared-types/*"]
-    }
+    },
+    "types": ["react", "react-native"]
   },
   "include": [
     "**/*.ts",

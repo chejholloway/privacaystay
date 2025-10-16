@@ -11,7 +11,8 @@ import {
 import { Ionicons } from "@expo/vector-icons";
 import { useLocation } from "../../hooks/useLocation";
 import { useDebounce } from "../../hooks/useDebounce";
-import { LocationService, LocationInfo } from "../../services/locationService";
+
+import log from "../../utils/logger";
 
 interface LocationSearchProps {
   value: string;
@@ -95,7 +96,7 @@ export const LocationSearch: React.FC<LocationSearchProps> = ({
 
         setSuggestions(filteredSuggestions);
       } catch (error) {
-        // Error searching locations
+        log.error("Error searching locations:", error);
         setSuggestions([]);
       } finally {
         setIsSearching(false);

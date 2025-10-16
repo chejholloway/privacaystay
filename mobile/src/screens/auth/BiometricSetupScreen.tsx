@@ -6,6 +6,7 @@ import { LoadingSpinner } from "../../components/common/LoadingSpinner";
 import { useAuth } from "../../hooks/useAuth";
 import { AuthService } from "../../services/auth/AuthService";
 import { LoginCredentials } from "@vacation-rental/shared-types";
+import log from "../../utils/logger";
 
 interface Props {
   credentials: LoginCredentials;
@@ -46,7 +47,7 @@ export const BiometricSetupScreen: React.FC<Props> = ({
         setBiometricType(type);
       }
     } catch (error) {
-      console.error("Error checking biometric availability:", error);
+      log.error("Error checking biometric availability:", error);
       setIsAvailable(false);
     }
   };
@@ -61,7 +62,7 @@ export const BiometricSetupScreen: React.FC<Props> = ({
         [{ text: "OK", onPress: onComplete }]
       );
     } catch (err) {
-      console.error("Failed to enable biometric auth:", err);
+      log.error("Failed to enable biometric auth:", err);
       // Error is handled by useAuth hook
     } finally {
       setIsLoading(false);

@@ -11,6 +11,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { Button } from "../../components/common/Button";
 import { useAuth } from "../../hooks/useAuth";
 import { ProfileStackParamList } from "../../navigation/types";
+import log from "../../utils/logger";
 
 type ProfileHomeScreenNavigationProp = StackNavigationProp<
   ProfileStackParamList,
@@ -28,7 +29,7 @@ export const ProfileHomeScreen: React.FC<Props> = ({ navigation }) => {
     try {
       await logout();
     } catch (error) {
-      console.error("Logout error:", error);
+      log.error("Logout error:", error);
     }
   };
 

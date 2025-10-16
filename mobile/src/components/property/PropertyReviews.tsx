@@ -1,6 +1,7 @@
 import React from "react";
 import { View, Text, StyleSheet, TouchableOpacity, Image } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
+import log from "../../utils/logger";
 
 interface PropertyReviewsProps {
   propertyId: string;
@@ -203,6 +204,7 @@ export const PropertyReviews = ({
       {
         style: styles.showAllButton,
         onPress: () => {
+          log.info("Show all reviews pressed", { reviewCount });
           // TODO: Implement show all reviews functionality
         },
       },
