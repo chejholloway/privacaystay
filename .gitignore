@@ -40,6 +40,16 @@ docs
 .kiro
 .kiro/specs
 .bolt
+.gemini
 .vscode/settings.json
 
 WORKFLOW_TEST.md
+
+
+
+.nx/cache
+.nx/workspace-data
+.cursor/rules/nx-rules.mdc
+.github/instructions/nx.instructions.md
+vite.config.*.timestamp*
+vitest.config.*.timestamp*

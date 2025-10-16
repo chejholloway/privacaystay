@@ -1,7 +1,11 @@
 {
-  "name": "nextjs",
+  "name": "vacation-rental-platform",
   "version": "0.1.0",
   "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
   "scripts": {
     "dev": "next dev",
     "dev:full": "concurrently --kill-others \"npm run supabase:start\" \"npm run next:dev\"",
@@ -13,10 +17,10 @@
     "typecheck": "tsc --noEmit",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test": "vitest --run",
-    "test:watch": "vitest",
-    "test:ui": "vitest --ui",
-    "test:coverage": "vitest --coverage",
+    "test": "nx vite:test --run",
+    "test:watch": "nx vite:test",
+    "test:ui": "nx vite:test --ui",
+    "test:coverage": "nx vite:test --coverage",
     "supabase:start": "supabase start",
     "supabase:stop": "supabase stop",
     "supabase:reset": "supabase db reset",
@@ -97,21 +101,34 @@
   "devDependencies": {
     "@axe-core/react": "^4.10.2",
     "@eslint/eslintrc": "^3.3.1",
+    "@nx/eslint": "21.6.5",
+    "@nx/expo": "^21.6.5",
+    "@nx/js": "^21.6.5",
+    "@nx/next": "21.6.5",
+    "@nx/react": "^21.6.5",
+    "@nx/vite": "21.6.5",
+    "@nx/web": "21.6.5",
+    "@nx/workspace": "^21.6.5",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.0",
     "@testing-library/user-event": "^14.6.1",
     "@typescript-eslint/eslint-plugin": "^6.21.0",
     "@typescript-eslint/parser": "^6.21.0",
     "@vitejs/plugin-react": "^4.7.0",
+    "@vitest/ui": "^3.0.0",
     "concurrently": "^9.2.1",
     "eslint": "^8.57.1",
     "eslint-config-next": "^15.5.5",
     "eslint-plugin-jsx-a11y": "^6.10.2",
     "husky": "^9.1.7",
+    "jiti": "2.4.2",
     "jsdom": "^27.0.0",
     "lint-staged": "^16.2.4",
+    "nx": "21.6.5",
     "prettier": "^3.6.2",
     "typescript": "^5.9.3",
+    "vite": "^7.0.0",
     "vitest": "^3.2.4"
-  }
+  },
+  "nx": {}
 }

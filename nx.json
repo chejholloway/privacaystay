@@ -1,0 +1,30 @@
+{
+  "$schema": "./node_modules/nx/schemas/nx-schema.json",
+  "targetDefaults": {
+    "build": {
+      "outputs": ["{projectRoot}/out"],
+      "cache": true
+    },
+    "dev": {
+      "cache": true
+    },
+    "dev:full": {
+      "cache": true
+    },
+    "next:dev": {
+      "cache": true
+    },
+    "start": {
+      "cache": true
+    }
+  },
+  "plugins": [
+    {
+      "plugin": "@nx/eslint/plugin",
+      "options": {
+        "targetName": "eslint:lint"
+      }
+    }
+  ],
+  "nxCloudId": "68f11a4a8b180f3ca27cc787"
+}
