@@ -13,7 +13,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import {
-  Chrome as Home,
+  Home,
   MessageSquare,
   Calendar,
   Settings,
@@ -25,7 +25,6 @@ import { useRouter } from "next/navigation";
 import { NotificationBell } from "@/components/notifications/notification-bell";
 import { useNotifications } from "@/hooks/use-notifications";
 import { useMessaging } from "@/hooks/use-messaging";
-import { ClientOnly } from "@/components/client-only";
 
 interface User {
   id: string;
@@ -111,27 +110,23 @@ export function Header({
                 className="relative"
               >
                 <MessageSquare className="h-5 w-5" />
-                <ClientOnly>
-                  {messageUnreadCount > 0 && (
-                    <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">
-                      {messageUnreadCount > 99 ? "99+" : messageUnreadCount}
-                    </span>
-                  )}
-                </ClientOnly>
+                {messageUnreadCount > 0 && (
+                  <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">
+                    {messageUnreadCount > 99 ? "99+" : messageUnreadCount}
+                  </span>
+                )}
               </Button>
             </Link>
 
             {/* Notification Bell for Hosts */}
             {user?.is_host && (
-              <ClientOnly fallback={<div className="w-10 h-10" />}>
-                <NotificationBell
-                  notifications={notifications}
-                  unreadCount={unreadCount}
-                  onMarkAsRead={markAsRead}
-                  onArchive={archiveNotification}
-                  onViewAll={handleViewAllNotifications}
-                />
-              </ClientOnly>
+              <NotificationBell
+                notifications={notifications}
+                unreadCount={unreadCount}
+                onMarkAsRead={markAsRead}
+                onArchive={archiveNotification}
+                onViewAll={handleViewAllNotifications}
+              />
             )}
 
             <DropdownMenu>
