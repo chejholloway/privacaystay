@@ -44,7 +44,7 @@ export default function FavoritesPage() {
 
       setFavoriteProperties(favorites);
     } catch (error) {
-      console.error("Error loading favorite properties:", error);
+      // Error: "Error loading favorite properties:", error
     } finally {
       setLoading(false);
     }

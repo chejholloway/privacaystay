@@ -28,7 +28,9 @@
     "perf:test": "node scripts/performance-test.js",
     "perf:bundle": "node scripts/performance-test.js --bundle-only",
     "perf:lighthouse": "node scripts/performance-test.js --lighthouse-only",
-    "analyze": "ANALYZE=true npm run build"
+    "analyze": "ANALYZE=true npm run build",
+    "fix:eslint": "node scripts/fix-eslint-warnings.js",
+    "fix:all": "npm run fix:eslint && npm run lint:fix && npm run format"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.0",

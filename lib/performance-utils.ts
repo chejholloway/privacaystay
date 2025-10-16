@@ -163,7 +163,7 @@ export function measurePerformance<T>(name: string, fn: () => T): T {
   const end = performance.now();
 
   if (process.env.NODE_ENV === "development") {
-    console.log(`⚡ ${name} took ${(end - start).toFixed(2)}ms`);
+    // Debug: `⚡ ${name} took ${(end - start.toFixed(2)}ms`);
   }
 
   return result;
@@ -178,7 +178,7 @@ export async function measureAsyncPerformance<T>(
   const end = performance.now();
 
   if (process.env.NODE_ENV === "development") {
-    console.log(`⚡ ${name} took ${(end - start).toFixed(2)}ms`);
+    // Debug: `⚡ ${name} took ${(end - start.toFixed(2)}ms`);
   }
 
   return result;

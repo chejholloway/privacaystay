@@ -54,7 +54,7 @@ export class AvailabilityManagementService {
       }
       return data || [];
     } catch (error) {
-      console.error("Error fetching availability:", error);
+      // Error: "Error fetching availability:", error
       throw error;
     }
   }
@@ -91,7 +91,7 @@ export class AvailabilityManagementService {
         throw error;
       }
     } catch (error) {
-      console.error("Error updating single date availability:", error);
+      // Error: "Error updating single date availability:", error
       throw error;
     }
   }
@@ -135,7 +135,7 @@ export class AvailabilityManagementService {
         }
       }
     } catch (error) {
-      console.error("Error bulk updating availability:", error);
+      // Error: "Error bulk updating availability:", error
       throw error;
     }
   }
@@ -284,7 +284,7 @@ export class AvailabilityManagementService {
         occupancy_rate: Math.round(occupancyRate * 100) / 100,
       };
     } catch (error) {
-      console.error("Error calculating availability stats:", error);
+      // Error: "Error calculating availability stats:", error
       throw error;
     }
   }
@@ -316,7 +316,7 @@ export class AvailabilityManagementService {
       }
       return data || [];
     } catch (error) {
-      console.error("Error fetching upcoming bookings:", error);
+      // Error: "Error fetching upcoming bookings:", error
       throw error;
     }
   }
@@ -343,7 +343,7 @@ export class AvailabilityManagementService {
       }
       return conflicts || [];
     } catch (error) {
-      console.error("Error checking booking conflicts:", error);
+      // Error: "Error checking booking conflicts:", error
       throw error;
     }
   }
@@ -408,7 +408,7 @@ export class AvailabilityManagementService {
         recommendations,
       };
     } catch (error) {
-      console.error("Error generating availability report:", error);
+      // Error: "Error generating availability report:", error
       throw error;
     }
   }
@@ -439,7 +439,7 @@ export class AvailabilityManagementService {
         throw error;
       }
     } catch (error) {
-      console.error("Error auto-blocking past dates:", error);
+      // Error: "Error auto-blocking past dates:", error
       throw error;
     }
   }
@@ -483,7 +483,7 @@ export class AvailabilityManagementService {
         );
       }
     } catch (error) {
-      console.error("Error setting seasonal pricing:", error);
+      // Error: "Error setting seasonal pricing:", error
       throw error;
     }
   }

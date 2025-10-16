@@ -171,7 +171,7 @@ export async function getSearchSuggestions(query: string): Promise<string[]> {
     const data = await response.json();
     return data.suggestions || [];
   } catch (error) {
-    console.warn("Failed to fetch search suggestions:", error);
+    // Warning: "Failed to fetch search suggestions:", error
     return [];
   }
 }

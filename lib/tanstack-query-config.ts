@@ -262,7 +262,7 @@ export const devUtils = {
   clearQuery: (queryClient: QueryClient, queryKey: readonly unknown[]) => {
     if (process.env.NODE_ENV === "development") {
       queryClient.removeQueries({ queryKey });
-      console.log("Cleared query:", queryKey);
+      // Debug: "Cleared query:", queryKey
     }
   },
 

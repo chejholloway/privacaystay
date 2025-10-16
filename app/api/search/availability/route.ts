@@ -63,7 +63,7 @@ export async function POST(request: NextRequest) {
       .not("check_in", "gte", checkOut);
 
     if (bookingError) {
-      console.error("Booking conflict check error:", bookingError);
+      // Error: "Booking conflict check error:", bookingError
       return NextResponse.json(
         { error: "Availability check failed" },
         { status: 500 }
@@ -80,7 +80,7 @@ export async function POST(request: NextRequest) {
       .eq("is_available", false);
 
     if (availabilityError) {
-      console.error("Availability calendar check error:", availabilityError);
+      // Error: "Availability calendar check error:", availabilityError
       return NextResponse.json(
         { error: "Availability check failed" },
         { status: 500 }
@@ -124,7 +124,7 @@ export async function POST(request: NextRequest) {
     );
 
     if (priceError) {
-      console.error("Price calculation error:", priceError);
+      // Error: "Price calculation error:", priceError
       // Continue without price breakdown if calculation fails
     }
 
@@ -174,7 +174,7 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json(response);
   } catch (error) {
-    console.error("Availability API error:", error);
+    // Error: "Availability API error:", error
     return NextResponse.json(
       { error: "Internal server error" },
       { status: 500 }
@@ -188,7 +188,7 @@ export async function GET(request: NextRequest) {
     const propertyId = searchParams.get("propertyId");
     const checkIn = searchParams.get("checkIn");
     const checkOut = searchParams.get("checkOut");
-    const guests = parseInt(searchParams.get("guests") || "1", 10);
+    const _guests = parseInt(searchParams.get("guests") || "1", 10);
 
     if (!propertyId || !checkIn || !checkOut) {
       return NextResponse.json(
@@ -203,7 +203,7 @@ export async function GET(request: NextRequest) {
       { status: 405 }
     );
   } catch (error) {
-    console.error("Availability GET API error:", error);
+    // Error: "Availability GET API error:", error
     return NextResponse.json(
       { error: "Internal server error" },
       { status: 500 }

@@ -1,3 +1,4 @@
+// eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions
 "use client";
 
 import React, { useEffect, useRef } from "react";

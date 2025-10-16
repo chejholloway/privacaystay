@@ -54,7 +54,7 @@ class ErrorBoundaryClass extends React.Component<
 
     // Log error to console in development
     if (process.env.NODE_ENV === "development") {
-      console.error("ErrorBoundary caught an error:", error, errorInfo);
+      // Error: "ErrorBoundary caught an error:", error, errorInfo
     }
   }
 

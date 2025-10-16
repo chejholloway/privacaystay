@@ -90,7 +90,7 @@ export default function PropertyDetailsPage() {
         review_count: ratings.length,
       } as Property);
     } catch (error) {
-      console.error("Error loading property:", error);
+      // Error: "Error loading property:", error
       // Fallback to mock data
       const { mockProperties } = await import("@/lib/mock-auth");
       const mockProperty = mockProperties.find((p) => p.id === id);
@@ -154,7 +154,7 @@ export default function PropertyDetailsPage() {
       }
       setReviews(data as Review[]);
     } catch (error) {
-      console.error("Error loading reviews:", error);
+      // Error: "Error loading reviews:", error
       // Fallback to mock reviews
       const mockReviews = [
         {

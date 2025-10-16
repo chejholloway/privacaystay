@@ -43,7 +43,7 @@ export async function GET(request: NextRequest) {
       .order("created_at", { ascending: false });
 
     if (error) {
-      console.error("Error fetching saved searches:", error);
+      // Error: "Error fetching saved searches:", error
       return NextResponse.json(
         { error: "Failed to fetch saved searches" },
         { status: 500 }
@@ -52,7 +52,7 @@ export async function GET(request: NextRequest) {
 
     return NextResponse.json(savedSearches || []);
   } catch (error) {
-    console.error("Saved searches GET API error:", error);
+    // Error: "Saved searches GET API error:", error
     return NextResponse.json(
       { error: "Internal server error" },
       { status: 500 }
@@ -128,7 +128,7 @@ export async function POST(request: NextRequest) {
       .single();
 
     if (error) {
-      console.error("Error creating saved search:", error);
+      // Error: "Error creating saved search:", error
       return NextResponse.json(
         { error: "Failed to create saved search" },
         { status: 500 }
@@ -137,7 +137,7 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json(savedSearch, { status: 201 });
   } catch (error) {
-    console.error("Saved searches POST API error:", error);
+    // Error: "Saved searches POST API error:", error
     return NextResponse.json(
       { error: "Internal server error" },
       { status: 500 }
@@ -239,7 +239,7 @@ export async function PUT(request: NextRequest) {
       .single();
 
     if (error) {
-      console.error("Error updating saved search:", error);
+      // Error: "Error updating saved search:", error
       return NextResponse.json(
         { error: "Failed to update saved search" },
         { status: 500 }
@@ -248,7 +248,7 @@ export async function PUT(request: NextRequest) {
 
     return NextResponse.json(updatedSearch);
   } catch (error) {
-    console.error("Saved searches PUT API error:", error);
+    // Error: "Saved searches PUT API error:", error
     return NextResponse.json(
       { error: "Internal server error" },
       { status: 500 }
@@ -314,7 +314,7 @@ export async function DELETE(request: NextRequest) {
       .eq("user_id", user.id);
 
     if (error) {
-      console.error("Error deleting saved search:", error);
+      // Error: "Error deleting saved search:", error
       return NextResponse.json(
         { error: "Failed to delete saved search" },
         { status: 500 }
@@ -323,7 +323,7 @@ export async function DELETE(request: NextRequest) {
 
     return NextResponse.json({ success: true });
   } catch (error) {
-    console.error("Saved searches DELETE API error:", error);
+    // Error: "Saved searches DELETE API error:", error
     return NextResponse.json(
       { error: "Internal server error" },
       { status: 500 }

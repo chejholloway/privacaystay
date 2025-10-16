@@ -295,7 +295,7 @@ export class NotificationService {
 
       return created;
     } catch (error) {
-      console.error("Error creating notification:", error);
+      // Error: "Error creating notification:", error
       throw error;
     }
   }
@@ -354,7 +354,7 @@ export class NotificationService {
         total: count || 0,
       };
     } catch (error) {
-      console.error("Error getting notifications:", error);
+      // Error: "Error getting notifications:", error
       throw error;
     }
   }
@@ -373,7 +373,7 @@ export class NotificationService {
         throw error;
       }
     } catch (error) {
-      console.error("Error marking notification as read:", error);
+      // Error: "Error marking notification as read:", error
       throw error;
     }
   }
@@ -393,7 +393,7 @@ export class NotificationService {
         throw error;
       }
     } catch (error) {
-      console.error("Error marking all notifications as read:", error);
+      // Error: "Error marking all notifications as read:", error
       throw error;
     }
   }
@@ -412,7 +412,7 @@ export class NotificationService {
         throw error;
       }
     } catch (error) {
-      console.error("Error archiving notification:", error);
+      // Error: "Error archiving notification:", error
       throw error;
     }
   }
@@ -441,7 +441,7 @@ export class NotificationService {
 
       return data;
     } catch (error) {
-      console.error("Error getting notification preferences:", error);
+      // Error: "Error getting notification preferences:", error
       return this.getDefaultPreferences(userId);
     }
   }
@@ -466,7 +466,7 @@ export class NotificationService {
 
       return data;
     } catch (error) {
-      console.error("Error updating notification preferences:", error);
+      // Error: "Error updating notification preferences:", error
       throw error;
     }
   }
@@ -502,7 +502,7 @@ export class NotificationService {
       // Check for revenue milestones
       await this.checkRevenueMilestones(userId);
     } catch (error) {
-      console.error("Error generating smart notifications:", error);
+      // Error: "Error generating smart notifications:", error
     }
   }
 
@@ -567,7 +567,7 @@ export class NotificationService {
         payload: notification,
       });
     } catch (error) {
-      console.error("Error sending real-time notification:", error);
+      // Error: "Error sending real-time notification:", error
     }
   }
 

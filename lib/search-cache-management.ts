@@ -241,7 +241,7 @@ export class SearchCacheManager {
             staleTime: 5 * 60 * 1000,
           });
         } catch (error) {
-          console.warn(`Failed to prefetch page ${pageNum}:`, error);
+          // Warning: `Failed to prefetch page ${pageNum}:`, error
         }
       });
 
@@ -281,7 +281,7 @@ export class SearchCacheManager {
           staleTime: 5 * 60 * 1000,
         });
       } catch (error) {
-        console.warn("Failed to prefetch related search:", error);
+        // Warning: "Failed to prefetch related search:", error
       }
     });
 
@@ -476,7 +476,7 @@ export class SearchCacheManager {
           staleTime: 10 * 60 * 1000, // Longer stale time for warmup
         });
       } catch (error) {
-        console.warn("Failed to warm up cache for filters:", filters, error);
+        // Warning: "Failed to warm up cache for filters:", filters, error
       }
     });
 

@@ -362,7 +362,7 @@ export class PropertyAPIService extends BaseAPIService {
       };
     } catch (error) {
       // Don't throw for suggestions - return empty array
-      console.warn("Failed to fetch search suggestions:", error);
+      // Warning: "Failed to fetch search suggestions:", error
       return {
         data: [],
         status: 200,
@@ -381,7 +381,7 @@ export class PropertyAPIService extends BaseAPIService {
       await this.getPropertyDetails(propertyId);
     } catch (error) {
       // Silently fail for prefetch operations
-      console.warn("Failed to prefetch property:", propertyId, error);
+      // Warning: "Failed to prefetch property:", propertyId, error
     }
   }
 
@@ -582,7 +582,7 @@ export class PropertyAPIService extends BaseAPIService {
         pricePerNight: property.price_per_night,
       };
     } catch (error) {
-      console.warn("Failed to calculate price breakdown:", error);
+      // Warning: "Failed to calculate price breakdown:", error
       return undefined;
     }
   }

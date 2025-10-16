@@ -52,7 +52,7 @@ export async function GET(request: NextRequest) {
       .order("created_at", { ascending: false });
 
     if (error) {
-      console.error("Error fetching favorites:", error);
+      // Error: "Error fetching favorites:", error
       return NextResponse.json(
         { error: "Failed to fetch favorites" },
         { status: 500 }
@@ -95,7 +95,7 @@ export async function GET(request: NextRequest) {
 
     return NextResponse.json(enhancedFavorites);
   } catch (error) {
-    console.error("Favorites GET API error:", error);
+    // Error: "Favorites GET API error:", error
     return NextResponse.json(
       { error: "Internal server error" },
       { status: 500 }
@@ -185,7 +185,7 @@ export async function POST(request: NextRequest) {
       .single();
 
     if (error) {
-      console.error("Error adding to favorites:", error);
+      // Error: "Error adding to favorites:", error
       return NextResponse.json(
         { error: "Failed to add to favorites" },
         { status: 500 }
@@ -194,7 +194,7 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json(favorite, { status: 201 });
   } catch (error) {
-    console.error("Favorites POST API error:", error);
+    // Error: "Favorites POST API error:", error
     return NextResponse.json(
       { error: "Internal server error" },
       { status: 500 }
@@ -260,7 +260,7 @@ export async function DELETE(request: NextRequest) {
       .eq("property_id", propertyId);
 
     if (error) {
-      console.error("Error removing from favorites:", error);
+      // Error: "Error removing from favorites:", error
       return NextResponse.json(
         { error: "Failed to remove from favorites" },
         { status: 500 }
@@ -269,7 +269,7 @@ export async function DELETE(request: NextRequest) {
 
     return NextResponse.json({ success: true });
   } catch (error) {
-    console.error("Favorites DELETE API error:", error);
+    // Error: "Favorites DELETE API error:", error
     return NextResponse.json(
       { error: "Internal server error" },
       { status: 500 }

@@ -49,7 +49,7 @@ export function PaginatedPropertyGrid({
   const currentPage = useMemo(() => {
     const page = getCurrentPage();
     if (process.env.NODE_ENV === "development") {
-      console.log("Current page from URL:", page);
+      // Debug: "Current page from URL:", page
     }
     return page;
   }, [getCurrentPage]);

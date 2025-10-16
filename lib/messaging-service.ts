@@ -274,7 +274,7 @@ export class MessagingService {
         total: count || 0,
       };
     } catch (error) {
-      console.error("Error getting conversations:", error);
+      // Error: "Error getting conversations:", error
       throw error;
     }
   }
@@ -326,7 +326,7 @@ export class MessagingService {
         total: count || 0,
       };
     } catch (error) {
-      console.error("Error getting messages:", error);
+      // Error: "Error getting messages:", error
       throw error;
     }
   }
@@ -418,7 +418,7 @@ export class MessagingService {
 
       return message;
     } catch (error) {
-      console.error("Error sending message:", error);
+      // Error: "Error sending message:", error
       throw error;
     }
   }
@@ -465,7 +465,7 @@ export class MessagingService {
 
       return conversation;
     } catch (error) {
-      console.error("Error creating conversation:", error);
+      // Error: "Error creating conversation:", error
       throw error;
     }
   }
@@ -492,7 +492,7 @@ export class MessagingService {
         .update({ unread_count: 0 })
         .eq("id", conversationId);
     } catch (error) {
-      console.error("Error marking messages as read:", error);
+      // Error: "Error marking messages as read:", error
       throw error;
     }
   }
@@ -515,7 +515,7 @@ export class MessagingService {
 
       return templates || [];
     } catch (error) {
-      console.error("Error getting templates:", error);
+      // Error: "Error getting templates:", error
       throw error;
     }
   }
@@ -549,7 +549,7 @@ export class MessagingService {
 
       return savedTemplate;
     } catch (error) {
-      console.error("Error saving template:", error);
+      // Error: "Error saving template:", error
       throw error;
     }
   }
@@ -603,7 +603,7 @@ export class MessagingService {
         templateId
       );
     } catch (error) {
-      console.error("Error sending template message:", error);
+      // Error: "Error sending template message:", error
       throw error;
     }
   }
@@ -644,7 +644,7 @@ export class MessagingService {
           uploadedAt: new Date().toISOString(),
         });
       } catch (error) {
-        console.error("Error uploading file:", error);
+        // Error: "Error uploading file:", error
       }
     }
 
@@ -678,7 +678,7 @@ export class MessagingService {
         .update({ unread_count: currentCount + 1 })
         .eq("id", conversationId);
     } catch (error) {
-      console.error("Error updating unread count:", error);
+      // Error: "Error updating unread count:", error
     }
   }
 
@@ -696,7 +696,7 @@ export class MessagingService {
         payload: message,
       });
     } catch (error) {
-      console.error("Error sending real-time update:", error);
+      // Error: "Error sending real-time update:", error
     }
   }
 
@@ -713,7 +713,7 @@ export class MessagingService {
 
       await supabase.from("message_templates").insert(templatesData);
     } catch (error) {
-      console.error("Error initializing default templates:", error);
+      // Error: "Error initializing default templates:", error
     }
   }
 }

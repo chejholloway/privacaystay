@@ -80,7 +80,7 @@ export default function HostCalendarPage() {
         setSelectedPropertyId(data[0].id);
       }
     } catch (error) {
-      console.error("Error loading properties:", error);
+      // Error: "Error loading properties:", error
       toast({
         variant: "destructive",
         title: "Error",

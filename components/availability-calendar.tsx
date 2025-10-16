@@ -228,7 +228,7 @@ export function AvailabilityCalendar({
         setAvailabilityData(availabilityMap);
       }
     } catch (error) {
-      console.error("Error loading availability data:", error);
+      // Error: "Error loading availability data:", error
       toast({
         variant: "destructive",
         title: "Error",
@@ -317,7 +317,7 @@ export function AvailabilityCalendar({
       setEditingDate(null);
       loadAvailabilityData();
     } catch (error) {
-      console.error("Error updating availability:", error);
+      // Error: "Error updating availability:", error
       toast({
         variant: "destructive",
         title: "Error",
@@ -369,7 +369,7 @@ export function AvailabilityCalendar({
       setBulkEditMode(false);
       loadAvailabilityData();
     } catch (error) {
-      console.error("Error bulk updating availability:", error);
+      // Error: "Error bulk updating availability:", error
       toast({
         variant: "destructive",
         title: "Error",

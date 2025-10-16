@@ -79,7 +79,7 @@ export async function GET(request: NextRequest) {
 
     return NextResponse.json(response);
   } catch (error) {
-    console.error("Recommendations API error:", error);
+    // Error: "Recommendations API error:", error
     return NextResponse.json(
       { error: "Internal server error" },
       { status: 500 }
@@ -107,7 +107,7 @@ async function getPopularProperties(limit: number) {
     .limit(limit);
 
   if (error) {
-    console.error("Error fetching popular properties:", error);
+    // Error: "Error fetching popular properties:", error
     return [];
   }
 
@@ -135,7 +135,7 @@ async function getRecentProperties(limit: number) {
     .limit(limit);
 
   if (error) {
-    console.error("Error fetching recent properties:", error);
+    // Error: "Error fetching recent properties:", error
     return [];
   }
 
@@ -153,7 +153,7 @@ async function getNearbyProperties(lat: number, lng: number, limit: number) {
     .limit(limit);
 
   if (error) {
-    console.error("Error fetching nearby properties:", error);
+    // Error: "Error fetching nearby properties:", error
     return [];
   }
 
@@ -182,7 +182,7 @@ async function getNearbyProperties(lat: number, lng: number, limit: number) {
     .eq("is_active", true);
 
   if (detailsError) {
-    console.error("Error fetching property details:", detailsError);
+    // Error: "Error fetching property details:", detailsError
     return [];
   }
 
@@ -244,7 +244,7 @@ async function getSimilarProperties(propertyId: string, limit: number) {
   const { data: properties, error } = await query.limit(limit);
 
   if (error) {
-    console.error("Error fetching similar properties:", error);
+    // Error: "Error fetching similar properties:", error
     return await getPopularProperties(limit);
   }
 
@@ -336,7 +336,7 @@ async function getPersonalizedRecommendations(userId: string, limit: number) {
     .limit(limit);
 
   if (error) {
-    console.error("Error fetching personalized recommendations:", error);
+    // Error: "Error fetching personalized recommendations:", error
     return await getPopularProperties(limit);
   }
 

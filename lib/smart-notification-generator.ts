@@ -64,7 +64,7 @@ export class SmartNotificationGenerator {
         this.checkReviewReminders(userId, properties),
       ]);
     } catch (error) {
-      console.error("Error generating smart notifications:", error);
+      // Error: "Error generating smart notifications:", error
     }
   }
 
@@ -566,7 +566,7 @@ export class SmartNotificationGenerator {
         await new Promise((resolve) => setTimeout(resolve, 1000));
       }
     } catch (error) {
-      console.error("Error scheduling notifications:", error);
+      // Error: "Error scheduling notifications:", error
     }
   }
 }

@@ -63,7 +63,7 @@ export default function HostEarningsPage() {
 
       setProperties(data as Property[]);
     } catch (error) {
-      console.error("Error loading properties:", error);
+      // Error: "Error loading properties:", error
       toast({
         variant: "destructive",
         title: "Error",

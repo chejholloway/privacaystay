@@ -158,7 +158,7 @@ export class AvailabilityService {
         minimumStay,
       };
     } catch (error) {
-      console.error("Availability check error:", error);
+      // Error: "Availability check error:", error
       throw error;
     }
   }
@@ -180,7 +180,7 @@ export class AvailabilityService {
       .not("check_in", "gte", checkOut);
 
     if (error) {
-      console.error("Booking conflict check error:", error);
+      // Error: "Booking conflict check error:", error
       return [];
     }
 
@@ -215,7 +215,7 @@ export class AvailabilityService {
       .eq("is_available", false);
 
     if (error) {
-      console.error("Calendar availability check error:", error);
+      // Error: "Calendar availability check error:", error
       return [];
     }
 
@@ -254,7 +254,7 @@ export class AvailabilityService {
         };
       }
     } catch (error) {
-      console.error("Database price calculation failed:", error);
+      // Error: "Database price calculation failed:", error
     }
 
     // Fallback to client-side calculation
@@ -384,7 +384,7 @@ export class AvailabilityService {
         return a.price - b.price;
       });
     } catch (error) {
-      console.error("Error generating date suggestions:", error);
+      // Error: "Error generating date suggestions:", error
       return suggestions;
     }
   }
@@ -435,7 +435,7 @@ export class AvailabilityService {
 
       return calendar;
     } catch (error) {
-      console.error("Error getting availability calendar:", error);
+      // Error: "Error getting availability calendar:", error
       return [];
     }
   }
@@ -534,7 +534,7 @@ export class AvailabilityService {
 
       return propertyIds.filter((id) => availabilityResults[id]);
     } catch (error) {
-      console.error("Error getting available properties:", error);
+      // Error: "Error getting available properties:", error
       return [];
     }
   }

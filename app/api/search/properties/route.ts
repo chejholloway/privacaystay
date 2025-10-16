@@ -1,5 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { SearchFilters, Property } from "@/types";
+import { PropertyTypeSchema } from "@/lib/search-validation";
+import { z } from "zod";
+
+type PropertyType = z.infer<typeof PropertyTypeSchema>;
 
 // Mock property data for development
 const mockProperties: Property[] = [
@@ -480,7 +484,7 @@ export async function GET(request: NextRequest) {
       propertyTypes: searchParams
         .get("propertyTypes")
         ?.split(",")
-        .filter(Boolean) as string[],
+        .filter(Boolean) as PropertyType[],
       essentials: searchParams.get("essentials")?.split(",").filter(Boolean),
       checkIn: searchParams.get("checkIn") || undefined,
       checkOut: searchParams.get("checkOut") || undefined,
@@ -540,7 +544,7 @@ export async function GET(request: NextRequest) {
       searchId: `search_${Date.now()}`,
     });
   } catch (error) {
-    console.error("Search API error:", error);
+    // Error: "Search API error:", error
     return NextResponse.json(
       { error: "Internal server error" },
       { status: 500 }

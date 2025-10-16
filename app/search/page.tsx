@@ -149,7 +149,7 @@ function SearchPageContent() {
         setSavedSearches(data);
       }
     } catch (error) {
-      console.error("Error loading saved searches:", error);
+      // Error: "Error loading saved searches:", error
     }
   };
 
@@ -160,7 +160,7 @@ function SearchPageContent() {
         setRecentSearches(JSON.parse(recent));
       }
     } catch (error) {
-      console.error("Error loading recent searches:", error);
+      // Error: "Error loading recent searches:", error
     }
   };
 
@@ -183,7 +183,7 @@ function SearchPageContent() {
       setRecentSearches(updatedRecent);
       localStorage.setItem("recentSearches", JSON.stringify(updatedRecent));
     } catch (error) {
-      console.error("Error saving recent search:", error);
+      // Error: "Error saving recent search:", error
     }
   };
 
@@ -250,7 +250,7 @@ function SearchPageContent() {
         throw new Error("Failed to save search");
       }
     } catch (error) {
-      console.error("Error saving search:", error);
+      // Error: "Error saving search:", error
       toast({
         variant: "destructive",
         title: "Failed to save search",

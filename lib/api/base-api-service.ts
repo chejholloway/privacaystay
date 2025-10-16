@@ -380,7 +380,7 @@ export abstract class BaseAPIService {
     options: RequestInit & RequestConfig
   ): Promise<{ url: string; options: RequestInit & RequestConfig }> {
     // Log request start
-    console.log(`API Request: ${options.method || "GET"} ${url}`);
+    // Debug: `API Request: ${options.method || "GET"} ${url}`
 
     // Add request ID for tracking
     const requestId = this.generateRequestId();
@@ -466,9 +466,9 @@ export abstract class BaseAPIService {
     };
 
     if (error) {
-      console.error("API Request Failed:", logData);
+      // Error: "API Request Failed:", logData
     } else if (process.env.NODE_ENV === "development") {
-      console.log("API Request:", logData);
+      // Debug: "API Request:", logData
     }
   }
 

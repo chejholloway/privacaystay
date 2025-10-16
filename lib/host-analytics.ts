@@ -196,7 +196,7 @@ export class HostAnalyticsService {
         averageStayLength: Math.round(averageStayLength * 100) / 100,
       };
     } catch (error) {
-      console.error("Error getting booking stats:", error);
+      // Error: "Error getting booking stats:", error
       throw error;
     }
   }
@@ -280,7 +280,7 @@ export class HostAnalyticsService {
 
       return revenueData;
     } catch (error) {
-      console.error("Error getting revenue data:", error);
+      // Error: "Error getting revenue data:", error
       throw error;
     }
   }
@@ -366,7 +366,7 @@ export class HostAnalyticsService {
 
       return performanceData.sort((a, b) => b.totalRevenue - a.totalRevenue);
     } catch (error) {
-      console.error("Error getting property performance:", error);
+      // Error: "Error getting property performance:", error
       throw error;
     }
   }
@@ -482,7 +482,7 @@ export class HostAnalyticsService {
         bookingLeadTime: Math.round(bookingLeadTime),
       };
     } catch (error) {
-      console.error("Error getting guest analytics:", error);
+      // Error: "Error getting guest analytics:", error
       throw error;
     }
   }
@@ -592,7 +592,7 @@ export class HostAnalyticsService {
         pricingRecommendations,
       };
     } catch (error) {
-      console.error("Error getting market insights:", error);
+      // Error: "Error getting market insights:", error
       throw error;
     }
   }
@@ -644,7 +644,7 @@ export class HostAnalyticsService {
         marketInsights,
       };
     } catch (error) {
-      console.error("Error generating analytics report:", error);
+      // Error: "Error generating analytics report:", error
       throw error;
     }
   }

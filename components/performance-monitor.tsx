@@ -40,21 +40,39 @@ export function PerformanceMonitor() {
     // Web Vitals monitoring
     const observer = new PerformanceObserver((list) => {
       for (const entry of list.getEntries()) {
-        // Log performance metrics with proper typing
+        // Track performance metrics with proper typing
         if (entry.entryType === "largest-contentful-paint") {
           const lcpEntry = entry as LargestContentfulPaintEntry;
-          console.log("LCP:", lcpEntry.startTime);
+          // Track LCP metric (could send to analytics service)
+          if (typeof window !== "undefined" && (window as any).gtag) {
+            (window as any).gtag("event", "web_vitals", {
+              name: "LCP",
+              value: lcpEntry.startTime,
+            });
+          }
         }
 
         if (entry.entryType === "first-input") {
           const fidEntry = entry as FirstInputDelayEntry;
-          console.log("FID:", fidEntry.processingStart - fidEntry.startTime);
+          // Track FID metric
+          if (typeof window !== "undefined" && (window as any).gtag) {
+            (window as any).gtag("event", "web_vitals", {
+              name: "FID",
+              value: fidEntry.processingStart - fidEntry.startTime,
+            });
+          }
         }
 
         if (entry.entryType === "layout-shift") {
           const clsEntry = entry as LayoutShiftEntry;
           if (!clsEntry.hadRecentInput) {
-            console.log("CLS:", clsEntry.value);
+            // Track CLS metric
+            if (typeof window !== "undefined" && (window as any).gtag) {
+              (window as any).gtag("event", "web_vitals", {
+                name: "CLS",
+                value: clsEntry.value,
+              });
+            }
           }
         }
       }
@@ -67,7 +85,7 @@ export function PerformanceMonitor() {
       });
     } catch (error) {
       // Fallback for browsers that don't support all entry types
-      console.warn("Performance monitoring not fully supported:", error);
+      // Performance monitoring not fully supported in this browser
     }
 
     // Cleanup

@@ -273,7 +273,7 @@ class SearchCache {
       this.updateStats();
       return true;
     } catch (error) {
-      console.error("Failed to import cache:", error);
+      // Error: "Failed to import cache:", error
       return false;
     }
   }

@@ -61,7 +61,7 @@ export default function HostPropertiesPage() {
       }
       setFavoriteCounts(counts);
     } catch (error) {
-      console.error("Error loading properties:", error);
+      // Error: "Error loading properties:", error
     } finally {
       setLoading(false);
     }

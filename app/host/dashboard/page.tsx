@@ -72,7 +72,7 @@ export default function HostDashboardPage() {
         throw new Error("Failed to generate notifications");
       }
     } catch (error) {
-      console.error("Error generating notifications:", error);
+      // Error: "Error generating notifications:", error
       toast({
         variant: "destructive",
         title: "Error",

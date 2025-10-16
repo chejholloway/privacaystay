@@ -222,7 +222,7 @@ export class BookingManagementService {
 
       return modification;
     } catch (error) {
-      console.error("Error requesting modification:", error);
+      // Error: "Error requesting modification:", error
       throw error;
     }
   }
@@ -301,7 +301,7 @@ export class BookingManagementService {
 
       return updatedModification;
     } catch (error) {
-      console.error("Error responding to modification:", error);
+      // Error: "Error responding to modification:", error
       throw error;
     }
   }
@@ -371,7 +371,7 @@ export class BookingManagementService {
 
       return updatedBooking;
     } catch (error) {
-      console.error("Error cancelling booking:", error);
+      // Error: "Error cancelling booking:", error
       throw error;
     }
   }
@@ -439,7 +439,7 @@ export class BookingManagementService {
         }
       );
     } catch (error) {
-      console.error("Error sending check-in instructions:", error);
+      // Error: "Error sending check-in instructions:", error
       throw error;
     }
   }
@@ -488,7 +488,7 @@ export class BookingManagementService {
         }
       );
     } catch (error) {
-      console.error("Error processing check-out:", error);
+      // Error: "Error processing check-out:", error
       throw error;
     }
   }
@@ -673,7 +673,7 @@ export class BookingManagementService {
 
       return modifications || [];
     } catch (error) {
-      console.error("Error getting booking modifications:", error);
+      // Error: "Error getting booking modifications:", error
       throw error;
     }
   }
@@ -714,7 +714,7 @@ export class BookingManagementService {
         }, checkOutDate.getTime() - now.getTime());
       }
     } catch (error) {
-      console.error("Error scheduling booking communications:", error);
+      // Error: "Error scheduling booking communications:", error
     }
   }
 }
