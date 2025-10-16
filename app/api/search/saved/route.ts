@@ -205,8 +205,8 @@ export async function PUT(request: NextRequest) {
 
     // Update saved search
     const updateData: any = { updated_at: new Date().toISOString() };
-    if (name) updateData.name = name;
-    if (filters) updateData.filters = filters;
+    if (name) {updateData.name = name;}
+    if (filters) {updateData.filters = filters;}
 
     const { data: updatedSearch, error } = await supabase
       .from('saved_searches')

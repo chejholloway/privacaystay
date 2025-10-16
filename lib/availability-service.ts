@@ -290,7 +290,7 @@ export class AvailabilityService {
         .eq("id", propertyId)
         .single();
 
-      if (!property) return suggestions;
+      if (!property) {return suggestions;}
 
       const minimumStay = property.minimum_stay || 1;
       const nights = Math.max(originalNights, minimumStay);
@@ -319,7 +319,7 @@ export class AvailabilityService {
           checkOutDate.setDate(checkOutDate.getDate() + stayNights);
 
           // Skip if in the past
-          if (checkInDate < new Date()) continue;
+          if (checkInDate < new Date()) {continue;}
 
           const checkInStr = checkInDate.toISOString().split("T")[0];
           const checkOutStr = checkOutDate.toISOString().split("T")[0];
@@ -354,20 +354,20 @@ export class AvailabilityService {
             });
 
             // Limit suggestions
-            if (suggestions.length >= 10) break;
+            if (suggestions.length >= 10) {break;}
           } catch (error) {
             // Skip this suggestion if check fails
             continue;
           }
         }
 
-        if (suggestions.length >= 10) break;
+        if (suggestions.length >= 10) {break;}
       }
 
       // Sort by availability first, then by price
       return suggestions.sort((a, b) => {
-        if (a.available && !b.available) return -1;
-        if (!a.available && b.available) return 1;
+        if (a.available && !b.available) {return -1;}
+        if (!a.available && b.available) {return 1;}
         return a.price - b.price;
       });
     } catch (error) {

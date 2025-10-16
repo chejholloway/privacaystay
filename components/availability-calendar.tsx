@@ -114,7 +114,7 @@ export function AvailabilityCalendar({
   }, [selectedProperty, currentMonth]);
 
   const loadAvailabilityData = async () => {
-    if (!selectedProperty) return;
+    if (!selectedProperty) {return;}
 
     setLoading(true);
     try {
@@ -158,7 +158,7 @@ export function AvailabilityCalendar({
             .gte("date", format(startDate, "yyyy-MM-dd"))
             .lte("date", format(endDate, "yyyy-MM-dd"));
 
-        if (availabilityError) throw availabilityError;
+        if (availabilityError) {throw availabilityError;}
 
         // Get booking data
         const { data: bookings, error: bookingError } = await supabase
@@ -169,7 +169,7 @@ export function AvailabilityCalendar({
           .gte("check_out", format(startDate, "yyyy-MM-dd"))
           .lte("check_in", format(endDate, "yyyy-MM-dd"));
 
-        if (bookingError) throw bookingError;
+        if (bookingError) {throw bookingError;}
 
         // Get property default settings
         const { data: property, error: propertyError } = await supabase
@@ -178,7 +178,7 @@ export function AvailabilityCalendar({
           .eq("id", selectedProperty)
           .single();
 
-        if (propertyError) throw propertyError;
+        if (propertyError) {throw propertyError;}
 
         // Set base price for pricing modal
         setPropertyBasePrice(
@@ -240,7 +240,7 @@ export function AvailabilityCalendar({
     const dateStr = format(date, "yyyy-MM-dd");
     const dayData = availabilityData[dateStr];
 
-    if (!dayData) return;
+    if (!dayData) {return;}
 
     if (bulkEditMode) {
       // Handle range selection for bulk edit
@@ -271,7 +271,7 @@ export function AvailabilityCalendar({
   };
 
   const handleSaveSingleDate = async () => {
-    if (!editingDate || !selectedProperty) return;
+    if (!editingDate || !selectedProperty) {return;}
 
     try {
       if (shouldUseMockData()) {
@@ -296,7 +296,7 @@ export function AvailabilityCalendar({
           .from("property_availability")
           .upsert(updateData, { onConflict: "property_id,date" });
 
-        if (error) throw error;
+        if (error) {throw error;}
 
         toast({
           title: "Success",
@@ -318,7 +318,7 @@ export function AvailabilityCalendar({
   };
 
   const handleBulkUpdate = async (action: "block" | "unblock" | "price") => {
-    if (!selectedRange.start || !selectedRange.end || !selectedProperty) return;
+    if (!selectedRange.start || !selectedRange.end || !selectedProperty) {return;}
 
     try {
       const dates = eachDayOfInterval({
@@ -344,7 +344,7 @@ export function AvailabilityCalendar({
           .from("property_availability")
           .upsert(updates, { onConflict: "property_id,date" });
 
-        if (error) throw error;
+        if (error) {throw error;}
 
         toast({
           title: "Success",
@@ -662,7 +662,7 @@ export function AvailabilityCalendar({
               .from("property_availability")
               .upsert(updates, { onConflict: "property_id,date" });
 
-            if (error) throw error;
+            if (error) {throw error;}
 
             toast({
               title: "Success",

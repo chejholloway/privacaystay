@@ -227,7 +227,7 @@ export const optimisticUpdateHelpers = {
     queryClient.setQueryData(
       queryKeys.bookings.detail(bookingId),
       (oldBooking: any) => {
-        if (!oldBooking) return oldBooking;
+        if (!oldBooking) {return oldBooking;}
         return {
           ...oldBooking,
           status: newStatus,
@@ -271,6 +271,7 @@ export const devUtils = {
     if (process.env.NODE_ENV === 'development') {
       return queryClient.refetchQueries();
     }
+    return Promise.resolve();
   },
 } as const;
 

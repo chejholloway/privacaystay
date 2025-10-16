@@ -73,13 +73,13 @@ export function PriceCalculator({
 
   // Calculate price breakdown
   const calculatePricing = useMemo(() => {
-    if (!checkIn || !checkOut || !property) return null;
+    if (!checkIn || !checkOut || !property) {return null;}
 
     const checkInDate = new Date(checkIn);
     const checkOutDate = new Date(checkOut);
     const totalNights = differenceInDays(checkOutDate, checkInDate);
 
-    if (totalNights <= 0) return null;
+    if (totalNights <= 0) {return null;}
 
     // Base pricing
     const basePrice = property.base_price || property.price_per_night;

@@ -16,7 +16,7 @@ export class FavoritesService {
         .select('property_id')
         .eq('user_id', userId);
 
-      if (error) throw error;
+      if (error) {throw error;}
       return data?.map(fav => fav.property_id) || [];
     } catch (error) {
       console.error('Error fetching favorites:', error);
@@ -33,7 +33,7 @@ export class FavoritesService {
           property_id: propertyId
         });
 
-      if (error) throw error;
+      if (error) {throw error;}
       return true;
     } catch (error) {
       console.error('Error adding to favorites:', error);
@@ -49,7 +49,7 @@ export class FavoritesService {
         .eq('user_id', userId)
         .eq('property_id', propertyId);
 
-      if (error) throw error;
+      if (error) {throw error;}
       return true;
     } catch (error) {
       console.error('Error removing from favorites:', error);
@@ -71,7 +71,7 @@ export class FavoritesService {
         .eq('user_id', userId)
         .order('created_at', { ascending: false });
 
-      if (error) throw error;
+      if (error) {throw error;}
 
       // Calculate average ratings for each property
       const propertiesWithRatings = await Promise.all(
@@ -112,7 +112,7 @@ export class FavoritesService {
         .select('*', { count: 'exact', head: true })
         .eq('property_id', propertyId);
 
-      if (error) throw error;
+      if (error) {throw error;}
       return count || 0;
     } catch (error) {
       console.error('Error fetching favorite count:', error);

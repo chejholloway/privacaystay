@@ -49,7 +49,7 @@ export default function MessagesPage() {
   };
 
   const handleSendMessage = async (content: string, attachments?: File[]) => {
-    if (!currentConversation) return;
+    if (!currentConversation) {return;}
     
     const receiverId = currentConversation.hostId === user?.id 
       ? currentConversation.guestId 
@@ -59,7 +59,7 @@ export default function MessagesPage() {
   };
 
   const handleSendTemplateMessage = async (templateId: string, variables: Record<string, string>) => {
-    if (!currentConversation) return;
+    if (!currentConversation) {return;}
     
     const receiverId = currentConversation.hostId === user?.id 
       ? currentConversation.guestId 

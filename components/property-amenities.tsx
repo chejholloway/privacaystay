@@ -337,7 +337,7 @@ export function PropertyAmenities({
           const isExpanded = expandedCategories.includes(category.id);
           const CategoryIcon = category.icon;
           
-          if (availableInCategory.length === 0) return null;
+          if (availableInCategory.length === 0) {return null;}
           
           return (
             <div key={category.id} className="space-y-3">

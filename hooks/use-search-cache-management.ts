@@ -283,6 +283,7 @@ export function useAutomaticPrefetching(
 
       return () => clearTimeout(timer);
     }
+    return undefined;
   }, [filters, currentPage, pageSize, queryClient]);
 
   // Set up background refetching for stale data (removed - causing too frequent invalidations)

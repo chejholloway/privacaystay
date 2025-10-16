@@ -117,6 +117,7 @@ export function EnhancedPropertySearchDemo() {
       
       return () => clearTimeout(timer);
     }
+    return undefined;
   }, [filters, prefetchRelatedSearches]);
 
   // Auto-prefetch next page when near the end
@@ -128,6 +129,7 @@ export function EnhancedPropertySearchDemo() {
       
       return () => clearTimeout(timer);
     }
+    return undefined;
   }, [pagination?.hasNextPage, prefetchNextPage]);
 
   // Warm up cache with popular searches on mount

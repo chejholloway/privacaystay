@@ -109,15 +109,15 @@ export function AdvancedSearch({
     const active: string[] = [];
 
     if (filters.propertyTypes && filters.propertyTypes.length > 0)
-      active.push("propertyTypes");
-    if (filters.minPrice || filters.maxPrice) active.push("price");
-    if (filters.bedrooms) active.push("bedrooms");
-    if (filters.bathrooms) active.push("bathrooms");
+      {active.push("propertyTypes");}
+    if (filters.minPrice || filters.maxPrice) {active.push("price");}
+    if (filters.bedrooms) {active.push("bedrooms");}
+    if (filters.bathrooms) {active.push("bathrooms");}
     if (filters.essentials && filters.essentials.length > 0)
-      active.push("amenities");
-    if (filters.instantBook) active.push("instantBook");
-    if (filters.superhost) active.push("superhost");
-    if (filters.checkIn && filters.checkOut) active.push("dates");
+      {active.push("amenities");}
+    if (filters.instantBook) {active.push("instantBook");}
+    if (filters.superhost) {active.push("superhost");}
+    if (filters.checkIn && filters.checkOut) {active.push("dates");}
 
     setActiveFilters(active);
   }, [filters]);

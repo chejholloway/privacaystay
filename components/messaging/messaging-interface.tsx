@@ -225,7 +225,7 @@ export function MessagingInterface({
   }, [currentConversation, onMarkAsRead]);
 
   const handleSendMessage = () => {
-    if (!messageText.trim() && attachments.length === 0) return;
+    if (!messageText.trim() && attachments.length === 0) {return;}
     
     onSendMessage(messageText, attachments);
     setMessageText('');
@@ -254,7 +254,7 @@ export function MessagingInterface({
   };
 
   const filteredConversations = conversations.filter(conv => {
-    if (!searchQuery) return true;
+    if (!searchQuery) {return true;}
     const otherUser = conv.host?.full_name || conv.guest?.full_name || '';
     return otherUser.toLowerCase().includes(searchQuery.toLowerCase()) ||
            conv.subject.toLowerCase().includes(searchQuery.toLowerCase()) ||

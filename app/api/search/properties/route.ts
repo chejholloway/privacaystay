@@ -339,21 +339,21 @@ function filterProperties(properties: Property[], filters: SearchFilters): Prope
         property.title.toLowerCase().includes(location) ||
         property.description.toLowerCase().includes(location);
       
-      if (!matchesLocation) return false;
+      if (!matchesLocation) {return false;}
     }
 
     // Price filter
-    if (filters.minPrice && property.price_per_night < filters.minPrice) return false;
-    if (filters.maxPrice && property.price_per_night > filters.maxPrice) return false;
+    if (filters.minPrice && property.price_per_night < filters.minPrice) {return false;}
+    if (filters.maxPrice && property.price_per_night > filters.maxPrice) {return false;}
 
     // Guest filter
-    if (filters.guests && property.max_guests < filters.guests) return false;
+    if (filters.guests && property.max_guests < filters.guests) {return false;}
 
     // Bedroom filter
-    if (filters.bedrooms && property.bedrooms < filters.bedrooms) return false;
+    if (filters.bedrooms && property.bedrooms < filters.bedrooms) {return false;}
 
     // Bathroom filter
-    if (filters.bathrooms && property.bathrooms < filters.bathrooms) return false;
+    if (filters.bathrooms && property.bathrooms < filters.bathrooms) {return false;}
 
     // Property type filter
     if (filters.propertyTypes && filters.propertyTypes.length > 0) {
@@ -362,7 +362,7 @@ function filterProperties(properties: Property[], filters: SearchFilters): Prope
         property.title.toLowerCase().includes(type.toLowerCase()) ||
         property.description.toLowerCase().includes(type.toLowerCase())
       );
-      if (!propertyTypeMatch) return false;
+      if (!propertyTypeMatch) {return false;}
     }
 
     // Amenity filters
@@ -372,7 +372,7 @@ function filterProperties(properties: Property[], filters: SearchFilters): Prope
           propAmenity.toLowerCase().includes(amenity.toLowerCase())
         )
       );
-      if (!hasEssentials) return false;
+      if (!hasEssentials) {return false;}
     }
 
     return true;

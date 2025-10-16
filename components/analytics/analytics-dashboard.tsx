@@ -72,7 +72,7 @@ function MetricCard({
   format = 'number'
 }: MetricCardProps) {
   const formatValue = (val: string | number) => {
-    if (typeof val === 'string') return val;
+    if (typeof val === 'string') {return val;}
     
     switch (format) {
       case 'currency':

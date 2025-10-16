@@ -10,7 +10,7 @@ export const viewUtils = {
    * Get the saved view preference from session storage
    */
   getViewPreference(): ViewType | null {
-    if (typeof window === 'undefined') return null;
+    if (typeof window === 'undefined') {return null;}
     
     try {
       const saved = sessionStorage.getItem(VIEW_PREFERENCE_KEY) as ViewType;
@@ -24,7 +24,7 @@ export const viewUtils = {
    * Save view preference to session storage
    */
   saveViewPreference(view: ViewType): void {
-    if (typeof window === 'undefined') return;
+    if (typeof window === 'undefined') {return;}
     
     try {
       sessionStorage.setItem(VIEW_PREFERENCE_KEY, view);
@@ -37,7 +37,7 @@ export const viewUtils = {
    * Clear saved view preference
    */
   clearViewPreference(): void {
-    if (typeof window === 'undefined') return;
+    if (typeof window === 'undefined') {return;}
     
     try {
       sessionStorage.removeItem(VIEW_PREFERENCE_KEY);

@@ -270,7 +270,7 @@ export class NotificationService {
         .select()
         .single();
 
-      if (error) throw error;
+      if (error) {throw error;}
 
       // Send real-time notification if user is online
       await this.sendRealTimeNotification(userId, created);
@@ -324,7 +324,7 @@ export class NotificationService {
 
       const { data: notifications, error, count } = await query;
 
-      if (error) throw error;
+      if (error) {throw error;}
 
       return {
         notifications: notifications || [],
@@ -346,7 +346,7 @@ export class NotificationService {
         .update({ is_read: true })
         .eq('id', notificationId);
 
-      if (error) throw error;
+      if (error) {throw error;}
     } catch (error) {
       console.error('Error marking notification as read:', error);
       throw error;
@@ -364,7 +364,7 @@ export class NotificationService {
         .eq('user_id', userId)
         .eq('is_read', false);
 
-      if (error) throw error;
+      if (error) {throw error;}
     } catch (error) {
       console.error('Error marking all notifications as read:', error);
       throw error;
@@ -381,7 +381,7 @@ export class NotificationService {
         .update({ is_archived: true })
         .eq('id', notificationId);
 
-      if (error) throw error;
+      if (error) {throw error;}
     } catch (error) {
       console.error('Error archiving notification:', error);
       throw error;
@@ -399,7 +399,7 @@ export class NotificationService {
         .eq('user_id', userId)
         .single();
 
-      if (error && error.code !== 'PGRST116') throw error;
+      if (error && error.code !== 'PGRST116') {throw error;}
 
       // Return default preferences if none exist
       if (!data) {
@@ -427,7 +427,7 @@ export class NotificationService {
         .select()
         .single();
 
-      if (error) throw error;
+      if (error) {throw error;}
 
       return data;
     } catch (error) {
@@ -448,7 +448,7 @@ export class NotificationService {
         .eq('host_id', userId)
         .eq('is_active', true);
 
-      if (!properties || properties.length === 0) return;
+      if (!properties || properties.length === 0) {return;}
 
       // Check for upcoming check-ins (tomorrow)
       await this.checkUpcomingCheckIns(userId, properties);

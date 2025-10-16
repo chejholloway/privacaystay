@@ -387,7 +387,7 @@ export class SearchCacheManager {
    * Check if filters match for cache invalidation
    */
   private filtersMatch(queryFilters: SearchFilters, targetFilters: Partial<SearchFilters>): boolean {
-    if (!queryFilters) return false;
+    if (!queryFilters) {return false;}
 
     return Object.entries(targetFilters).some(([key, value]) => {
       const queryValue = (queryFilters as any)[key];

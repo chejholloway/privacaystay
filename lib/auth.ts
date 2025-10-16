@@ -30,8 +30,8 @@ export async function signUp(email: string, password: string, fullName: string, 
     },
   });
 
-  if (authError) throw authError;
-  if (!authData.user) throw new Error('Failed to create user');
+  if (authError) {throw authError;}
+  if (!authData.user) {throw new Error('Failed to create user');}
 
   const { error: profileError } = await supabase
     .from('profiles')
@@ -41,7 +41,7 @@ export async function signUp(email: string, password: string, fullName: string, 
       full_name: fullName,
     });
 
-  if (profileError) throw profileError;
+  if (profileError) {throw profileError;}
 
   const { error: updateInviteError } = await supabase
     .from('invite_codes')
@@ -51,7 +51,7 @@ export async function signUp(email: string, password: string, fullName: string, 
     })
     .eq('id', invite.id);
 
-  if (updateInviteError) throw updateInviteError;
+  if (updateInviteError) {throw updateInviteError;}
 
   return authData;
 }
@@ -62,18 +62,18 @@ export async function signIn(email: string, password: string) {
     password,
   });
 
-  if (error) throw error;
+  if (error) {throw error;}
   return data;
 }
 
 export async function signOut() {
   const { error } = await supabase.auth.signOut();
-  if (error) throw error;
+  if (error) {throw error;}
 }
 
 export async function getCurrentUser() {
   const { data: { session } } = await supabase.auth.getSession();
-  if (!session?.user) return null;
+  if (!session?.user) {return null;}
 
   const { data: profile } = await supabase
     .from('profiles')

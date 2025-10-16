@@ -44,24 +44,18 @@ export function Header({ user: propUser, currentPath }: HeaderProps = {}) {
   }, []);
 
   // Load notifications for hosts
-  const {
-    notifications,
-    unreadCount,
-    markAsRead,
-    archiveNotification
-  } = useNotifications({
-    userId: user?.id || '',
-    autoLoad: user?.is_host || false,
-    realTimeUpdates: user?.is_host || false
-  });
+  const { notifications, unreadCount, markAsRead, archiveNotification } =
+    useNotifications({
+      userId: user?.id || "",
+      autoLoad: user?.is_host || false,
+      realTimeUpdates: user?.is_host || false,
+    });
 
   // Load messaging for all users
-  const {
-    totalUnreadCount: messageUnreadCount
-  } = useMessaging({
-    userId: user?.id || '',
+  const { totalUnreadCount: messageUnreadCount } = useMessaging({
+    userId: user?.id || "",
     autoLoad: !!user,
-    realTimeUpdates: !!user
+    realTimeUpdates: !!user,
   });
 
   async function handleSignOut() {
@@ -70,7 +64,7 @@ export function Header({ user: propUser, currentPath }: HeaderProps = {}) {
   }
 
   const handleViewAllNotifications = () => {
-    router.push('/host/notifications');
+    router.push("/host/notifications");
   };
 
   return (
@@ -104,11 +98,16 @@ export function Header({ user: propUser, currentPath }: HeaderProps = {}) {
               </Button>
             </Link>
             <Link href="/messages">
-              <Button variant="ghost" size="icon" title="Messages" className="relative">
+              <Button
+                variant="ghost"
+                size="icon"
+                title="Messages"
+                className="relative"
+              >
                 <MessageSquare className="h-5 w-5" />
                 {isHydrated && messageUnreadCount > 0 && (
                   <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">
-                    {messageUnreadCount > 99 ? '99+' : messageUnreadCount}
+                    {messageUnreadCount > 99 ? "99+" : messageUnreadCount}
                   </span>
                 )}
               </Button>

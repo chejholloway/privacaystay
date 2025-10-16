@@ -35,7 +35,7 @@ export class SmartNotificationGenerator {
         .eq('host_id', userId)
         .eq('is_active', true);
 
-      if (!properties || properties.length === 0) return;
+      if (!properties || properties.length === 0) {return;}
 
       // Run all notification checks
       await Promise.all([
@@ -147,7 +147,7 @@ export class SmartNotificationGenerator {
         .lte('check_out', format(nextMonth, 'yyyy-MM-dd'))
         .order('check_in');
 
-      if (!bookings || bookings.length < 2) continue;
+      if (!bookings || bookings.length < 2) {continue;}
 
       // Find gaps between bookings
       for (let i = 0; i < bookings.length - 1; i++) {
@@ -205,7 +205,7 @@ export class SmartNotificationGenerator {
         .eq('is_active', true)
         .neq('id', property.id);
 
-      if (!marketProperties || marketProperties.length === 0) continue;
+      if (!marketProperties || marketProperties.length === 0) {continue;}
 
       const marketRates = marketProperties.map(p => p.price_per_night);
       const avgMarketRate = marketRates.reduce((sum, rate) => sum + rate, 0) / marketRates.length;
@@ -268,7 +268,7 @@ export class SmartNotificationGenerator {
         .order('check_out', { ascending: false })
         .limit(10);
 
-      if (!recentBookings || recentBookings.length === 0) continue;
+      if (!recentBookings || recentBookings.length === 0) {continue;}
 
       const bookingCount = recentBookings.length;
       
@@ -309,7 +309,7 @@ export class SmartNotificationGenerator {
       .eq('status', 'confirmed')
       .gte('created_at', startOfMonth);
 
-    if (!monthlyBookings || monthlyBookings.length === 0) return;
+    if (!monthlyBookings || monthlyBookings.length === 0) {return;}
 
     const monthlyRevenue = monthlyBookings.reduce((sum, booking) => sum + booking.total_price, 0);
     
@@ -460,7 +460,7 @@ export class SmartNotificationGenerator {
         .select('id')
         .eq('is_host', true);
 
-      if (!hosts) return;
+      if (!hosts) {return;}
 
       // Generate notifications for each host
       for (const host of hosts) {

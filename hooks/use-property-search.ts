@@ -98,6 +98,7 @@ export function usePropertySearch(
         return () => clearTimeout(timer);
       }
     }
+    return undefined;
   }, [query.isSuccess, query.data?.pagination.hasNextPage]);
 
   // Prefetch property details on hover (to be used by components)

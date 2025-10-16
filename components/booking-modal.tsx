@@ -105,7 +105,7 @@ export function BookingModal({ property, open, onClose }: BookingModalProps) {
           status: 'pending',
         });
 
-      if (error) throw error;
+      if (error) {throw error;}
 
       toast({
         title: 'Success',

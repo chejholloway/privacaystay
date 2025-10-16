@@ -7,13 +7,17 @@ interface PropertyGridProps {
   loading?: boolean;
   className?: string;
   pageSize?: number;
+  hasMore?: boolean;
+  onLoadMore?: () => void;
 }
 
 export function PropertyGrid({ 
   properties, 
   loading = false, 
   className = "",
-  pageSize = 9
+  pageSize = 9,
+  hasMore = false,
+  onLoadMore
 }: PropertyGridProps) {
   if (loading && properties.length === 0) {
     return (
@@ -65,8 +69,17 @@ export function PropertyGrid({
           </PropertyListErrorBoundary>
         ))}
       </div>
-
-
+      
+      {hasMore && onLoadMore && (
+        <div className="mt-8 text-center">
+          <button
+            onClick={onLoadMore}
+            className="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+          >
+            Load More Properties
+          </button>
+        </div>
+      )}
     </div>
   );
 }

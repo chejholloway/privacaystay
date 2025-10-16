@@ -129,8 +129,8 @@ export class BookingManagementService {
         .eq('id', bookingId)
         .single();
 
-      if (bookingError) throw bookingError;
-      if (!booking) throw new Error('Booking not found');
+      if (bookingError) {throw bookingError;}
+      if (!booking) {throw new Error('Booking not found');}
 
       // Calculate price adjustment
       const priceAdjustment = await this.calculatePriceAdjustment(
@@ -166,7 +166,7 @@ export class BookingManagementService {
         .select()
         .single();
 
-      if (error) throw error;
+      if (error) {throw error;}
 
       // Send notification to host/guest
       const recipientId = requestedBy === booking.host_id ? booking.guest_id : booking.host_id;
@@ -231,8 +231,8 @@ export class BookingManagementService {
         .eq('id', modificationId)
         .single();
 
-      if (modError) throw modError;
-      if (!modification) throw new Error('Modification request not found');
+      if (modError) {throw modError;}
+      if (!modification) {throw new Error('Modification request not found');}
 
       const status = approved ? 'approved' : 'declined';
 
@@ -248,7 +248,7 @@ export class BookingManagementService {
         .select()
         .single();
 
-      if (error) throw error;
+      if (error) {throw error;}
 
       // If approved, update the booking
       if (approved) {
@@ -293,7 +293,7 @@ export class BookingManagementService {
         .eq('id', bookingId)
         .single();
 
-      if (bookingError) throw bookingError;
+      if (bookingError) {throw bookingError;}
 
       // Calculate refund amount based on cancellation policy
       const calculatedRefund = refundAmount ?? this.calculateRefundAmount(booking);
@@ -310,7 +310,7 @@ export class BookingManagementService {
         .select()
         .single();
 
-      if (error) throw error;
+      if (error) {throw error;}
 
       // Send notifications
       const otherPartyId = cancelledBy === booking.host_id ? booking.guest_id : booking.host_id;
@@ -348,7 +348,7 @@ export class BookingManagementService {
         .eq('id', bookingId)
         .single();
 
-      if (bookingError) throw bookingError;
+      if (bookingError) {throw bookingError;}
 
       // Create conversation if it doesn't exist
       const conversationId = await this.getOrCreateConversation(
@@ -407,7 +407,7 @@ export class BookingManagementService {
         `)
         .single();
 
-      if (error) throw error;
+      if (error) {throw error;}
 
       // Send check-out confirmation and review request
       const conversationId = await this.getOrCreateConversation(
@@ -594,7 +594,7 @@ export class BookingManagementService {
         .eq('booking_id', bookingId)
         .order('created_at', { ascending: false });
 
-      if (error) throw error;
+      if (error) {throw error;}
 
       return modifications || [];
     } catch (error) {
@@ -614,7 +614,7 @@ export class BookingManagementService {
         .eq('id', bookingId)
         .single();
 
-      if (!booking || booking.status !== 'confirmed') return;
+      if (!booking || booking.status !== 'confirmed') {return;}
 
       const checkInDate = new Date(booking.check_in);
       const checkOutDate = new Date(booking.check_out);

@@ -47,17 +47,17 @@ function SearchPageContent() {
     const sortBy = searchParams.get('sortBy');
     const viewType = searchParams.get('viewType');
 
-    if (location) initialFilters.location = location;
-    if (checkIn) initialFilters.checkIn = checkIn;
-    if (checkOut) initialFilters.checkOut = checkOut;
-    if (guests) initialFilters.guests = parseInt(guests, 10);
-    if (adults) initialFilters.adults = parseInt(adults, 10);
-    if (children) initialFilters.children = parseInt(children, 10);
-    if (minPrice) initialFilters.minPrice = parseInt(minPrice, 10);
-    if (maxPrice) initialFilters.maxPrice = parseInt(maxPrice, 10);
-    if (propertyTypes) initialFilters.propertyTypes = propertyTypes.split(',') as any;
-    if (sortBy) initialFilters.sortBy = sortBy as any;
-    if (viewType) initialFilters.viewType = viewType as any;
+    if (location) {initialFilters.location = location;}
+    if (checkIn) {initialFilters.checkIn = checkIn;}
+    if (checkOut) {initialFilters.checkOut = checkOut;}
+    if (guests) {initialFilters.guests = parseInt(guests, 10);}
+    if (adults) {initialFilters.adults = parseInt(adults, 10);}
+    if (children) {initialFilters.children = parseInt(children, 10);}
+    if (minPrice) {initialFilters.minPrice = parseInt(minPrice, 10);}
+    if (maxPrice) {initialFilters.maxPrice = parseInt(maxPrice, 10);}
+    if (propertyTypes) {initialFilters.propertyTypes = propertyTypes.split(',') as any;}
+    if (sortBy) {initialFilters.sortBy = sortBy as any;}
+    if (viewType) {initialFilters.viewType = viewType as any;}
 
     return initialFilters;
   });
@@ -105,7 +105,7 @@ function SearchPageContent() {
   };
 
   const loadSavedSearches = async () => {
-    if (!user) return;
+    if (!user) {return;}
 
     try {
       const response = await fetch('/api/search/saved');
@@ -130,7 +130,7 @@ function SearchPageContent() {
   };
 
   const saveRecentSearch = (searchTerm: string) => {
-    if (!searchTerm.trim()) return;
+    if (!searchTerm.trim()) {return;}
 
     try {
       const recent = [...recentSearches];

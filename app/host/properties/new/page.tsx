@@ -90,7 +90,7 @@ export default function NewPropertyPage() {
           amenities: formData.amenities,
         });
 
-      if (error) throw error;
+      if (error) {throw error;}
 
       toast({
         title: 'Success',

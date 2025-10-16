@@ -122,7 +122,7 @@ export class HostAnalyticsService {
 
       const { data: bookings, error } = await query;
 
-      if (error) throw error;
+      if (error) {throw error;}
 
       const allBookings = bookings || [];
       const confirmedBookings = allBookings.filter(b => b.status === 'confirmed');
@@ -205,7 +205,7 @@ export class HostAnalyticsService {
 
       const { data: bookings, error } = await query;
 
-      if (error) throw error;
+      if (error) {throw error;}
 
       // Group bookings by date
       const revenueByDate: Record<string, { revenue: number; bookings: number }> = {};
@@ -255,7 +255,7 @@ export class HostAnalyticsService {
         .select('id, title')
         .eq('host_id', hostId);
 
-      if (propertiesError) throw propertiesError;
+      if (propertiesError) {throw propertiesError;}
 
       if (!properties || properties.length === 0) {
         return [];
@@ -361,7 +361,7 @@ export class HostAnalyticsService {
         .gte('check_in', format(startDate, 'yyyy-MM-dd'))
         .lte('check_out', format(endDate, 'yyyy-MM-dd'));
 
-      if (error) throw error;
+      if (error) {throw error;}
 
       const confirmedBookings = bookings || [];
       const uniqueGuests = new Set(confirmedBookings.map(b => b.guest_id));
@@ -439,7 +439,7 @@ export class HostAnalyticsService {
 
       const { data: properties, error } = await query;
 
-      if (error) throw error;
+      if (error) {throw error;}
 
       if (!properties || properties.length === 0) {
         return {

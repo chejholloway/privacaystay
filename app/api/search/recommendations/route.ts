@@ -22,7 +22,7 @@ export async function GET(request: NextRequest) {
     }
 
     let properties = [];
-    let reasons: Record<string, string[]> = {};
+    const reasons: Record<string, string[]> = {};
 
     switch (category) {
       case 'popular':
@@ -153,7 +153,7 @@ async function getNearbyProperties(lat: number, lng: number, limit: number) {
   }
 
   // Get full property details
-  if (!properties || properties.length === 0) return [];
+  if (!properties || properties.length === 0) {return [];}
 
   const propertyIds = properties.map((p: any) => p.property_id);
   const { data: fullProperties, error: detailsError } = await supabase
@@ -419,29 +419,29 @@ function generateReasons(property: any, category: string): string[] {
 
   switch (category) {
     case 'popular':
-      if (property.view_count > 100) reasons.push('Highly viewed');
-      if (property.average_rating >= 4.5) reasons.push('Excellent rating');
-      if (property.review_count > 10) reasons.push('Many positive reviews');
+      if (property.view_count > 100) {reasons.push('Highly viewed');}
+      if (property.average_rating >= 4.5) {reasons.push('Excellent rating');}
+      if (property.review_count > 10) {reasons.push('Many positive reviews');}
       break;
     
     case 'recent':
       reasons.push('Recently added');
-      if (property.instant_book) reasons.push('Instant book available');
+      if (property.instant_book) {reasons.push('Instant book available');}
       break;
     
     case 'nearby':
       reasons.push('Close to your location');
-      if (property.average_rating >= 4.0) reasons.push('Well-rated nearby option');
+      if (property.average_rating >= 4.0) {reasons.push('Well-rated nearby option');}
       break;
     
     case 'similar':
       reasons.push('Similar to properties you viewed');
-      if (property.property_type) reasons.push(`Same property type`);
+      if (property.property_type) {reasons.push(`Same property type`);}
       break;
     
     case 'personalized':
       reasons.push('Based on your preferences');
-      if (property.city) reasons.push('In your preferred location');
+      if (property.city) {reasons.push('In your preferred location');}
       break;
   }
 

@@ -98,7 +98,7 @@ export class BatchUpdater {
   }
 
   private scheduleFlush() {
-    if (this.timeoutId) return;
+    if (this.timeoutId) {return;}
 
     this.timeoutId = setTimeout(() => {
       this.flush();

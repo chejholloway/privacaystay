@@ -338,7 +338,7 @@ export function MapSearch({
                 const property = properties.find(
                   (p) => p.id === selectedProperty
                 );
-                if (!property) return null;
+                if (!property) {return null;}
 
                 const images = property.images as string[];
                 const mainImage =

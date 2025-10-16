@@ -211,7 +211,7 @@ export class MessagingService {
 
       const { data: conversations, error, count } = await query;
 
-      if (error) throw error;
+      if (error) {throw error;}
 
       return {
         conversations: conversations || [],
@@ -255,7 +255,7 @@ export class MessagingService {
 
       const { data: messages, error, count } = await query;
 
-      if (error) throw error;
+      if (error) {throw error;}
 
       return {
         messages: messages || [],
@@ -308,7 +308,7 @@ export class MessagingService {
         `)
         .single();
 
-      if (error) throw error;
+      if (error) {throw error;}
 
       // Add attachments to message if any
       if (uploadedAttachments.length > 0) {
@@ -387,7 +387,7 @@ export class MessagingService {
         `)
         .single();
 
-      if (error) throw error;
+      if (error) {throw error;}
 
       return conversation;
     } catch (error) {
@@ -432,7 +432,7 @@ export class MessagingService {
         .eq('is_active', true)
         .order('usage_count', { ascending: false });
 
-      if (error) throw error;
+      if (error) {throw error;}
 
       return templates || [];
     } catch (error) {
@@ -461,7 +461,7 @@ export class MessagingService {
         .select()
         .single();
 
-      if (error) throw error;
+      if (error) {throw error;}
 
       return savedTemplate;
     } catch (error) {
@@ -488,7 +488,7 @@ export class MessagingService {
         .eq('id', templateId)
         .single();
 
-      if (templateError) throw templateError;
+      if (templateError) {throw templateError;}
 
       // Interpolate template content
       let content = template.content;
@@ -538,7 +538,7 @@ export class MessagingService {
           .from('attachments')
           .upload(filePath, file);
 
-        if (error) throw error;
+        if (error) {throw error;}
 
         const { data: { publicUrl } } = supabase.storage
           .from('attachments')
@@ -572,7 +572,7 @@ export class MessagingService {
         .eq('id', conversationId)
         .single();
 
-      if (!conversation) return;
+      if (!conversation) {return;}
 
       // Increment unread count for the receiver
       const isHost = conversation.host_id === userId;

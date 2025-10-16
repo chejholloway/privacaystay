@@ -112,7 +112,7 @@ export const queryKeyUtils = {
    * Check if a query key matches a pattern
    */
   matches: (queryKey: readonly unknown[], pattern: readonly unknown[]): boolean => {
-    if (pattern.length > queryKey.length) return false;
+    if (pattern.length > queryKey.length) {return false;}
     
     return pattern.every((item, index) => {
       if (typeof item === 'object' && item !== null) {

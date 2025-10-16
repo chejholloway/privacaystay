@@ -29,7 +29,14 @@ interface EnhancedSearchContextType {
   removePropertyFromCache: (propertyId: string) => void;
   
   // Cache statistics and management
-  getCacheStats: () => { totalCachedPages: number; cacheSize: number };
+  getCacheStats: () => { 
+    totalCachedPages: number; 
+    totalProperties: number;
+    estimatedMemoryKB: number;
+    estimatedMemoryMB: number;
+    uniqueFilterCombinations: number;
+    averagePagesPerFilter: number;
+  };
   cleanupOldCache: (maxAge?: number) => void;
   
   // Query client access for advanced operations

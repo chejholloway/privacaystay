@@ -53,7 +53,7 @@ export function PricingModal({
   }, [open, basePrice]);
 
   const generatePricingSuggestions = () => {
-    if (!startDate || !endDate) return;
+    if (!startDate || !endDate) {return;}
 
     const suggestions: PricingSuggestion[] = [];
     const nights = differenceInDays(endDate, startDate);
@@ -129,7 +129,7 @@ export function PricingModal({
 
   const handleSave = async () => {
     const price = parseFloat(customPrice);
-    if (isNaN(price) || price <= 0) return;
+    if (isNaN(price) || price <= 0) {return;}
 
     await onSave(price, minimumStay);
     onOpenChange(false);
@@ -140,14 +140,14 @@ export function PricingModal({
   };
 
   const calculateTotal = () => {
-    if (!startDate || !endDate) return 0;
+    if (!startDate || !endDate) {return 0;}
     const nights = differenceInDays(endDate, startDate);
     const price = parseFloat(customPrice) || 0;
     return nights * price;
   };
 
   const formatDateRange = () => {
-    if (!startDate || !endDate) return '';
+    if (!startDate || !endDate) {return '';}
     return `${format(startDate, 'MMM d')} - ${format(endDate, 'MMM d, yyyy')}`;
   };
 

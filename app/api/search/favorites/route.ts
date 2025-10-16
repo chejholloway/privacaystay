@@ -57,7 +57,7 @@ export async function GET(request: NextRequest) {
     // Enhance properties with ratings
     const enhancedFavorites = await Promise.all(
       (favorites || []).map(async (favorite) => {
-        if (!favorite.property) return favorite;
+        if (!favorite.property) {return favorite;}
 
         // Get average rating and review count
         const { data: reviews } = await supabase

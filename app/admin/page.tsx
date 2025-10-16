@@ -51,7 +51,7 @@ export default function AdminPage() {
         .select('*')
         .order('created_at', { ascending: false });
 
-      if (error) throw error;
+      if (error) {throw error;}
       setInviteCodes(data as InviteCode[]);
     } catch (error) {
       console.error('Error loading invite codes:', error);
@@ -74,7 +74,7 @@ export default function AdminPage() {
           created_by: user!.id,
         });
 
-      if (error) throw error;
+      if (error) {throw error;}
 
       toast({
         title: 'Success',
@@ -100,7 +100,7 @@ export default function AdminPage() {
         .delete()
         .eq('id', id);
 
-      if (error) throw error;
+      if (error) {throw error;}
 
       toast({
         title: 'Success',
@@ -124,7 +124,7 @@ export default function AdminPage() {
         .update({ is_active: !currentStatus })
         .eq('id', id);
 
-      if (error) throw error;
+      if (error) {throw error;}
 
       toast({
         title: 'Success',

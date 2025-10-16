@@ -56,8 +56,8 @@ export interface Booking {
   check_out: string;
   guests: number;
   total_price: number;
-  status: 'pending' | 'confirmed' | 'cancelled' | 'completed';
-  payment_status: 'unpaid' | 'paid' | 'refunded';
+  status: "pending" | "confirmed" | "cancelled" | "completed";
+  payment_status: "unpaid" | "paid" | "refunded";
   payment_intent_id?: string | null;
   special_requests?: string | null;
   created_at: string;
@@ -74,7 +74,7 @@ export interface Review {
   reviewee_id: string;
   rating: number;
   comment?: string | null;
-  review_type: 'guest_to_host' | 'host_to_guest';
+  review_type: "guest_to_host" | "host_to_guest";
   created_at: string;
   updated_at: string;
   reviewer?: User;
@@ -113,61 +113,67 @@ export interface SearchFilters {
   latitude?: number;
   longitude?: number;
   radius?: number; // in kilometers
-  
+
   // Dates and Availability
   checkIn?: string;
   checkOut?: string;
   flexibleDates?: boolean;
-  
+
   // Guests and Rooms
   guests: number;
   adults: number;
   children: number;
   infants: number;
   pets: number;
-  
+
   // Pricing
   minPrice?: number;
   maxPrice?: number;
-  priceType: 'per_night' | 'total_trip';
-  
+  priceType: "per_night" | "total_trip";
+
   // Property Features
   bedrooms?: number;
   bathrooms?: number;
   propertyTypes?: PropertyType[];
   instantBook?: boolean;
-  
+
   // Amenities (categorized)
   essentials?: string[]; // WiFi, Kitchen, Washer, etc.
   features?: string[]; // Pool, Hot tub, Gym, etc.
   locationFeatures?: string[]; // Beachfront, Ski-in/out, etc.
   safety?: string[]; // Smoke detector, First aid kit, etc.
   accessibility?: string[]; // Step-free access, Wide doorways, etc.
-  
+
   // Host Preferences
   superhost?: boolean;
   languages?: string[];
-  responseTime?: 'within_hour' | 'within_few_hours' | 'within_day';
-  
+  responseTime?: "within_hour" | "within_few_hours" | "within_day";
+
   // Sorting and Display
-  sortBy: 'relevance' | 'price_low' | 'price_high' | 'rating' | 'distance' | 'newest';
-  viewType: 'grid' | 'list' | 'map';
+  sortBy:
+    | "relevance"
+    | "price_low"
+    | "price_high"
+    | "rating"
+    | "distance"
+    | "newest";
+  viewType: "grid" | "list" | "map";
 }
 
 // Property Types Enum
-export type PropertyType = 
-  | 'apartment' 
-  | 'house' 
-  | 'townhouse' 
-  | 'condo' 
-  | 'studio' 
-  | 'loft' 
-  | 'cabin' 
-  | 'villa' 
-  | 'cottage' 
-  | 'bungalow' 
-  | 'room' 
-  | 'shared_room';
+export type PropertyType =
+  | "apartment"
+  | "house"
+  | "townhouse"
+  | "condo"
+  | "studio"
+  | "loft"
+  | "cabin"
+  | "villa"
+  | "cottage"
+  | "bungalow"
+  | "room"
+  | "shared_room";
 
 // Map Integration Types
 export interface MapBounds {
@@ -242,7 +248,11 @@ export interface RecommendationScore {
   propertyId: string;
   score: number;
   reasons: string[];
-  category: 'similar_to_viewed' | 'popular_in_area' | 'price_match' | 'amenity_match';
+  category:
+    | "similar_to_viewed"
+    | "popular_in_area"
+    | "price_match"
+    | "amenity_match";
 }
 
 // Property Availability
@@ -277,7 +287,7 @@ export interface EnhancedProperty extends Property {
   maximumStay?: number;
   instantBook?: boolean;
   accessibilityFeatures?: string[];
-  
+
   // Calculated fields
   distanceFromSearch?: number; // in kilometers
   total_price?: number; // for specific date range
@@ -315,7 +325,7 @@ export interface PriceBreakdown {
 
 // Booking Filters
 export interface BookingFilters {
-  status?: 'pending' | 'confirmed' | 'cancelled' | 'completed';
+  status?: "pending" | "confirmed" | "cancelled" | "completed";
   propertyId?: string;
   dateRange?: {
     startDate: Date;
@@ -358,5 +368,3 @@ export interface RecommendationsResponse {
   reasons: Record<string, string[]>;
   category: string;
 }
-
-

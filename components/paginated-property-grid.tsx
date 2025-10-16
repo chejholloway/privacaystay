@@ -147,6 +147,7 @@ export function PaginatedPropertyGrid({
       }, 1000);
       return () => clearTimeout(timer);
     }
+    return undefined;
   }, [isLoading, isError, paginationInfo, prefetchNextPage, prefetchPreviousPage]);
 
   // Invalidate cache when filters change significantly (removed - causing constant refreshing)

@@ -98,7 +98,7 @@ class SearchCache {
     const key = createCacheKey(filters);
     const entry = this.cache.get(key);
     
-    if (!entry) return false;
+    if (!entry) {return false;}
 
     // Check if expired
     const now = Date.now();
@@ -301,8 +301,8 @@ class SearchCache {
       let newest = 0;
 
       this.cache.forEach(entry => {
-        if (entry.timestamp < oldest) oldest = entry.timestamp;
-        if (entry.timestamp > newest) newest = entry.timestamp;
+        if (entry.timestamp < oldest) {oldest = entry.timestamp;}
+        if (entry.timestamp > newest) {newest = entry.timestamp;}
       });
 
       this.stats.oldestEntry = oldest;

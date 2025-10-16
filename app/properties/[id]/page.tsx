@@ -62,7 +62,7 @@ export default function PropertyDetailsPage() {
         .eq('id', id)
         .maybeSingle();
 
-      if (error) throw error;
+      if (error) {throw error;}
       if (!data) {
         router.push('/');
         return;
@@ -142,7 +142,7 @@ export default function PropertyDetailsPage() {
         .eq('review_type', 'guest_to_host')
         .order('created_at', { ascending: false });
 
-      if (error) throw error;
+      if (error) {throw error;}
       setReviews(data as Review[]);
     } catch (error) {
       console.error('Error loading reviews:', error);

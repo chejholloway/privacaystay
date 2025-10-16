@@ -28,7 +28,7 @@ export default function FavoritesPage() {
   }, [user]); // loadFavoriteProperties is stable, no need to include
 
   const loadFavoriteProperties = async () => {
-    if (!user) return;
+    if (!user) {return;}
 
     try {
       setLoading(true);

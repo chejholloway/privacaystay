@@ -14,10 +14,10 @@ export class PerformanceMonitor {
 
   // Measure Core Web Vitals
   measureCLS() {
-    if (typeof window === 'undefined') return;
+    if (typeof window === 'undefined') {return;}
 
     let clsValue = 0;
-    let clsEntries: LayoutShift[] = [];
+    const clsEntries: LayoutShift[] = [];
 
     const observer = new PerformanceObserver((list) => {
       for (const entry of list.getEntries() as LayoutShift[]) {
@@ -33,7 +33,7 @@ export class PerformanceMonitor {
   }
 
   measureLCP() {
-    if (typeof window === 'undefined') return;
+    if (typeof window === 'undefined') {return;}
 
     const observer = new PerformanceObserver((list) => {
       const entries = list.getEntries();
@@ -45,7 +45,7 @@ export class PerformanceMonitor {
   }
 
   measureFID() {
-    if (typeof window === 'undefined') return;
+    if (typeof window === 'undefined') {return;}
 
     const observer = new PerformanceObserver((list) => {
       for (const entry of list.getEntries() as PerformanceEventTiming[]) {
@@ -59,12 +59,12 @@ export class PerformanceMonitor {
 
   // Measure custom metrics
   startTiming(name: string) {
-    if (typeof window === 'undefined') return;
+    if (typeof window === 'undefined') {return;}
     performance.mark(`${name}-start`);
   }
 
   endTiming(name: string) {
-    if (typeof window === 'undefined') return;
+    if (typeof window === 'undefined') {return;}
     
     performance.mark(`${name}-end`);
     performance.measure(name, `${name}-start`, `${name}-end`);
@@ -95,7 +95,7 @@ export class PerformanceMonitor {
 
   // Initialize all monitoring
   init() {
-    if (typeof window === 'undefined') return;
+    if (typeof window === 'undefined') {return;}
 
     this.measureCLS();
     this.measureLCP();

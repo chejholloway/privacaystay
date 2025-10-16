@@ -38,7 +38,7 @@ export default function HostPropertiesPage() {
         .eq('host_id', user!.id)
         .order('created_at', { ascending: false });
 
-      if (error) throw error;
+      if (error) {throw error;}
       setProperties(data as Property[]);
 
       // Load favorite counts for each property
@@ -67,7 +67,7 @@ export default function HostPropertiesPage() {
         .update({ is_active: !currentStatus })
         .eq('id', propertyId);
 
-      if (error) throw error;
+      if (error) {throw error;}
 
       toast({
         title: 'Success',

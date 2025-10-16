@@ -1,14 +1,14 @@
-'use client';
+"use client";
 
-import Link from 'next/link';
-import { Chrome as Home } from 'lucide-react';
+import Link from "next/link";
+import { Chrome as Home } from "lucide-react";
 
 interface FooterProps {
-  variant?: 'default' | 'minimal';
+  variant?: "default" | "minimal";
 }
 
-export function Footer({ variant = 'default' }: FooterProps) {
-  if (variant === 'minimal') {
+export function Footer({ variant = "default" }: FooterProps) {
+  if (variant === "minimal") {
     return (
       <footer className="border-t bg-slate-50">
         <div className="container mx-auto px-4 py-6">
@@ -39,27 +39,38 @@ export function Footer({ variant = 'default' }: FooterProps) {
               <span className="font-bold text-xl">Private Stays</span>
             </div>
             <p className="text-slate-600 text-sm">
-              Exclusive invite-only vacation rental marketplace for unique stays worldwide.
+              Exclusive invite-only vacation rental marketplace for unique stays
+              worldwide.
             </p>
-            <p className="text-slate-600 text-sm">
-              hello@privatestays.com
-            </p>
+            <p className="text-slate-600 text-sm">hello@privatestays.com</p>
           </div>
 
           {/* Quick Links */}
           <div className="space-y-4">
             <h3 className="font-semibold">Quick Links</h3>
             <div className="space-y-2 text-sm">
-              <Link href="/" className="block text-slate-600 hover:text-slate-900">
+              <Link
+                href="/"
+                className="block text-slate-600 hover:text-slate-900"
+              >
                 Browse Properties
               </Link>
-              <Link href="/bookings" className="block text-slate-600 hover:text-slate-900">
+              <Link
+                href="/bookings"
+                className="block text-slate-600 hover:text-slate-900"
+              >
                 My Trips
               </Link>
-              <Link href="/favorites" className="block text-slate-600 hover:text-slate-900">
+              <Link
+                href="/favorites"
+                className="block text-slate-600 hover:text-slate-900"
+              >
                 Wishlist
               </Link>
-              <Link href="/messages" className="block text-slate-600 hover:text-slate-900">
+              <Link
+                href="/messages"
+                className="block text-slate-600 hover:text-slate-900"
+              >
                 Messages
               </Link>
             </div>
@@ -69,19 +80,34 @@ export function Footer({ variant = 'default' }: FooterProps) {
           <div className="space-y-4">
             <h3 className="font-semibold">For Hosts</h3>
             <div className="space-y-2 text-sm">
-              <Link href="/host/properties" className="block text-slate-600 hover:text-slate-900">
+              <Link
+                href="/host/properties"
+                className="block text-slate-600 hover:text-slate-900"
+              >
                 Manage Listings
               </Link>
-              <Link href="/host/properties/new" className="block text-slate-600 hover:text-slate-900">
+              <Link
+                href="/host/properties/new"
+                className="block text-slate-600 hover:text-slate-900"
+              >
                 Add Property
               </Link>
-              <Link href="/host/calendar" className="block text-slate-600 hover:text-slate-900">
+              <Link
+                href="/host/calendar"
+                className="block text-slate-600 hover:text-slate-900"
+              >
                 Calendar
               </Link>
-              <Link href="/host/earnings" className="block text-slate-600 hover:text-slate-900">
+              <Link
+                href="/host/earnings"
+                className="block text-slate-600 hover:text-slate-900"
+              >
                 Earnings
               </Link>
-              <Link href="/host/resources" className="block text-slate-600 hover:text-slate-900">
+              <Link
+                href="/host/resources"
+                className="block text-slate-600 hover:text-slate-900"
+              >
                 Resources
               </Link>
             </div>
@@ -91,19 +117,34 @@ export function Footer({ variant = 'default' }: FooterProps) {
           <div className="space-y-4">
             <h3 className="font-semibold">Support & Legal</h3>
             <div className="space-y-2 text-sm">
-              <Link href="/help" className="block text-slate-600 hover:text-slate-900">
+              <Link
+                href="/help"
+                className="block text-slate-600 hover:text-slate-900"
+              >
                 Help Center
               </Link>
-              <Link href="/contact" className="block text-slate-600 hover:text-slate-900">
+              <Link
+                href="/contact"
+                className="block text-slate-600 hover:text-slate-900"
+              >
                 Contact Us
               </Link>
-              <Link href="/privacy" className="block text-slate-600 hover:text-slate-900">
+              <Link
+                href="/privacy"
+                className="block text-slate-600 hover:text-slate-900"
+              >
                 Privacy Policy
               </Link>
-              <Link href="/terms" className="block text-slate-600 hover:text-slate-900">
+              <Link
+                href="/terms"
+                className="block text-slate-600 hover:text-slate-900"
+              >
                 Terms of Service
               </Link>
-              <Link href="/cookies" className="block text-slate-600 hover:text-slate-900">
+              <Link
+                href="/cookies"
+                className="block text-slate-600 hover:text-slate-900"
+              >
                 Cookie Policy
               </Link>
             </div>
@@ -117,13 +158,22 @@ export function Footer({ variant = 'default' }: FooterProps) {
               © 2025 Private Stays. All rights reserved.
             </p>
             <div className="flex space-x-6 text-sm">
-              <Link href="/privacy" className="text-slate-500 hover:text-slate-700">
+              <Link
+                href="/privacy"
+                className="text-slate-500 hover:text-slate-700"
+              >
                 Privacy
               </Link>
-              <Link href="/terms" className="text-slate-500 hover:text-slate-700">
+              <Link
+                href="/terms"
+                className="text-slate-500 hover:text-slate-700"
+              >
                 Terms
               </Link>
-              <Link href="/cookies" className="text-slate-500 hover:text-slate-700">
+              <Link
+                href="/cookies"
+                className="text-slate-500 hover:text-slate-700"
+              >
                 Cookies
               </Link>
             </div>

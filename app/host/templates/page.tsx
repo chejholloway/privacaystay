@@ -154,13 +154,13 @@ function TemplateFormModal({
   }, [template, isOpen]);
 
   const handleSave = () => {
-    if (!formData.name.trim() || !formData.content.trim()) return;
+    if (!formData.name.trim() || !formData.content.trim()) {return;}
     onSave(formData);
   };
 
   const extractVariables = (content: string): string[] => {
     const matches = content.match(/\{(\w+)\}/g);
-    if (!matches) return [];
+    if (!matches) {return [];}
     
     const uniqueMatches = new Set(matches.map(match => match.slice(1, -1)));
     return Array.from(uniqueMatches);

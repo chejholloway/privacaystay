@@ -49,7 +49,7 @@ export class AvailabilityManagementService {
         .lte('date', format(endDate, 'yyyy-MM-dd'))
         .order('date', { ascending: true });
 
-      if (error) throw error;
+      if (error) {throw error;}
       return data || [];
     } catch (error) {
       console.error('Error fetching availability:', error);
@@ -85,7 +85,7 @@ export class AvailabilityManagementService {
           ignoreDuplicates: false 
         });
 
-      if (error) throw error;
+      if (error) {throw error;}
     } catch (error) {
       console.error('Error updating single date availability:', error);
       throw error;
@@ -126,7 +126,7 @@ export class AvailabilityManagementService {
             ignoreDuplicates: false 
           });
 
-        if (error) throw error;
+        if (error) {throw error;}
       }
     } catch (error) {
       console.error('Error bulk updating availability:', error);
@@ -229,7 +229,7 @@ export class AvailabilityManagementService {
         .gte('check_out', format(startDate, 'yyyy-MM-dd'))
         .lte('check_in', format(endDate, 'yyyy-MM-dd'));
 
-      if (bookingError) throw bookingError;
+      if (bookingError) {throw bookingError;}
 
       // Calculate stats
       let availableDays = 0;
@@ -297,7 +297,7 @@ export class AvailabilityManagementService {
         .order('check_in', { ascending: true })
         .limit(limit);
 
-      if (error) throw error;
+      if (error) {throw error;}
       return data || [];
     } catch (error) {
       console.error('Error fetching upcoming bookings:', error);
@@ -322,7 +322,7 @@ export class AvailabilityManagementService {
         .not('check_out', 'lte', format(startDate, 'yyyy-MM-dd'))
         .not('check_in', 'gte', format(endDate, 'yyyy-MM-dd'));
 
-      if (error) throw error;
+      if (error) {throw error;}
       return conflicts || [];
     } catch (error) {
       console.error('Error checking booking conflicts:', error);
@@ -410,7 +410,7 @@ export class AvailabilityManagementService {
           ignoreDuplicates: false 
         });
 
-      if (error) throw error;
+      if (error) {throw error;}
     } catch (error) {
       console.error('Error auto-blocking past dates:', error);
       throw error;
@@ -437,7 +437,7 @@ export class AvailabilityManagementService {
         .eq('id', propertyId)
         .single();
 
-      if (propertyError) throw propertyError;
+      if (propertyError) {throw propertyError;}
 
       const basePrice = property.base_price || property.price_per_night;
 

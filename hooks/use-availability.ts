@@ -330,6 +330,7 @@ export function useRealTimeAvailability(
         }
       };
     }
+    return undefined;
   }, [propertyId, checkIn, checkOut, guests, pollInterval, updateAvailability]);
 
   return {
