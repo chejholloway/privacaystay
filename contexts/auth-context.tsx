@@ -88,7 +88,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       }
     } catch (error) {
       // Fallback to mock authentication for development
-      console.log("Supabase auth failed, using mock auth for development");
+      if (process.env.NODE_ENV === "development") {
+        console.log("Supabase auth failed, using mock auth for development");
+      }
       const mockUser = mockUsers[email as keyof typeof mockUsers];
       if (mockUser && mockUser.password === password) {
         const user: User = {
@@ -170,7 +172,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       await loadUserProfile(authData.user.id);
     } catch (error) {
       // Fallback to mock authentication for development
-      console.log("Supabase signup failed, using mock auth for development");
+      if (process.env.NODE_ENV === "development") {
+        console.log("Supabase signup failed, using mock auth for development");
+      }
       if (!mockInviteCodes.includes(inviteCode)) {
         throw new Error("Invalid invite code");
       }

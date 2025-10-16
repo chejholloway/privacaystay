@@ -13,12 +13,9 @@
     }
   },
   "rules": {
-    // React hooks rules - more lenient for development
     "react-hooks/exhaustive-deps": "warn",
     "react-hooks/rules-of-hooks": "error",
     "react/no-unescaped-entities": "warn",
-    
-    // TypeScript specific rules - more lenient for development
     "@typescript-eslint/no-unused-vars": [
       "warn", 
       { 
@@ -31,15 +28,11 @@
     "@typescript-eslint/explicit-function-return-type": "off",
     "@typescript-eslint/no-explicit-any": "warn",
     "@typescript-eslint/no-var-requires": "warn",
-    
-    // General code quality rules - warnings instead of errors for development
     "prefer-const": "warn",
     "no-var": "warn",
     "no-console": "warn",
     "eqeqeq": ["warn", "always"],
     "curly": "off",
-    
-    // Accessibility rules for WCAG 2.1+ compliance
     "jsx-a11y/alt-text": "error",
     "jsx-a11y/anchor-has-content": "error",
     "jsx-a11y/anchor-is-valid": "error",
