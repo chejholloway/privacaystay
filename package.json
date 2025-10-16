@@ -24,7 +24,11 @@
     "prepare": "husky",
     "quality-check": "npm run lint && npm run format:check && npm run typecheck",
     "quality-fix": "npm run lint:fix && npm run format",
-    "pre-commit-check": "npx lint-staged"
+    "pre-commit-check": "npx lint-staged",
+    "perf:test": "node scripts/performance-test.js",
+    "perf:bundle": "node scripts/performance-test.js --bundle-only",
+    "perf:lighthouse": "node scripts/performance-test.js --lighthouse-only",
+    "analyze": "ANALYZE=true npm run build"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.0",

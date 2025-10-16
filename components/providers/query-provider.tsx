@@ -1,65 +1,39 @@
 "use client";
 
-/**
- * TanStack Query Provider with DevTools
- * Provides QueryClient context and development tools
- */
-
 import React from "react";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
+import { QueryClientProvider } from "@tanstack/react-query";
 import { getQueryClient } from "@/lib/query-client";
-import {
-  QueryErrorBoundaryWithNetwork,
-  logQueryError,
-} from "@/components/query-error-boundary";
+import dynamic from "next/dynamic";
+
+// Lazy load DevTools only in development
+const ReactQueryDevtools = dynamic(
+  () =>
+    import("@tanstack/react-query-devtools").then((mod) => ({
+      default: mod.ReactQueryDevtools,
+    })),
+  { ssr: false }
+);
+
+// Lazy load error boundary
+const QueryErrorBoundaryWithNetwork = dynamic(
+  () =>
+    import("@/components/query-error-boundary").then((mod) => ({
+      default: mod.QueryErrorBoundaryWithNetwork,
+    })),
+  { ssr: false }
+);
 
 interface QueryProviderProps {
   children: React.ReactNode;
 }
 
-/**
- * Main Query Provider component
- */
 export function QueryProvider({ children }: QueryProviderProps) {
-  // Create a stable QueryClient instance
   const [queryClient] = React.useState(() => getQueryClient());
-
-  // Set up global error handling
-  React.useEffect(() => {
-    // Global query error handler
-    queryClient.getQueryCache().config.onError = (error, query) => {
-      logQueryError(
-        error as Error,
-        {
-          componentStack: `Query: ${JSON.stringify(query.queryKey)}`,
-        } as React.ErrorInfo
-      );
-    };
-
-    // Global mutation error handler
-    queryClient.getMutationCache().config.onError = (
-      error,
-      variables,
-      context,
-      mutation
-    ) => {
-      logQueryError(
-        error as Error,
-        {
-          componentStack: `Mutation: ${mutation.options.mutationKey || "unknown"}`,
-        } as React.ErrorInfo
-      );
-    };
-  }, [queryClient]);
 
   return (
     <QueryClientProvider client={queryClient}>
-      <QueryErrorBoundaryWithNetwork onError={logQueryError}>
-        {children}
-      </QueryErrorBoundaryWithNetwork>
+      <QueryErrorBoundaryWithNetwork>{children}</QueryErrorBoundaryWithNetwork>
 
-      {/* DevTools - only in development */}
       {process.env.NODE_ENV === "development" && (
         <ReactQueryDevtools
           initialIsOpen={false}
@@ -71,7 +45,4 @@ export function QueryProvider({ children }: QueryProviderProps) {
   );
 }
 
-/**
- * Re-export the official useQueryClient hook from TanStack Query
- */
 export { useQueryClient } from "@tanstack/react-query";

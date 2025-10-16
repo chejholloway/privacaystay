@@ -1,0 +1,20 @@
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://your-domain.com/sitemap.xml
+
+# Disallow admin and API routes
+Disallow: /admin/
+Disallow: /api/
+Disallow: /_next/
+Disallow: /test/
+
+# Allow important pages
+Allow: /
+Allow: /search
+Allow: /properties/
+Allow: /help
+Allow: /contact
+Allow: /terms
+Allow: /privacy
