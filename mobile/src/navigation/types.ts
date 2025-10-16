@@ -26,5 +26,8 @@ export type RootStackParamList = {
   Auth: undefined;
   Main: undefined;
   PropertyDetails: { propertyId: string };
-  Booking: { propertyId: string };
+  Booking: { property: any };
+  BookingPayment: { bookingData: any };
+  BookingConfirmation: { booking: any };
+  BookingDetails: { bookingId: string };
 };

@@ -102,7 +102,12 @@ export const PropertyDetailsScreen: React.FC = () => {
 
   const handleBookPress = () => {
     log.info("Book property pressed", { propertyId: property.id });
-    // TODO: Navigate to booking screen
+    navigation.navigate(
+      "Booking" as never,
+      {
+        property,
+      } as never
+    );
   };
 
   const handleContactHost = () => {
