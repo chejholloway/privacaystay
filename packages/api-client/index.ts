@@ -29,9 +29,9 @@ export class ApiClient {
     const url = `${this.baseUrl}${endpoint}`;
 
     // Add auth token if available
-    const headers: HeadersInit = {
+    const headers: Record<string, string> = {
       "Content-Type": "application/json",
-      ...options.headers,
+      ...(options.headers as Record<string, string>),
     };
 
     if (this.getAuthToken) {
@@ -99,26 +99,93 @@ export class ApiClient {
   }
 
   // Property endpoints (to be implemented later)
-  async getProperties(filters?: any): Promise<any> {
+  async getProperties(filters?: Record<string, unknown>): Promise<unknown> {
     const queryParams = filters
       ? `?${new URLSearchParams(filters).toString()}`
       : "";
     return this.makeRequest(`/api/properties${queryParams}`);
   }
 
-  async getProperty(id: string): Promise<any> {
+  async getProperty(id: string): Promise<unknown> {
     return this.makeRequest(`/api/properties/${id}`);
   }
 
-  // Booking endpoints (to be implemented later)
-  async getBookings(): Promise<any> {
-    return this.makeRequest("/api/bookings");
+  // Booking endpoints
+  async getBookings(params?: Record<string, unknown>): Promise<unknown> {
+    const queryParams = params
+      ? `?${new URLSearchParams(params).toString()}`
+      : "";
+    return this.makeRequest(`/api/bookings${queryParams}`);
   }
 
-  async createBooking(bookingData: any): Promise<any> {
+  async getBooking(id: string): Promise<unknown> {
+    return this.makeRequest(`/api/bookings/${id}`);
+  }
+
+  async createBooking(bookingData: Record<string, unknown>): Promise<unknown> {
     return this.makeRequest("/api/bookings", {
       method: "POST",
       body: JSON.stringify(bookingData),
     });
+  }
+
+  async cancelBooking(id: string, reason?: string): Promise<unknown> {
+    return this.makeRequest(`/api/bookings/${id}/cancel`, {
+      method: "PATCH",
+      body: JSON.stringify({ reason }),
+    });
+  }
+
+  async processPayment(
+    bookingId: string,
+    paymentData: Record<string, unknown>
+  ): Promise<unknown> {
+    return this.makeRequest(`/api/bookings/${bookingId}/payment`, {
+      method: "POST",
+      body: JSON.stringify(paymentData),
+    });
+  }
+
+  async checkIn(
+    bookingId: string,
+    checkInData?: Record<string, unknown>
+  ): Promise<unknown> {
+    return this.makeRequest(`/api/bookings/${bookingId}/checkin`, {
+      method: "POST",
+      body: JSON.stringify(checkInData || {}),
+    });
+  }
+
+  // Messaging endpoints
+  async getMessages(
+    conversationId: string,
+    page?: number,
+    limit?: number
+  ): Promise<unknown> {
+    const queryParams = new URLSearchParams();
+    if (page) queryParams.set("page", page.toString());
+    if (limit) queryParams.set("limit", limit.toString());
+
+    return this.makeRequest(
+      `/api/conversations/${conversationId}/messages?${queryParams.toString()}`
+    );
+  }
+
+  async sendMessage(messageData: Record<string, unknown>): Promise<unknown> {
+    return this.makeRequest("/api/messages", {
+      method: "POST",
+      body: JSON.stringify(messageData),
+    });
+  }
+
+  async markMessagesAsRead(messageIds: string[]): Promise<unknown> {
+    return this.makeRequest("/api/messages/mark-read", {
+      method: "PATCH",
+      body: JSON.stringify({ messageIds }),
+    });
+  }
+
+  async getConversations(): Promise<unknown> {
+    return this.makeRequest("/api/conversations");
   }
 }

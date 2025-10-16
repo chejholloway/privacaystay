@@ -7,6 +7,9 @@ import { PropertyDetailsScreen } from "../screens/property/PropertyDetailsScreen
 import { BookingScreen } from "../screens/booking/BookingScreen";
 import { BookingPaymentScreen } from "../screens/booking/BookingPaymentScreen";
 import { BookingConfirmationScreen } from "../screens/booking/BookingConfirmationScreen";
+import { BookingDetailsScreen } from "../screens/booking/BookingDetailsScreen";
+import { CheckInScreen } from "../screens/booking/CheckInScreen";
+import { MessagesScreen } from "../screens/booking/MessagesScreen";
 import { LoadingSpinner } from "../components/common/LoadingSpinner";
 import { useAuth } from "../hooks/useAuth";
 import { RootStackParamList } from "./types";
@@ -48,6 +51,21 @@ export const RootNavigator: React.FC = () => {
             <Stack.Screen
               name="BookingConfirmation"
               component={BookingConfirmationScreen}
+              options={{ headerShown: false }}
+            />
+            <Stack.Screen
+              name="BookingDetails"
+              component={BookingDetailsScreen}
+              options={{ headerShown: false }}
+            />
+            <Stack.Screen
+              name="CheckIn"
+              component={CheckInScreen}
+              options={{ headerShown: false }}
+            />
+            <Stack.Screen
+              name="Messages"
+              component={MessagesScreen}
               options={{ headerShown: false }}
             />
           </>

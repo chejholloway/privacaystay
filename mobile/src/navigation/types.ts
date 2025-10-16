@@ -13,7 +13,7 @@ export type AuthStackParamList = {
 export type MainTabParamList = {
   Search: undefined;
   Bookings: undefined;
-  Host: undefined;
+  Messages: undefined;
   Profile: undefined;
 };
 
@@ -26,8 +26,14 @@ export type RootStackParamList = {
   Auth: undefined;
   Main: undefined;
   PropertyDetails: { propertyId: string };
-  Booking: { property: any };
-  BookingPayment: { bookingData: any };
-  BookingConfirmation: { booking: any };
+  Booking: { property: unknown };
+  BookingPayment: { bookingData: unknown };
+  BookingConfirmation: { booking: unknown };
   BookingDetails: { bookingId: string };
+  CheckIn: { bookingId: string };
+  Messages: {
+    conversationId: string;
+    recipientId: string;
+    bookingId?: string;
+  };
 };

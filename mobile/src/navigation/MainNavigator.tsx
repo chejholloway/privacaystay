@@ -2,11 +2,12 @@ import React from "react";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { Ionicons } from "@expo/vector-icons";
 import { ProfileNavigator } from "./ProfileNavigator";
+import { SearchScreen } from "../screens/search/SearchScreen";
+import { BookingsListScreen } from "../screens/booking/BookingsListScreen";
+import { ConversationsScreen } from "../screens/booking/ConversationsScreen";
 import { MainTabParamList } from "./types";
 
 // Placeholder screens - these will be implemented in later tasks
-const SearchScreen = () => null;
-const BookingsScreen = () => null;
 const HostScreen = () => null;
 
 const Tab = createBottomTabNavigator<MainTabParamList>();
@@ -25,8 +26,8 @@ export const MainNavigator: React.FC = () => {
             case "Bookings":
               iconName = focused ? "calendar" : "calendar-outline";
               break;
-            case "Host":
-              iconName = focused ? "home" : "home-outline";
+            case "Messages":
+              iconName = focused ? "chatbubble" : "chatbubble-outline";
               break;
             case "Profile":
               iconName = focused ? "person" : "person-outline";
@@ -43,8 +44,8 @@ export const MainNavigator: React.FC = () => {
       })}
     >
       <Tab.Screen name="Search" component={SearchScreen} />
-      <Tab.Screen name="Bookings" component={BookingsScreen} />
-      <Tab.Screen name="Host" component={HostScreen} />
+      <Tab.Screen name="Bookings" component={BookingsListScreen} />
+      <Tab.Screen name="Messages" component={ConversationsScreen} />
       <Tab.Screen name="Profile" component={ProfileNavigator} />
     </Tab.Navigator>
   );
