@@ -13,6 +13,7 @@ import { Button } from "../../components/common/Button";
 import { Input } from "../../components/common/Input";
 import { LoadingSpinner } from "../../components/common/LoadingSpinner";
 import { useAuth } from "../../hooks/useAuth";
+import { AuthService } from "../../services/auth/AuthService";
 import { AuthStackParamList } from "../../navigation/types";
 
 type RegisterScreenNavigationProp = StackNavigationProp<
@@ -108,13 +109,28 @@ export const RegisterScreen: React.FC<Props> = ({ navigation }) => {
     if (!validateForm()) return;
 
     try {
-      await register({
-        fullName: formData.fullName.trim(),
+      const credentials = {
         email: formData.email.trim().toLowerCase(),
         password: formData.password,
+      };
+
+      await register({
+        fullName: formData.fullName.trim(),
+        email: credentials.email,
+        password: credentials.password,
         inviteCode: formData.inviteCode.trim().toUpperCase(),
       });
-      // Navigation will be handled by the auth state change
+
+      // Check if biometric setup should be offered
+      const authService = AuthService.getInstance();
+      const isBiometricAvailable = await authService.isBiometricAvailable();
+      const isBiometricEnabled = await authService.isBiometricEnabled();
+
+      if (isBiometricAvailable && !isBiometricEnabled) {
+        // Navigate to biometric setup screen
+        navigation.navigate("BiometricSetup", { credentials });
+      }
+      // Otherwise, navigation will be handled by the auth state change
     } catch (err) {
       // Error is handled by the useAuth hook and displayed via Alert
       console.error("Registration error:", err);

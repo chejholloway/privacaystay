@@ -78,7 +78,7 @@ export const useAuth = () => {
     }
   }, [dispatch]);
 
-  const enableBiometricAuth = useCallback(
+  const enableBiometricAuthentication = useCallback(
     async (credentials: LoginCredentials) => {
       const result = await dispatch(enableBiometricAuth(credentials));
       if (enableBiometricAuth.fulfilled.match(result)) {
@@ -90,7 +90,7 @@ export const useAuth = () => {
     [dispatch]
   );
 
-  const disableBiometricAuth = useCallback(async () => {
+  const disableBiometricAuthentication = useCallback(async () => {
     const result = await dispatch(disableBiometricAuth());
     if (disableBiometricAuth.fulfilled.match(result)) {
       return result.payload;
@@ -118,8 +118,8 @@ export const useAuth = () => {
     logout,
     loginWithBiometric,
     enableBiometric,
-    enableBiometricAuth,
-    disableBiometricAuth,
+    enableBiometricAuth: enableBiometricAuthentication,
+    disableBiometricAuth: disableBiometricAuthentication,
     clearError: clearAuthError,
   };
 };

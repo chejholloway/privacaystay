@@ -43,9 +43,21 @@ export const BiometricLoginButton: React.FC = () => {
           ? error.message
           : "Biometric authentication failed";
 
-      Alert.alert("Authentication Failed", errorMessage, [
-        { text: "OK", onPress: clearError },
-      ]);
+      // Check if this is a cancellation error (user cancelled)
+      if (errorMessage.includes("cancelled")) {
+        // Don't show an alert for user cancellation
+        clearError();
+        return;
+      }
+
+      // Show error with appropriate title and message
+      const title = errorMessage.includes("locked")
+        ? "Authentication Locked"
+        : errorMessage.includes("credentials")
+          ? "Setup Required"
+          : "Authentication Failed";
+
+      Alert.alert(title, errorMessage, [{ text: "OK", onPress: clearError }]);
     } finally {
       setIsLoading(false);
     }
@@ -64,9 +76,7 @@ export const BiometricLoginButton: React.FC = () => {
       activeOpacity={0.8}
     >
       <Ionicons
-        name={
-          biometricType.includes("Face") ? "face-recognition" : "finger-print"
-        }
+        name={biometricType.includes("Face") ? "scan" : "finger-print"}
         size={24}
         color="#007AFF"
       />

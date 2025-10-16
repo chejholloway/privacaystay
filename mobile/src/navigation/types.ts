@@ -2,6 +2,12 @@ export type AuthStackParamList = {
   Login: undefined;
   Register: undefined;
   ForgotPassword: undefined;
+  BiometricSetup: {
+    credentials: {
+      email: string;
+      password: string;
+    };
+  };
 };
 
 export type MainTabParamList = {
@@ -9,6 +15,11 @@ export type MainTabParamList = {
   Bookings: undefined;
   Host: undefined;
   Profile: undefined;
+};
+
+export type ProfileStackParamList = {
+  ProfileHome: undefined;
+  BiometricSettings: undefined;
 };
 
 export type RootStackParamList = {

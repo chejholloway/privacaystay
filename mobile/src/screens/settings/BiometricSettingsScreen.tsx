@@ -113,11 +113,7 @@ export const BiometricSettingsScreen: React.FC = () => {
       <View style={styles.section}>
         <View style={styles.header}>
           <Ionicons
-            name={
-              biometricType.includes("Face")
-                ? "face-recognition"
-                : "finger-print"
-            }
+            name={biometricType.includes("Face") ? "scan" : "finger-print"}
             size={24}
             color="#007AFF"
           />

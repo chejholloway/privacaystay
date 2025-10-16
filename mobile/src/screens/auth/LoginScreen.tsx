@@ -14,6 +14,7 @@ import { Input } from "../../components/common/Input";
 import { LoadingSpinner } from "../../components/common/LoadingSpinner";
 import { BiometricLoginButton } from "../../components/auth/BiometricLoginButton";
 import { useAuth } from "../../hooks/useAuth";
+import { AuthService } from "../../services/auth/AuthService";
 import { AuthStackParamList } from "../../navigation/types";
 
 type LoginScreenNavigationProp = StackNavigationProp<
@@ -74,11 +75,23 @@ export const LoginScreen: React.FC<Props> = ({ navigation }) => {
     if (!validateForm()) return;
 
     try {
-      await login({
+      const credentials = {
         email: formData.email.trim().toLowerCase(),
         password: formData.password,
-      });
-      // Navigation will be handled by the auth state change
+      };
+
+      await login(credentials);
+
+      // Check if biometric setup should be offered
+      const authService = AuthService.getInstance();
+      const isBiometricAvailable = await authService.isBiometricAvailable();
+      const isBiometricEnabled = await authService.isBiometricEnabled();
+
+      if (isBiometricAvailable && !isBiometricEnabled) {
+        // Navigate to biometric setup screen
+        navigation.navigate("BiometricSetup", { credentials });
+      }
+      // Otherwise, navigation will be handled by the auth state change
     } catch (err) {
       // Error is handled by the useAuth hook and displayed via Alert
       console.error("Login error:", err);

@@ -105,6 +105,7 @@ export class BiometricService {
             break;
           case "biometric_not_available":
             error = "Biometric authentication is not available";
+            warning = "Please check your device settings and try again";
             break;
           case "biometric_not_enrolled":
             error = "No biometric data is enrolled";
@@ -115,8 +116,18 @@ export class BiometricService {
             warning =
               "Too many failed attempts. Please try again later or use your passcode";
             break;
+          case "app_cancel":
+            error = "Authentication was cancelled by the app";
+            break;
+          case "invalid_context":
+            error = "Invalid authentication context";
+            break;
+          case "not_interactive":
+            error = "Authentication requires user interaction";
+            break;
           default:
             error = "Authentication failed";
+            warning = "Please try again or use your password";
         }
 
         return {

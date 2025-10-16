@@ -296,6 +296,22 @@ export class AuthService {
       );
 
       if (!biometricResult.success) {
+        // Handle specific biometric errors
+        if (biometricResult.error?.includes("cancelled")) {
+          return {
+            success: false,
+            error: "Authentication was cancelled",
+          };
+        }
+
+        if (biometricResult.error?.includes("locked")) {
+          return {
+            success: false,
+            error: "Biometric authentication is temporarily locked",
+            warning: "Please try again later or use your password",
+          };
+        }
+
         return biometricResult;
       }
 
@@ -306,17 +322,30 @@ export class AuthService {
           success: false,
           error:
             "No biometric credentials found. Please log in with your password first.",
+          warning: "You may need to set up biometric authentication again",
         };
       }
 
       // Authenticate with stored credentials
-      const { user, tokens } = await this.login(credentials);
+      try {
+        const { user, tokens } = await this.login(credentials);
+        return {
+          success: true,
+          user,
+          tokens,
+        };
+      } catch (loginError) {
+        // If login fails, clear biometric credentials as they may be invalid
+        await this.clearBiometricCredentials();
+        await this.setBiometricEnabled(false);
 
-      return {
-        success: true,
-        user,
-        tokens,
-      };
+        return {
+          success: false,
+          error: "Stored credentials are no longer valid",
+          warning:
+            "Please log in with your password and set up biometric authentication again",
+        };
+      }
     } catch (error) {
       console.error("Biometric authentication error:", error);
       return {

@@ -1,13 +1,13 @@
 import React from "react";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { Ionicons } from "@expo/vector-icons";
+import { ProfileNavigator } from "./ProfileNavigator";
 import { MainTabParamList } from "./types";
 
 // Placeholder screens - these will be implemented in later tasks
 const SearchScreen = () => null;
 const BookingsScreen = () => null;
 const HostScreen = () => null;
-const ProfileScreen = () => null;
 
 const Tab = createBottomTabNavigator<MainTabParamList>();
 
@@ -45,7 +45,7 @@ export const MainNavigator: React.FC = () => {
       <Tab.Screen name="Search" component={SearchScreen} />
       <Tab.Screen name="Bookings" component={BookingsScreen} />
       <Tab.Screen name="Host" component={HostScreen} />
-      <Tab.Screen name="Profile" component={ProfileScreen} />
+      <Tab.Screen name="Profile" component={ProfileNavigator} />
     </Tab.Navigator>
   );
 };

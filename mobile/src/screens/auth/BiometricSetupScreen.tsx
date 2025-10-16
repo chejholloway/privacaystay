@@ -94,7 +94,7 @@ export const BiometricSetupScreen: React.FC<Props> = ({
         <Ionicons
           name={
             biometricType.includes("Face")
-              ? "face-recognition-outline"
+              ? "scan-outline"
               : "finger-print-outline"
           }
           size={80}
