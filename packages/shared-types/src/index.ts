@@ -257,3 +257,6 @@ export interface UserSession {
 
 // Re-export notification types
 export * from "./notification";
+
+// Re-export auth types
+export * from "./auth";

@@ -22,20 +22,4 @@ export interface AuthState {
   error: string | null;
 }
 
-export interface LoginCredentials {
-  email: string;
-  password: string;
-}
-
-export interface RegisterCredentials {
-  email: string;
-  password: string;
-  fullName: string;
-  inviteCode: string;
-}
-
-export interface BiometricAuthResult {
-  success: boolean;
-  error?: string;
-  warning?: string;
-}
+// Auth types are now in src/auth.ts and re-exported from src/index.ts
