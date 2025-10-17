@@ -3,6 +3,7 @@ import * as Device from "expo-device";
 import Constants from "expo-constants";
 import { Platform } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { log } from "../utils/logger";
 
 // Configure notification behavior
 Notifications.setNotificationHandler({
@@ -10,6 +11,8 @@ Notifications.setNotificationHandler({
     shouldShowAlert: true,
     shouldPlaySound: true,
     shouldSetBadge: true,
+    shouldShowBanner: true,
+    shouldShowList: true,
   }),
 });
 
@@ -61,7 +64,7 @@ class NotificationService {
       // Request permissions
       const hasPermission = await this.requestPermissions();
       if (!hasPermission) {
-        console.warn("Notification permissions not granted");
+        log.warn("Notification permissions not granted");
         return false;
       }
 
@@ -75,7 +78,7 @@ class NotificationService {
 
       return false;
     } catch (error) {
-      console.error("Failed to initialize notification service:", error);
+      log.error("Failed to initialize notification service:", error);
       return false;
     }
   }
@@ -86,7 +89,7 @@ class NotificationService {
   async requestPermissions(): Promise<boolean> {
     try {
       if (!Device.isDevice) {
-        console.warn("Push notifications only work on physical devices");
+        log.warn("Push notifications only work on physical devices");
         return false;
       }
 
@@ -100,13 +103,13 @@ class NotificationService {
       }
 
       if (finalStatus !== "granted") {
-        console.warn("Notification permission denied");
+        log.warn("Notification permission denied");
         return false;
       }
 
       return true;
     } catch (error) {
-      console.error("Error requesting notification permissions:", error);
+      log.error("Error requesting notification permissions:", error);
       return false;
     }
   }
@@ -117,7 +120,7 @@ class NotificationService {
   async registerForPushNotifications(): Promise<string | null> {
     try {
       if (!Device.isDevice) {
-        console.warn("Push notifications only work on physical devices");
+        log.warn("Push notifications only work on physical devices");
         return null;
       }
 
@@ -137,7 +140,7 @@ class NotificationService {
 
       return tokenData.data;
     } catch (error) {
-      console.error("Error registering for push notifications:", error);
+      log.error("Error registering for push notifications:", error);
       return null;
     }
   }
@@ -172,7 +175,7 @@ class NotificationService {
     try {
       await AsyncStorage.setItem("pushToken", token);
     } catch (error) {
-      console.error("Error saving push token:", error);
+      log.error("Error saving push token:", error);
     }
   }
 
@@ -187,7 +190,7 @@ class NotificationService {
       }
       return token;
     } catch (error) {
-      console.error("Error loading push token:", error);
+      log.error("Error loading push token:", error);
       return null;
     }
   }
@@ -205,7 +208,7 @@ class NotificationService {
         JSON.stringify(this.preferences)
       );
     } catch (error) {
-      console.error("Error updating notification preferences:", error);
+      log.error("Error updating notification preferences:", error);
     }
   }
 
@@ -226,7 +229,7 @@ class NotificationService {
         this.preferences = { ...this.preferences, ...JSON.parse(stored) };
       }
     } catch (error) {
-      console.error("Error loading notification preferences:", error);
+      log.error("Error loading notification preferences:", error);
     }
   }
 
@@ -253,7 +256,7 @@ class NotificationService {
         vibrationEnabled: true,
       };
     } catch (error) {
-      console.error("Error clearing notification data:", error);
+      log.error("Error clearing notification data:", error);
     }
   }
 
@@ -304,10 +307,12 @@ class NotificationService {
    */
   async openNotificationSettings(): Promise<void> {
     if (Platform.OS === "ios") {
-      await Notifications.openSettingsAsync();
+      // Use Linking to open iOS settings since openSettingsAsync may not be available
+      const { Linking } = require("react-native");
+      await Linking.openURL("app-settings:");
     } else {
       // For Android, we would need to use a different approach
-      console.log("Opening notification settings not supported on Android");
+      log.info("Opening notification settings not supported on Android");
     }
   }
 }

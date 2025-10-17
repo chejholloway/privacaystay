@@ -1,5 +1,13 @@
-import { BaseApiClient } from "./base-api-client";
-import { PushToken } from "../../shared-types/src/notification";
+// Define fetch types for compatibility
+declare const fetch: (url: string, init?: any) => Promise<any>;
+
+// Define interfaces locally for now
+interface PushToken {
+  token: string;
+  type: "expo" | "fcm" | "apns";
+  deviceId: string;
+  platform: "ios" | "android";
+}
 
 export interface NotificationPreferences {
   bookingUpdates: boolean;
@@ -43,7 +51,60 @@ export interface NotificationAnalytics {
   openRate: number;
 }
 
-export class NotificationApi extends BaseApiClient {
+export class NotificationApi {
+  private baseURL: string;
+
+  constructor(baseURL: string = "") {
+    this.baseURL = baseURL;
+  }
+
+  private async request<T>(
+    method: string,
+    endpoint: string,
+    data?: any,
+    options?: any
+  ): Promise<T> {
+    // Simplified request implementation for now
+    const url = `${this.baseURL}${endpoint}`;
+    const config: any = {
+      method,
+      headers: {
+        "Content-Type": "application/json",
+        ...options?.headers,
+      },
+    };
+
+    if (data && method !== "GET") {
+      config.body = JSON.stringify(data);
+    }
+
+    if (method === "GET" && options?.params) {
+      const params = new URLSearchParams(options.params);
+      const fullUrl = `${url}?${params}`;
+      const response = await fetch(fullUrl, config);
+      return response.json();
+    }
+
+    const response = await fetch(url, config);
+    return response.json();
+  }
+
+  private async get<T>(endpoint: string, options?: any): Promise<T> {
+    return this.request<T>("GET", endpoint, undefined, options);
+  }
+
+  private async post<T>(endpoint: string, data?: any): Promise<T> {
+    return this.request<T>("POST", endpoint, data);
+  }
+
+  private async put<T>(endpoint: string, data?: any): Promise<T> {
+    return this.request<T>("PUT", endpoint, data);
+  }
+
+  private async delete<T>(endpoint: string): Promise<T> {
+    return this.request<T>("DELETE", endpoint);
+  }
+
   /**
    * Register device for push notifications
    */

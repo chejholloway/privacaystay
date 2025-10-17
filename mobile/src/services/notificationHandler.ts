@@ -1,6 +1,7 @@
 import * as Notifications from "expo-notifications";
 import { Linking } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { log } from "../utils/logger";
 
 export interface NotificationData {
   type: "booking" | "message" | "payment" | "general";
@@ -80,7 +81,7 @@ class NotificationHandler {
       data: content.data,
       timestamp: notification.date,
       read: false,
-      deepLink: content.data?.deepLink,
+      deepLink: content.data?.deepLink as string | undefined,
     };
   }
 
@@ -109,7 +110,7 @@ class NotificationHandler {
         const deepLinkData = this.parseDeepLink(notification.deepLink);
         this.navigateToScreen(deepLinkData);
       } catch (error) {
-        console.error("Error handling deep link:", error);
+        log.error("Error handling deep link:", error);
       }
     }
   }
@@ -157,7 +158,7 @@ class NotificationHandler {
   private navigateToScreen(deepLinkData: DeepLinkData) {
     // This would typically use a navigation service
     // For now, we'll just log the navigation intent
-    console.log("Navigate to:", deepLinkData);
+    log.debug("Navigate to:", deepLinkData);
 
     // In a real implementation, you would use something like:
     // NavigationService.navigate(deepLinkData.screen, deepLinkData.params);
@@ -256,7 +257,7 @@ class NotificationHandler {
         JSON.stringify(this.notificationHistory)
       );
     } catch (error) {
-      console.error("Error saving notification history:", error);
+      log.error("Error saving notification history:", error);
     }
   }
 
@@ -271,7 +272,7 @@ class NotificationHandler {
         await this.updateAppBadge();
       }
     } catch (error) {
-      console.error("Error loading notification history:", error);
+      log.error("Error loading notification history:", error);
     }
   }
 
@@ -304,7 +305,7 @@ class NotificationHandler {
       try {
         (listener as any)(...args);
       } catch (error) {
-        console.error(`Error in ${event} listener:`, error);
+        log.error(`Error in ${event} listener:`, error);
       }
     });
   }
@@ -321,7 +322,7 @@ class NotificationHandler {
         this.handleDeepLink(notificationData);
       }
     } catch (error) {
-      console.error("Error handling app launch from notification:", error);
+      log.error("Error handling app launch from notification:", error);
     }
   }
 
