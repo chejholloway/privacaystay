@@ -1,13 +1,13 @@
-import React from "react";
+import React from 'react';
 import {
   View,
   Text,
   StyleSheet,
   TouchableOpacity,
   Dimensions,
-} from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
-import { Ionicons } from "@expo/vector-icons";
+} from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { Ionicons } from '@expo/vector-icons';
 
 interface Property {
   id: string;
@@ -34,9 +34,9 @@ export const BookingCard: React.FC<BookingCardProps> = ({
   onCallHost,
 }) => {
   const formatPrice = (price: number) => {
-    return new Intl.NumberFormat("en-US", {
-      style: "currency",
-      currency: "USD",
+    return new Intl.NumberFormat('en-US', {
+      style: 'currency',
+      currency: 'USD',
       minimumFractionDigits: 0,
       maximumFractionDigits: 0,
     }).format(price);
@@ -44,7 +44,7 @@ export const BookingCard: React.FC<BookingCardProps> = ({
 
   return (
     <View style={styles.container}>
-      <SafeAreaView edges={["bottom"]} style={styles.safeArea}>
+      <SafeAreaView edges={['bottom']} style={styles.safeArea}>
         <View style={styles.card}>
           <View style={styles.header}>
             <View style={styles.priceSection}>
@@ -103,19 +103,19 @@ export const BookingCard: React.FC<BookingCardProps> = ({
 
 const styles = StyleSheet.create({
   container: {
-    position: "absolute",
+    position: 'absolute',
     bottom: 0,
     left: 0,
     right: 0,
-    backgroundColor: "transparent",
+    backgroundColor: 'transparent',
   },
   safeArea: {
-    backgroundColor: "#fff",
+    backgroundColor: '#fff',
   },
   card: {
-    backgroundColor: "#fff",
+    backgroundColor: '#fff',
     borderTopWidth: 1,
-    borderTopColor: "#f0f0f0",
+    borderTopColor: '#f0f0f0',
     paddingHorizontal: 16,
     paddingTop: 16,
     paddingBottom: 8,
@@ -124,77 +124,77 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   priceSection: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
   },
   price: {
     fontSize: 20,
-    fontWeight: "700",
-    color: "#333",
+    fontWeight: '700',
+    color: '#333',
   },
   priceUnit: {
     fontSize: 16,
-    fontWeight: "400",
-    color: "#666",
+    fontWeight: '400',
+    color: '#666',
   },
   rating: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
   },
   ratingText: {
     fontSize: 14,
-    fontWeight: "500",
-    color: "#333",
+    fontWeight: '500',
+    color: '#333',
     marginLeft: 4,
   },
   reviewCount: {
     fontSize: 14,
-    color: "#666",
+    color: '#666',
     marginLeft: 2,
   },
   actions: {
     marginBottom: 12,
   },
   bookButton: {
-    backgroundColor: "#FF385C",
+    backgroundColor: '#FF385C',
     paddingVertical: 14,
     borderRadius: 8,
-    alignItems: "center",
+    alignItems: 'center',
     marginBottom: 8,
   },
   bookButtonText: {
     fontSize: 16,
-    fontWeight: "600",
-    color: "#fff",
+    fontWeight: '600',
+    color: '#fff',
   },
   instantBookInfo: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   instantBookText: {
     fontSize: 14,
-    color: "#007AFF",
+    color: '#007AFF',
     marginLeft: 4,
   },
   contactOptions: {
-    flexDirection: "row",
-    justifyContent: "space-around",
+    flexDirection: 'row',
+    justifyContent: 'space-around',
     paddingVertical: 8,
     borderTopWidth: 1,
-    borderTopColor: "#f0f0f0",
+    borderTopColor: '#f0f0f0',
   },
   contactButton: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     paddingVertical: 8,
     paddingHorizontal: 16,
   },
   contactButtonText: {
     fontSize: 14,
-    color: "#007AFF",
-    fontWeight: "500",
+    color: '#007AFF',
+    fontWeight: '500',
     marginLeft: 8,
   },
 });

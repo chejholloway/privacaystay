@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState } from 'react';
 import {
   View,
   TextInput,
@@ -6,8 +6,8 @@ import {
   StyleSheet,
   TouchableOpacity,
   TextInputProps,
-} from "react-native";
-import { Ionicons } from "@expo/vector-icons";
+} from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 
 interface InputProps extends TextInputProps {
   label?: string;
@@ -55,7 +55,7 @@ export const Input: React.FC<InputProps> = ({
             onPress={togglePasswordVisibility}
           >
             <Ionicons
-              name={isPasswordVisible ? "eye-off" : "eye"}
+              name={isPasswordVisible ? 'eye-off' : 'eye'}
               size={20}
               color="#8E8E93"
             />
@@ -73,37 +73,37 @@ const styles = StyleSheet.create({
   },
   label: {
     fontSize: 14,
-    fontWeight: "500",
-    color: "#1C1C1E",
+    fontWeight: '500',
+    color: '#1C1C1E',
     marginBottom: 8,
   },
   inputContainer: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     borderWidth: 1,
-    borderColor: "#D1D1D6",
+    borderColor: '#D1D1D6',
     borderRadius: 8,
-    backgroundColor: "#FFFFFF",
+    backgroundColor: '#FFFFFF',
   },
   focused: {
-    borderColor: "#007AFF",
+    borderColor: '#007AFF',
   },
   error: {
-    borderColor: "#FF3B30",
+    borderColor: '#FF3B30',
   },
   input: {
     flex: 1,
     height: 50,
     paddingHorizontal: 16,
     fontSize: 16,
-    color: "#1C1C1E",
+    color: '#1C1C1E',
   },
   eyeIcon: {
     padding: 15,
   },
   errorText: {
     fontSize: 12,
-    color: "#FF3B30",
+    color: '#FF3B30',
     marginTop: 4,
   },
 });

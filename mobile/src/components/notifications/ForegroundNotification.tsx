@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect } from 'react';
 import {
   View,
   Text,
@@ -6,12 +6,12 @@ import {
   Animated,
   TouchableOpacity,
   Dimensions,
-} from "react-native";
-import { PanGestureHandler, State } from "react-native-gesture-handler";
-import { useNotificationHandler } from "../../hooks/useNotificationHandler";
-import { NotificationData } from "../../services/notificationHandler";
+} from 'react-native';
+import { PanGestureHandler, State } from 'react-native-gesture-handler';
+import { useNotificationHandler } from '../../hooks/useNotificationHandler';
+import { NotificationData } from '../../services/notificationHandler';
 
-const { width: screenWidth } = Dimensions.get("window");
+const { width: screenWidth } = Dimensions.get('window');
 
 interface ForegroundNotificationProps {
   autoHideDuration?: number;
@@ -32,10 +32,10 @@ const ForegroundNotification: React.FC<ForegroundNotificationProps> = ({
 
   useEffect(() => {
     // Listen for new notifications
-    const { addEventListener } = require("../../services/notificationHandler");
+    const { addEventListener } = require('../../services/notificationHandler');
 
     const unsubscribe = addEventListener(
-      "received",
+      'received',
       (notification: NotificationData) => {
         showNotification(notification);
       }
@@ -138,16 +138,16 @@ const ForegroundNotification: React.FC<ForegroundNotificationProps> = ({
     }
   };
 
-  const getNotificationIcon = (type: NotificationData["type"]) => {
+  const getNotificationIcon = (type: NotificationData['type']) => {
     switch (type) {
-      case "booking":
-        return "📅";
-      case "message":
-        return "💬";
-      case "payment":
-        return "💳";
+      case 'booking':
+        return '📅';
+      case 'message':
+        return '💬';
+      case 'payment':
+        return '💳';
       default:
-        return "🔔";
+        return '🔔';
     }
   };
 
@@ -202,19 +202,19 @@ const ForegroundNotification: React.FC<ForegroundNotificationProps> = ({
 
 const styles = StyleSheet.create({
   container: {
-    position: "absolute",
+    position: 'absolute',
     top: 50, // Below status bar
     left: 16,
     right: 16,
     zIndex: 1000,
   },
   notification: {
-    backgroundColor: "white",
+    backgroundColor: 'white',
     borderRadius: 12,
     padding: 16,
-    flexDirection: "row",
-    alignItems: "center",
-    shadowColor: "#000",
+    flexDirection: 'row',
+    alignItems: 'center',
+    shadowColor: '#000',
     shadowOffset: {
       width: 0,
       height: 2,
@@ -223,12 +223,12 @@ const styles = StyleSheet.create({
     shadowRadius: 8,
     elevation: 8,
     borderLeftWidth: 4,
-    borderLeftColor: "#007AFF",
+    borderLeftColor: '#007AFF',
   },
   content: {
     flex: 1,
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
   },
   icon: {
     fontSize: 24,
@@ -239,13 +239,13 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 16,
-    fontWeight: "600",
-    color: "#333",
+    fontWeight: '600',
+    color: '#333',
     marginBottom: 2,
   },
   body: {
     fontSize: 14,
-    color: "#666",
+    color: '#666',
     lineHeight: 18,
   },
   dismissButton: {
@@ -253,14 +253,14 @@ const styles = StyleSheet.create({
     width: 24,
     height: 24,
     borderRadius: 12,
-    backgroundColor: "#f0f0f0",
-    justifyContent: "center",
-    alignItems: "center",
+    backgroundColor: '#f0f0f0',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   dismissText: {
     fontSize: 18,
-    color: "#666",
-    fontWeight: "300",
+    color: '#666',
+    fontWeight: '300',
   },
 });
 

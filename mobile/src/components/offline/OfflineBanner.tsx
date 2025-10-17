@@ -1,17 +1,17 @@
-import React from "react";
+import React from 'react';
 import {
   View,
   Text,
   StyleSheet,
   TouchableOpacity,
   Animated,
-} from "react-native";
-import { useSelector } from "react-redux";
-import { Ionicons } from "@expo/vector-icons";
+} from 'react-native';
+import { useSelector } from 'react-redux';
+import { Ionicons } from '@expo/vector-icons';
 import {
   selectIsOnline,
   selectQueuedActionsCount,
-} from "../../store/slices/offlineSlice";
+} from '../../store/slices/offlineSlice';
 
 interface OfflineBannerProps {
   message?: string;
@@ -63,7 +63,7 @@ export const OfflineBanner: React.FC<OfflineBannerProps> = ({
         ? `You're offline. ${queuedActionsCount} actions will sync when connected.`
         : "You're offline. Some features may be limited.";
     }
-    return "";
+    return '';
   };
 
   if (isOnline || dismissed) {
@@ -116,10 +116,10 @@ export const OfflineBanner: React.FC<OfflineBannerProps> = ({
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: "#FFF3CD",
+    backgroundColor: '#FFF3CD',
     borderBottomWidth: 1,
-    borderBottomColor: "#FFEAA7",
-    shadowColor: "#000",
+    borderBottomColor: '#FFEAA7',
+    shadowColor: '#000',
     shadowOffset: {
       width: 0,
       height: 2,
@@ -129,8 +129,8 @@ const styles = StyleSheet.create({
     elevation: 2,
   },
   content: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     paddingHorizontal: 16,
     paddingVertical: 12,
   },
@@ -140,25 +140,25 @@ const styles = StyleSheet.create({
   message: {
     flex: 1,
     fontSize: 14,
-    color: "#856404",
+    color: '#856404',
     lineHeight: 20,
   },
   actions: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     marginLeft: 12,
   },
   actionButton: {
-    backgroundColor: "#007AFF",
+    backgroundColor: '#007AFF',
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 4,
     marginRight: 8,
   },
   actionButtonText: {
-    color: "white",
+    color: 'white',
     fontSize: 12,
-    fontWeight: "600",
+    fontWeight: '600',
   },
   dismissButton: {
     padding: 4,

@@ -1,16 +1,16 @@
-import React from "react";
-import { View, Text, StyleSheet, ActivityIndicator } from "react-native";
+import React from 'react';
+import { View, Text, StyleSheet, ActivityIndicator } from 'react-native';
 
 interface LoadingSpinnerProps {
   message?: string;
-  size?: "small" | "large";
+  size?: 'small' | 'large';
   color?: string;
 }
 
 export const LoadingSpinner: React.FC<LoadingSpinnerProps> = ({
-  message = "Loading...",
-  size = "large",
-  color = "#007AFF",
+  message = 'Loading...',
+  size = 'large',
+  color = '#007AFF',
 }) => {
   return (
     <View style={styles.container}>
@@ -23,14 +23,14 @@ export const LoadingSpinner: React.FC<LoadingSpinnerProps> = ({
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    alignItems: "center",
-    justifyContent: "center",
+    alignItems: 'center',
+    justifyContent: 'center',
     paddingVertical: 64,
   },
   message: {
     fontSize: 14,
-    color: "#666",
+    color: '#666',
     marginTop: 16,
-    textAlign: "center",
+    textAlign: 'center',
   },
 });

@@ -1,0 +1,99 @@
+name: Mobile Build Check
+
+on:
+  push:
+    branches: [main, develop]
+    paths:
+      - 'mobile/**'
+      - 'packages/**'
+  pull_request:
+    branches: [main, develop]
+    paths:
+      - 'mobile/**'
+      - 'packages/**'
+
+jobs:
+  expo-build-check:
+    name: Expo Build Validation
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'npm'
+          cache-dependency-path: mobile/package-lock.json
+          
+      - name: Setup Expo CLI
+        run: npm install -g @expo/cli@latest
+        
+      - name: Install dependencies
+        working-directory: mobile
+        run: npm ci
+        
+      - name: Install shared packages
+        run: |
+          cd packages/shared-types && npm ci
+          cd ../api-client && npm ci
+          cd ../shared-utils && npm ci
+          
+      - name: Expo Doctor
+        working-directory: mobile
+        run: npx expo doctor
+        
+      - name: Check Expo configuration
+        working-directory: mobile
+        run: npx expo config --type public
+        
+      - name: Validate app.json/app.config.js
+        working-directory: mobile
+        run: |
+          if [ -f app.config.js ]; then
+            node -c app.config.js
+          fi
+          if [ -f app.json ]; then
+            npx jsonlint app.json
+          fi
+          
+  bundle-analysis:
+    name: Bundle Size Analysis
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'npm'
+          cache-dependency-path: mobile/package-lock.json
+          
+      - name: Install dependencies
+        working-directory: mobile
+        run: npm ci
+        
+      - name: Install shared packages
+        run: |
+          cd packages/shared-types && npm ci
+          cd ../api-client && npm ci
+          cd ../shared-utils && npm ci
+          
+      - name: Analyze bundle size
+        working-directory: mobile
+        run: |
+          npx expo export --platform web --output-dir dist
+          du -sh dist/
+          
+      - name: Bundle size report
+        working-directory: mobile
+        run: |
+          echo "## Bundle Size Report" >> $GITHUB_STEP_SUMMARY
+          echo "| Platform | Size |" >> $GITHUB_STEP_SUMMARY
+          echo "|----------|------|" >> $GITHUB_STEP_SUMMARY
+          echo "| Web | $(du -sh dist/ | cut -f1) |" >> $GITHUB_STEP_SUMMARY

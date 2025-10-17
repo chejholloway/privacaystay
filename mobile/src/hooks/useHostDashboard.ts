@@ -1,12 +1,12 @@
-import { useState, useEffect, useCallback } from "react";
-import { hostService } from "../services/hostService";
+import { useState, useEffect, useCallback } from 'react';
+import { hostService } from '../services/hostService';
 import {
   HostDashboardMetrics,
   RecentActivity,
   PendingAction,
   BookingRequest,
   HostProperty,
-} from "../types/host";
+} from '../types/host';
 
 export const useHostDashboard = () => {
   const [metrics, setMetrics] = useState<HostDashboardMetrics | null>(null);
@@ -30,9 +30,8 @@ export const useHostDashboard = () => {
       setRecentActivity(activityData);
       setPendingActions(actionsData);
     } catch (err) {
-      // eslint-disable-next-line no-console
-      console.error("Failed to load dashboard data:", err);
-      setError("Failed to load dashboard data");
+      console.error('Failed to load dashboard data:', err);
+      setError('Failed to load dashboard data');
     } finally {
       setLoading(false);
     }
@@ -53,7 +52,7 @@ export const useHostDashboard = () => {
 };
 
 export const useBookingRequests = (
-  status?: "pending" | "accepted" | "declined"
+  status?: 'pending' | 'accepted' | 'declined'
 ) => {
   const [requests, setRequests] = useState<BookingRequest[]>([]);
   const [loading, setLoading] = useState(true);
@@ -66,9 +65,8 @@ export const useBookingRequests = (
       const data = await hostService.getBookingRequests(status);
       setRequests(data);
     } catch (err) {
-      // eslint-disable-next-line no-console
-      console.error("Failed to load booking requests:", err);
-      setError("Failed to load booking requests");
+      console.error('Failed to load booking requests:', err);
+      setError('Failed to load booking requests');
     } finally {
       setLoading(false);
     }
@@ -85,8 +83,7 @@ export const useBookingRequests = (
         await loadRequests();
         return true;
       } catch (err) {
-        // eslint-disable-next-line no-console
-        console.error("Failed to accept request:", err);
+        console.error('Failed to accept request:', err);
         return false;
       }
     },
@@ -100,8 +97,7 @@ export const useBookingRequests = (
         await loadRequests();
         return true;
       } catch (err) {
-        // eslint-disable-next-line no-console
-        console.error("Failed to decline request:", err);
+        console.error('Failed to decline request:', err);
         return false;
       }
     },
@@ -130,9 +126,8 @@ export const useHostProperties = () => {
       const data = await hostService.getHostProperties();
       setProperties(data);
     } catch (err) {
-      // eslint-disable-next-line no-console
-      console.error("Failed to load properties:", err);
-      setError("Failed to load properties");
+      console.error('Failed to load properties:', err);
+      setError('Failed to load properties');
     } finally {
       setLoading(false);
     }
@@ -143,14 +138,13 @@ export const useHostProperties = () => {
   }, [loadProperties]);
 
   const updatePropertyStatus = useCallback(
-    async (propertyId: string, status: "active" | "inactive") => {
+    async (propertyId: string, status: 'active' | 'inactive') => {
       try {
         await hostService.updatePropertyStatus(propertyId, status);
         await loadProperties();
         return true;
       } catch (err) {
-        // eslint-disable-next-line no-console
-        console.error("Failed to update property status:", err);
+        console.error('Failed to update property status:', err);
         return false;
       }
     },

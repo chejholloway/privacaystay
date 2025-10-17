@@ -1,14 +1,14 @@
-import { useCallback, useEffect, useState } from "react";
-import { useSelector } from "react-redux";
-import { Alert } from "react-native";
+import { useCallback, useEffect, useState } from 'react';
+import { useSelector } from 'react-redux';
+import { Alert } from 'react-native';
 import {
   selectIsOnline,
   selectQueuedActionsCount,
   selectSyncStatus,
   selectNetworkStatus,
-} from "../store/slices/offlineSlice";
-import { useOfflineActions } from "./useOfflineActions";
-import { log } from "../utils/logger";
+} from '../store/slices/offlineSlice';
+import { useOfflineActions } from './useOfflineActions';
+import { log } from '../utils/logger';
 
 export interface OfflineUIState {
   showOfflineIndicator: boolean;
@@ -43,7 +43,7 @@ export const useOfflineUI = () => {
       if (queuedActionsCount > 0) {
         return `${queuedActionsCount} actions pending sync`;
       }
-      return "";
+      return '';
     }
 
     if (queuedActionsCount > 0) {
@@ -74,18 +74,18 @@ export const useOfflineUI = () => {
     setBannerDismissed(true);
   }, []);
 
-  const showOfflineAlert = useCallback((actionName: string = "action") => {
+  const showOfflineAlert = useCallback((actionName: string = 'action') => {
     Alert.alert(
-      "No Internet Connection",
+      'No Internet Connection',
       `This ${actionName} requires an internet connection. It will be queued and executed when you're back online.`,
       [
-        { text: "OK", style: "default" },
+        { text: 'OK', style: 'default' },
         {
-          text: "View Queue",
-          style: "default",
+          text: 'View Queue',
+          style: 'default',
           onPress: () => {
             // This would navigate to the offline status screen
-            log.debug("Navigate to offline status screen");
+            log.debug('Navigate to offline status screen');
           },
         },
       ]
@@ -95,25 +95,25 @@ export const useOfflineUI = () => {
   const showSyncAlert = useCallback(() => {
     if (!isOnline) {
       Alert.alert(
-        "No Internet Connection",
-        "Please check your internet connection and try again.",
-        [{ text: "OK", style: "default" }]
+        'No Internet Connection',
+        'Please check your internet connection and try again.',
+        [{ text: 'OK', style: 'default' }]
       );
       return;
     }
 
     if (queuedActionsCount === 0) {
-      Alert.alert("Nothing to Sync", "All your data is already synced.", [
-        { text: "OK", style: "default" },
+      Alert.alert('Nothing to Sync', 'All your data is already synced.', [
+        { text: 'OK', style: 'default' },
       ]);
       return;
     }
 
-    Alert.alert("Sync Data", `Sync ${queuedActionsCount} pending actions?`, [
-      { text: "Cancel", style: "cancel" },
+    Alert.alert('Sync Data', `Sync ${queuedActionsCount} pending actions?`, [
+      { text: 'Cancel', style: 'cancel' },
       {
-        text: "Sync",
-        style: "default",
+        text: 'Sync',
+        style: 'default',
         onPress: triggerSync,
       },
     ]);
@@ -127,13 +127,13 @@ export const useOfflineUI = () => {
       }
 
       Alert.alert(
-        "Offline Action",
+        'Offline Action',
         `You're offline. This ${actionName} will be queued and executed when you're back online.`,
         [
-          { text: "Cancel", style: "cancel" },
+          { text: 'Cancel', style: 'cancel' },
           {
-            text: "Queue Action",
-            style: "default",
+            text: 'Queue Action',
+            style: 'default',
             onPress: onProceed,
           },
         ]
@@ -143,14 +143,14 @@ export const useOfflineUI = () => {
   );
 
   const getConnectionQuality = useCallback(() => {
-    if (!networkStatus.isConnected) return "offline";
-    if (!networkStatus.isInternetReachable) return "no-internet";
-    if (networkStatus.type === "wifi") return "excellent";
-    if (networkStatus.type === "cellular") {
+    if (!networkStatus.isConnected) return 'offline';
+    if (!networkStatus.isInternetReachable) return 'no-internet';
+    if (networkStatus.type === 'wifi') return 'excellent';
+    if (networkStatus.type === 'cellular') {
       // This is a simplified check - in reality you'd want to check signal strength
-      return "good";
+      return 'good';
     }
-    return "unknown";
+    return 'unknown';
   }, [networkStatus]);
 
   const shouldShowOfflineFeatures = useCallback(() => {
@@ -173,7 +173,7 @@ export const useOfflineUI = () => {
     if (days > 0) return `${days}d ${hours % 24}h offline`;
     if (hours > 0) return `${hours}h ${minutes % 60}m offline`;
     if (minutes > 0) return `${minutes}m offline`;
-    return "Just went offline";
+    return 'Just went offline';
   }, [getOfflineDuration]);
 
   return {

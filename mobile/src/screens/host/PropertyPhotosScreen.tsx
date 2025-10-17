@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -9,12 +9,12 @@ import {
   Image,
   FlatList,
   Platform,
-} from "react-native";
-import { useRoute } from "@react-navigation/native";
-import * as ImagePicker from "expo-image-picker";
-import * as ImageManipulator from "expo-image-manipulator";
-import { hostService } from "../../services/hostService";
-import { HostProperty } from "../../types/host";
+} from 'react-native';
+import { useRoute } from '@react-navigation/native';
+import * as ImagePicker from 'expo-image-picker';
+import * as ImageManipulator from 'expo-image-manipulator';
+import { hostService } from '../../services/hostService';
+import { HostProperty } from '../../types/host';
 
 export const PropertyPhotosScreen: React.FC = () => {
   const route = useRoute();
@@ -28,23 +28,20 @@ export const PropertyPhotosScreen: React.FC = () => {
   useEffect(() => {
     loadProperty();
     requestPermissions();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [propertyId]);
 
   const requestPermissions = async () => {
     // Request camera permissions
     const cameraPermission = await ImagePicker.requestCameraPermissionsAsync();
-    if (cameraPermission.status !== "granted") {
-      // eslint-disable-next-line no-console
-      console.log("Camera permission not granted");
+    if (cameraPermission.status !== 'granted') {
+      console.log('Camera permission not granted');
     }
 
     // Request media library permissions
     const mediaPermission =
       await ImagePicker.requestMediaLibraryPermissionsAsync();
-    if (mediaPermission.status !== "granted") {
-      // eslint-disable-next-line no-console
-      console.log("Media library permission not granted");
+    if (mediaPermission.status !== 'granted') {
+      console.log('Media library permission not granted');
     }
   };
 
@@ -53,9 +50,8 @@ export const PropertyPhotosScreen: React.FC = () => {
       const data = await hostService.getPropertyDetails(propertyId);
       setPhotos(data.images || []);
     } catch (error) {
-      // eslint-disable-next-line no-console
-      console.error("Failed to load property:", error);
-      Alert.alert("Error", "Failed to load property details");
+      console.error('Failed to load property:', error);
+      Alert.alert('Error', 'Failed to load property details');
     } finally {
       setLoading(false);
     }
@@ -70,8 +66,7 @@ export const PropertyPhotosScreen: React.FC = () => {
       );
       return manipResult.uri;
     } catch (error) {
-      // eslint-disable-next-line no-console
-      console.error("Failed to optimize image:", error);
+      console.error('Failed to optimize image:', error);
       return uri;
     }
   };
@@ -89,9 +84,8 @@ export const PropertyPhotosScreen: React.FC = () => {
         await uploadPhoto(result.assets[0].uri);
       }
     } catch (error) {
-      // eslint-disable-next-line no-console
-      console.error("Failed to take photo:", error);
-      Alert.alert("Error", "Failed to take photo");
+      console.error('Failed to take photo:', error);
+      Alert.alert('Error', 'Failed to take photo');
     }
   };
 
@@ -109,9 +103,8 @@ export const PropertyPhotosScreen: React.FC = () => {
         }
       }
     } catch (error) {
-      // eslint-disable-next-line no-console
-      console.error("Failed to pick photos:", error);
-      Alert.alert("Error", "Failed to pick photos");
+      console.error('Failed to pick photos:', error);
+      Alert.alert('Error', 'Failed to pick photos');
     }
   };
 
@@ -122,9 +115,9 @@ export const PropertyPhotosScreen: React.FC = () => {
       const optimizedUri = await optimizeImage(uri);
 
       // Get file info
-      const filename = optimizedUri.split("/").pop() || "photo.jpg";
+      const filename = optimizedUri.split('/').pop() || 'photo.jpg';
       const match = /\.(\w+)$/.exec(filename);
-      const type = match ? `image/${match[1]}` : "image/jpeg";
+      const type = match ? `image/${match[1]}` : 'image/jpeg';
 
       // Upload photo
       const result = await hostService.uploadPropertyPhoto(propertyId, {
@@ -135,31 +128,29 @@ export const PropertyPhotosScreen: React.FC = () => {
 
       // Update local state
       setPhotos([...photos, result.url]);
-      Alert.alert("Success", "Photo uploaded successfully");
+      Alert.alert('Success', 'Photo uploaded successfully');
     } catch (error) {
-      // eslint-disable-next-line no-console
-      console.error("Failed to upload photo:", error);
-      Alert.alert("Error", "Failed to upload photo");
+      console.error('Failed to upload photo:', error);
+      Alert.alert('Error', 'Failed to upload photo');
     } finally {
       setUploading(false);
     }
   };
 
   const handleDeletePhoto = (photoUrl: string) => {
-    Alert.alert("Delete Photo", "Are you sure you want to delete this photo?", [
-      { text: "Cancel", style: "cancel" },
+    Alert.alert('Delete Photo', 'Are you sure you want to delete this photo?', [
+      { text: 'Cancel', style: 'cancel' },
       {
-        text: "Delete",
-        style: "destructive",
+        text: 'Delete',
+        style: 'destructive',
         onPress: async () => {
           try {
             await hostService.deletePropertyPhoto(propertyId, photoUrl);
-            setPhotos(photos.filter((p) => p !== photoUrl));
-            Alert.alert("Success", "Photo deleted successfully");
+            setPhotos(photos.filter(p => p !== photoUrl));
+            Alert.alert('Success', 'Photo deleted successfully');
           } catch (error) {
-            // eslint-disable-next-line no-console
-            console.error("Failed to delete photo:", error);
-            Alert.alert("Error", "Failed to delete photo");
+            console.error('Failed to delete photo:', error);
+            Alert.alert('Error', 'Failed to delete photo');
           }
         },
       },
@@ -170,11 +161,10 @@ export const PropertyPhotosScreen: React.FC = () => {
     try {
       await hostService.reorderPropertyPhotos(propertyId, newOrder);
       setPhotos(newOrder);
-      Alert.alert("Success", "Photos reordered successfully");
+      Alert.alert('Success', 'Photos reordered successfully');
     } catch (error) {
-      // eslint-disable-next-line no-console
-      console.error("Failed to reorder photos:", error);
-      Alert.alert("Error", "Failed to reorder photos");
+      console.error('Failed to reorder photos:', error);
+      Alert.alert('Error', 'Failed to reorder photos');
     }
   };
 
@@ -272,7 +262,7 @@ export const PropertyPhotosScreen: React.FC = () => {
       <View style={styles.header}>
         <Text style={styles.headerTitle}>Property Photos</Text>
         <Text style={styles.headerSubtitle}>
-          {photos.length} photo{photos.length !== 1 ? "s" : ""}
+          {photos.length} photo{photos.length !== 1 ? 's' : ''}
         </Text>
         <Text style={styles.headerHint}>
           First photo will be the primary image
@@ -347,47 +337,47 @@ export const PropertyPhotosScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#F5F5F5",
+    backgroundColor: '#F5F5F5',
   },
   loadingContainer: {
     flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   header: {
-    backgroundColor: "#FFFFFF",
+    backgroundColor: '#FFFFFF',
     padding: 16,
     borderBottomWidth: 1,
-    borderBottomColor: "#E0E0E0",
+    borderBottomColor: '#E0E0E0',
   },
   headerTitle: {
     fontSize: 20,
-    fontWeight: "bold",
-    color: "#333",
+    fontWeight: 'bold',
+    color: '#333',
     marginBottom: 4,
   },
   headerSubtitle: {
     fontSize: 14,
-    color: "#666",
+    color: '#666',
     marginBottom: 4,
   },
   headerHint: {
     fontSize: 12,
-    color: "#999",
-    fontStyle: "italic",
+    color: '#999',
+    fontStyle: 'italic',
   },
   addButtonsContainer: {
-    flexDirection: "row",
+    flexDirection: 'row',
     padding: 16,
     gap: 12,
   },
   addButton: {
     flex: 1,
-    backgroundColor: "#FFFFFF",
+    backgroundColor: '#FFFFFF',
     borderRadius: 12,
     padding: 16,
-    alignItems: "center",
-    shadowColor: "#000",
+    alignItems: 'center',
+    shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
@@ -399,21 +389,21 @@ const styles = StyleSheet.create({
   },
   addButtonText: {
     fontSize: 14,
-    fontWeight: "600",
-    color: "#007AFF",
+    fontWeight: '600',
+    color: '#007AFF',
   },
   uploadingContainer: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
     padding: 12,
-    backgroundColor: "#E3F2FD",
+    backgroundColor: '#E3F2FD',
     marginHorizontal: 16,
     borderRadius: 8,
   },
   uploadingText: {
     fontSize: 14,
-    color: "#007AFF",
+    color: '#007AFF',
     marginLeft: 8,
   },
   photosGrid: {
@@ -422,66 +412,66 @@ const styles = StyleSheet.create({
   photoCard: {
     flex: 1,
     margin: 8,
-    backgroundColor: "#FFFFFF",
+    backgroundColor: '#FFFFFF',
     borderRadius: 12,
-    overflow: "hidden",
-    shadowColor: "#000",
+    overflow: 'hidden',
+    shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
     elevation: 3,
   },
   photo: {
-    width: "100%",
+    width: '100%',
     aspectRatio: 4 / 3,
   },
   primaryBadge: {
-    position: "absolute",
+    position: 'absolute',
     top: 8,
     left: 8,
-    backgroundColor: "#4CAF50",
+    backgroundColor: '#4CAF50',
     paddingHorizontal: 8,
     paddingVertical: 4,
     borderRadius: 4,
   },
   primaryBadgeText: {
     fontSize: 10,
-    fontWeight: "bold",
-    color: "#FFFFFF",
+    fontWeight: 'bold',
+    color: '#FFFFFF',
   },
   photoActions: {
-    flexDirection: "row",
+    flexDirection: 'row',
     padding: 8,
-    justifyContent: "space-around",
+    justifyContent: 'space-around',
     borderTopWidth: 1,
-    borderTopColor: "#F0F0F0",
+    borderTopColor: '#F0F0F0',
   },
   actionButton: {
     width: 36,
     height: 36,
     borderRadius: 18,
-    backgroundColor: "#F0F0F0",
-    justifyContent: "center",
-    alignItems: "center",
+    backgroundColor: '#F0F0F0',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   actionButtonText: {
     fontSize: 18,
-    color: "#007AFF",
+    color: '#007AFF',
   },
   actionButtonDisabled: {
-    color: "#CCC",
+    color: '#CCC',
   },
   deleteButton: {
-    backgroundColor: "#FFEBEE",
+    backgroundColor: '#FFEBEE',
   },
   deleteButtonText: {
     fontSize: 18,
-    color: "#EF5350",
+    color: '#EF5350',
   },
   emptyContainer: {
     flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
     paddingVertical: 60,
   },
   emptyIcon: {
@@ -490,29 +480,29 @@ const styles = StyleSheet.create({
   },
   emptyText: {
     fontSize: 18,
-    fontWeight: "600",
-    color: "#666",
+    fontWeight: '600',
+    color: '#666',
     marginBottom: 8,
   },
   emptySubtext: {
     fontSize: 14,
-    color: "#999",
+    color: '#999',
   },
   footer: {
     padding: 16,
-    backgroundColor: "#FFFFFF",
+    backgroundColor: '#FFFFFF',
     borderTopWidth: 1,
-    borderTopColor: "#E0E0E0",
+    borderTopColor: '#E0E0E0',
   },
   saveOrderButton: {
-    backgroundColor: "#007AFF",
+    backgroundColor: '#007AFF',
     paddingVertical: 16,
     borderRadius: 12,
-    alignItems: "center",
+    alignItems: 'center',
   },
   saveOrderButtonText: {
     fontSize: 16,
-    fontWeight: "bold",
-    color: "#FFFFFF",
+    fontWeight: 'bold',
+    color: '#FFFFFF',
   },
 });

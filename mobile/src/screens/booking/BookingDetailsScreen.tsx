@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect } from 'react';
 import {
   View,
   Text,
@@ -8,20 +8,20 @@ import {
   Alert,
   Share,
   Linking,
-} from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
-import { Ionicons } from "@expo/vector-icons";
-import { useNavigation, useRoute, RouteProp } from "@react-navigation/native";
-import { Booking } from "@vacation-rental/shared-types";
-import { ApiClient } from "@vacation-rental/api-client";
-import { ImageGallery } from "../../components/property/ImageGallery";
-import { LoadingSpinner } from "../../components/common/LoadingSpinner";
-import { EmptyState } from "../../components/common/EmptyState";
-import log from "../../utils/logger";
+} from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { Ionicons } from '@expo/vector-icons';
+import { useNavigation, useRoute, RouteProp } from '@react-navigation/native';
+import { Booking } from '@vacation-rental/shared-types';
+import { ApiClient } from '@vacation-rental/api-client';
+import { ImageGallery } from '../../components/property/ImageGallery';
+import { LoadingSpinner } from '../../components/common/LoadingSpinner';
+import { EmptyState } from '../../components/common/EmptyState';
+import log from '../../utils/logger';
 
 type BookingDetailsRouteProp = RouteProp<
   { BookingDetails: { bookingId: string } },
-  "BookingDetails"
+  'BookingDetails'
 >;
 
 export const BookingDetailsScreen: React.FC = () => {
@@ -35,9 +35,9 @@ export const BookingDetailsScreen: React.FC = () => {
 
   // Initialize API client
   const apiClient = new ApiClient({
-    baseUrl: __DEV__ ? "http://localhost:3000" : "https://your-api-domain.com",
+    baseUrl: __DEV__ ? 'http://localhost:3000' : 'https://your-api-domain.com',
     getAuthToken: async () => {
-      return "your-auth-token";
+      return 'your-auth-token';
     },
   });
 
@@ -49,11 +49,11 @@ export const BookingDetailsScreen: React.FC = () => {
       const bookingData = (await apiClient.getBooking(bookingId)) as Booking;
       setBooking(bookingData);
     } catch (error) {
-      log.error("Failed to load booking details:", error);
+      log.error('Failed to load booking details:', error);
       setError(
         error instanceof Error
           ? error.message
-          : "Failed to load booking details"
+          : 'Failed to load booking details'
       );
     } finally {
       setIsLoading(false);
@@ -66,36 +66,36 @@ export const BookingDetailsScreen: React.FC = () => {
 
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
-    return date.toLocaleDateString("en-US", {
-      weekday: "long",
-      month: "long",
-      day: "numeric",
-      year: "numeric",
+    return date.toLocaleDateString('en-US', {
+      weekday: 'long',
+      month: 'long',
+      day: 'numeric',
+      year: 'numeric',
     });
   };
 
   // Removed unused formatTime function
 
   const formatPrice = (amount: number) => {
-    return new Intl.NumberFormat("en-US", {
-      style: "currency",
-      currency: "USD",
+    return new Intl.NumberFormat('en-US', {
+      style: 'currency',
+      currency: 'USD',
       minimumFractionDigits: 0,
     }).format(amount);
   };
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case "confirmed":
-        return "#34C759";
-      case "pending":
-        return "#FF9500";
-      case "cancelled":
-        return "#FF3B30";
-      case "completed":
-        return "#007AFF";
+      case 'confirmed':
+        return '#34C759';
+      case 'pending':
+        return '#FF9500';
+      case 'cancelled':
+        return '#FF3B30';
+      case 'completed':
+        return '#007AFF';
       default:
-        return "#666";
+        return '#666';
     }
   };
 
@@ -103,7 +103,7 @@ export const BookingDetailsScreen: React.FC = () => {
     if (!booking) return false;
     const checkIn = new Date(booking.check_in);
     const now = new Date();
-    return checkIn > now && booking.status !== "cancelled";
+    return checkIn > now && booking.status !== 'cancelled';
   };
 
   const isCurrent = () => {
@@ -111,15 +111,15 @@ export const BookingDetailsScreen: React.FC = () => {
     const checkIn = new Date(booking.check_in);
     const checkOut = new Date(booking.check_out);
     const now = new Date();
-    return checkIn <= now && checkOut >= now && booking.status === "confirmed";
+    return checkIn <= now && checkOut >= now && booking.status === 'confirmed';
   };
 
   const canCancel = () => {
-    return isUpcoming() && booking?.status === "confirmed";
+    return isUpcoming() && booking?.status === 'confirmed';
   };
 
   const canModify = () => {
-    return isUpcoming() && booking?.status === "confirmed";
+    return isUpcoming() && booking?.status === 'confirmed';
   };
 
   const handleShare = async () => {
@@ -130,22 +130,22 @@ export const BookingDetailsScreen: React.FC = () => {
 
       await Share.share({
         message,
-        title: "Booking Details",
+        title: 'Booking Details',
       });
     } catch (error) {
-      log.error("Share error:", error);
+      log.error('Share error:', error);
     }
   };
 
   const handleCancelBooking = () => {
     Alert.alert(
-      "Cancel Booking",
-      "Are you sure you want to cancel this booking? This action cannot be undone and cancellation fees may apply.",
+      'Cancel Booking',
+      'Are you sure you want to cancel this booking? This action cannot be undone and cancellation fees may apply.',
       [
-        { text: "Keep Booking", style: "cancel" },
+        { text: 'Keep Booking', style: 'cancel' },
         {
-          text: "Cancel Booking",
-          style: "destructive",
+          text: 'Cancel Booking',
+          style: 'destructive',
           onPress: confirmCancelBooking,
         },
       ]
@@ -156,19 +156,19 @@ export const BookingDetailsScreen: React.FC = () => {
     if (!booking) return;
 
     try {
-      await apiClient.cancelBooking(booking.id, "Cancelled by guest");
-      setBooking({ ...booking, status: "cancelled" });
+      await apiClient.cancelBooking(booking.id, 'Cancelled by guest');
+      setBooking({ ...booking, status: 'cancelled' });
       Alert.alert(
-        "Booking Cancelled",
-        "Your booking has been cancelled successfully."
+        'Booking Cancelled',
+        'Your booking has been cancelled successfully.'
       );
     } catch (error) {
-      log.error("Failed to cancel booking:", error);
+      log.error('Failed to cancel booking:', error);
       Alert.alert(
-        "Cancellation Failed",
+        'Cancellation Failed',
         error instanceof Error
           ? error.message
-          : "Failed to cancel booking. Please try again."
+          : 'Failed to cancel booking. Please try again.'
       );
     }
   };
@@ -178,7 +178,7 @@ export const BookingDetailsScreen: React.FC = () => {
       navigation as unknown as {
         navigate: (screen: string, params?: unknown) => void;
       }
-    ).navigate("BookingModify", {
+    ).navigate('BookingModify', {
       bookingId: booking?.id,
     });
   };
@@ -188,7 +188,7 @@ export const BookingDetailsScreen: React.FC = () => {
       navigation as unknown as {
         navigate: (screen: string, params?: unknown) => void;
       }
-    ).navigate("Messages", {
+    ).navigate('Messages', {
       conversationId: `booking-${booking?.id}`,
       recipientId: booking?.property?.host_id,
     });
@@ -196,7 +196,7 @@ export const BookingDetailsScreen: React.FC = () => {
 
   const handleCallHost = () => {
     // In a real app, this would get the host's phone number
-    const phoneNumber = "tel:+1234567890";
+    const phoneNumber = 'tel:+1234567890';
     Linking.openURL(phoneNumber);
   };
 
@@ -205,7 +205,7 @@ export const BookingDetailsScreen: React.FC = () => {
       navigation as unknown as {
         navigate: (screen: string, params?: unknown) => void;
       }
-    ).navigate("CheckIn", {
+    ).navigate('CheckIn', {
       bookingId: booking?.id,
     });
   };
@@ -237,7 +237,7 @@ export const BookingDetailsScreen: React.FC = () => {
         <EmptyState
           icon="alert-circle"
           title="Unable to Load Booking"
-          message={error || "Booking not found"}
+          message={error || 'Booking not found'}
           actionText="Try Again"
           onAction={loadBookingDetails}
         />
@@ -289,7 +289,7 @@ export const BookingDetailsScreen: React.FC = () => {
         {/* Property Info */}
         <View style={styles.section}>
           <Text style={styles.propertyTitle}>
-            {booking.property?.title || "Property"}
+            {booking.property?.title || 'Property'}
           </Text>
           <View style={styles.propertyLocation}>
             <Ionicons name="location-outline" size={16} color="#666" />
@@ -323,7 +323,7 @@ export const BookingDetailsScreen: React.FC = () => {
             <View style={styles.detailItem}>
               <Text style={styles.detailLabel}>Guests</Text>
               <Text style={styles.detailValue}>
-                {booking.guests} guest{booking.guests !== 1 ? "s" : ""}
+                {booking.guests} guest{booking.guests !== 1 ? 's' : ''}
               </Text>
             </View>
 
@@ -425,38 +425,38 @@ export const BookingDetailsScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#f8f8f8",
+    backgroundColor: '#f8f8f8',
   },
   header: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
     paddingHorizontal: 16,
     paddingVertical: 12,
-    backgroundColor: "#fff",
+    backgroundColor: '#fff',
     borderBottomWidth: 1,
-    borderBottomColor: "#f0f0f0",
+    borderBottomColor: '#f0f0f0',
   },
   backButton: {
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: "#f8f8f8",
-    alignItems: "center",
-    justifyContent: "center",
+    backgroundColor: '#f8f8f8',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   headerTitle: {
     fontSize: 18,
-    fontWeight: "600",
-    color: "#333",
+    fontWeight: '600',
+    color: '#333',
   },
   shareButton: {
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: "#f8f8f8",
-    alignItems: "center",
-    justifyContent: "center",
+    backgroundColor: '#f8f8f8',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   placeholder: {
     width: 40,
@@ -467,16 +467,16 @@ const styles = StyleSheet.create({
   statusBanner: {
     paddingVertical: 12,
     paddingHorizontal: 16,
-    alignItems: "center",
+    alignItems: 'center',
   },
   statusText: {
     fontSize: 16,
-    fontWeight: "600",
-    color: "#fff",
+    fontWeight: '600',
+    color: '#fff',
   },
   statusSubtext: {
     fontSize: 14,
-    color: "#fff",
+    color: '#fff',
     opacity: 0.9,
     marginTop: 2,
   },
@@ -484,138 +484,138 @@ const styles = StyleSheet.create({
     height: 200,
   },
   section: {
-    backgroundColor: "#fff",
+    backgroundColor: '#fff',
     marginTop: 8,
     paddingHorizontal: 16,
     paddingVertical: 20,
   },
   propertyTitle: {
     fontSize: 24,
-    fontWeight: "700",
-    color: "#333",
+    fontWeight: '700',
+    color: '#333',
     marginBottom: 8,
   },
   propertyLocation: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
   },
   locationText: {
     fontSize: 16,
-    color: "#666",
+    color: '#666',
     marginLeft: 4,
   },
   sectionTitle: {
     fontSize: 20,
-    fontWeight: "600",
-    color: "#333",
+    fontWeight: '600',
+    color: '#333',
     marginBottom: 16,
   },
   detailsGrid: {
-    flexDirection: "row",
-    flexWrap: "wrap",
+    flexDirection: 'row',
+    flexWrap: 'wrap',
     gap: 16,
     marginBottom: 20,
   },
   detailItem: {
     flex: 1,
-    minWidth: "45%",
+    minWidth: '45%',
   },
   detailLabel: {
     fontSize: 12,
-    fontWeight: "600",
-    color: "#666",
+    fontWeight: '600',
+    color: '#666',
     marginBottom: 4,
-    textTransform: "uppercase",
+    textTransform: 'uppercase',
     letterSpacing: 0.5,
   },
   detailValue: {
     fontSize: 16,
-    fontWeight: "600",
-    color: "#333",
+    fontWeight: '600',
+    color: '#333',
     marginBottom: 2,
   },
   detailSubvalue: {
     fontSize: 12,
-    color: "#666",
+    color: '#666',
   },
   bookingIdContainer: {
     paddingTop: 16,
     borderTopWidth: 1,
-    borderTopColor: "#f0f0f0",
+    borderTopColor: '#f0f0f0',
   },
   bookingId: {
     fontSize: 14,
-    fontFamily: "monospace",
-    color: "#333",
-    backgroundColor: "#f8f8f8",
+    fontFamily: 'monospace',
+    color: '#333',
+    backgroundColor: '#f8f8f8',
     padding: 8,
     borderRadius: 4,
   },
   specialRequests: {
     fontSize: 16,
-    color: "#333",
+    color: '#333',
     lineHeight: 24,
   },
   quickActions: {
-    flexDirection: "row",
-    flexWrap: "wrap",
+    flexDirection: 'row',
+    flexWrap: 'wrap',
     gap: 12,
   },
   quickAction: {
     flex: 1,
-    minWidth: "45%",
-    alignItems: "center",
+    minWidth: '45%',
+    alignItems: 'center',
     paddingVertical: 16,
     paddingHorizontal: 12,
-    backgroundColor: "#f8f8f8",
+    backgroundColor: '#f8f8f8',
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: "#e0e0e0",
+    borderColor: '#e0e0e0',
   },
   quickActionText: {
     fontSize: 14,
-    fontWeight: "500",
-    color: "#007AFF",
+    fontWeight: '500',
+    color: '#007AFF',
     marginTop: 8,
-    textAlign: "center",
+    textAlign: 'center',
   },
   actionsSection: {
-    backgroundColor: "#fff",
+    backgroundColor: '#fff',
     marginTop: 8,
     paddingHorizontal: 16,
     paddingVertical: 20,
     gap: 12,
   },
   primaryButton: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    backgroundColor: "#007AFF",
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#007AFF',
     borderRadius: 8,
     paddingVertical: 14,
     paddingHorizontal: 20,
   },
   primaryButtonText: {
     fontSize: 16,
-    fontWeight: "600",
-    color: "#fff",
+    fontWeight: '600',
+    color: '#fff',
     marginLeft: 8,
   },
   cancelButton: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    backgroundColor: "#fff",
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#fff',
     borderRadius: 8,
     paddingVertical: 14,
     paddingHorizontal: 20,
     borderWidth: 1,
-    borderColor: "#FF3B30",
+    borderColor: '#FF3B30',
   },
   cancelButtonText: {
     fontSize: 16,
-    fontWeight: "600",
-    color: "#FF3B30",
+    fontWeight: '600',
+    color: '#FF3B30',
     marginLeft: 8,
   },
   bottomSpacing: {

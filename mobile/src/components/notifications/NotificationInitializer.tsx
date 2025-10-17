@@ -1,6 +1,6 @@
-import React, { useEffect } from "react";
-import { useNotifications } from "../../hooks/useNotifications";
-import { useAppSelector } from "../../store/hooks";
+import React, { useEffect } from 'react';
+import { useNotifications } from '../../hooks/useNotifications';
+import { useAppSelector } from '../../store/hooks';
 
 interface NotificationInitializerProps {
   children: React.ReactNode;
@@ -13,7 +13,7 @@ interface NotificationInitializerProps {
 const NotificationInitializer: React.FC<NotificationInitializerProps> = ({
   children,
 }) => {
-  const { isAuthenticated } = useAppSelector((state) => state.auth);
+  const { isAuthenticated } = useAppSelector(state => state.auth);
   const { requestPermissions } = useNotifications();
 
   useEffect(() => {
@@ -28,7 +28,7 @@ const NotificationInitializer: React.FC<NotificationInitializerProps> = ({
       // Request permissions silently (won't show prompt if already granted/denied)
       await requestPermissions();
     } catch (error) {
-      console.error("Failed to initialize notifications:", error);
+      console.error('Failed to initialize notifications:', error);
     }
   };
 

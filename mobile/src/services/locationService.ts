@@ -1,6 +1,6 @@
-import * as Location from "expo-location";
-import { Alert } from "react-native";
-import log from "../utils/logger";
+import * as Location from 'expo-location';
+import { Alert } from 'react-native';
+import log from '../utils/logger';
 
 export interface LocationCoordinates {
   latitude: number;
@@ -37,9 +37,9 @@ export class LocationService {
       const enabled = await Location.hasServicesEnabledAsync();
       if (!enabled) {
         Alert.alert(
-          "Location Services Disabled",
-          "Please enable location services in your device settings to use location-based features.",
-          [{ text: "OK" }]
+          'Location Services Disabled',
+          'Please enable location services in your device settings to use location-based features.',
+          [{ text: 'OK' }]
         );
         return false;
       }
@@ -47,14 +47,14 @@ export class LocationService {
       // Request foreground permissions
       const { status } = await Location.requestForegroundPermissionsAsync();
 
-      if (status !== "granted") {
+      if (status !== 'granted') {
         Alert.alert(
-          "Location Permission Required",
-          "This app needs location access to show nearby properties and provide location-based search.",
+          'Location Permission Required',
+          'This app needs location access to show nearby properties and provide location-based search.',
           [
-            { text: "Cancel", style: "cancel" },
+            { text: 'Cancel', style: 'cancel' },
             {
-              text: "Settings",
+              text: 'Settings',
               onPress: () => {
                 // On iOS, this will open the app settings
                 // On Android, it will open the app info page
@@ -69,7 +69,7 @@ export class LocationService {
       this.permissionGranted = true;
       return true;
     } catch (error) {
-      log.error("Error requesting location permission:", error);
+      log.error('Error requesting location permission:', error);
       return false;
     }
   }
@@ -111,23 +111,23 @@ export class LocationService {
             address.region,
           ]
             .filter(Boolean)
-            .join(", ");
+            .join(', ');
           locationInfo.city = address.city || undefined;
           locationInfo.region = address.region || undefined;
           locationInfo.country = address.country || undefined;
         }
       } catch (geocodeError) {
-        log.warn("Failed to reverse geocode location:", geocodeError);
+        log.warn('Failed to reverse geocode location:', geocodeError);
       }
 
       this.currentLocation = locationInfo;
       return locationInfo;
     } catch (error) {
-      log.error("Error getting current location:", error);
+      log.error('Error getting current location:', error);
       Alert.alert(
-        "Location Error",
-        "Unable to get your current location. Please try again or enter your location manually.",
-        [{ text: "OK" }]
+        'Location Error',
+        'Unable to get your current location. Please try again or enter your location manually.',
+        [{ text: 'OK' }]
       );
       return null;
     }
@@ -181,19 +181,19 @@ export class LocationService {
   formatDistance(
     coord1: LocationCoordinates,
     coord2: LocationCoordinates,
-    unit: "km" | "miles" = "km"
+    unit: 'km' | 'miles' = 'km'
   ): string {
     const distance =
-      unit === "km"
+      unit === 'km'
         ? this.calculateDistance(coord1, coord2)
         : this.calculateDistanceInMiles(coord1, coord2);
 
     if (distance < 1) {
       const meters = Math.round(distance * 1000);
-      return unit === "km" ? `${meters}m` : `${Math.round(distance * 5280)}ft`;
+      return unit === 'km' ? `${meters}m` : `${Math.round(distance * 5280)}ft`;
     }
 
-    return `${distance}${unit === "km" ? "km" : "mi"}`;
+    return `${distance}${unit === 'km' ? 'km' : 'mi'}`;
   }
 
   /**
@@ -205,12 +205,12 @@ export class LocationService {
 
       const results = await Location.geocodeAsync(query);
 
-      return results.map((result) => ({
+      return results.map(result => ({
         latitude: result.latitude,
         longitude: result.longitude,
       }));
     } catch (error) {
-      log.error("Error searching locations:", error);
+      log.error('Error searching locations:', error);
       return [];
     }
   }
@@ -234,12 +234,12 @@ export class LocationService {
           address.country,
         ]
           .filter(Boolean)
-          .join(", ");
+          .join(', ');
       }
 
       return null;
     } catch (error) {
-      log.error("Error reverse geocoding:", error);
+      log.error('Error reverse geocoding:', error);
       return null;
     }
   }
@@ -250,9 +250,9 @@ export class LocationService {
   async hasLocationPermission(): Promise<boolean> {
     try {
       const { status } = await Location.getForegroundPermissionsAsync();
-      return status === "granted";
+      return status === 'granted';
     } catch (error) {
-      log.error("Error checking location permission:", error);
+      log.error('Error checking location permission:', error);
       return false;
     }
   }
@@ -280,7 +280,7 @@ export class LocationService {
           timeInterval: options?.timeInterval || 30000, // 30 seconds
           distanceInterval: options?.distanceInterval || 100, // 100 meters
         },
-        (location) => {
+        location => {
           const locationInfo: LocationInfo = {
             latitude: location.coords.latitude,
             longitude: location.coords.longitude,
@@ -291,7 +291,7 @@ export class LocationService {
         }
       );
     } catch (error) {
-      log.error("Error watching location:", error);
+      log.error('Error watching location:', error);
       return null;
     }
   }

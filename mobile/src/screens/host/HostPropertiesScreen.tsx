@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -9,10 +9,10 @@ import {
   ActivityIndicator,
   Alert,
   Image,
-} from "react-native";
-import { useNavigation } from "@react-navigation/native";
-import { hostService } from "../../services/hostService";
-import { HostProperty } from "../../types/host";
+} from 'react-native';
+import { useNavigation } from '@react-navigation/native';
+import { hostService } from '../../services/hostService';
+import { HostProperty } from '../../types/host';
 
 export const HostPropertiesScreen: React.FC = () => {
   const navigation = useNavigation();
@@ -25,9 +25,8 @@ export const HostPropertiesScreen: React.FC = () => {
       const data = await hostService.getHostProperties();
       setProperties(data);
     } catch (error) {
-      // eslint-disable-next-line no-console
-      console.error("Failed to load properties:", error);
-      Alert.alert("Error", "Failed to load properties");
+      console.error('Failed to load properties:', error);
+      Alert.alert('Error', 'Failed to load properties');
     } finally {
       setLoading(false);
       setRefreshing(false);
@@ -44,19 +43,18 @@ export const HostPropertiesScreen: React.FC = () => {
   };
 
   const handlePropertyPress = (property: HostProperty) => {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    (navigation as any).navigate("PropertyEdit", { propertyId: property.id });
+    (navigation as any).navigate('PropertyEdit', { propertyId: property.id });
   };
 
   const handleToggleStatus = async (property: HostProperty) => {
-    const newStatus = property.status === "active" ? "inactive" : "active";
-    const action = newStatus === "active" ? "activate" : "deactivate";
+    const newStatus = property.status === 'active' ? 'inactive' : 'active';
+    const action = newStatus === 'active' ? 'activate' : 'deactivate';
 
     Alert.alert(
       `${action.charAt(0).toUpperCase() + action.slice(1)} Property`,
       `Are you sure you want to ${action} "${property.title}"?`,
       [
-        { text: "Cancel", style: "cancel" },
+        { text: 'Cancel', style: 'cancel' },
         {
           text: action.charAt(0).toUpperCase() + action.slice(1),
           onPress: async () => {
@@ -64,9 +62,8 @@ export const HostPropertiesScreen: React.FC = () => {
               await hostService.updatePropertyStatus(property.id, newStatus);
               loadProperties();
             } catch (error) {
-              // eslint-disable-next-line no-console
-              console.error("Failed to update property status:", error);
-              Alert.alert("Error", "Failed to update property status");
+              console.error('Failed to update property status:', error);
+              Alert.alert('Error', 'Failed to update property status');
             }
           },
         },
@@ -75,9 +72,9 @@ export const HostPropertiesScreen: React.FC = () => {
   };
 
   const formatCurrency = (amount: number) => {
-    return new Intl.NumberFormat("en-US", {
-      style: "currency",
-      currency: "USD",
+    return new Intl.NumberFormat('en-US', {
+      style: 'currency',
+      currency: 'USD',
     }).format(amount);
   };
 
@@ -105,11 +102,11 @@ export const HostPropertiesScreen: React.FC = () => {
             styles.statusBadge,
             {
               backgroundColor:
-                item.status === "active"
-                  ? "#4CAF50"
-                  : item.status === "inactive"
-                    ? "#FF9800"
-                    : "#9E9E9E",
+                item.status === 'active'
+                  ? '#4CAF50'
+                  : item.status === 'inactive'
+                    ? '#FF9800'
+                    : '#9E9E9E',
             },
           ]}
         >
@@ -172,14 +169,14 @@ export const HostPropertiesScreen: React.FC = () => {
           <TouchableOpacity
             style={[
               styles.actionButton,
-              item.status === "active"
+              item.status === 'active'
                 ? styles.deactivateButton
                 : styles.activateButton,
             ]}
             onPress={() => handleToggleStatus(item)}
           >
             <Text style={styles.actionButtonText}>
-              {item.status === "active" ? "Deactivate" : "Activate"}
+              {item.status === 'active' ? 'Deactivate' : 'Activate'}
             </Text>
           </TouchableOpacity>
         </View>
@@ -200,7 +197,7 @@ export const HostPropertiesScreen: React.FC = () => {
       <FlatList
         data={properties}
         renderItem={renderProperty}
-        keyExtractor={(item) => item.id}
+        keyExtractor={item => item.id}
         contentContainerStyle={styles.listContent}
         refreshControl={
           <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
@@ -210,8 +207,7 @@ export const HostPropertiesScreen: React.FC = () => {
             <Text style={styles.emptyText}>No properties found</Text>
             <TouchableOpacity
               style={styles.addButton}
-              // eslint-disable-next-line @typescript-eslint/no-explicit-any
-              onPress={() => (navigation as any).navigate("PropertyCreate")}
+              onPress={() => (navigation as any).navigate('PropertyCreate')}
             >
               <Text style={styles.addButtonText}>Add Your First Property</Text>
             </TouchableOpacity>
@@ -223,8 +219,7 @@ export const HostPropertiesScreen: React.FC = () => {
       {properties.length > 0 && (
         <TouchableOpacity
           style={styles.floatingButton}
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
-          onPress={() => (navigation as any).navigate("PropertyCreate")}
+          onPress={() => (navigation as any).navigate('PropertyCreate')}
         >
           <Text style={styles.floatingButtonText}>+</Text>
         </TouchableOpacity>
@@ -236,45 +231,45 @@ export const HostPropertiesScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#F5F5F5",
+    backgroundColor: '#F5F5F5',
   },
   loadingContainer: {
     flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   listContent: {
     padding: 16,
   },
   propertyCard: {
-    backgroundColor: "#FFFFFF",
+    backgroundColor: '#FFFFFF',
     borderRadius: 12,
     marginBottom: 16,
-    shadowColor: "#000",
+    shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
     elevation: 3,
-    overflow: "hidden",
+    overflow: 'hidden',
   },
   imageContainer: {
-    position: "relative",
+    position: 'relative',
   },
   propertyImage: {
-    width: "100%",
+    width: '100%',
     height: 200,
   },
   placeholderImage: {
-    backgroundColor: "#E0E0E0",
-    justifyContent: "center",
-    alignItems: "center",
+    backgroundColor: '#E0E0E0',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   placeholderText: {
     fontSize: 16,
-    color: "#999",
+    color: '#999',
   },
   statusBadge: {
-    position: "absolute",
+    position: 'absolute',
     top: 12,
     right: 12,
     paddingHorizontal: 12,
@@ -283,25 +278,25 @@ const styles = StyleSheet.create({
   },
   statusText: {
     fontSize: 11,
-    fontWeight: "bold",
-    color: "#FFFFFF",
+    fontWeight: 'bold',
+    color: '#FFFFFF',
   },
   propertyDetails: {
     padding: 16,
   },
   propertyTitle: {
     fontSize: 18,
-    fontWeight: "bold",
-    color: "#333",
+    fontWeight: 'bold',
+    color: '#333',
     marginBottom: 4,
   },
   propertyLocation: {
     fontSize: 14,
-    color: "#666",
+    color: '#666',
     marginBottom: 12,
   },
   propertyStats: {
-    flexDirection: "row",
+    flexDirection: 'row',
     marginBottom: 12,
   },
   statItem: {
@@ -309,99 +304,99 @@ const styles = StyleSheet.create({
   },
   statLabel: {
     fontSize: 13,
-    color: "#666",
+    color: '#666',
   },
   propertyFooter: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
     paddingTop: 12,
     borderTopWidth: 1,
-    borderTopColor: "#F0F0F0",
+    borderTopColor: '#F0F0F0',
     marginBottom: 12,
   },
   priceLabel: {
     fontSize: 12,
-    color: "#666",
+    color: '#666',
   },
   priceValue: {
     fontSize: 18,
-    fontWeight: "bold",
-    color: "#4CAF50",
+    fontWeight: 'bold',
+    color: '#4CAF50',
   },
   ratingContainer: {
-    alignItems: "flex-end",
+    alignItems: 'flex-end',
   },
   ratingValue: {
     fontSize: 14,
-    fontWeight: "600",
-    color: "#333",
+    fontWeight: '600',
+    color: '#333',
   },
   reviewCount: {
     fontSize: 12,
-    color: "#666",
+    color: '#666',
   },
   noReviews: {
     fontSize: 12,
-    color: "#999",
+    color: '#999',
   },
   actionButtons: {
-    flexDirection: "row",
+    flexDirection: 'row',
     gap: 8,
   },
   actionButton: {
     flex: 1,
     paddingVertical: 12,
     borderRadius: 8,
-    alignItems: "center",
+    alignItems: 'center',
   },
   editButton: {
-    backgroundColor: "#007AFF",
+    backgroundColor: '#007AFF',
   },
   activateButton: {
-    backgroundColor: "#4CAF50",
+    backgroundColor: '#4CAF50',
   },
   deactivateButton: {
-    backgroundColor: "#FF9800",
+    backgroundColor: '#FF9800',
   },
   actionButtonText: {
     fontSize: 14,
-    fontWeight: "600",
-    color: "#FFFFFF",
+    fontWeight: '600',
+    color: '#FFFFFF',
   },
   emptyContainer: {
     flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
     paddingVertical: 60,
   },
   emptyText: {
     fontSize: 16,
-    color: "#999",
+    color: '#999',
     marginBottom: 20,
   },
   addButton: {
-    backgroundColor: "#007AFF",
+    backgroundColor: '#007AFF',
     paddingHorizontal: 24,
     paddingVertical: 12,
     borderRadius: 8,
   },
   addButtonText: {
     fontSize: 16,
-    fontWeight: "600",
-    color: "#FFFFFF",
+    fontWeight: '600',
+    color: '#FFFFFF',
   },
   floatingButton: {
-    position: "absolute",
+    position: 'absolute',
     bottom: 24,
     right: 24,
     width: 56,
     height: 56,
     borderRadius: 28,
-    backgroundColor: "#007AFF",
-    justifyContent: "center",
-    alignItems: "center",
-    shadowColor: "#000",
+    backgroundColor: '#007AFF',
+    justifyContent: 'center',
+    alignItems: 'center',
+    shadowColor: '#000',
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.3,
     shadowRadius: 8,
@@ -409,7 +404,7 @@ const styles = StyleSheet.create({
   },
   floatingButtonText: {
     fontSize: 32,
-    color: "#FFFFFF",
-    fontWeight: "300",
+    color: '#FFFFFF',
+    fontWeight: '300',
   },
 });

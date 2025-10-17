@@ -1,14 +1,14 @@
-import { useState, useEffect, useCallback } from "react";
-import * as Notifications from "expo-notifications";
-import { useAppDispatch, useAppSelector } from "../store/hooks";
+import { useState, useEffect, useCallback } from 'react';
+import * as Notifications from 'expo-notifications';
+import { useAppDispatch, useAppSelector } from '../store/hooks';
 import {
   updateNotificationPreferences,
   setNotificationPermission,
-} from "../store/slices/notificationSlice";
+} from '../store/slices/notificationSlice';
 import notificationService, {
   NotificationPreferences,
   PushToken,
-} from "../services/notificationService";
+} from '../services/notificationService';
 
 export interface UseNotificationsReturn {
   // Permission state
@@ -45,7 +45,7 @@ export interface UseNotificationsReturn {
 
 export const useNotifications = (): UseNotificationsReturn => {
   const dispatch = useAppDispatch();
-  const notificationState = useAppSelector((state) => state.notifications);
+  const notificationState = useAppSelector(state => state.notifications);
 
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -72,7 +72,7 @@ export const useNotifications = (): UseNotificationsReturn => {
         // Get permission status
         const status = await notificationService.getPermissionStatus();
         setPermissionStatus(status);
-        dispatch(setNotificationPermission(status === "granted"));
+        dispatch(setNotificationPermission(status === 'granted'));
 
         // Get push token
         const token = await notificationService.loadPushToken();
@@ -88,9 +88,9 @@ export const useNotifications = (): UseNotificationsReturn => {
       const errorMessage =
         err instanceof Error
           ? err.message
-          : "Failed to initialize notifications";
+          : 'Failed to initialize notifications';
       setError(errorMessage);
-      console.error("Notification initialization error:", err);
+      console.error('Notification initialization error:', err);
     } finally {
       setIsLoading(false);
     }
@@ -120,9 +120,9 @@ export const useNotifications = (): UseNotificationsReturn => {
       return granted;
     } catch (err) {
       const errorMessage =
-        err instanceof Error ? err.message : "Failed to request permissions";
+        err instanceof Error ? err.message : 'Failed to request permissions';
       setError(errorMessage);
-      console.error("Permission request error:", err);
+      console.error('Permission request error:', err);
       return false;
     } finally {
       setIsLoading(false);
@@ -139,9 +139,9 @@ export const useNotifications = (): UseNotificationsReturn => {
         dispatch(updateNotificationPreferences(newPreferences));
       } catch (err) {
         const errorMessage =
-          err instanceof Error ? err.message : "Failed to update preferences";
+          err instanceof Error ? err.message : 'Failed to update preferences';
         setError(errorMessage);
-        console.error("Preferences update error:", err);
+        console.error('Preferences update error:', err);
       } finally {
         setIsLoading(false);
       }
@@ -163,9 +163,9 @@ export const useNotifications = (): UseNotificationsReturn => {
       }
     } catch (err) {
       const errorMessage =
-        err instanceof Error ? err.message : "Failed to refresh token";
+        err instanceof Error ? err.message : 'Failed to refresh token';
       setError(errorMessage);
-      console.error("Token refresh error:", err);
+      console.error('Token refresh error:', err);
     } finally {
       setIsLoading(false);
     }
@@ -176,9 +176,9 @@ export const useNotifications = (): UseNotificationsReturn => {
       await notificationService.openNotificationSettings();
     } catch (err) {
       const errorMessage =
-        err instanceof Error ? err.message : "Failed to open settings";
+        err instanceof Error ? err.message : 'Failed to open settings';
       setError(errorMessage);
-      console.error("Open settings error:", err);
+      console.error('Open settings error:', err);
     }
   }, []);
 
@@ -194,9 +194,9 @@ export const useNotifications = (): UseNotificationsReturn => {
         const errorMessage =
           err instanceof Error
             ? err.message
-            : "Failed to schedule notification";
+            : 'Failed to schedule notification';
         setError(errorMessage);
-        console.error("Schedule notification error:", err);
+        console.error('Schedule notification error:', err);
         throw err;
       }
     },
@@ -208,9 +208,9 @@ export const useNotifications = (): UseNotificationsReturn => {
       await notificationService.cancelNotification(id);
     } catch (err) {
       const errorMessage =
-        err instanceof Error ? err.message : "Failed to cancel notification";
+        err instanceof Error ? err.message : 'Failed to cancel notification';
       setError(errorMessage);
-      console.error("Cancel notification error:", err);
+      console.error('Cancel notification error:', err);
     }
   }, []);
 

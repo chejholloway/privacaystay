@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -7,14 +7,14 @@ import {
   RefreshControl,
   TouchableOpacity,
   ActivityIndicator,
-} from "react-native";
-import { useNavigation } from "@react-navigation/native";
-import { hostService } from "../../services/hostService";
+} from 'react-native';
+import { useNavigation } from '@react-navigation/native';
+import { hostService } from '../../services/hostService';
 import {
   HostDashboardMetrics,
   RecentActivity,
   PendingAction,
-} from "../../types/host";
+} from '../../types/host';
 
 export const HostDashboardScreen: React.FC = () => {
   const navigation = useNavigation();
@@ -36,8 +36,7 @@ export const HostDashboardScreen: React.FC = () => {
       setRecentActivity(activityData);
       setPendingActions(actionsData);
     } catch (error) {
-      // eslint-disable-next-line no-console
-      console.error("Failed to load dashboard data:", error);
+      console.error('Failed to load dashboard data:', error);
     } finally {
       setLoading(false);
       setRefreshing(false);
@@ -54,19 +53,19 @@ export const HostDashboardScreen: React.FC = () => {
   };
 
   const formatCurrency = (amount: number) => {
-    return new Intl.NumberFormat("en-US", {
-      style: "currency",
-      currency: "USD",
+    return new Intl.NumberFormat('en-US', {
+      style: 'currency',
+      currency: 'USD',
     }).format(amount);
   };
 
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
-    return date.toLocaleDateString("en-US", {
-      month: "short",
-      day: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
+    return date.toLocaleDateString('en-US', {
+      month: 'short',
+      day: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
     });
   };
 
@@ -143,15 +142,14 @@ export const HostDashboardScreen: React.FC = () => {
       {pendingActions.length > 0 && (
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>Pending Actions</Text>
-          {pendingActions.map((action) => (
+          {pendingActions.map(action => (
             <TouchableOpacity
               key={action.id}
               style={styles.actionCard}
               onPress={() => {
                 // Navigate based on action type
-                if (action.type === "booking_request") {
-                  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-                  (navigation as any).navigate("BookingRequests");
+                if (action.type === 'booking_request') {
+                  (navigation as any).navigate('BookingRequests');
                 }
               }}
             >
@@ -161,11 +159,11 @@ export const HostDashboardScreen: React.FC = () => {
                     styles.priorityBadge,
                     {
                       backgroundColor:
-                        action.priority === "high"
-                          ? "#FF5252"
-                          : action.priority === "medium"
-                            ? "#FFA726"
-                            : "#66BB6A",
+                        action.priority === 'high'
+                          ? '#FF5252'
+                          : action.priority === 'medium'
+                            ? '#FFA726'
+                            : '#66BB6A',
                     },
                   ]}
                 >
@@ -193,26 +191,22 @@ export const HostDashboardScreen: React.FC = () => {
           <QuickActionButton
             icon="📋"
             title="Booking Requests"
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            onPress={() => (navigation as any).navigate("BookingRequests")}
+            onPress={() => (navigation as any).navigate('BookingRequests')}
           />
           <QuickActionButton
             icon="🏠"
             title="My Properties"
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            onPress={() => (navigation as any).navigate("HostProperties")}
+            onPress={() => (navigation as any).navigate('HostProperties')}
           />
           <QuickActionButton
             icon="📅"
             title="Calendar"
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            onPress={() => (navigation as any).navigate("HostCalendar")}
+            onPress={() => (navigation as any).navigate('HostCalendar')}
           />
           <QuickActionButton
             icon="💬"
             title="Messages"
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            onPress={() => (navigation as any).navigate("Messages")}
+            onPress={() => (navigation as any).navigate('Messages')}
           />
         </View>
       </View>
@@ -221,7 +215,7 @@ export const HostDashboardScreen: React.FC = () => {
       {recentActivity.length > 0 && (
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>Recent Activity</Text>
-          {recentActivity.map((activity) => (
+          {recentActivity.map(activity => (
             <View key={activity.id} style={styles.activityCard}>
               <View style={styles.activityIcon}>
                 <Text style={styles.activityIconText}>
@@ -271,44 +265,44 @@ const QuickActionButton: React.FC<{
 
 const getActivityIcon = (type: string): string => {
   switch (type) {
-    case "booking":
-      return "📅";
-    case "review":
-      return "⭐";
-    case "message":
-      return "💬";
-    case "payment":
-      return "💰";
-    case "cancellation":
-      return "❌";
+    case 'booking':
+      return '📅';
+    case 'review':
+      return '⭐';
+    case 'message':
+      return '💬';
+    case 'payment':
+      return '💰';
+    case 'cancellation':
+      return '❌';
     default:
-      return "📌";
+      return '📌';
   }
 };
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#F5F5F5",
+    backgroundColor: '#F5F5F5',
   },
   loadingContainer: {
     flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   header: {
-    backgroundColor: "#007AFF",
+    backgroundColor: '#007AFF',
     padding: 20,
     paddingTop: 60,
   },
   headerTitle: {
     fontSize: 28,
-    fontWeight: "bold",
-    color: "#FFFFFF",
+    fontWeight: 'bold',
+    color: '#FFFFFF',
   },
   headerSubtitle: {
     fontSize: 16,
-    color: "#FFFFFF",
+    color: '#FFFFFF',
     opacity: 0.9,
     marginTop: 4,
   },
@@ -316,16 +310,16 @@ const styles = StyleSheet.create({
     padding: 16,
   },
   metricsRow: {
-    flexDirection: "row",
+    flexDirection: 'row',
     marginBottom: 12,
     gap: 12,
   },
   metricCard: {
     flex: 1,
-    backgroundColor: "#FFFFFF",
+    backgroundColor: '#FFFFFF',
     borderRadius: 12,
     padding: 16,
-    shadowColor: "#000",
+    shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
@@ -333,23 +327,23 @@ const styles = StyleSheet.create({
   },
   metricTitle: {
     fontSize: 12,
-    color: "#666",
+    color: '#666',
     marginBottom: 8,
   },
   metricValue: {
     fontSize: 24,
-    fontWeight: "bold",
+    fontWeight: 'bold',
     marginBottom: 4,
   },
   metricSubtitle: {
     fontSize: 11,
-    color: "#999",
+    color: '#999',
   },
   occupancyCard: {
-    backgroundColor: "#FFFFFF",
+    backgroundColor: '#FFFFFF',
     borderRadius: 12,
     padding: 16,
-    shadowColor: "#000",
+    shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
@@ -357,49 +351,49 @@ const styles = StyleSheet.create({
   },
   occupancyLabel: {
     fontSize: 12,
-    color: "#666",
+    color: '#666',
     marginBottom: 8,
   },
   occupancyValue: {
     fontSize: 32,
-    fontWeight: "bold",
-    color: "#007AFF",
+    fontWeight: 'bold',
+    color: '#007AFF',
     marginBottom: 12,
   },
   occupancyBar: {
     height: 8,
-    backgroundColor: "#E0E0E0",
+    backgroundColor: '#E0E0E0',
     borderRadius: 4,
-    overflow: "hidden",
+    overflow: 'hidden',
   },
   occupancyFill: {
-    height: "100%",
-    backgroundColor: "#007AFF",
+    height: '100%',
+    backgroundColor: '#007AFF',
   },
   section: {
     padding: 16,
   },
   sectionTitle: {
     fontSize: 20,
-    fontWeight: "bold",
+    fontWeight: 'bold',
     marginBottom: 12,
-    color: "#333",
+    color: '#333',
   },
   actionCard: {
-    backgroundColor: "#FFFFFF",
+    backgroundColor: '#FFFFFF',
     borderRadius: 12,
     padding: 16,
     marginBottom: 12,
-    shadowColor: "#000",
+    shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
     elevation: 3,
   },
   actionHeader: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
     marginBottom: 8,
   },
   priorityBadge: {
@@ -409,35 +403,35 @@ const styles = StyleSheet.create({
   },
   priorityText: {
     fontSize: 10,
-    fontWeight: "bold",
-    color: "#FFFFFF",
+    fontWeight: 'bold',
+    color: '#FFFFFF',
   },
   dueDate: {
     fontSize: 12,
-    color: "#666",
+    color: '#666',
   },
   actionTitle: {
     fontSize: 16,
-    fontWeight: "600",
+    fontWeight: '600',
     marginBottom: 4,
-    color: "#333",
+    color: '#333',
   },
   actionDescription: {
     fontSize: 14,
-    color: "#666",
+    color: '#666',
   },
   quickActionsGrid: {
-    flexDirection: "row",
-    flexWrap: "wrap",
+    flexDirection: 'row',
+    flexWrap: 'wrap',
     gap: 12,
   },
   quickActionButton: {
-    width: "48%",
-    backgroundColor: "#FFFFFF",
+    width: '48%',
+    backgroundColor: '#FFFFFF',
     borderRadius: 12,
     padding: 20,
-    alignItems: "center",
-    shadowColor: "#000",
+    alignItems: 'center',
+    shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
@@ -449,17 +443,17 @@ const styles = StyleSheet.create({
   },
   quickActionTitle: {
     fontSize: 14,
-    fontWeight: "600",
-    color: "#333",
-    textAlign: "center",
+    fontWeight: '600',
+    color: '#333',
+    textAlign: 'center',
   },
   activityCard: {
-    flexDirection: "row",
-    backgroundColor: "#FFFFFF",
+    flexDirection: 'row',
+    backgroundColor: '#FFFFFF',
     borderRadius: 12,
     padding: 12,
     marginBottom: 8,
-    shadowColor: "#000",
+    shadowColor: '#000',
     shadowOffset: { width: 0, height: 1 },
     shadowOpacity: 0.05,
     shadowRadius: 2,
@@ -469,9 +463,9 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: "#F0F0F0",
-    justifyContent: "center",
-    alignItems: "center",
+    backgroundColor: '#F0F0F0',
+    justifyContent: 'center',
+    alignItems: 'center',
     marginRight: 12,
   },
   activityIconText: {
@@ -482,17 +476,17 @@ const styles = StyleSheet.create({
   },
   activityTitle: {
     fontSize: 14,
-    fontWeight: "600",
+    fontWeight: '600',
     marginBottom: 2,
-    color: "#333",
+    color: '#333',
   },
   activityDescription: {
     fontSize: 13,
-    color: "#666",
+    color: '#666',
     marginBottom: 4,
   },
   activityTime: {
     fontSize: 11,
-    color: "#999",
+    color: '#999',
   },
 });

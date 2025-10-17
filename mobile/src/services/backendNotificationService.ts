@@ -1,14 +1,14 @@
-import { NotificationApi } from "@vacation-rental/api-client/src/notification-api";
+import { NotificationApi } from '@vacation-rental/api-client/src/notification-api';
 import {
   PushToken,
   NotificationSubscription,
   NotificationPreferences,
   NotificationHistory,
   NotificationSettings,
-} from "@vacation-rental/shared-types/src/notification";
-import notificationService from "./notificationService";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import { log } from "../utils/logger";
+} from '@vacation-rental/shared-types/src/notification';
+import notificationService from './notificationService';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { log } from '../utils/logger';
 
 class BackendNotificationService {
   private static instance: BackendNotificationService;
@@ -38,7 +38,7 @@ class BackendNotificationService {
       const pushTokenData =
         await notificationService.getPushTokenWithDeviceInfo();
       if (!pushTokenData) {
-        log.warn("No push token available for backend registration");
+        log.warn('No push token available for backend registration');
         return false;
       }
 
@@ -51,7 +51,7 @@ class BackendNotificationService {
 
       return true;
     } catch (error) {
-      log.error("Failed to initialize backend notification service:", error);
+      log.error('Failed to initialize backend notification service:', error);
       return false;
     }
   }
@@ -68,10 +68,10 @@ class BackendNotificationService {
       this.currentSubscription = subscription;
       await this.saveSubscription(subscription);
 
-      log.info("Successfully registered device with backend:", subscription.id);
+      log.info('Successfully registered device with backend:', subscription.id);
       return subscription;
     } catch (error) {
-      log.error("Failed to register device with backend:", error);
+      log.error('Failed to register device with backend:', error);
       return null;
     }
   }
@@ -95,10 +95,10 @@ class BackendNotificationService {
       this.currentSubscription = updatedSubscription;
       await this.saveSubscription(updatedSubscription);
 
-      log.info("Successfully updated push token with backend");
+      log.info('Successfully updated push token with backend');
       return updatedSubscription;
     } catch (error) {
-      log.error("Failed to update push token with backend:", error);
+      log.error('Failed to update push token with backend:', error);
       // If update fails, try to register as new device
       return this.registerWithBackend(pushTokenData);
     }
@@ -111,7 +111,7 @@ class BackendNotificationService {
     preferences: Partial<NotificationPreferences>
   ): Promise<boolean> {
     if (!this.currentSubscription) {
-      log.warn("No subscription available to sync preferences");
+      log.warn('No subscription available to sync preferences');
       return false;
     }
 
@@ -124,10 +124,10 @@ class BackendNotificationService {
       this.currentSubscription = updatedSubscription;
       await this.saveSubscription(updatedSubscription);
 
-      log.info("Successfully synced preferences with backend");
+      log.info('Successfully synced preferences with backend');
       return true;
     } catch (error) {
-      log.error("Failed to sync preferences with backend:", error);
+      log.error('Failed to sync preferences with backend:', error);
       return false;
     }
   }
@@ -142,7 +142,7 @@ class BackendNotificationService {
     try {
       return await this.notificationApi.getNotificationHistory(page, limit);
     } catch (error) {
-      log.error("Failed to get notification history from backend:", error);
+      log.error('Failed to get notification history from backend:', error);
       return null;
     }
   }
@@ -155,7 +155,7 @@ class BackendNotificationService {
       await this.notificationApi.markAsRead(notificationId);
       return true;
     } catch (error) {
-      log.error("Failed to mark notification as read on backend:", error);
+      log.error('Failed to mark notification as read on backend:', error);
       return false;
     }
   }
@@ -171,7 +171,7 @@ class BackendNotificationService {
       return true;
     } catch (error) {
       log.error(
-        "Failed to mark multiple notifications as read on backend:",
+        'Failed to mark multiple notifications as read on backend:',
         error
       );
       return false;
@@ -185,7 +185,7 @@ class BackendNotificationService {
     try {
       return await this.notificationApi.getNotificationSettings();
     } catch (error) {
-      log.error("Failed to get notification settings from backend:", error);
+      log.error('Failed to get notification settings from backend:', error);
       return null;
     }
   }
@@ -205,7 +205,7 @@ class BackendNotificationService {
 
       return settings;
     } catch (error) {
-      log.error("Failed to update notification settings on backend:", error);
+      log.error('Failed to update notification settings on backend:', error);
       return null;
     }
   }
@@ -216,14 +216,14 @@ class BackendNotificationService {
   async sendTestNotification(): Promise<boolean> {
     try {
       const result = await this.notificationApi.sendTestNotification(
-        "Test Notification",
-        "This is a test notification sent from the mobile app"
+        'Test Notification',
+        'This is a test notification sent from the mobile app'
       );
 
-      log.info("Test notification sent:", result.notificationId);
+      log.info('Test notification sent:', result.notificationId);
       return true;
     } catch (error) {
-      log.error("Failed to send test notification:", error);
+      log.error('Failed to send test notification:', error);
       return false;
     }
   }
@@ -232,7 +232,7 @@ class BackendNotificationService {
    * Subscribe to specific notification type
    */
   async subscribeToNotificationType(
-    type: "booking" | "message" | "payment" | "marketing",
+    type: 'booking' | 'message' | 'payment' | 'marketing',
     enabled: boolean
   ): Promise<boolean> {
     try {
@@ -247,7 +247,7 @@ class BackendNotificationService {
       return true;
     } catch (error) {
       log.error(
-        `Failed to ${enabled ? "subscribe to" : "unsubscribe from"} ${type} notifications:`,
+        `Failed to ${enabled ? 'subscribe to' : 'unsubscribe from'} ${type} notifications:`,
         error
       );
       return false;
@@ -276,10 +276,10 @@ class BackendNotificationService {
       this.currentSubscription = null;
       await this.clearSubscription();
 
-      log.info("Successfully deactivated subscription");
+      log.info('Successfully deactivated subscription');
       return true;
     } catch (error) {
-      log.error("Failed to deactivate subscription:", error);
+      log.error('Failed to deactivate subscription:', error);
       return false;
     }
   }
@@ -300,11 +300,11 @@ class BackendNotificationService {
   ): Promise<void> {
     try {
       await AsyncStorage.setItem(
-        "notificationSubscription",
+        'notificationSubscription',
         JSON.stringify(subscription)
       );
     } catch (error) {
-      log.error("Error saving notification subscription:", error);
+      log.error('Error saving notification subscription:', error);
     }
   }
 
@@ -313,12 +313,12 @@ class BackendNotificationService {
    */
   private async loadSubscription(): Promise<void> {
     try {
-      const stored = await AsyncStorage.getItem("notificationSubscription");
+      const stored = await AsyncStorage.getItem('notificationSubscription');
       if (stored) {
         this.currentSubscription = JSON.parse(stored);
       }
     } catch (error) {
-      log.error("Error loading notification subscription:", error);
+      log.error('Error loading notification subscription:', error);
     }
   }
 
@@ -327,9 +327,9 @@ class BackendNotificationService {
    */
   private async clearSubscription(): Promise<void> {
     try {
-      await AsyncStorage.removeItem("notificationSubscription");
+      await AsyncStorage.removeItem('notificationSubscription');
     } catch (error) {
-      log.error("Error clearing notification subscription:", error);
+      log.error('Error clearing notification subscription:', error);
     }
   }
 
@@ -342,14 +342,14 @@ class BackendNotificationService {
     if (readNotifications.length === 0) return;
 
     try {
-      const notificationIds = readNotifications.map((n) => n.id);
+      const notificationIds = readNotifications.map(n => n.id);
       await this.markMultipleAsReadOnBackend(notificationIds);
 
       log.info(
         `Synced read status for ${notificationIds.length} notifications`
       );
     } catch (error) {
-      log.error("Failed to sync read status with backend:", error);
+      log.error('Failed to sync read status with backend:', error);
     }
   }
 
@@ -362,7 +362,7 @@ class BackendNotificationService {
         notificationId
       );
     } catch (error) {
-      log.error("Failed to get notification analytics:", error);
+      log.error('Failed to get notification analytics:', error);
       return null;
     }
   }
@@ -374,7 +374,7 @@ class BackendNotificationService {
     try {
       return await this.notificationApi.getDeliveryStatus(notificationId);
     } catch (error) {
-      log.error("Failed to check delivery status:", error);
+      log.error('Failed to check delivery status:', error);
       return null;
     }
   }

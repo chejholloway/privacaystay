@@ -1,5 +1,5 @@
-import { createSlice, PayloadAction } from "@reduxjs/toolkit";
-import { NotificationPreferences } from "../../services/notificationService";
+import { createSlice, PayloadAction } from '@reduxjs/toolkit';
+import { NotificationPreferences } from '../../services/notificationService';
 
 export interface NotificationState {
   hasPermission: boolean;
@@ -25,7 +25,7 @@ const initialState: NotificationState = {
 };
 
 const notificationSlice = createSlice({
-  name: "notifications",
+  name: 'notifications',
   initialState,
   reducers: {
     setNotificationPermission: (state, action: PayloadAction<boolean>) => {
@@ -48,7 +48,7 @@ const notificationSlice = createSlice({
       state.isInitialized = action.payload;
     },
 
-    resetNotificationState: (state) => {
+    resetNotificationState: state => {
       state.hasPermission = false;
       state.pushToken = null;
       state.isInitialized = false;

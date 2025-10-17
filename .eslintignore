@@ -1,0 +1,6 @@
+mobile/
+node_modules/
+.next/
+dist/
+build/
+*.d.ts

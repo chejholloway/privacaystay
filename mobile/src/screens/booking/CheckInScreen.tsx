@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect } from 'react';
 import {
   View,
   Text,
@@ -8,22 +8,22 @@ import {
   Alert,
   Linking,
   Clipboard,
-} from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
-import { Ionicons } from "@expo/vector-icons";
-import { useNavigation, useRoute, RouteProp } from "@react-navigation/native";
-import { Booking } from "@vacation-rental/shared-types";
-import { ApiClient } from "@vacation-rental/api-client";
-import { QRCodeDisplay } from "../../components/booking/QRCodeDisplay";
-import { CheckInInfo } from "../../components/booking/CheckInInfo";
-import { HostContactCard } from "../../components/booking/HostContactCard";
-import { LoadingSpinner } from "../../components/common/LoadingSpinner";
-import { EmptyState } from "../../components/common/EmptyState";
-import log from "../../utils/logger";
+} from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { Ionicons } from '@expo/vector-icons';
+import { useNavigation, useRoute, RouteProp } from '@react-navigation/native';
+import { Booking } from '@vacation-rental/shared-types';
+import { ApiClient } from '@vacation-rental/api-client';
+import { QRCodeDisplay } from '../../components/booking/QRCodeDisplay';
+import { CheckInInfo } from '../../components/booking/CheckInInfo';
+import { HostContactCard } from '../../components/booking/HostContactCard';
+import { LoadingSpinner } from '../../components/common/LoadingSpinner';
+import { EmptyState } from '../../components/common/EmptyState';
+import log from '../../utils/logger';
 
 type CheckInRouteProp = RouteProp<
   { CheckIn: { bookingId: string } },
-  "CheckIn"
+  'CheckIn'
 >;
 
 interface CheckInData {
@@ -61,9 +61,9 @@ export const CheckInScreen: React.FC = () => {
 
   // Initialize API client
   const apiClient = new ApiClient({
-    baseUrl: __DEV__ ? "http://localhost:3000" : "https://your-api-domain.com",
+    baseUrl: __DEV__ ? 'http://localhost:3000' : 'https://your-api-domain.com',
     getAuthToken: async () => {
-      return "your-auth-token";
+      return 'your-auth-token';
     },
   });
 
@@ -82,44 +82,44 @@ export const CheckInScreen: React.FC = () => {
       const checkOutDate = new Date(bookingData.check_out);
 
       const isCurrentStay = now >= checkInDate && now <= checkOutDate;
-      setHasCheckedIn(isCurrentStay && bookingData.status === "confirmed");
+      setHasCheckedIn(isCurrentStay && bookingData.status === 'confirmed');
 
       // Load check-in instructions (mock data for now)
       const mockCheckInData: CheckInData = {
-        accessCode: "1234#",
+        accessCode: '1234#',
         qrCode: `checkin-${bookingId}`,
         instructions: `Welcome to ${bookingData.property?.title}!\n\nYour check-in is available after 3:00 PM. Please follow the instructions below to access your accommodation.`,
-        emergencyContact: "+1 (555) 123-4567",
+        emergencyContact: '+1 (555) 123-4567',
         wifiCredentials: {
-          network: "PropertyWiFi_Guest",
-          password: "Welcome2023!",
+          network: 'PropertyWiFi_Guest',
+          password: 'Welcome2023!',
         },
         keyLocation:
-          "Lockbox located next to the front door. Use access code to open.",
-        checkInTime: "3:00 PM",
-        checkOutTime: "11:00 AM",
+          'Lockbox located next to the front door. Use access code to open.',
+        checkInTime: '3:00 PM',
+        checkOutTime: '11:00 AM',
         propertyRules: [
-          "No smoking inside the property",
-          "Quiet hours: 10 PM - 8 AM",
-          "Maximum occupancy: " + bookingData.guests + " guests",
-          "No pets allowed (unless pre-approved)",
-          "Please keep the property clean and tidy",
+          'No smoking inside the property',
+          'Quiet hours: 10 PM - 8 AM',
+          'Maximum occupancy: ' + bookingData.guests + ' guests',
+          'No pets allowed (unless pre-approved)',
+          'Please keep the property clean and tidy',
         ],
         emergencyInfo: {
-          police: "911",
-          fire: "911",
-          medical: "911",
-          propertyManager: "+1 (555) 123-4567",
+          police: '911',
+          fire: '911',
+          medical: '911',
+          propertyManager: '+1 (555) 123-4567',
         },
       };
 
       setCheckInData(mockCheckInData);
     } catch (error) {
-      log.error("Failed to load check-in data:", error);
+      log.error('Failed to load check-in data:', error);
       setError(
         error instanceof Error
           ? error.message
-          : "Failed to load check-in information"
+          : 'Failed to load check-in information'
       );
     } finally {
       setIsLoading(false);
@@ -140,7 +140,7 @@ export const CheckInScreen: React.FC = () => {
       ).checkIn(booking.id, {
         checkInTime: new Date().toISOString(),
         deviceInfo: {
-          platform: "mobile",
+          platform: 'mobile',
           timestamp: Date.now(),
         },
       });
@@ -148,19 +148,19 @@ export const CheckInScreen: React.FC = () => {
       setHasCheckedIn(true);
 
       Alert.alert(
-        "Check-in Successful!",
-        "Welcome to your accommodation. Enjoy your stay!",
-        [{ text: "OK" }]
+        'Check-in Successful!',
+        'Welcome to your accommodation. Enjoy your stay!',
+        [{ text: 'OK' }]
       );
 
-      log.info("Check-in successful:", result);
+      log.info('Check-in successful:', result);
     } catch (error) {
-      log.error("Check-in failed:", error);
+      log.error('Check-in failed:', error);
       Alert.alert(
-        "Check-in Failed",
+        'Check-in Failed',
         error instanceof Error
           ? error.message
-          : "Unable to complete check-in. Please try again or contact the host."
+          : 'Unable to complete check-in. Please try again or contact the host.'
       );
     } finally {
       setIsCheckingIn(false);
@@ -170,14 +170,14 @@ export const CheckInScreen: React.FC = () => {
   const handleCopyAccessCode = async () => {
     if (checkInData?.accessCode) {
       await Clipboard.setString(checkInData.accessCode);
-      Alert.alert("Copied", "Access code copied to clipboard");
+      Alert.alert('Copied', 'Access code copied to clipboard');
     }
   };
 
   const handleCopyWiFiPassword = async () => {
     if (checkInData?.wifiCredentials?.password) {
       await Clipboard.setString(checkInData.wifiCredentials.password);
-      Alert.alert("Copied", "WiFi password copied to clipboard");
+      Alert.alert('Copied', 'WiFi password copied to clipboard');
     }
   };
 
@@ -190,7 +190,7 @@ export const CheckInScreen: React.FC = () => {
       navigation as unknown as {
         navigate: (screen: string, params?: unknown) => void;
       }
-    ).navigate("Messages", {
+    ).navigate('Messages', {
       conversationId: `booking-${booking?.id}`,
       recipientId: booking?.property?.host_id,
     });
@@ -215,16 +215,16 @@ export const CheckInScreen: React.FC = () => {
   };
 
   const getCheckInStatus = () => {
-    if (hasCheckedIn) return "checked_in";
-    if (canCheckIn()) return "available";
+    if (hasCheckedIn) return 'checked_in';
+    if (canCheckIn()) return 'available';
 
     const now = new Date();
-    const checkInDate = new Date(booking?.check_in || "");
+    const checkInDate = new Date(booking?.check_in || '');
     const checkInTime = new Date(checkInDate);
     checkInTime.setHours(15, 0, 0, 0);
 
-    if (now < checkInTime) return "too_early";
-    return "unavailable";
+    if (now < checkInTime) return 'too_early';
+    return 'unavailable';
   };
 
   if (isLoading) {
@@ -247,7 +247,7 @@ export const CheckInScreen: React.FC = () => {
         <EmptyState
           icon="alert-circle"
           title="Unable to Load Check-in Info"
-          message={error || "Check-in information not available"}
+          message={error || 'Check-in information not available'}
           actionText="Try Again"
           onAction={loadCheckInData}
         />
@@ -281,34 +281,34 @@ export const CheckInScreen: React.FC = () => {
         <View
           style={[
             styles.statusBanner,
-            checkInStatus === "checked_in" && styles.statusBannerSuccess,
-            checkInStatus === "available" && styles.statusBannerReady,
-            checkInStatus === "too_early" && styles.statusBannerWaiting,
+            checkInStatus === 'checked_in' && styles.statusBannerSuccess,
+            checkInStatus === 'available' && styles.statusBannerReady,
+            checkInStatus === 'too_early' && styles.statusBannerWaiting,
           ]}
         >
           <Ionicons
             name={
-              checkInStatus === "checked_in"
-                ? "checkmark-circle"
-                : checkInStatus === "available"
-                  ? "key"
-                  : "time"
+              checkInStatus === 'checked_in'
+                ? 'checkmark-circle'
+                : checkInStatus === 'available'
+                  ? 'key'
+                  : 'time'
             }
             size={24}
             color="#fff"
           />
           <Text style={styles.statusText}>
-            {checkInStatus === "checked_in" && "Checked In Successfully"}
-            {checkInStatus === "available" && "Ready for Check-in"}
-            {checkInStatus === "too_early" && "Check-in Available at 3:00 PM"}
-            {checkInStatus === "unavailable" && "Check-in Not Available"}
+            {checkInStatus === 'checked_in' && 'Checked In Successfully'}
+            {checkInStatus === 'available' && 'Ready for Check-in'}
+            {checkInStatus === 'too_early' && 'Check-in Available at 3:00 PM'}
+            {checkInStatus === 'unavailable' && 'Check-in Not Available'}
           </Text>
         </View>
 
         {/* Property Info */}
         <View style={styles.section}>
           <Text style={styles.propertyTitle}>
-            {booking.property?.title || "Property"}
+            {booking.property?.title || 'Property'}
           </Text>
           <View style={styles.propertyLocation}>
             <Ionicons name="location-outline" size={16} color="#666" />
@@ -318,14 +318,14 @@ export const CheckInScreen: React.FC = () => {
           </View>
           <View style={styles.checkInTimes}>
             <Text style={styles.timeText}>
-              Check-in: After {checkInData.checkInTime} • Check-out: Before{" "}
+              Check-in: After {checkInData.checkInTime} • Check-out: Before{' '}
               {checkInData.checkOutTime}
             </Text>
           </View>
         </View>
 
         {/* Access Information */}
-        {(checkInStatus === "available" || checkInStatus === "checked_in") && (
+        {(checkInStatus === 'available' || checkInStatus === 'checked_in') && (
           <View style={styles.section}>
             <Text style={styles.sectionTitle}>Access Information</Text>
 
@@ -407,7 +407,7 @@ export const CheckInScreen: React.FC = () => {
         {/* Host Contact */}
         <HostContactCard
           onMessage={handleContactHost}
-          onCall={() => handleCallEmergency(checkInData.emergencyContact || "")}
+          onCall={() => handleCallEmergency(checkInData.emergencyContact || '')}
           emergencyContact={checkInData.emergencyContact}
         />
 
@@ -461,7 +461,7 @@ export const CheckInScreen: React.FC = () => {
         )}
 
         {/* Check-in Button */}
-        {checkInStatus === "available" && (
+        {checkInStatus === 'available' && (
           <View style={styles.checkInButtonContainer}>
             <TouchableOpacity
               style={styles.checkInButton}
@@ -496,38 +496,38 @@ export const CheckInScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#f8f8f8",
+    backgroundColor: '#f8f8f8',
   },
   header: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
     paddingHorizontal: 16,
     paddingVertical: 12,
-    backgroundColor: "#fff",
+    backgroundColor: '#fff',
     borderBottomWidth: 1,
-    borderBottomColor: "#f0f0f0",
+    borderBottomColor: '#f0f0f0',
   },
   backButton: {
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: "#f8f8f8",
-    alignItems: "center",
-    justifyContent: "center",
+    backgroundColor: '#f8f8f8',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   headerTitle: {
     fontSize: 18,
-    fontWeight: "600",
-    color: "#333",
+    fontWeight: '600',
+    color: '#333',
   },
   directionsButton: {
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: "#f8f8f8",
-    alignItems: "center",
-    justifyContent: "center",
+    backgroundColor: '#f8f8f8',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   placeholder: {
     width: 40,
@@ -536,83 +536,83 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   statusBanner: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
     paddingVertical: 16,
     paddingHorizontal: 20,
-    backgroundColor: "#666",
+    backgroundColor: '#666',
   },
   statusBannerSuccess: {
-    backgroundColor: "#34C759",
+    backgroundColor: '#34C759',
   },
   statusBannerReady: {
-    backgroundColor: "#007AFF",
+    backgroundColor: '#007AFF',
   },
   statusBannerWaiting: {
-    backgroundColor: "#FF9500",
+    backgroundColor: '#FF9500',
   },
   statusText: {
     fontSize: 16,
-    fontWeight: "600",
-    color: "#fff",
+    fontWeight: '600',
+    color: '#fff',
     marginLeft: 8,
   },
   section: {
-    backgroundColor: "#fff",
+    backgroundColor: '#fff',
     marginTop: 8,
     paddingHorizontal: 16,
     paddingVertical: 20,
   },
   propertyTitle: {
     fontSize: 20,
-    fontWeight: "700",
-    color: "#333",
+    fontWeight: '700',
+    color: '#333',
     marginBottom: 8,
   },
   propertyLocation: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     marginBottom: 8,
   },
   locationText: {
     fontSize: 16,
-    color: "#666",
+    color: '#666',
     marginLeft: 4,
   },
   checkInTimes: {
     paddingTop: 8,
     borderTopWidth: 1,
-    borderTopColor: "#f0f0f0",
+    borderTopColor: '#f0f0f0',
   },
   timeText: {
     fontSize: 14,
-    color: "#666",
+    color: '#666',
   },
   sectionTitle: {
     fontSize: 18,
-    fontWeight: "600",
-    color: "#333",
+    fontWeight: '600',
+    color: '#333',
     marginBottom: 16,
   },
   accessItem: {
     marginBottom: 24,
   },
   accessHeader: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     marginBottom: 12,
   },
   accessLabel: {
     fontSize: 16,
-    fontWeight: "600",
-    color: "#333",
+    fontWeight: '600',
+    color: '#333',
     marginLeft: 8,
   },
   accessCodeContainer: {
-    flexDirection: "row",
-    alignItems: "center",
-    backgroundColor: "#f8f8f8",
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#f8f8f8',
     borderRadius: 8,
     padding: 16,
     marginBottom: 8,
@@ -620,20 +620,20 @@ const styles = StyleSheet.create({
   accessCode: {
     flex: 1,
     fontSize: 24,
-    fontWeight: "700",
-    color: "#333",
-    fontFamily: "monospace",
+    fontWeight: '700',
+    color: '#333',
+    fontFamily: 'monospace',
   },
   copyButton: {
     padding: 8,
   },
   accessDescription: {
     fontSize: 14,
-    color: "#666",
+    color: '#666',
     lineHeight: 20,
   },
   wifiContainer: {
-    backgroundColor: "#f8f8f8",
+    backgroundColor: '#f8f8f8',
     borderRadius: 8,
     padding: 16,
   },
@@ -642,66 +642,66 @@ const styles = StyleSheet.create({
   },
   wifiLabel: {
     fontSize: 14,
-    fontWeight: "600",
-    color: "#666",
+    fontWeight: '600',
+    color: '#666',
     marginBottom: 4,
   },
   wifiValue: {
     fontSize: 16,
-    color: "#333",
-    fontFamily: "monospace",
+    color: '#333',
+    fontFamily: 'monospace',
   },
   wifiPasswordContainer: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
   },
   emergencyGrid: {
-    flexDirection: "row",
-    flexWrap: "wrap",
+    flexDirection: 'row',
+    flexWrap: 'wrap',
     gap: 12,
   },
   emergencyButton: {
     flex: 1,
-    minWidth: "45%",
-    alignItems: "center",
+    minWidth: '45%',
+    alignItems: 'center',
     paddingVertical: 16,
     paddingHorizontal: 12,
-    backgroundColor: "#f8f8f8",
+    backgroundColor: '#f8f8f8',
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: "#e0e0e0",
+    borderColor: '#e0e0e0',
   },
   emergencyLabel: {
     fontSize: 14,
-    fontWeight: "600",
-    color: "#333",
+    fontWeight: '600',
+    color: '#333',
     marginTop: 8,
     marginBottom: 4,
   },
   emergencyNumber: {
     fontSize: 12,
-    color: "#666",
+    color: '#666',
   },
   checkInButtonContainer: {
-    backgroundColor: "#fff",
+    backgroundColor: '#fff',
     marginTop: 8,
     paddingHorizontal: 16,
     paddingVertical: 20,
   },
   checkInButton: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    backgroundColor: "#34C759",
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#34C759',
     borderRadius: 12,
     paddingVertical: 16,
     paddingHorizontal: 20,
   },
   checkInButtonText: {
     fontSize: 18,
-    fontWeight: "600",
-    color: "#fff",
+    fontWeight: '600',
+    color: '#fff',
     marginLeft: 8,
   },
   bottomSpacing: {

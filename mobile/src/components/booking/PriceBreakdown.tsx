@@ -1,6 +1,6 @@
-import React, { useState } from "react";
-import { View, Text, StyleSheet, TouchableOpacity } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
+import React, { useState } from 'react';
+import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 
 interface PriceBreakdownData {
   nights: number;
@@ -24,9 +24,9 @@ export const PriceBreakdown: React.FC<PriceBreakdownProps> = ({
   const [isExpanded, setIsExpanded] = useState(false);
 
   const formatPrice = (amount: number) => {
-    return new Intl.NumberFormat("en-US", {
-      style: "currency",
-      currency: "USD",
+    return new Intl.NumberFormat('en-US', {
+      style: 'currency',
+      currency: 'USD',
       minimumFractionDigits: 0,
       maximumFractionDigits: 0,
     }).format(amount);
@@ -84,10 +84,10 @@ export const PriceBreakdown: React.FC<PriceBreakdownProps> = ({
         <View style={styles.summaryLeft}>
           <Text style={styles.summaryLabel}>
             {formatPrice(breakdown.pricePerNight)} × {breakdown.nights} night
-            {breakdown.nights !== 1 ? "s" : ""}
+            {breakdown.nights !== 1 ? 's' : ''}
           </Text>
           <Text style={styles.summarySubtext}>
-            Tap to {isExpanded ? "hide" : "show"} price breakdown
+            Tap to {isExpanded ? 'hide' : 'show'} price breakdown
           </Text>
         </View>
         <View style={styles.summaryRight}>
@@ -95,7 +95,7 @@ export const PriceBreakdown: React.FC<PriceBreakdownProps> = ({
             {formatPrice(breakdown.totalPrice)}
           </Text>
           <Ionicons
-            name={isExpanded ? "chevron-up" : "chevron-down"}
+            name={isExpanded ? 'chevron-up' : 'chevron-down'}
             size={20}
             color="#666"
           />
@@ -106,7 +106,7 @@ export const PriceBreakdown: React.FC<PriceBreakdownProps> = ({
       {isExpanded && (
         <View style={styles.detailsContainer}>
           <PriceRow
-            label={`${formatPrice(breakdown.pricePerNight)} × ${breakdown.nights} night${breakdown.nights !== 1 ? "s" : ""}`}
+            label={`${formatPrice(breakdown.pricePerNight)} × ${breakdown.nights} night${breakdown.nights !== 1 ? 's' : ''}`}
             amount={breakdown.baseTotal}
           />
 
@@ -139,49 +139,49 @@ export const PriceBreakdown: React.FC<PriceBreakdownProps> = ({
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: "#f8f8f8",
+    backgroundColor: '#f8f8f8',
     borderRadius: 12,
     padding: 16,
     marginVertical: 8,
   },
   summaryRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
   },
   summaryLeft: {
     flex: 1,
   },
   summaryLabel: {
     fontSize: 16,
-    fontWeight: "600",
-    color: "#333",
+    fontWeight: '600',
+    color: '#333',
     marginBottom: 2,
   },
   summarySubtext: {
     fontSize: 12,
-    color: "#666",
+    color: '#666',
   },
   summaryRight: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
   },
   summaryAmount: {
     fontSize: 18,
-    fontWeight: "700",
-    color: "#333",
+    fontWeight: '700',
+    color: '#333',
     marginRight: 8,
   },
   detailsContainer: {
     marginTop: 16,
     paddingTop: 16,
     borderTopWidth: 1,
-    borderTopColor: "#e0e0e0",
+    borderTopColor: '#e0e0e0',
   },
   priceRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
     paddingVertical: 8,
   },
   totalRow: {
@@ -192,51 +192,51 @@ const styles = StyleSheet.create({
   },
   priceLabel: {
     fontSize: 14,
-    color: "#666",
+    color: '#666',
     flex: 1,
   },
   totalLabel: {
     fontSize: 16,
-    fontWeight: "600",
-    color: "#333",
+    fontWeight: '600',
+    color: '#333',
   },
   subtotalLabel: {
     fontSize: 14,
-    fontWeight: "500",
-    color: "#333",
+    fontWeight: '500',
+    color: '#333',
   },
   priceAmount: {
     fontSize: 14,
-    color: "#333",
-    fontWeight: "500",
+    color: '#333',
+    fontWeight: '500',
   },
   totalAmount: {
     fontSize: 18,
-    fontWeight: "700",
-    color: "#333",
+    fontWeight: '700',
+    color: '#333',
   },
   subtotalAmount: {
     fontSize: 14,
-    fontWeight: "600",
-    color: "#333",
+    fontWeight: '600',
+    color: '#333',
   },
   divider: {
     height: 1,
-    backgroundColor: "#e0e0e0",
+    backgroundColor: '#e0e0e0',
     marginVertical: 12,
   },
   feeInfo: {
-    flexDirection: "row",
-    alignItems: "flex-start",
+    flexDirection: 'row',
+    alignItems: 'flex-start',
     marginTop: 12,
     paddingTop: 12,
     borderTopWidth: 1,
-    borderTopColor: "#e0e0e0",
+    borderTopColor: '#e0e0e0',
   },
   feeInfoText: {
     flex: 1,
     fontSize: 12,
-    color: "#666",
+    color: '#666',
     marginLeft: 6,
     lineHeight: 16,
   },

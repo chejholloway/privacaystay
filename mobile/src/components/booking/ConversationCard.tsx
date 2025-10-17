@@ -1,6 +1,6 @@
-import React from "react";
-import { View, Text, StyleSheet, TouchableOpacity, Image } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
+import React from 'react';
+import { View, Text, StyleSheet, TouchableOpacity, Image } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 
 interface Conversation {
   id: string;
@@ -34,19 +34,19 @@ export const ConversationCard: React.FC<ConversationCardProps> = ({
     const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
 
     if (diffDays === 0) {
-      return date.toLocaleTimeString("en-US", {
-        hour: "numeric",
-        minute: "2-digit",
+      return date.toLocaleTimeString('en-US', {
+        hour: 'numeric',
+        minute: '2-digit',
         hour12: true,
       });
     } else if (diffDays === 1) {
-      return "Yesterday";
+      return 'Yesterday';
     } else if (diffDays < 7) {
-      return date.toLocaleDateString("en-US", { weekday: "short" });
+      return date.toLocaleDateString('en-US', { weekday: 'short' });
     } else {
-      return date.toLocaleDateString("en-US", {
-        month: "short",
-        day: "numeric",
+      return date.toLocaleDateString('en-US', {
+        month: 'short',
+        day: 'numeric',
       });
     }
   };
@@ -102,7 +102,7 @@ export const ConversationCard: React.FC<ConversationCardProps> = ({
         {conversation.unreadCount > 0 && (
           <View style={styles.unreadBadge}>
             <Text style={styles.unreadCount}>
-              {conversation.unreadCount > 99 ? "99+" : conversation.unreadCount}
+              {conversation.unreadCount > 99 ? '99+' : conversation.unreadCount}
             </Text>
           </View>
         )}
@@ -114,13 +114,13 @@ export const ConversationCard: React.FC<ConversationCardProps> = ({
 
 const styles = StyleSheet.create({
   container: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     paddingHorizontal: 16,
     paddingVertical: 12,
-    backgroundColor: "#fff",
+    backgroundColor: '#fff',
     borderBottomWidth: 1,
-    borderBottomColor: "#f0f0f0",
+    borderBottomColor: '#f0f0f0',
   },
   avatarContainer: {
     marginRight: 12,
@@ -134,59 +134,59 @@ const styles = StyleSheet.create({
     width: 50,
     height: 50,
     borderRadius: 25,
-    backgroundColor: "#f0f0f0",
-    alignItems: "center",
-    justifyContent: "center",
+    backgroundColor: '#f0f0f0',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   content: {
     flex: 1,
   },
   header: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
     marginBottom: 4,
   },
   recipientName: {
     fontSize: 16,
-    fontWeight: "600",
-    color: "#333",
+    fontWeight: '600',
+    color: '#333',
     flex: 1,
   },
   timestamp: {
     fontSize: 12,
-    color: "#666",
+    color: '#666',
   },
   propertyTitle: {
     fontSize: 14,
-    color: "#007AFF",
+    color: '#007AFF',
     marginBottom: 4,
   },
   lastMessage: {
     fontSize: 14,
-    color: "#666",
+    color: '#666',
     lineHeight: 18,
   },
   unreadMessage: {
-    color: "#333",
-    fontWeight: "500",
+    color: '#333',
+    fontWeight: '500',
   },
   indicators: {
-    alignItems: "center",
+    alignItems: 'center',
     marginLeft: 8,
   },
   unreadBadge: {
-    backgroundColor: "#007AFF",
+    backgroundColor: '#007AFF',
     borderRadius: 10,
     paddingHorizontal: 6,
     paddingVertical: 2,
     marginBottom: 4,
     minWidth: 20,
-    alignItems: "center",
+    alignItems: 'center',
   },
   unreadCount: {
     fontSize: 12,
-    fontWeight: "600",
-    color: "#fff",
+    fontWeight: '600',
+    color: '#fff',
   },
 });

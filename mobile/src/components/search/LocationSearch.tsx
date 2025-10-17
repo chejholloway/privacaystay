@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect } from 'react';
 import {
   View,
   Text,
@@ -7,12 +7,12 @@ import {
   TouchableOpacity,
   FlatList,
   ActivityIndicator,
-} from "react-native";
-import { Ionicons } from "@expo/vector-icons";
-import { useLocation } from "../../hooks/useLocation";
-import { useDebounce } from "../../hooks/useDebounce";
+} from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import { useLocation } from '../../hooks/useLocation';
+import { useDebounce } from '../../hooks/useDebounce';
 
-import log from "../../utils/logger";
+import log from '../../utils/logger';
 
 interface LocationSearchProps {
   value: string;
@@ -37,7 +37,7 @@ export const LocationSearch: React.FC<LocationSearchProps> = ({
   value,
   onLocationSelect,
   onLocationCoordinates,
-  placeholder = "Where are you going?",
+  placeholder = 'Where are you going?',
   showCurrentLocation = true,
 }) => {
   const [suggestions, setSuggestions] = useState<LocationSuggestion[]>([]);
@@ -64,39 +64,39 @@ export const LocationSearch: React.FC<LocationSearchProps> = ({
         // Mock location suggestions - in a real app, this would use a geocoding service
         const mockSuggestions: LocationSuggestion[] = [
           {
-            id: "1",
+            id: '1',
             title: `${debouncedQuery}, California, USA`,
-            subtitle: "City in California",
+            subtitle: 'City in California',
             coordinates: { latitude: 37.7749, longitude: -122.4194 },
           },
           {
-            id: "2",
+            id: '2',
             title: `${debouncedQuery}, New York, USA`,
-            subtitle: "City in New York",
+            subtitle: 'City in New York',
             coordinates: { latitude: 40.7128, longitude: -74.006 },
           },
           {
-            id: "3",
+            id: '3',
             title: `${debouncedQuery}, Florida, USA`,
-            subtitle: "City in Florida",
+            subtitle: 'City in Florida',
             coordinates: { latitude: 25.7617, longitude: -80.1918 },
           },
           {
-            id: "4",
+            id: '4',
             title: `${debouncedQuery}, Texas, USA`,
-            subtitle: "City in Texas",
+            subtitle: 'City in Texas',
             coordinates: { latitude: 29.7604, longitude: -95.3698 },
           },
         ];
 
         // Filter suggestions based on query
-        const filteredSuggestions = mockSuggestions.filter((suggestion) =>
+        const filteredSuggestions = mockSuggestions.filter(suggestion =>
           suggestion.title.toLowerCase().includes(debouncedQuery.toLowerCase())
         );
 
         setSuggestions(filteredSuggestions);
       } catch (error) {
-        log.error("Error searching locations:", error);
+        log.error('Error searching locations:', error);
         setSuggestions([]);
       } finally {
         setIsSearching(false);
@@ -110,8 +110,8 @@ export const LocationSearch: React.FC<LocationSearchProps> = ({
   useEffect(() => {
     if (showCurrentLocation && location && debouncedQuery.length >= 2) {
       const currentLocationSuggestion: LocationSuggestion = {
-        id: "current",
-        title: "Current Location",
+        id: 'current',
+        title: 'Current Location',
         subtitle:
           location.address ||
           `${location.latitude.toFixed(4)}, ${location.longitude.toFixed(4)}`,
@@ -122,7 +122,7 @@ export const LocationSearch: React.FC<LocationSearchProps> = ({
         isCurrentLocation: true,
       };
 
-      setSuggestions((prev) => [currentLocationSuggestion, ...prev]);
+      setSuggestions(prev => [currentLocationSuggestion, ...prev]);
     }
   }, [location, debouncedQuery, showCurrentLocation]);
 
@@ -146,7 +146,7 @@ export const LocationSearch: React.FC<LocationSearchProps> = ({
       await requestLocation();
     } else if (location) {
       const locationText =
-        location.address || `${location.city || "Current Location"}`;
+        location.address || `${location.city || 'Current Location'}`;
       setInputValue(locationText);
       onLocationSelect(locationText);
 
@@ -162,9 +162,9 @@ export const LocationSearch: React.FC<LocationSearchProps> = ({
   };
 
   const handleClearInput = () => {
-    setInputValue("");
+    setInputValue('');
     setShowSuggestions(false);
-    onLocationSelect("");
+    onLocationSelect('');
   };
 
   const renderSuggestion = ({ item }: { item: LocationSuggestion }) => (
@@ -174,9 +174,9 @@ export const LocationSearch: React.FC<LocationSearchProps> = ({
     >
       <View style={styles.suggestionIcon}>
         <Ionicons
-          name={item.isCurrentLocation ? "location" : "location-outline"}
+          name={item.isCurrentLocation ? 'location' : 'location-outline'}
           size={20}
-          color={item.isCurrentLocation ? "#007AFF" : "#666"}
+          color={item.isCurrentLocation ? '#007AFF' : '#666'}
         />
       </View>
       <View style={styles.suggestionContent}>
@@ -250,7 +250,7 @@ export const LocationSearch: React.FC<LocationSearchProps> = ({
             <FlatList
               data={suggestions}
               renderItem={renderSuggestion}
-              keyExtractor={(item) => item.id}
+              keyExtractor={item => item.id}
               style={styles.suggestionsList}
               keyboardShouldPersistTaps="handled"
               showsVerticalScrollIndicator={false}
@@ -268,13 +268,13 @@ export const LocationSearch: React.FC<LocationSearchProps> = ({
 
 const styles = StyleSheet.create({
   container: {
-    position: "relative",
+    position: 'relative',
     zIndex: 1000,
   },
   inputContainer: {
-    flexDirection: "row",
-    alignItems: "center",
-    backgroundColor: "#f8f8f8",
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#f8f8f8',
     borderRadius: 12,
     paddingHorizontal: 12,
     height: 48,
@@ -285,7 +285,7 @@ const styles = StyleSheet.create({
   input: {
     flex: 1,
     fontSize: 16,
-    color: "#333",
+    color: '#333',
   },
   currentLocationButton: {
     padding: 4,
@@ -296,13 +296,13 @@ const styles = StyleSheet.create({
     marginLeft: 8,
   },
   suggestionsContainer: {
-    position: "absolute",
+    position: 'absolute',
     top: 52,
     left: 0,
     right: 0,
-    backgroundColor: "#fff",
+    backgroundColor: '#fff',
     borderRadius: 12,
-    shadowColor: "#000",
+    shadowColor: '#000',
     shadowOffset: {
       width: 0,
       height: 2,
@@ -317,12 +317,12 @@ const styles = StyleSheet.create({
     maxHeight: 200,
   },
   suggestionItem: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     paddingHorizontal: 16,
     paddingVertical: 12,
     borderBottomWidth: 1,
-    borderBottomColor: "#f0f0f0",
+    borderBottomColor: '#f0f0f0',
   },
   suggestionIcon: {
     marginRight: 12,
@@ -332,34 +332,34 @@ const styles = StyleSheet.create({
   },
   suggestionTitle: {
     fontSize: 16,
-    color: "#333",
-    fontWeight: "500",
+    color: '#333',
+    fontWeight: '500',
   },
   currentLocationTitle: {
-    color: "#007AFF",
+    color: '#007AFF',
   },
   suggestionSubtitle: {
     fontSize: 14,
-    color: "#666",
+    color: '#666',
     marginTop: 2,
   },
   loadingContainer: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
     paddingVertical: 20,
   },
   loadingText: {
     marginLeft: 8,
     fontSize: 14,
-    color: "#666",
+    color: '#666',
   },
   noResultsContainer: {
-    alignItems: "center",
+    alignItems: 'center',
     paddingVertical: 20,
   },
   noResultsText: {
     fontSize: 14,
-    color: "#666",
+    color: '#666',
   },
 });

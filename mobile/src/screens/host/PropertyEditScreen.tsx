@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -9,10 +9,10 @@ import {
   ActivityIndicator,
   Alert,
   Switch,
-} from "react-native";
-import { useRoute, useNavigation } from "@react-navigation/native";
-import { hostService } from "../../services/hostService";
-import { HostProperty } from "../../types/host";
+} from 'react-native';
+import { useRoute, useNavigation } from '@react-navigation/native';
+import { hostService } from '../../services/hostService';
+import { HostProperty } from '../../types/host';
 
 export const PropertyEditScreen: React.FC = () => {
   const route = useRoute();
@@ -24,17 +24,16 @@ export const PropertyEditScreen: React.FC = () => {
   const [saving, setSaving] = useState(false);
 
   // Form fields
-  const [title, setTitle] = useState("");
-  const [description, setDescription] = useState("");
-  const [pricePerNight, setPricePerNight] = useState("");
-  const [maxGuests, setMaxGuests] = useState("");
-  const [bedrooms, setBedrooms] = useState("");
-  const [bathrooms, setBathrooms] = useState("");
+  const [title, setTitle] = useState('');
+  const [description, setDescription] = useState('');
+  const [pricePerNight, setPricePerNight] = useState('');
+  const [maxGuests, setMaxGuests] = useState('');
+  const [bedrooms, setBedrooms] = useState('');
+  const [bathrooms, setBathrooms] = useState('');
   const [instantBook, setInstantBook] = useState(false);
 
   useEffect(() => {
     loadProperty();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [propertyId]);
 
   const loadProperty = async () => {
@@ -51,9 +50,8 @@ export const PropertyEditScreen: React.FC = () => {
       setBathrooms(data.bathrooms.toString());
       setInstantBook(data.instant_book);
     } catch (error) {
-      // eslint-disable-next-line no-console
-      console.error("Failed to load property:", error);
-      Alert.alert("Error", "Failed to load property details");
+      console.error('Failed to load property:', error);
+      Alert.alert('Error', 'Failed to load property details');
     } finally {
       setLoading(false);
     }
@@ -62,15 +60,15 @@ export const PropertyEditScreen: React.FC = () => {
   const handleSave = async () => {
     // Validation
     if (!title.trim()) {
-      Alert.alert("Error", "Please enter a property title");
+      Alert.alert('Error', 'Please enter a property title');
       return;
     }
     if (!description.trim()) {
-      Alert.alert("Error", "Please enter a property description");
+      Alert.alert('Error', 'Please enter a property description');
       return;
     }
     if (!pricePerNight || parseFloat(pricePerNight) <= 0) {
-      Alert.alert("Error", "Please enter a valid price per night");
+      Alert.alert('Error', 'Please enter a valid price per night');
       return;
     }
 
@@ -86,29 +84,26 @@ export const PropertyEditScreen: React.FC = () => {
         instant_book: instantBook,
       });
 
-      Alert.alert("Success", "Property updated successfully", [
+      Alert.alert('Success', 'Property updated successfully', [
         {
-          text: "OK",
+          text: 'OK',
           onPress: () => navigation.goBack(),
         },
       ]);
     } catch (error) {
-      // eslint-disable-next-line no-console
-      console.error("Failed to update property:", error);
-      Alert.alert("Error", "Failed to update property");
+      console.error('Failed to update property:', error);
+      Alert.alert('Error', 'Failed to update property');
     } finally {
       setSaving(false);
     }
   };
 
   const navigateToCalendar = () => {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    (navigation as any).navigate("PropertyCalendar", { propertyId });
+    (navigation as any).navigate('PropertyCalendar', { propertyId });
   };
 
   const navigateToPhotos = () => {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    (navigation as any).navigate("PropertyPhotos", { propertyId });
+    (navigation as any).navigate('PropertyPhotos', { propertyId });
   };
 
   if (loading) {
@@ -176,7 +171,7 @@ export const PropertyEditScreen: React.FC = () => {
             <Switch
               value={instantBook}
               onValueChange={setInstantBook}
-              trackColor={{ false: "#E0E0E0", true: "#007AFF" }}
+              trackColor={{ false: '#E0E0E0', true: '#007AFF' }}
             />
           </View>
         </View>
@@ -279,77 +274,77 @@ export const PropertyEditScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#F5F5F5",
+    backgroundColor: '#F5F5F5',
   },
   loadingContainer: {
     flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   errorContainer: {
     flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   errorText: {
     fontSize: 16,
-    color: "#999",
+    color: '#999',
   },
   scrollView: {
     flex: 1,
   },
   section: {
     padding: 16,
-    backgroundColor: "#FFFFFF",
+    backgroundColor: '#FFFFFF',
     marginBottom: 8,
   },
   sectionTitle: {
     fontSize: 18,
-    fontWeight: "bold",
+    fontWeight: 'bold',
     marginBottom: 16,
-    color: "#333",
+    color: '#333',
   },
   label: {
     fontSize: 14,
-    fontWeight: "600",
-    color: "#333",
+    fontWeight: '600',
+    color: '#333',
     marginBottom: 8,
     marginTop: 12,
   },
   helperText: {
     fontSize: 12,
-    color: "#666",
+    color: '#666',
     marginTop: 2,
   },
   input: {
-    backgroundColor: "#F8F8F8",
+    backgroundColor: '#F8F8F8',
     borderRadius: 8,
     padding: 12,
     fontSize: 15,
     borderWidth: 1,
-    borderColor: "#E0E0E0",
+    borderColor: '#E0E0E0',
   },
   textArea: {
     minHeight: 100,
-    textAlignVertical: "top",
+    textAlignVertical: 'top',
   },
   row: {
-    flexDirection: "row",
+    flexDirection: 'row',
     gap: 12,
   },
   halfWidth: {
     flex: 1,
   },
   switchRow: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
     marginTop: 16,
   },
   manageButton: {
-    flexDirection: "row",
-    alignItems: "center",
-    backgroundColor: "#F8F8F8",
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#F8F8F8',
     borderRadius: 12,
     padding: 16,
     marginBottom: 12,
@@ -363,33 +358,33 @@ const styles = StyleSheet.create({
   },
   manageButtonTitle: {
     fontSize: 16,
-    fontWeight: "600",
-    color: "#333",
+    fontWeight: '600',
+    color: '#333',
     marginBottom: 2,
   },
   manageButtonSubtitle: {
     fontSize: 13,
-    color: "#666",
+    color: '#666',
   },
   manageButtonArrow: {
     fontSize: 24,
-    color: "#999",
+    color: '#999',
   },
   footer: {
     padding: 16,
-    backgroundColor: "#FFFFFF",
+    backgroundColor: '#FFFFFF',
     borderTopWidth: 1,
-    borderTopColor: "#E0E0E0",
+    borderTopColor: '#E0E0E0',
   },
   saveButton: {
-    backgroundColor: "#007AFF",
+    backgroundColor: '#007AFF',
     paddingVertical: 16,
     borderRadius: 12,
-    alignItems: "center",
+    alignItems: 'center',
   },
   saveButtonText: {
     fontSize: 16,
-    fontWeight: "bold",
-    color: "#FFFFFF",
+    fontWeight: 'bold',
+    color: '#FFFFFF',
   },
 });

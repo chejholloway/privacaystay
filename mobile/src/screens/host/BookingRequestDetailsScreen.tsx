@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -9,10 +9,10 @@ import {
   Alert,
   TextInput,
   Modal,
-} from "react-native";
-import { useRoute, useNavigation } from "@react-navigation/native";
-import { hostService } from "../../services/hostService";
-import { BookingRequest, ResponseTemplate } from "../../types/host";
+} from 'react-native';
+import { useRoute, useNavigation } from '@react-navigation/native';
+import { hostService } from '../../services/hostService';
+import { BookingRequest, ResponseTemplate } from '../../types/host';
 
 export const BookingRequestDetailsScreen: React.FC = () => {
   const route = useRoute();
@@ -24,13 +24,12 @@ export const BookingRequestDetailsScreen: React.FC = () => {
   const [processing, setProcessing] = useState(false);
   const [showTemplates, setShowTemplates] = useState(false);
   const [templates, setTemplates] = useState<ResponseTemplate[]>([]);
-  const [responseMessage, setResponseMessage] = useState("");
-  const [declineReason, setDeclineReason] = useState("");
+  const [responseMessage, setResponseMessage] = useState('');
+  const [declineReason, setDeclineReason] = useState('');
 
   useEffect(() => {
     loadRequestDetails();
     loadTemplates();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [requestId]);
 
   const loadRequestDetails = async () => {
@@ -38,9 +37,8 @@ export const BookingRequestDetailsScreen: React.FC = () => {
       const data = await hostService.getBookingRequestDetails(requestId);
       setRequest(data);
     } catch (error) {
-      // eslint-disable-next-line no-console
-      console.error("Failed to load request details:", error);
-      Alert.alert("Error", "Failed to load booking request details");
+      console.error('Failed to load request details:', error);
+      Alert.alert('Error', 'Failed to load booking request details');
     } finally {
       setLoading(false);
     }
@@ -51,19 +49,18 @@ export const BookingRequestDetailsScreen: React.FC = () => {
       const data = await hostService.getResponseTemplates();
       setTemplates(data);
     } catch (error) {
-      // eslint-disable-next-line no-console
-      console.error("Failed to load templates:", error);
+      console.error('Failed to load templates:', error);
     }
   };
 
   const handleAccept = async () => {
     Alert.alert(
-      "Accept Booking Request",
-      "Are you sure you want to accept this booking request?",
+      'Accept Booking Request',
+      'Are you sure you want to accept this booking request?',
       [
-        { text: "Cancel", style: "cancel" },
+        { text: 'Cancel', style: 'cancel' },
         {
-          text: "Accept",
+          text: 'Accept',
           onPress: async () => {
             setProcessing(true);
             try {
@@ -71,16 +68,15 @@ export const BookingRequestDetailsScreen: React.FC = () => {
                 requestId,
                 responseMessage
               );
-              Alert.alert("Success", "Booking request accepted", [
+              Alert.alert('Success', 'Booking request accepted', [
                 {
-                  text: "OK",
+                  text: 'OK',
                   onPress: () => navigation.goBack(),
                 },
               ]);
             } catch (error) {
-              // eslint-disable-next-line no-console
-              console.error("Failed to accept request:", error);
-              Alert.alert("Error", "Failed to accept booking request");
+              console.error('Failed to accept request:', error);
+              Alert.alert('Error', 'Failed to accept booking request');
             } finally {
               setProcessing(false);
             }
@@ -92,32 +88,31 @@ export const BookingRequestDetailsScreen: React.FC = () => {
 
   const handleDecline = async () => {
     if (!declineReason.trim()) {
-      Alert.alert("Error", "Please provide a reason for declining");
+      Alert.alert('Error', 'Please provide a reason for declining');
       return;
     }
 
     Alert.alert(
-      "Decline Booking Request",
-      "Are you sure you want to decline this booking request?",
+      'Decline Booking Request',
+      'Are you sure you want to decline this booking request?',
       [
-        { text: "Cancel", style: "cancel" },
+        { text: 'Cancel', style: 'cancel' },
         {
-          text: "Decline",
-          style: "destructive",
+          text: 'Decline',
+          style: 'destructive',
           onPress: async () => {
             setProcessing(true);
             try {
               await hostService.declineBookingRequest(requestId, declineReason);
-              Alert.alert("Success", "Booking request declined", [
+              Alert.alert('Success', 'Booking request declined', [
                 {
-                  text: "OK",
+                  text: 'OK',
                   onPress: () => navigation.goBack(),
                 },
               ]);
             } catch (error) {
-              // eslint-disable-next-line no-console
-              console.error("Failed to decline request:", error);
-              Alert.alert("Error", "Failed to decline booking request");
+              console.error('Failed to decline request:', error);
+              Alert.alert('Error', 'Failed to decline booking request');
             } finally {
               setProcessing(false);
             }
@@ -134,18 +129,18 @@ export const BookingRequestDetailsScreen: React.FC = () => {
 
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
-    return date.toLocaleDateString("en-US", {
-      weekday: "long",
-      month: "long",
-      day: "numeric",
-      year: "numeric",
+    return date.toLocaleDateString('en-US', {
+      weekday: 'long',
+      month: 'long',
+      day: 'numeric',
+      year: 'numeric',
     });
   };
 
   const formatCurrency = (amount: number) => {
-    return new Intl.NumberFormat("en-US", {
-      style: "currency",
-      currency: "USD",
+    return new Intl.NumberFormat('en-US', {
+      style: 'currency',
+      currency: 'USD',
     }).format(amount);
   };
 
@@ -173,7 +168,7 @@ export const BookingRequestDetailsScreen: React.FC = () => {
     );
   }
 
-  const isPending = request.status === "pending";
+  const isPending = request.status === 'pending';
 
   return (
     <View style={styles.container}>
@@ -184,7 +179,7 @@ export const BookingRequestDetailsScreen: React.FC = () => {
           <View style={styles.guestCard}>
             <View style={styles.guestAvatar}>
               <Text style={styles.guestInitial}>
-                {request.guest?.firstName.charAt(0) || "G"}
+                {request.guest?.firstName.charAt(0) || 'G'}
               </Text>
             </View>
             <View style={styles.guestDetails}>
@@ -333,8 +328,8 @@ export const BookingRequestDetailsScreen: React.FC = () => {
             </View>
             <ScrollView>
               {templates
-                .filter((t) => t.category === "booking_acceptance")
-                .map((template) => (
+                .filter(t => t.category === 'booking_acceptance')
+                .map(template => (
                   <TouchableOpacity
                     key={template.id}
                     style={styles.templateItem}
@@ -357,21 +352,21 @@ export const BookingRequestDetailsScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#F5F5F5",
+    backgroundColor: '#F5F5F5',
   },
   loadingContainer: {
     flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   errorContainer: {
     flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   errorText: {
     fontSize: 16,
-    color: "#999",
+    color: '#999',
   },
   scrollView: {
     flex: 1,
@@ -381,14 +376,14 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     fontSize: 18,
-    fontWeight: "bold",
+    fontWeight: 'bold',
     marginBottom: 12,
-    color: "#333",
+    color: '#333',
   },
   guestCard: {
-    flexDirection: "row",
-    alignItems: "center",
-    backgroundColor: "#FFFFFF",
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#FFFFFF',
     borderRadius: 12,
     padding: 16,
   },
@@ -396,177 +391,177 @@ const styles = StyleSheet.create({
     width: 60,
     height: 60,
     borderRadius: 30,
-    backgroundColor: "#007AFF",
-    justifyContent: "center",
-    alignItems: "center",
+    backgroundColor: '#007AFF',
+    justifyContent: 'center',
+    alignItems: 'center',
     marginRight: 16,
   },
   guestInitial: {
     fontSize: 24,
-    fontWeight: "bold",
-    color: "#FFFFFF",
+    fontWeight: 'bold',
+    color: '#FFFFFF',
   },
   guestDetails: {
     flex: 1,
   },
   guestName: {
     fontSize: 18,
-    fontWeight: "600",
-    color: "#333",
+    fontWeight: '600',
+    color: '#333',
   },
   verifiedBadge: {
     fontSize: 14,
-    color: "#4CAF50",
+    color: '#4CAF50',
     marginTop: 4,
   },
   propertyTitle: {
     fontSize: 16,
-    fontWeight: "600",
-    color: "#333",
-    backgroundColor: "#FFFFFF",
+    fontWeight: '600',
+    color: '#333',
+    backgroundColor: '#FFFFFF',
     borderRadius: 12,
     padding: 16,
   },
   detailsCard: {
-    backgroundColor: "#FFFFFF",
+    backgroundColor: '#FFFFFF',
     borderRadius: 12,
     padding: 16,
   },
   detailRow: {
-    flexDirection: "row",
-    justifyContent: "space-between",
+    flexDirection: 'row',
+    justifyContent: 'space-between',
     paddingVertical: 8,
     borderBottomWidth: 1,
-    borderBottomColor: "#F0F0F0",
+    borderBottomColor: '#F0F0F0',
   },
   detailLabel: {
     fontSize: 15,
-    color: "#666",
+    color: '#666',
   },
   detailValue: {
     fontSize: 15,
-    fontWeight: "600",
-    color: "#333",
+    fontWeight: '600',
+    color: '#333',
   },
   totalRow: {
     borderBottomWidth: 0,
     marginTop: 8,
     paddingTop: 12,
     borderTopWidth: 2,
-    borderTopColor: "#E0E0E0",
+    borderTopColor: '#E0E0E0',
   },
   totalLabel: {
     fontSize: 16,
-    fontWeight: "bold",
-    color: "#333",
+    fontWeight: 'bold',
+    color: '#333',
   },
   totalValue: {
     fontSize: 18,
-    fontWeight: "bold",
-    color: "#4CAF50",
+    fontWeight: 'bold',
+    color: '#4CAF50',
   },
   messageCard: {
-    backgroundColor: "#F0F7FF",
+    backgroundColor: '#F0F7FF',
     borderRadius: 12,
     padding: 16,
   },
   messageText: {
     fontSize: 15,
-    color: "#333",
+    color: '#333',
     lineHeight: 22,
   },
   responseHeader: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
     marginBottom: 12,
   },
   templatesButton: {
     paddingHorizontal: 12,
     paddingVertical: 6,
-    backgroundColor: "#007AFF",
+    backgroundColor: '#007AFF',
     borderRadius: 6,
   },
   templatesButtonText: {
     fontSize: 13,
-    fontWeight: "600",
-    color: "#FFFFFF",
+    fontWeight: '600',
+    color: '#FFFFFF',
   },
   responseInput: {
-    backgroundColor: "#FFFFFF",
+    backgroundColor: '#FFFFFF',
     borderRadius: 12,
     padding: 16,
     fontSize: 15,
     minHeight: 100,
-    textAlignVertical: "top",
+    textAlignVertical: 'top',
   },
   actionButtons: {
-    flexDirection: "row",
+    flexDirection: 'row',
     padding: 16,
     gap: 12,
-    backgroundColor: "#FFFFFF",
+    backgroundColor: '#FFFFFF',
     borderTopWidth: 1,
-    borderTopColor: "#E0E0E0",
+    borderTopColor: '#E0E0E0',
   },
   actionButton: {
     flex: 1,
     paddingVertical: 16,
     borderRadius: 12,
-    alignItems: "center",
-    justifyContent: "center",
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   declineButton: {
-    backgroundColor: "#EF5350",
+    backgroundColor: '#EF5350',
   },
   acceptButton: {
-    backgroundColor: "#4CAF50",
+    backgroundColor: '#4CAF50',
   },
   actionButtonText: {
     fontSize: 16,
-    fontWeight: "bold",
-    color: "#FFFFFF",
+    fontWeight: 'bold',
+    color: '#FFFFFF',
   },
   modalOverlay: {
     flex: 1,
-    backgroundColor: "rgba(0, 0, 0, 0.5)",
-    justifyContent: "flex-end",
+    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    justifyContent: 'flex-end',
   },
   modalContent: {
-    backgroundColor: "#FFFFFF",
+    backgroundColor: '#FFFFFF',
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
-    maxHeight: "70%",
+    maxHeight: '70%',
   },
   modalHeader: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
     padding: 20,
     borderBottomWidth: 1,
-    borderBottomColor: "#E0E0E0",
+    borderBottomColor: '#E0E0E0',
   },
   modalTitle: {
     fontSize: 18,
-    fontWeight: "bold",
-    color: "#333",
+    fontWeight: 'bold',
+    color: '#333',
   },
   modalClose: {
     fontSize: 24,
-    color: "#666",
+    color: '#666',
   },
   templateItem: {
     padding: 16,
     borderBottomWidth: 1,
-    borderBottomColor: "#F0F0F0",
+    borderBottomColor: '#F0F0F0',
   },
   templateTitle: {
     fontSize: 16,
-    fontWeight: "600",
-    color: "#333",
+    fontWeight: '600',
+    color: '#333',
     marginBottom: 4,
   },
   templateContent: {
     fontSize: 14,
-    color: "#666",
+    color: '#666',
   },
 });

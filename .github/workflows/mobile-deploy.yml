@@ -1,0 +1,150 @@
+name: Mobile App Deploy
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: 'Platform to deploy'
+        required: true
+        default: 'all'
+        type: choice
+        options:
+          - all
+          - ios
+          - android
+      track:
+        description: 'Android track (for Google Play)'
+        required: false
+        default: 'internal'
+        type: choice
+        options:
+          - internal
+          - alpha
+          - beta
+          - production
+
+jobs:
+  build-and-deploy:
+    name: Build and Deploy to App Stores
+    runs-on: ubuntu-latest
+    environment: production
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'npm'
+          cache-dependency-path: mobile/package-lock.json
+          
+      - name: Setup Expo CLI
+        run: npm install -g @expo/cli@latest eas-cli@latest
+        
+      - name: Install dependencies
+        working-directory: mobile
+        run: npm ci
+        
+      - name: Install shared packages
+        run: |
+          cd packages/shared-types && npm ci
+          cd ../api-client && npm ci
+          cd ../shared-utils && npm ci
+          
+      - name: Authenticate with Expo
+        working-directory: mobile
+        run: eas login --non-interactive
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+          
+      - name: Extract version from tag
+        id: version
+        run: |
+          if [ "${{ github.event_name }}" = "release" ]; then
+            VERSION=${{ github.event.release.tag_name }}
+            VERSION=${VERSION#v}  # Remove 'v' prefix if present
+          else
+            VERSION=$(date +%Y.%m.%d)-$(git rev-parse --short HEAD)
+          fi
+          echo "version=$VERSION" >> $GITHUB_OUTPUT
+          echo "Version: $VERSION"
+          
+      - name: Update app version
+        working-directory: mobile
+        run: |
+          # Update version in package.json
+          npm version ${{ steps.version.outputs.version }} --no-git-tag-version
+          
+          # Update version in app.config.js
+          sed -i "s/version: '.*'/version: '${{ steps.version.outputs.version }}'/" app.config.js
+          
+      - name: Build production apps
+        working-directory: mobile
+        run: |
+          if [ "${{ github.event.inputs.platform }}" = "ios" ] || [ "${{ github.event.inputs.platform }}" = "all" ] || [ "${{ github.event_name }}" = "release" ]; then
+            echo "Building iOS app..."
+            eas build --platform ios --profile production --non-interactive --wait
+          fi
+          
+          if [ "${{ github.event.inputs.platform }}" = "android" ] || [ "${{ github.event.inputs.platform }}" = "all" ] || [ "${{ github.event_name }}" = "release" ]; then
+            echo "Building Android app..."
+            eas build --platform android --profile production --non-interactive --wait
+          fi
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+          EAS_PROJECT_ID: ${{ secrets.EAS_PROJECT_ID }}
+          API_URL: ${{ secrets.API_URL }}
+          APP_VARIANT: production
+          
+      - name: Submit to App Store
+        if: ${{ github.event.inputs.platform == 'ios' || github.event.inputs.platform == 'all' || github.event_name == 'release' }}
+        working-directory: mobile
+        run: |
+          echo "Submitting to App Store..."
+          eas submit --platform ios --profile production --non-interactive --wait
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+          EAS_PROJECT_ID: ${{ secrets.EAS_PROJECT_ID }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          ASC_APP_ID: ${{ secrets.ASC_APP_ID }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          
+      - name: Submit to Google Play
+        if: ${{ github.event.inputs.platform == 'android' || github.event.inputs.platform == 'all' || github.event_name == 'release' }}
+        working-directory: mobile
+        run: |
+          TRACK=${{ github.event.inputs.track || 'internal' }}
+          echo "Submitting to Google Play ($TRACK track)..."
+          eas submit --platform android --profile production --non-interactive --wait
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+          EAS_PROJECT_ID: ${{ secrets.EAS_PROJECT_ID }}
+          GOOGLE_SERVICE_ACCOUNT_KEY_PATH: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_KEY_PATH }}
+          
+      - name: Create deployment summary
+        if: always()
+        run: |
+          echo "## Deployment Summary" >> $GITHUB_STEP_SUMMARY
+          echo "- Version: ${{ steps.version.outputs.version }}" >> $GITHUB_STEP_SUMMARY
+          echo "- Platform: ${{ github.event.inputs.platform || 'all' }}" >> $GITHUB_STEP_SUMMARY
+          echo "- Status: ${{ job.status }}" >> $GITHUB_STEP_SUMMARY
+          if [ "${{ github.event_name }}" = "release" ]; then
+            echo "- Release: ${{ github.event.release.tag_name }}" >> $GITHUB_STEP_SUMMARY
+          fi
+          
+      - name: Notify deployment status
+        if: always()
+        uses: 8398a7/action-slack@v3
+        with:
+          status: ${{ job.status }}
+          text: |
+            Mobile app deployment ${{ job.status }}
+            Version: ${{ steps.version.outputs.version }}
+            Platform: ${{ github.event.inputs.platform || 'all' }}
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+        continue-on-error: true

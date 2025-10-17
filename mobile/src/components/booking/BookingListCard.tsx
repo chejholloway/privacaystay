@@ -1,7 +1,7 @@
-import React from "react";
-import { View, Text, StyleSheet, TouchableOpacity, Image } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
-import { Booking } from "@vacation-rental/shared-types";
+import React from 'react';
+import { View, Text, StyleSheet, TouchableOpacity, Image } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import { Booking } from '@vacation-rental/shared-types';
 
 interface BookingListCardProps {
   booking: Booking;
@@ -20,70 +20,70 @@ export const BookingListCard: React.FC<BookingListCardProps> = ({
 }) => {
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
-    return date.toLocaleDateString("en-US", {
-      month: "short",
-      day: "numeric",
-      year: "numeric",
+    return date.toLocaleDateString('en-US', {
+      month: 'short',
+      day: 'numeric',
+      year: 'numeric',
     });
   };
 
   const formatPrice = (amount: number) => {
-    return new Intl.NumberFormat("en-US", {
-      style: "currency",
-      currency: "USD",
+    return new Intl.NumberFormat('en-US', {
+      style: 'currency',
+      currency: 'USD',
       minimumFractionDigits: 0,
     }).format(amount);
   };
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case "confirmed":
-        return "#34C759";
-      case "pending":
-        return "#FF9500";
-      case "cancelled":
-        return "#FF3B30";
-      case "completed":
-        return "#007AFF";
+      case 'confirmed':
+        return '#34C759';
+      case 'pending':
+        return '#FF9500';
+      case 'cancelled':
+        return '#FF3B30';
+      case 'completed':
+        return '#007AFF';
       default:
-        return "#666";
+        return '#666';
     }
   };
 
   const getStatusIcon = (status: string) => {
     switch (status) {
-      case "confirmed":
-        return "checkmark-circle";
-      case "pending":
-        return "time";
-      case "cancelled":
-        return "close-circle";
-      case "completed":
-        return "checkmark-done-circle";
+      case 'confirmed':
+        return 'checkmark-circle';
+      case 'pending':
+        return 'time';
+      case 'cancelled':
+        return 'close-circle';
+      case 'completed':
+        return 'checkmark-done-circle';
       default:
-        return "help-circle";
+        return 'help-circle';
     }
   };
 
   const isUpcoming = () => {
     const checkIn = new Date(booking.check_in);
     const now = new Date();
-    return checkIn > now && booking.status !== "cancelled";
+    return checkIn > now && booking.status !== 'cancelled';
   };
 
   const isCurrent = () => {
     const checkIn = new Date(booking.check_in);
     const checkOut = new Date(booking.check_out);
     const now = new Date();
-    return checkIn <= now && checkOut >= now && booking.status === "confirmed";
+    return checkIn <= now && checkOut >= now && booking.status === 'confirmed';
   };
 
   const canCancel = () => {
-    return isUpcoming() && booking.status === "confirmed";
+    return isUpcoming() && booking.status === 'confirmed';
   };
 
   const canModify = () => {
-    return isUpcoming() && booking.status === "confirmed";
+    return isUpcoming() && booking.status === 'confirmed';
   };
 
   const getDaysUntilCheckIn = () => {
@@ -117,7 +117,7 @@ export const BookingListCard: React.FC<BookingListCardProps> = ({
       return (
         <View style={styles.timeInfo}>
           <Ionicons name="home" size={14} color="#34C759" />
-          <Text style={[styles.timeText, { color: "#34C759" }]}>
+          <Text style={[styles.timeText, { color: '#34C759' }]}>
             Currently staying
           </Text>
         </View>
@@ -129,8 +129,8 @@ export const BookingListCard: React.FC<BookingListCardProps> = ({
       return (
         <View style={styles.timeInfo}>
           <Ionicons name="calendar" size={14} color="#007AFF" />
-          <Text style={[styles.timeText, { color: "#007AFF" }]}>
-            {days === 1 ? "Tomorrow" : `In ${days} days`}
+          <Text style={[styles.timeText, { color: '#007AFF' }]}>
+            {days === 1 ? 'Tomorrow' : `In ${days} days`}
           </Text>
         </View>
       );
@@ -149,7 +149,7 @@ export const BookingListCard: React.FC<BookingListCardProps> = ({
               source={{ uri: booking.property.images[0] }}
               style={styles.propertyImage}
               resizeMode="cover"
-              alt={`${booking.property?.title || "Property"} image`}
+              alt={`${booking.property?.title || 'Property'} image`}
             />
           ) : (
             <View style={styles.placeholderImage}>
@@ -163,7 +163,7 @@ export const BookingListCard: React.FC<BookingListCardProps> = ({
         <View style={styles.content}>
           <View style={styles.header}>
             <Text style={styles.propertyTitle} numberOfLines={2}>
-              {booking.property?.title || "Property"}
+              {booking.property?.title || 'Property'}
             </Text>
             {renderTimeInfo()}
           </View>
@@ -180,7 +180,7 @@ export const BookingListCard: React.FC<BookingListCardProps> = ({
               {formatDate(booking.check_in)} - {formatDate(booking.check_out)}
             </Text>
             <Text style={styles.guestText}>
-              {booking.guests} guest{booking.guests !== 1 ? "s" : ""}
+              {booking.guests} guest{booking.guests !== 1 ? 's' : ''}
             </Text>
           </View>
 
@@ -195,7 +195,7 @@ export const BookingListCard: React.FC<BookingListCardProps> = ({
               {onContactHost && (
                 <TouchableOpacity
                   style={styles.actionButton}
-                  onPress={(e) => {
+                  onPress={e => {
                     e.stopPropagation();
                     onContactHost();
                   }}
@@ -212,7 +212,7 @@ export const BookingListCard: React.FC<BookingListCardProps> = ({
               {canModify() && onModify && (
                 <TouchableOpacity
                   style={styles.actionButton}
-                  onPress={(e) => {
+                  onPress={e => {
                     e.stopPropagation();
                     onModify();
                   }}
@@ -225,7 +225,7 @@ export const BookingListCard: React.FC<BookingListCardProps> = ({
               {canCancel() && onCancel && (
                 <TouchableOpacity
                   style={[styles.actionButton, styles.cancelButton]}
-                  onPress={(e) => {
+                  onPress={e => {
                     e.stopPropagation();
                     onCancel();
                   }}
@@ -251,142 +251,142 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   card: {
-    backgroundColor: "#fff",
+    backgroundColor: '#fff',
     borderRadius: 12,
-    shadowColor: "#000",
+    shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 8,
     elevation: 4,
-    overflow: "hidden",
+    overflow: 'hidden',
   },
   imageContainer: {
-    position: "relative",
+    position: 'relative',
     height: 120,
   },
   propertyImage: {
-    width: "100%",
-    height: "100%",
+    width: '100%',
+    height: '100%',
   },
   placeholderImage: {
-    width: "100%",
-    height: "100%",
-    backgroundColor: "#f0f0f0",
-    alignItems: "center",
-    justifyContent: "center",
+    width: '100%',
+    height: '100%',
+    backgroundColor: '#f0f0f0',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   statusBadge: {
-    position: "absolute",
+    position: 'absolute',
     top: 8,
     right: 8,
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     paddingHorizontal: 8,
     paddingVertical: 4,
     borderRadius: 12,
   },
   statusText: {
     fontSize: 12,
-    fontWeight: "600",
-    color: "#fff",
+    fontWeight: '600',
+    color: '#fff',
     marginLeft: 4,
   },
   content: {
     padding: 16,
   },
   header: {
-    flexDirection: "row",
-    alignItems: "flex-start",
-    justifyContent: "space-between",
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    justifyContent: 'space-between',
     marginBottom: 8,
   },
   propertyTitle: {
     flex: 1,
     fontSize: 16,
-    fontWeight: "600",
-    color: "#333",
+    fontWeight: '600',
+    color: '#333',
     marginRight: 8,
   },
   timeInfo: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
   },
   timeText: {
     fontSize: 12,
-    fontWeight: "500",
+    fontWeight: '500',
     marginLeft: 4,
   },
   location: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     marginBottom: 8,
   },
   locationText: {
     fontSize: 14,
-    color: "#666",
+    color: '#666',
     marginLeft: 4,
   },
   dates: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
     marginBottom: 12,
   },
   dateText: {
     fontSize: 14,
-    color: "#333",
-    fontWeight: "500",
+    color: '#333',
+    fontWeight: '500',
   },
   guestText: {
     fontSize: 14,
-    color: "#666",
+    color: '#666',
   },
   footer: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
     marginBottom: 12,
   },
   price: {
     fontSize: 18,
-    fontWeight: "700",
-    color: "#333",
+    fontWeight: '700',
+    color: '#333',
   },
   bookingId: {
     fontSize: 12,
-    color: "#666",
-    fontFamily: "monospace",
+    color: '#666',
+    fontFamily: 'monospace',
   },
   actions: {
-    flexDirection: "row",
+    flexDirection: 'row',
     gap: 8,
     paddingTop: 12,
     borderTopWidth: 1,
-    borderTopColor: "#f0f0f0",
+    borderTopColor: '#f0f0f0',
   },
   actionButton: {
     flex: 1,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
     paddingVertical: 8,
     paddingHorizontal: 12,
     borderRadius: 6,
-    backgroundColor: "#f0f8ff",
+    backgroundColor: '#f0f8ff',
     borderWidth: 1,
-    borderColor: "#007AFF",
+    borderColor: '#007AFF',
   },
   actionButtonText: {
     fontSize: 14,
-    fontWeight: "500",
-    color: "#007AFF",
+    fontWeight: '500',
+    color: '#007AFF',
     marginLeft: 4,
   },
   cancelButton: {
-    backgroundColor: "#fff5f5",
-    borderColor: "#FF3B30",
+    backgroundColor: '#fff5f5',
+    borderColor: '#FF3B30',
   },
   cancelButtonText: {
-    color: "#FF3B30",
+    color: '#FF3B30',
   },
 });

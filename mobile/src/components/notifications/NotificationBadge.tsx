@@ -1,9 +1,9 @@
-import React from "react";
-import { View, Text, StyleSheet } from "react-native";
-import { useNotificationHandler } from "../../hooks/useNotificationHandler";
+import React from 'react';
+import { View, Text, StyleSheet } from 'react-native';
+import { useNotificationHandler } from '../../hooks/useNotificationHandler';
 
 interface NotificationBadgeProps {
-  size?: "small" | "medium" | "large";
+  size?: 'small' | 'medium' | 'large';
   color?: string;
   textColor?: string;
   maxCount?: number;
@@ -12,9 +12,9 @@ interface NotificationBadgeProps {
 }
 
 const NotificationBadge: React.FC<NotificationBadgeProps> = ({
-  size = "medium",
-  color = "#FF3B30",
-  textColor = "white",
+  size = 'medium',
+  color = '#FF3B30',
+  textColor = 'white',
   maxCount = 99,
   showZero = false,
   style,
@@ -59,26 +59,26 @@ const NotificationBadge: React.FC<NotificationBadgeProps> = ({
   );
 };
 
-const getBadgeSize = (size: "small" | "medium" | "large"): number => {
+const getBadgeSize = (size: 'small' | 'medium' | 'large'): number => {
   switch (size) {
-    case "small":
+    case 'small':
       return 16;
-    case "medium":
+    case 'medium':
       return 20;
-    case "large":
+    case 'large':
       return 24;
     default:
       return 20;
   }
 };
 
-const getFontSize = (size: "small" | "medium" | "large"): number => {
+const getFontSize = (size: 'small' | 'medium' | 'large'): number => {
   switch (size) {
-    case "small":
+    case 'small':
       return 10;
-    case "medium":
+    case 'medium':
       return 12;
-    case "large":
+    case 'large':
       return 14;
     default:
       return 12;
@@ -87,13 +87,13 @@ const getFontSize = (size: "small" | "medium" | "large"): number => {
 
 const styles = StyleSheet.create({
   badge: {
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
     paddingHorizontal: 4,
   },
   badgeText: {
-    fontWeight: "600",
-    textAlign: "center",
+    fontWeight: '600',
+    textAlign: 'center',
   },
 });
 

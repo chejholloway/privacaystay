@@ -1,5 +1,5 @@
-import { useCallback } from "react";
-import { useAppDispatch, useAppSelector } from "./redux";
+import { useCallback } from 'react';
+import { useAppDispatch, useAppSelector } from './redux';
 import {
   login as loginAction,
   register as registerAction,
@@ -10,15 +10,15 @@ import {
   enableBiometricAuth,
   disableBiometricAuth,
   clearError,
-} from "../store/slices/authSlice";
+} from '../store/slices/authSlice';
 import {
   LoginCredentials,
   RegisterCredentials,
-} from "@vacation-rental/shared-types";
+} from '@vacation-rental/shared-types';
 
 export const useAuth = () => {
   const dispatch = useAppDispatch();
-  const authState = useAppSelector((state) => state.auth);
+  const authState = useAppSelector(state => state.auth);
 
   const initialize = useCallback(() => {
     dispatch(initializeAuth());

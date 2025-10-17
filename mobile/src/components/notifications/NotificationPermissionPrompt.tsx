@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -6,8 +6,8 @@ import {
   TouchableOpacity,
   Modal,
   Alert,
-} from "react-native";
-import { useNotifications } from "../../hooks/useNotifications";
+} from 'react-native';
+import { useNotifications } from '../../hooks/useNotifications';
 
 interface NotificationPermissionPromptProps {
   visible: boolean;
@@ -35,12 +35,12 @@ const NotificationPermissionPrompt: React.FC<
         onPermissionDenied?.();
         // Show alert to guide user to settings
         Alert.alert(
-          "Notifications Disabled",
-          "To receive important updates about your bookings and messages, please enable notifications in your device settings.",
+          'Notifications Disabled',
+          'To receive important updates about your bookings and messages, please enable notifications in your device settings.',
           [
-            { text: "Not Now", style: "cancel", onPress: onClose },
+            { text: 'Not Now', style: 'cancel', onPress: onClose },
             {
-              text: "Open Settings",
+              text: 'Open Settings',
               onPress: async () => {
                 await openSettings();
                 onClose();
@@ -50,11 +50,11 @@ const NotificationPermissionPrompt: React.FC<
         );
       }
     } catch (error) {
-      console.error("Error requesting notification permission:", error);
+      console.error('Error requesting notification permission:', error);
       Alert.alert(
-        "Error",
-        "Failed to request notification permission. Please try again.",
-        [{ text: "OK", onPress: onClose }]
+        'Error',
+        'Failed to request notification permission. Please try again.',
+        [{ text: 'OK', onPress: onClose }]
       );
     } finally {
       setIsRequesting(false);
@@ -108,7 +108,7 @@ const NotificationPermissionPrompt: React.FC<
               disabled={isRequesting}
             >
               <Text style={styles.primaryButtonText}>
-                {isRequesting ? "Requesting..." : "Enable Notifications"}
+                {isRequesting ? 'Requesting...' : 'Enable Notifications'}
               </Text>
             </TouchableOpacity>
 
@@ -129,26 +129,26 @@ const NotificationPermissionPrompt: React.FC<
 const styles = StyleSheet.create({
   overlay: {
     flex: 1,
-    backgroundColor: "rgba(0, 0, 0, 0.5)",
-    justifyContent: "center",
-    alignItems: "center",
+    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    justifyContent: 'center',
+    alignItems: 'center',
     padding: 20,
   },
   container: {
-    backgroundColor: "white",
+    backgroundColor: 'white',
     borderRadius: 16,
     padding: 24,
-    width: "100%",
+    width: '100%',
     maxWidth: 340,
-    alignItems: "center",
+    alignItems: 'center',
   },
   iconContainer: {
     width: 60,
     height: 60,
     borderRadius: 30,
-    backgroundColor: "#f0f8ff",
-    justifyContent: "center",
-    alignItems: "center",
+    backgroundColor: '#f0f8ff',
+    justifyContent: 'center',
+    alignItems: 'center',
     marginBottom: 16,
   },
   icon: {
@@ -156,65 +156,65 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 22,
-    fontWeight: "600",
-    color: "#333",
+    fontWeight: '600',
+    color: '#333',
     marginBottom: 12,
-    textAlign: "center",
+    textAlign: 'center',
   },
   description: {
     fontSize: 16,
-    color: "#666",
-    textAlign: "center",
+    color: '#666',
+    textAlign: 'center',
     lineHeight: 22,
     marginBottom: 20,
   },
   benefits: {
-    alignSelf: "stretch",
+    alignSelf: 'stretch',
     marginBottom: 24,
   },
   benefitItem: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     marginBottom: 8,
   },
   benefitIcon: {
     fontSize: 16,
-    color: "#4CAF50",
+    color: '#4CAF50',
     marginRight: 12,
     width: 20,
   },
   benefitText: {
     fontSize: 15,
-    color: "#333",
+    color: '#333',
     flex: 1,
   },
   buttonContainer: {
-    alignSelf: "stretch",
+    alignSelf: 'stretch',
     gap: 12,
   },
   button: {
     paddingVertical: 14,
     paddingHorizontal: 20,
     borderRadius: 8,
-    alignItems: "center",
+    alignItems: 'center',
   },
   primaryButton: {
-    backgroundColor: "#007AFF",
+    backgroundColor: '#007AFF',
   },
   primaryButtonText: {
-    color: "white",
+    color: 'white',
     fontSize: 16,
-    fontWeight: "600",
+    fontWeight: '600',
   },
   secondaryButton: {
-    backgroundColor: "transparent",
+    backgroundColor: 'transparent',
     borderWidth: 1,
-    borderColor: "#ddd",
+    borderColor: '#ddd',
   },
   secondaryButtonText: {
-    color: "#666",
+    color: '#666',
     fontSize: 16,
-    fontWeight: "500",
+    fontWeight: '500',
   },
 });
 

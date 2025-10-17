@@ -1,8 +1,8 @@
-import { BiometricService } from "../BiometricService";
-import * as LocalAuthentication from "expo-local-authentication";
+import { BiometricService } from '../BiometricService';
+import * as LocalAuthentication from 'expo-local-authentication';
 
 // Mock expo-local-authentication
-jest.mock("expo-local-authentication", () => ({
+jest.mock('expo-local-authentication', () => ({
   hasHardwareAsync: jest.fn(),
   isEnrolledAsync: jest.fn(),
   supportedAuthenticationTypesAsync: jest.fn(),
@@ -25,7 +25,7 @@ const mockLocalAuth = LocalAuthentication as jest.Mocked<
   typeof LocalAuthentication
 >;
 
-describe("BiometricService", () => {
+describe('BiometricService', () => {
   let biometricService: BiometricService;
 
   beforeEach(() => {
@@ -33,8 +33,8 @@ describe("BiometricService", () => {
     jest.clearAllMocks();
   });
 
-  describe("isAvailable", () => {
-    it("should return true when hardware is available and biometrics are enrolled", async () => {
+  describe('isAvailable', () => {
+    it('should return true when hardware is available and biometrics are enrolled', async () => {
       mockLocalAuth.hasHardwareAsync.mockResolvedValue(true);
       mockLocalAuth.isEnrolledAsync.mockResolvedValue(true);
 
@@ -45,7 +45,7 @@ describe("BiometricService", () => {
       expect(mockLocalAuth.isEnrolledAsync).toHaveBeenCalled();
     });
 
-    it("should return false when hardware is not available", async () => {
+    it('should return false when hardware is not available', async () => {
       mockLocalAuth.hasHardwareAsync.mockResolvedValue(false);
       mockLocalAuth.isEnrolledAsync.mockResolvedValue(true);
 
@@ -54,7 +54,7 @@ describe("BiometricService", () => {
       expect(result).toBe(false);
     });
 
-    it("should return false when biometrics are not enrolled", async () => {
+    it('should return false when biometrics are not enrolled', async () => {
       mockLocalAuth.hasHardwareAsync.mockResolvedValue(true);
       mockLocalAuth.isEnrolledAsync.mockResolvedValue(false);
 
@@ -63,9 +63,9 @@ describe("BiometricService", () => {
       expect(result).toBe(false);
     });
 
-    it("should return false when an error occurs", async () => {
+    it('should return false when an error occurs', async () => {
       mockLocalAuth.hasHardwareAsync.mockRejectedValue(
-        new Error("Hardware check failed")
+        new Error('Hardware check failed')
       );
 
       const result = await biometricService.isAvailable();
@@ -74,7 +74,7 @@ describe("BiometricService", () => {
     });
   });
 
-  describe("getBiometricTypeDescription", () => {
+  describe('getBiometricTypeDescription', () => {
     it('should return "Face ID" for facial recognition', async () => {
       mockLocalAuth.supportedAuthenticationTypesAsync.mockResolvedValue([
         LocalAuthentication.AuthenticationType.FACIAL_RECOGNITION,
@@ -82,7 +82,7 @@ describe("BiometricService", () => {
 
       const result = await biometricService.getBiometricTypeDescription();
 
-      expect(result).toBe("Face ID");
+      expect(result).toBe('Face ID');
     });
 
     it('should return "Touch ID" for fingerprint', async () => {
@@ -92,7 +92,7 @@ describe("BiometricService", () => {
 
       const result = await biometricService.getBiometricTypeDescription();
 
-      expect(result).toBe("Touch ID");
+      expect(result).toBe('Touch ID');
     });
 
     it('should return "Iris Recognition" for iris', async () => {
@@ -102,38 +102,38 @@ describe("BiometricService", () => {
 
       const result = await biometricService.getBiometricTypeDescription();
 
-      expect(result).toBe("Iris Recognition");
+      expect(result).toBe('Iris Recognition');
     });
 
-    it("should return default description for unknown types", async () => {
+    it('should return default description for unknown types', async () => {
       mockLocalAuth.supportedAuthenticationTypesAsync.mockResolvedValue([]);
 
       const result = await biometricService.getBiometricTypeDescription();
 
-      expect(result).toBe("Biometric Authentication");
+      expect(result).toBe('Biometric Authentication');
     });
   });
 
-  describe("authenticate", () => {
-    it("should return success when authentication succeeds", async () => {
+  describe('authenticate', () => {
+    it('should return success when authentication succeeds', async () => {
       mockLocalAuth.hasHardwareAsync.mockResolvedValue(true);
       mockLocalAuth.isEnrolledAsync.mockResolvedValue(true);
       mockLocalAuth.authenticateAsync.mockResolvedValue({
         success: true,
       });
 
-      const result = await biometricService.authenticate("Test reason");
+      const result = await biometricService.authenticate('Test reason');
 
       expect(result).toEqual({ success: true });
       expect(mockLocalAuth.authenticateAsync).toHaveBeenCalledWith({
-        promptMessage: "Test reason",
-        cancelLabel: "Cancel",
-        fallbackLabel: "Use Password",
+        promptMessage: 'Test reason',
+        cancelLabel: 'Cancel',
+        fallbackLabel: 'Use Password',
         disableDeviceFallback: false,
       });
     });
 
-    it("should return error when biometric is not available", async () => {
+    it('should return error when biometric is not available', async () => {
       mockLocalAuth.hasHardwareAsync.mockResolvedValue(false);
       mockLocalAuth.isEnrolledAsync.mockResolvedValue(false);
 
@@ -141,62 +141,62 @@ describe("BiometricService", () => {
 
       expect(result).toEqual({
         success: false,
-        error: "Biometric authentication is not available on this device",
+        error: 'Biometric authentication is not available on this device',
       });
     });
 
-    it("should handle user cancellation", async () => {
+    it('should handle user cancellation', async () => {
       mockLocalAuth.hasHardwareAsync.mockResolvedValue(true);
       mockLocalAuth.isEnrolledAsync.mockResolvedValue(true);
       mockLocalAuth.authenticateAsync.mockResolvedValue({
         success: false,
-        error: "user_cancel",
+        error: 'user_cancel',
       });
 
       const result = await biometricService.authenticate();
 
       expect(result).toEqual({
         success: false,
-        error: "Authentication was cancelled",
+        error: 'Authentication was cancelled',
       });
     });
 
-    it("should handle biometric lockout", async () => {
+    it('should handle biometric lockout', async () => {
       mockLocalAuth.hasHardwareAsync.mockResolvedValue(true);
       mockLocalAuth.isEnrolledAsync.mockResolvedValue(true);
       mockLocalAuth.authenticateAsync.mockResolvedValue({
         success: false,
-        error: "biometric_locked_out",
+        error: 'biometric_locked_out',
       });
 
       const result = await biometricService.authenticate();
 
       expect(result).toEqual({
         success: false,
-        error: "Biometric authentication is temporarily locked",
+        error: 'Biometric authentication is temporarily locked',
         warning:
-          "Too many failed attempts. Please try again later or use your passcode",
+          'Too many failed attempts. Please try again later or use your passcode',
       });
     });
 
-    it("should handle unexpected errors", async () => {
+    it('should handle unexpected errors', async () => {
       mockLocalAuth.hasHardwareAsync.mockResolvedValue(true);
       mockLocalAuth.isEnrolledAsync.mockResolvedValue(true);
       mockLocalAuth.authenticateAsync.mockRejectedValue(
-        new Error("Unexpected error")
+        new Error('Unexpected error')
       );
 
       const result = await biometricService.authenticate();
 
       expect(result).toEqual({
         success: false,
-        error: "An unexpected error occurred during authentication",
+        error: 'An unexpected error occurred during authentication',
       });
     });
   });
 
-  describe("singleton pattern", () => {
-    it("should return the same instance", () => {
+  describe('singleton pattern', () => {
+    it('should return the same instance', () => {
       const instance1 = BiometricService.getInstance();
       const instance2 = BiometricService.getInstance();
 

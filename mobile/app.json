@@ -11,9 +11,7 @@
       "resizeMode": "contain",
       "backgroundColor": "#ffffff"
     },
-    "assetBundlePatterns": [
-      "**/*"
-    ],
+    "assetBundlePatterns": ["**/*"],
     "ios": {
       "supportsTablet": true,
       "infoPlist": {
@@ -25,10 +23,7 @@
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#FFFFFF"
       },
-      "permissions": [
-        "USE_FINGERPRINT",
-        "USE_BIOMETRIC"
-      ]
+      "permissions": ["USE_FINGERPRINT", "USE_BIOMETRIC"]
     },
     "web": {
       "favicon": "./assets/favicon.png"

@@ -1,7 +1,7 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback } from 'react';
 import notificationHandler, {
   NotificationData,
-} from "../services/notificationHandler";
+} from '../services/notificationHandler';
 
 export interface UseNotificationHandlerReturn {
   notifications: NotificationData[];
@@ -31,23 +31,23 @@ export const useNotificationHandler = (): UseNotificationHandlerReturn => {
 
     // Set up event listeners
     const unsubscribeReceived = notificationHandler.addEventListener(
-      "received",
-      (notification) => {
-        console.log("Notification received:", notification);
+      'received',
+      notification => {
+        console.log('Notification received:', notification);
         updateNotificationState();
       }
     );
 
     const unsubscribeTapped = notificationHandler.addEventListener(
-      "tapped",
-      (notification) => {
-        console.log("Notification tapped:", notification);
+      'tapped',
+      notification => {
+        console.log('Notification tapped:', notification);
         updateNotificationState();
       }
     );
 
     const unsubscribeHistoryUpdated = notificationHandler.addEventListener(
-      "historyUpdated",
+      'historyUpdated',
       () => {
         updateNotificationState();
       }
@@ -69,7 +69,7 @@ export const useNotificationHandler = (): UseNotificationHandlerReturn => {
     try {
       await notificationHandler.markAsRead(id);
     } catch (error) {
-      console.error("Error marking notification as read:", error);
+      console.error('Error marking notification as read:', error);
     } finally {
       setIsLoading(false);
     }
@@ -80,7 +80,7 @@ export const useNotificationHandler = (): UseNotificationHandlerReturn => {
     try {
       await notificationHandler.markAllAsRead();
     } catch (error) {
-      console.error("Error marking all notifications as read:", error);
+      console.error('Error marking all notifications as read:', error);
     } finally {
       setIsLoading(false);
     }
@@ -91,7 +91,7 @@ export const useNotificationHandler = (): UseNotificationHandlerReturn => {
     try {
       await notificationHandler.deleteNotification(id);
     } catch (error) {
-      console.error("Error deleting notification:", error);
+      console.error('Error deleting notification:', error);
     } finally {
       setIsLoading(false);
     }
@@ -102,7 +102,7 @@ export const useNotificationHandler = (): UseNotificationHandlerReturn => {
     try {
       await notificationHandler.clearHistory();
     } catch (error) {
-      console.error("Error clearing notification history:", error);
+      console.error('Error clearing notification history:', error);
     } finally {
       setIsLoading(false);
     }
@@ -112,7 +112,7 @@ export const useNotificationHandler = (): UseNotificationHandlerReturn => {
     try {
       await notificationHandler.createTestNotification();
     } catch (error) {
-      console.error("Error creating test notification:", error);
+      console.error('Error creating test notification:', error);
     }
   }, []);
 

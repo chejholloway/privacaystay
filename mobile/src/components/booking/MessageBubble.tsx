@@ -1,7 +1,7 @@
-import React from "react";
-import { View, Text, StyleSheet, Image } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
-import { Message } from "@vacation-rental/shared-types";
+import React from 'react';
+import { View, Text, StyleSheet, Image } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import { Message } from '@vacation-rental/shared-types';
 
 interface MessageBubbleProps {
   message: Message;
@@ -18,9 +18,9 @@ export const MessageBubble: React.FC<MessageBubbleProps> = ({
 }) => {
   const formatTime = (dateString: string) => {
     const date = new Date(dateString);
-    return date.toLocaleTimeString("en-US", {
-      hour: "numeric",
-      minute: "2-digit",
+    return date.toLocaleTimeString('en-US', {
+      hour: 'numeric',
+      minute: '2-digit',
       hour12: true,
     });
   };
@@ -32,15 +32,15 @@ export const MessageBubble: React.FC<MessageBubbleProps> = ({
     const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
 
     if (diffDays === 0) {
-      return "Today";
+      return 'Today';
     } else if (diffDays === 1) {
-      return "Yesterday";
+      return 'Yesterday';
     } else if (diffDays < 7) {
-      return date.toLocaleDateString("en-US", { weekday: "long" });
+      return date.toLocaleDateString('en-US', { weekday: 'long' });
     } else {
-      return date.toLocaleDateString("en-US", {
-        month: "short",
-        day: "numeric",
+      return date.toLocaleDateString('en-US', {
+        month: 'short',
+        day: 'numeric',
       });
     }
   };
@@ -75,7 +75,7 @@ export const MessageBubble: React.FC<MessageBubbleProps> = ({
                 <Image
                   source={{ uri: message.sender.avatar_url }}
                   style={styles.avatar}
-                  alt={`${message.sender?.full_name || "User"} avatar`}
+                  alt={`${message.sender?.full_name || 'User'} avatar`}
                 />
               ) : (
                 <View style={styles.avatarPlaceholder}>
@@ -125,9 +125,9 @@ export const MessageBubble: React.FC<MessageBubbleProps> = ({
             {isOwnMessage && (
               <View style={styles.readStatus}>
                 <Ionicons
-                  name={message.is_read ? "checkmark-done" : "checkmark"}
+                  name={message.is_read ? 'checkmark-done' : 'checkmark'}
                   size={12}
-                  color={message.is_read ? "#007AFF" : "#999"}
+                  color={message.is_read ? '#007AFF' : '#999'}
                 />
               </View>
             )}
@@ -146,30 +146,30 @@ const styles = StyleSheet.create({
     marginVertical: 2,
   },
   dateSeparator: {
-    alignItems: "center",
+    alignItems: 'center',
     marginVertical: 16,
   },
   dateText: {
     fontSize: 12,
-    color: "#666",
-    backgroundColor: "#f0f0f0",
+    color: '#666',
+    backgroundColor: '#f0f0f0',
     paddingHorizontal: 12,
     paddingVertical: 4,
     borderRadius: 12,
   },
   messageContainer: {
-    flexDirection: "row",
+    flexDirection: 'row',
     marginVertical: 2,
   },
   ownMessageContainer: {
-    justifyContent: "flex-end",
+    justifyContent: 'flex-end',
   },
   otherMessageContainer: {
-    justifyContent: "flex-start",
+    justifyContent: 'flex-start',
   },
   avatarContainer: {
     width: 32,
-    alignItems: "center",
+    alignItems: 'center',
     marginRight: 8,
   },
   avatar: {
@@ -181,28 +181,28 @@ const styles = StyleSheet.create({
     width: 28,
     height: 28,
     borderRadius: 14,
-    backgroundColor: "#f0f0f0",
-    alignItems: "center",
-    justifyContent: "center",
+    backgroundColor: '#f0f0f0',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   avatarSpacer: {
     width: 32,
   },
   messageBubble: {
-    maxWidth: "75%",
+    maxWidth: '75%',
     paddingHorizontal: 12,
     paddingVertical: 8,
     borderRadius: 18,
     marginHorizontal: 4,
   },
   ownMessageBubble: {
-    backgroundColor: "#007AFF",
+    backgroundColor: '#007AFF',
     borderBottomRightRadius: 4,
   },
   otherMessageBubble: {
-    backgroundColor: "#fff",
+    backgroundColor: '#fff',
     borderBottomLeftRadius: 4,
-    shadowColor: "#000",
+    shadowColor: '#000',
     shadowOffset: { width: 0, height: 1 },
     shadowOpacity: 0.1,
     shadowRadius: 2,
@@ -210,8 +210,8 @@ const styles = StyleSheet.create({
   },
   senderName: {
     fontSize: 12,
-    fontWeight: "600",
-    color: "#007AFF",
+    fontWeight: '600',
+    color: '#007AFF',
     marginBottom: 2,
   },
   messageText: {
@@ -220,25 +220,25 @@ const styles = StyleSheet.create({
     marginBottom: 4,
   },
   ownMessageText: {
-    color: "#fff",
+    color: '#fff',
   },
   otherMessageText: {
-    color: "#333",
+    color: '#333',
   },
   messageMetadata: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "flex-end",
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'flex-end',
   },
   timeText: {
     fontSize: 11,
     marginTop: 2,
   },
   ownTimeText: {
-    color: "rgba(255, 255, 255, 0.7)",
+    color: 'rgba(255, 255, 255, 0.7)',
   },
   otherTimeText: {
-    color: "#999",
+    color: '#999',
   },
   readStatus: {
     marginLeft: 4,

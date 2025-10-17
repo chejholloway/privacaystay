@@ -1,17 +1,17 @@
-import { useState, useEffect, useCallback } from "react";
-import { useAppDispatch, useAppSelector } from "../store/hooks";
-import { useNotifications } from "./useNotifications";
-import { useNotificationHandler } from "./useNotificationHandler";
-import backendNotificationService from "../services/backendNotificationService";
+import { useState, useEffect, useCallback } from 'react';
+import { useAppDispatch, useAppSelector } from '../store/hooks';
+import { useNotifications } from './useNotifications';
+import { useNotificationHandler } from './useNotificationHandler';
+import backendNotificationService from '../services/backendNotificationService';
 import {
   NotificationPreferences,
   NotificationSubscription,
   NotificationHistory,
-} from "@vacation-rental/shared-types";
+} from '@vacation-rental/shared-types';
 import {
   setPushToken,
   initializeNotificationState,
-} from "../store/slices/notificationSlice";
+} from '../store/slices/notificationSlice';
 
 export interface UseIntegratedNotificationsReturn {
   // Local notification state
@@ -45,8 +45,8 @@ export interface UseIntegratedNotificationsReturn {
 export const useIntegratedNotifications =
   (): UseIntegratedNotificationsReturn => {
     const dispatch = useAppDispatch();
-    const { isAuthenticated } = useAppSelector((state) => state.auth);
-    const notificationState = useAppSelector((state) => state.notifications);
+    const { isAuthenticated } = useAppSelector(state => state.auth);
+    const notificationState = useAppSelector(state => state.notifications);
 
     // Local notification hooks
     const localNotifications = useNotifications();
@@ -101,9 +101,9 @@ export const useIntegratedNotifications =
         const errorMessage =
           err instanceof Error
             ? err.message
-            : "Failed to initialize backend integration";
+            : 'Failed to initialize backend integration';
         setError(errorMessage);
-        console.error("Backend integration error:", err);
+        console.error('Backend integration error:', err);
       } finally {
         setIsLoading(false);
       }
@@ -116,7 +116,7 @@ export const useIntegratedNotifications =
         try {
           await backendNotificationService.syncPreferences(preferences);
         } catch (error) {
-          console.error("Failed to sync preferences with backend:", error);
+          console.error('Failed to sync preferences with backend:', error);
         }
       },
       [isBackendConnected]
@@ -138,7 +138,7 @@ export const useIntegratedNotifications =
         return granted;
       } catch (err) {
         const errorMessage =
-          err instanceof Error ? err.message : "Failed to request permissions";
+          err instanceof Error ? err.message : 'Failed to request permissions';
         setError(errorMessage);
         return false;
       } finally {
@@ -167,7 +167,7 @@ export const useIntegratedNotifications =
           }
         } catch (err) {
           const errorMessage =
-            err instanceof Error ? err.message : "Failed to update preferences";
+            err instanceof Error ? err.message : 'Failed to update preferences';
           setError(errorMessage);
         } finally {
           setIsLoading(false);
@@ -187,15 +187,15 @@ export const useIntegratedNotifications =
 
         // Sync read status for local notifications
         const readNotifications = notificationHandler.notifications
-          .filter((n) => n.read)
-          .map((n) => ({ id: n.id, readAt: n.timestamp }));
+          .filter(n => n.read)
+          .map(n => ({ id: n.id, readAt: n.timestamp }));
 
         if (readNotifications.length > 0) {
           await backendNotificationService.syncReadStatus(readNotifications);
         }
       } catch (err) {
         const errorMessage =
-          err instanceof Error ? err.message : "Failed to sync with backend";
+          err instanceof Error ? err.message : 'Failed to sync with backend';
         setError(errorMessage);
       } finally {
         setIsLoading(false);
@@ -212,7 +212,7 @@ export const useIntegratedNotifications =
         limit: number = 50
       ): Promise<NotificationHistory | null> => {
         if (!isBackendConnected) {
-          setError("Backend not connected");
+          setError('Backend not connected');
           return null;
         }
 
@@ -228,7 +228,7 @@ export const useIntegratedNotifications =
           const errorMessage =
             err instanceof Error
               ? err.message
-              : "Failed to get backend history";
+              : 'Failed to get backend history';
           setError(errorMessage);
           return null;
         } finally {
@@ -251,13 +251,13 @@ export const useIntegratedNotifications =
       try {
         const success = await backendNotificationService.sendTestNotification();
         if (!success) {
-          throw new Error("Failed to send test notification");
+          throw new Error('Failed to send test notification');
         }
       } catch (err) {
         const errorMessage =
           err instanceof Error
             ? err.message
-            : "Failed to send test notification";
+            : 'Failed to send test notification';
         setError(errorMessage);
       } finally {
         setIsLoading(false);

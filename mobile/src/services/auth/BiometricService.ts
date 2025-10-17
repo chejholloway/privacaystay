@@ -1,6 +1,6 @@
-import * as LocalAuthentication from "expo-local-authentication";
-import { BiometricAuthResult } from "@vacation-rental/shared-types";
-import log from "../../utils/logger";
+import * as LocalAuthentication from 'expo-local-authentication';
+import { BiometricAuthResult } from '@vacation-rental/shared-types';
+import log from '../../utils/logger';
 
 export class BiometricService {
   private static instance: BiometricService;
@@ -21,7 +21,7 @@ export class BiometricService {
       const isEnrolled = await LocalAuthentication.isEnrolledAsync();
       return hasHardware && isEnrolled;
     } catch (error) {
-      log.error("Error checking biometric availability:", error);
+      log.error('Error checking biometric availability:', error);
       return false;
     }
   }
@@ -31,7 +31,7 @@ export class BiometricService {
     try {
       return await LocalAuthentication.supportedAuthenticationTypesAsync();
     } catch (error) {
-      log.error("Error getting supported biometric types:", error);
+      log.error('Error getting supported biometric types:', error);
       return [];
     }
   }
@@ -46,19 +46,19 @@ export class BiometricService {
           LocalAuthentication.AuthenticationType.FACIAL_RECOGNITION
         )
       ) {
-        return "Face ID";
+        return 'Face ID';
       } else if (
         types.includes(LocalAuthentication.AuthenticationType.FINGERPRINT)
       ) {
-        return "Touch ID";
+        return 'Touch ID';
       } else if (types.includes(LocalAuthentication.AuthenticationType.IRIS)) {
-        return "Iris Recognition";
+        return 'Iris Recognition';
       } else {
-        return "Biometric Authentication";
+        return 'Biometric Authentication';
       }
     } catch (error) {
-      log.error("Error getting biometric type description:", error);
-      return "Biometric Authentication";
+      log.error('Error getting biometric type description:', error);
+      return 'Biometric Authentication';
     }
   }
 
@@ -69,7 +69,7 @@ export class BiometricService {
       if (!isAvailable) {
         return {
           success: false,
-          error: "Biometric authentication is not available on this device",
+          error: 'Biometric authentication is not available on this device',
         };
       }
 
@@ -78,57 +78,57 @@ export class BiometricService {
 
       const result = await LocalAuthentication.authenticateAsync({
         promptMessage: reason || defaultReason,
-        cancelLabel: "Cancel",
-        fallbackLabel: "Use Password",
+        cancelLabel: 'Cancel',
+        fallbackLabel: 'Use Password',
         disableDeviceFallback: false,
       });
 
       if (result.success) {
         return { success: true };
       } else {
-        let error = "Authentication failed";
+        let error = 'Authentication failed';
         let warning: string | undefined;
 
         switch (result.error) {
-          case "user_cancel":
-            error = "Authentication was cancelled";
+          case 'user_cancel':
+            error = 'Authentication was cancelled';
             break;
-          case "user_fallback":
-            error = "User chose to use password instead";
+          case 'user_fallback':
+            error = 'User chose to use password instead';
             break;
-          case "system_cancel":
-            error = "Authentication was cancelled by the system";
+          case 'system_cancel':
+            error = 'Authentication was cancelled by the system';
             break;
-          case "passcode_not_set":
-            error = "No passcode is set on this device";
+          case 'passcode_not_set':
+            error = 'No passcode is set on this device';
             warning =
-              "Please set up a passcode in your device settings to use biometric authentication";
+              'Please set up a passcode in your device settings to use biometric authentication';
             break;
-          case "biometric_not_available":
-            error = "Biometric authentication is not available";
-            warning = "Please check your device settings and try again";
+          case 'biometric_not_available':
+            error = 'Biometric authentication is not available';
+            warning = 'Please check your device settings and try again';
             break;
-          case "biometric_not_enrolled":
-            error = "No biometric data is enrolled";
-            warning = "Please enroll your biometric data in device settings";
+          case 'biometric_not_enrolled':
+            error = 'No biometric data is enrolled';
+            warning = 'Please enroll your biometric data in device settings';
             break;
-          case "biometric_locked_out":
-            error = "Biometric authentication is temporarily locked";
+          case 'biometric_locked_out':
+            error = 'Biometric authentication is temporarily locked';
             warning =
-              "Too many failed attempts. Please try again later or use your passcode";
+              'Too many failed attempts. Please try again later or use your passcode';
             break;
-          case "app_cancel":
-            error = "Authentication was cancelled by the app";
+          case 'app_cancel':
+            error = 'Authentication was cancelled by the app';
             break;
-          case "invalid_context":
-            error = "Invalid authentication context";
+          case 'invalid_context':
+            error = 'Invalid authentication context';
             break;
-          case "not_interactive":
-            error = "Authentication requires user interaction";
+          case 'not_interactive':
+            error = 'Authentication requires user interaction';
             break;
           default:
-            error = "Authentication failed";
-            warning = "Please try again or use your password";
+            error = 'Authentication failed';
+            warning = 'Please try again or use your password';
         }
 
         return {
@@ -138,10 +138,10 @@ export class BiometricService {
         };
       }
     } catch (error) {
-      log.error("Biometric authentication error:", error);
+      log.error('Biometric authentication error:', error);
       return {
         success: false,
-        error: "An unexpected error occurred during authentication",
+        error: 'An unexpected error occurred during authentication',
       };
     }
   }
@@ -156,7 +156,7 @@ export class BiometricService {
       // This would be stored in AuthService
       return true; // For now, always prompt if available
     } catch (error) {
-      log.error("Error checking if should prompt for biometric:", error);
+      log.error('Error checking if should prompt for biometric:', error);
       return false;
     }
   }
@@ -166,7 +166,7 @@ export class BiometricService {
     try {
       return await LocalAuthentication.getEnrolledLevelAsync();
     } catch (error) {
-      log.error("Error getting security level:", error);
+      log.error('Error getting security level:', error);
       return LocalAuthentication.SecurityLevel.NONE;
     }
   }

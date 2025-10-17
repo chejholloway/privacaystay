@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 import {
   TouchableOpacity,
   Text,
@@ -6,14 +6,14 @@ import {
   ActivityIndicator,
   ViewStyle,
   TextStyle,
-} from "react-native";
+} from 'react-native';
 
 interface ButtonProps {
   title: string;
   onPress: () => void;
   loading?: boolean;
   disabled?: boolean;
-  variant?: "primary" | "secondary" | "outline";
+  variant?: 'primary' | 'secondary' | 'outline';
   style?: ViewStyle;
   textStyle?: TextStyle;
 }
@@ -23,7 +23,7 @@ export const Button: React.FC<ButtonProps> = ({
   onPress,
   loading = false,
   disabled = false,
-  variant = "primary",
+  variant = 'primary',
   style,
   textStyle,
 }) => {
@@ -43,7 +43,7 @@ export const Button: React.FC<ButtonProps> = ({
     >
       {loading ? (
         <ActivityIndicator
-          color={variant === "outline" ? "#007AFF" : "#FFFFFF"}
+          color={variant === 'outline' ? '#007AFF' : '#FFFFFF'}
           size="small"
         />
       ) : (
@@ -59,35 +59,35 @@ const styles = StyleSheet.create({
   button: {
     height: 50,
     borderRadius: 8,
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
     paddingHorizontal: 20,
   },
   primary: {
-    backgroundColor: "#007AFF",
+    backgroundColor: '#007AFF',
   },
   secondary: {
-    backgroundColor: "#8E8E93",
+    backgroundColor: '#8E8E93',
   },
   outline: {
-    backgroundColor: "transparent",
+    backgroundColor: 'transparent',
     borderWidth: 1,
-    borderColor: "#007AFF",
+    borderColor: '#007AFF',
   },
   disabled: {
     opacity: 0.5,
   },
   text: {
     fontSize: 16,
-    fontWeight: "600",
+    fontWeight: '600',
   },
   primaryText: {
-    color: "#FFFFFF",
+    color: '#FFFFFF',
   },
   secondaryText: {
-    color: "#FFFFFF",
+    color: '#FFFFFF',
   },
   outlineText: {
-    color: "#007AFF",
+    color: '#007AFF',
   },
 });

@@ -1,4 +1,4 @@
-import { store } from "../store";
+import { store } from '../store';
 import {
   QueuedAction,
   removeQueuedAction,
@@ -11,10 +11,10 @@ import {
   selectQueuedActions,
   selectIsOnline,
   selectOfflineSettings,
-} from "../store/slices/offlineSlice";
-import { NetworkService } from "./networkService";
-import { DataValidator } from "./dataValidator";
-import { log } from "../utils/logger";
+} from '../store/slices/offlineSlice';
+import { NetworkService } from './networkService';
+import { DataValidator } from './dataValidator';
+import { log } from '../utils/logger';
 
 export interface SyncResult {
   success: boolean;
@@ -24,7 +24,7 @@ export interface SyncResult {
 }
 
 export interface ConflictResolution {
-  strategy: "client_wins" | "server_wins" | "merge" | "manual";
+  strategy: 'client_wins' | 'server_wins' | 'merge' | 'manual';
   resolvedData?: unknown;
 }
 
@@ -47,7 +47,7 @@ export class SyncService {
   }
 
   private initializeNetworkListener(): void {
-    this.networkService.addListener((status) => {
+    this.networkService.addListener(status => {
       if (status.isConnected && status.isInternetReachable && !this.isSyncing) {
         const state = store.getState();
         const settings = selectOfflineSettings(state);
@@ -68,12 +68,12 @@ export class SyncService {
    */
   public async syncQueuedActions(): Promise<SyncResult> {
     if (this.isSyncing) {
-      log.warn("Sync already in progress");
+      log.warn('Sync already in progress');
       return {
         success: false,
         processedActions: 0,
         failedActions: 0,
-        errors: ["Sync already in progress"],
+        errors: ['Sync already in progress'],
       };
     }
 
@@ -81,12 +81,12 @@ export class SyncService {
     const isOnline = selectIsOnline(state);
 
     if (!isOnline) {
-      log.warn("Cannot sync: device is offline");
+      log.warn('Cannot sync: device is offline');
       return {
         success: false,
         processedActions: 0,
         failedActions: 0,
-        errors: ["Device is offline"],
+        errors: ['Device is offline'],
       };
     }
 
@@ -110,7 +110,7 @@ export class SyncService {
 
       for (let i = 0; i < queuedActions.length; i++) {
         if (this.syncAbortController.signal.aborted) {
-          result.errors.push("Sync was aborted");
+          result.errors.push('Sync was aborted');
           break;
         }
 
@@ -132,7 +132,7 @@ export class SyncService {
           log.error(`Failed to sync action ${action.id}:`, error);
 
           const errorMessage =
-            error instanceof Error ? error.message : "Unknown error";
+            error instanceof Error ? error.message : 'Unknown error';
           result.errors.push(`Action ${action.id}: ${errorMessage}`);
 
           // Increment retry count
@@ -159,10 +159,10 @@ export class SyncService {
         `Sync completed: ${result.processedActions} processed, ${result.failedActions} failed`
       );
     } catch (error) {
-      log.error("Sync process error:", error);
+      log.error('Sync process error:', error);
       result.success = false;
       result.errors.push(
-        error instanceof Error ? error.message : "Unknown sync error"
+        error instanceof Error ? error.message : 'Unknown sync error'
       );
     } finally {
       this.isSyncing = false;
@@ -182,14 +182,14 @@ export class SyncService {
     // Add delay between retries
     if (action.retryCount > 0) {
       const delay = settings.retryDelay * Math.pow(2, action.retryCount - 1); // Exponential backoff
-      await new Promise((resolve) => setTimeout(resolve, delay));
+      await new Promise(resolve => setTimeout(resolve, delay));
     }
 
     // Validate action data before sending
     const validationResult = this.validateActionData(action);
     if (!validationResult.isValid) {
       throw new Error(
-        `Invalid action data: ${validationResult.errors.join(", ")}`
+        `Invalid action data: ${validationResult.errors.join(', ')}`
       );
     }
 
@@ -213,18 +213,18 @@ export class SyncService {
     const requestOptions: RequestInit = {
       method,
       headers: {
-        "Content-Type": "application/json",
+        'Content-Type': 'application/json',
         // Add authentication headers here
       },
       signal: this.syncAbortController?.signal,
     };
 
-    if (method !== "GET" && payload) {
+    if (method !== 'GET' && payload) {
       requestOptions.body = JSON.stringify(payload);
     }
 
     // Use the API client base URL (this would come from your API client configuration)
-    const baseUrl = process.env.EXPO_PUBLIC_API_URL || "http://localhost:3000";
+    const baseUrl = process.env.EXPO_PUBLIC_API_URL || 'http://localhost:3000';
     const fullUrl = `${baseUrl}${endpoint}`;
 
     return fetch(fullUrl, requestOptions);
@@ -245,30 +245,30 @@ export class SyncService {
       );
 
       switch (resolution.strategy) {
-        case "client_wins":
+        case 'client_wins':
           // Force update with client data
           await this.forceUpdate(action);
           break;
 
-        case "server_wins":
+        case 'server_wins':
           // Accept server data and update local cache
           await this.updateLocalData(action, serverData);
           break;
 
-        case "merge":
+        case 'merge':
           // Merge data and update both client and server
           if (resolution.resolvedData) {
             await this.mergeAndUpdate(action, resolution.resolvedData);
           }
           break;
 
-        case "manual":
+        case 'manual':
           // Queue for manual resolution
           await this.queueForManualResolution(action, serverData);
           break;
       }
     } catch (error) {
-      log.error("Conflict resolution error:", error);
+      log.error('Conflict resolution error:', error);
       throw error;
     }
   }
@@ -282,24 +282,24 @@ export class SyncService {
   ): Promise<ConflictResolution> {
     // Simple conflict resolution logic - can be made more sophisticated
     switch (action.type) {
-      case "booking":
+      case 'booking':
         // For bookings, server usually wins due to availability constraints
-        return { strategy: "server_wins" };
+        return { strategy: 'server_wins' };
 
-      case "profile_update":
+      case 'profile_update':
         // For profile updates, try to merge non-conflicting fields
         return {
-          strategy: "merge",
+          strategy: 'merge',
           resolvedData: this.mergeProfileData(action.payload, serverData),
         };
 
-      case "favorite":
+      case 'favorite':
         // For favorites, client wins (user preference)
-        return { strategy: "client_wins" };
+        return { strategy: 'client_wins' };
 
       default:
         // Default to server wins for safety
-        return { strategy: "server_wins" };
+        return { strategy: 'server_wins' };
     }
   }
 
@@ -313,7 +313,7 @@ export class SyncService {
     // Merge strategy: take the most recent non-null values
     const merged = { ...serverData };
 
-    Object.keys(clientData).forEach((key) => {
+    Object.keys(clientData).forEach(key => {
       if (clientData[key] !== null && clientData[key] !== undefined) {
         // If client has a value and server doesn't, or client data is newer
         if (
@@ -354,7 +354,7 @@ export class SyncService {
   ): Promise<void> {
     // This would update your local cache/state with server data
     // Implementation depends on your state management structure
-    log.debug("Updating local data with server data:", serverData);
+    log.debug('Updating local data with server data:', serverData);
   }
 
   /**
@@ -402,7 +402,7 @@ export class SyncService {
     );
 
     // Don't remove the action - it will need manual resolution
-    throw new Error("Action requires manual conflict resolution");
+    throw new Error('Action requires manual conflict resolution');
   }
 
   /**
@@ -413,7 +413,7 @@ export class SyncService {
     errors: string[];
   } {
     switch (action.type) {
-      case "booking":
+      case 'booking': {
         const bookingValidation = this.dataValidator.validateBooking(
           action.payload
         );
@@ -421,15 +421,17 @@ export class SyncService {
           isValid: bookingValidation.isValid,
           errors: bookingValidation.errors,
         };
+      }
 
-      case "profile_update":
+      case 'profile_update': {
         const userValidation = this.dataValidator.validateUser(action.payload);
         return {
           isValid: userValidation.isValid,
           errors: userValidation.errors,
         };
+      }
 
-      default:
+      default: {
         // Generic validation
         const genericValidation = this.dataValidator.validateGenericData(
           action.payload
@@ -438,6 +440,7 @@ export class SyncService {
           isValid: genericValidation.isValid,
           errors: genericValidation.errors,
         };
+      }
     }
   }
 
@@ -473,12 +476,12 @@ export class SyncService {
    * Manually trigger sync for specific action types
    */
   public async syncActionType(
-    actionType: QueuedAction["type"]
+    actionType: QueuedAction['type']
   ): Promise<SyncResult> {
     const state = store.getState();
     const allActions = selectQueuedActions(state);
     const filteredActions = allActions.filter(
-      (action) => action.type === actionType
+      action => action.type === actionType
     );
 
     if (filteredActions.length === 0) {

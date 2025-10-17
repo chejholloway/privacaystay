@@ -1,7 +1,7 @@
-import React from "react";
-import { View, Text, StyleSheet, TouchableOpacity, Image } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
-import log from "../../utils/logger";
+import React from 'react';
+import { View, Text, StyleSheet, TouchableOpacity, Image } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import log from '../../utils/logger';
 
 interface Host {
   id: string;
@@ -21,15 +21,15 @@ interface HostInfoProps {
 }
 
 const MOCK_HOST: Host = {
-  id: "host-123",
-  name: "Jennifer Martinez",
+  id: 'host-123',
+  name: 'Jennifer Martinez',
   avatar:
-    "https://images.pexels.com/photos/1181686/pexels-photo-1181686.jpeg?auto=compress&cs=tinysrgb&w=200",
-  joinedDate: "2019-03-15",
+    'https://images.pexels.com/photos/1181686/pexels-photo-1181686.jpeg?auto=compress&cs=tinysrgb&w=200',
+  joinedDate: '2019-03-15',
   reviewCount: 342,
   averageRating: 4.9,
   responseRate: 98,
-  responseTime: "within an hour",
+  responseTime: 'within an hour',
   isVerified: true,
   isSuperhost: true,
 };
@@ -40,7 +40,7 @@ export const HostInfo = ({ hostId: _hostId }: HostInfoProps) => {
   return React.createElement(
     View,
     { style: styles.container },
-    React.createElement(Text, { style: styles.title }, "Meet your host"),
+    React.createElement(Text, { style: styles.title }, 'Meet your host'),
     React.createElement(
       View,
       { style: styles.hostCard },
@@ -62,9 +62,9 @@ export const HostInfo = ({ hostId: _hostId }: HostInfoProps) => {
                   View,
                   { style: [styles.avatar, styles.avatarPlaceholder] },
                   React.createElement(Ionicons, {
-                    name: "person",
+                    name: 'person',
                     size: 32,
-                    color: "#666",
+                    color: '#666',
                   })
                 ),
             host.isSuperhost &&
@@ -72,9 +72,9 @@ export const HostInfo = ({ hostId: _hostId }: HostInfoProps) => {
                 View,
                 { style: styles.superhostBadge },
                 React.createElement(Ionicons, {
-                  name: "star",
+                  name: 'star',
                   size: 12,
-                  color: "#fff",
+                  color: '#fff',
                 })
               )
           ),
@@ -87,21 +87,21 @@ export const HostInfo = ({ hostId: _hostId }: HostInfoProps) => {
               React.createElement(Text, { style: styles.hostName }, host.name),
               host.isVerified &&
                 React.createElement(Ionicons, {
-                  name: "checkmark-circle",
+                  name: 'checkmark-circle',
                   size: 16,
-                  color: "#007AFF",
+                  color: '#007AFF',
                 })
             ),
             host.isSuperhost &&
               React.createElement(
                 Text,
                 { style: styles.superhostText },
-                "Superhost"
+                'Superhost'
               ),
             React.createElement(
               Text,
               { style: styles.joinedText },
-              "Joined in March 2019"
+              'Joined in March 2019'
             )
           )
         ),
@@ -110,14 +110,14 @@ export const HostInfo = ({ hostId: _hostId }: HostInfoProps) => {
           {
             style: styles.contactButton,
             onPress: () => {
-              log.info("Contact host pressed", { hostId: host.id });
+              log.info('Contact host pressed', { hostId: host.id });
               // TODO: Implement contact host functionality
             },
           },
           React.createElement(
             Text,
             { style: styles.contactButtonText },
-            "Contact host"
+            'Contact host'
           )
         )
       ),
@@ -132,7 +132,7 @@ export const HostInfo = ({ hostId: _hostId }: HostInfoProps) => {
             { style: styles.statValue },
             host.reviewCount.toString()
           ),
-          React.createElement(Text, { style: styles.statLabel }, "Reviews")
+          React.createElement(Text, { style: styles.statLabel }, 'Reviews')
         ),
         React.createElement(View, { style: styles.statDivider }),
         React.createElement(
@@ -147,12 +147,12 @@ export const HostInfo = ({ hostId: _hostId }: HostInfoProps) => {
               host.averageRating.toString()
             ),
             React.createElement(Ionicons, {
-              name: "star",
+              name: 'star',
               size: 16,
-              color: "#FFD700",
+              color: '#FFD700',
             })
           ),
-          React.createElement(Text, { style: styles.statLabel }, "Rating")
+          React.createElement(Text, { style: styles.statLabel }, 'Rating')
         ),
         React.createElement(View, { style: styles.statDivider }),
         React.createElement(
@@ -166,7 +166,7 @@ export const HostInfo = ({ hostId: _hostId }: HostInfoProps) => {
           React.createElement(
             Text,
             { style: styles.statLabel },
-            "Response rate"
+            'Response rate'
           )
         )
       ),
@@ -177,9 +177,9 @@ export const HostInfo = ({ hostId: _hostId }: HostInfoProps) => {
           View,
           { style: styles.responseItem },
           React.createElement(Ionicons, {
-            name: "time-outline",
+            name: 'time-outline',
             size: 16,
-            color: "#666",
+            color: '#666',
           }),
           React.createElement(
             Text,
@@ -193,19 +193,19 @@ export const HostInfo = ({ hostId: _hostId }: HostInfoProps) => {
         {
           style: styles.viewProfileButton,
           onPress: () => {
-            log.info("View host profile pressed", { hostId: host.id });
+            log.info('View host profile pressed', { hostId: host.id });
             // TODO: Implement view host profile functionality
           },
         },
         React.createElement(
           Text,
           { style: styles.viewProfileText },
-          "View host profile"
+          'View host profile'
         ),
         React.createElement(Ionicons, {
-          name: "chevron-forward",
+          name: 'chevron-forward',
           size: 16,
-          color: "#007AFF",
+          color: '#007AFF',
         })
       )
     )
@@ -216,34 +216,34 @@ const styles = StyleSheet.create({
   container: {
     paddingVertical: 20,
     borderBottomWidth: 1,
-    borderBottomColor: "#f0f0f0",
+    borderBottomColor: '#f0f0f0',
   },
   title: {
     fontSize: 20,
-    fontWeight: "600",
-    color: "#333",
+    fontWeight: '600',
+    color: '#333',
     marginBottom: 16,
   },
   hostCard: {
-    backgroundColor: "#fff",
+    backgroundColor: '#fff',
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: "#f0f0f0",
+    borderColor: '#f0f0f0',
     padding: 16,
   },
   hostHeader: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "flex-start",
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'flex-start',
     marginBottom: 16,
   },
   hostInfo: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     flex: 1,
   },
   avatarContainer: {
-    position: "relative",
+    position: 'relative',
     marginRight: 12,
   },
   avatar: {
@@ -252,117 +252,117 @@ const styles = StyleSheet.create({
     borderRadius: 28,
   },
   avatarPlaceholder: {
-    backgroundColor: "#f0f0f0",
-    alignItems: "center",
-    justifyContent: "center",
+    backgroundColor: '#f0f0f0',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   superhostBadge: {
-    position: "absolute",
+    position: 'absolute',
     bottom: -2,
     right: -2,
     width: 20,
     height: 20,
     borderRadius: 10,
-    backgroundColor: "#FF385C",
-    alignItems: "center",
-    justifyContent: "center",
+    backgroundColor: '#FF385C',
+    alignItems: 'center',
+    justifyContent: 'center',
     borderWidth: 2,
-    borderColor: "#fff",
+    borderColor: '#fff',
   },
   hostDetails: {
     flex: 1,
   },
   nameRow: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     marginBottom: 4,
   },
   hostName: {
     fontSize: 18,
-    fontWeight: "600",
-    color: "#333",
+    fontWeight: '600',
+    color: '#333',
     marginRight: 8,
   },
   superhostText: {
     fontSize: 14,
-    color: "#FF385C",
-    fontWeight: "500",
+    color: '#FF385C',
+    fontWeight: '500',
     marginBottom: 4,
   },
   joinedText: {
     fontSize: 14,
-    color: "#666",
+    color: '#666',
   },
   contactButton: {
     paddingHorizontal: 16,
     paddingVertical: 8,
     borderWidth: 1,
-    borderColor: "#333",
+    borderColor: '#333',
     borderRadius: 8,
   },
   contactButtonText: {
     fontSize: 14,
-    color: "#333",
-    fontWeight: "500",
+    color: '#333',
+    fontWeight: '500',
   },
   hostStats: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     paddingVertical: 16,
     borderTopWidth: 1,
     borderBottomWidth: 1,
-    borderColor: "#f0f0f0",
+    borderColor: '#f0f0f0',
     marginBottom: 16,
   },
   statItem: {
     flex: 1,
-    alignItems: "center",
+    alignItems: 'center',
   },
   statValue: {
     fontSize: 18,
-    fontWeight: "600",
-    color: "#333",
+    fontWeight: '600',
+    color: '#333',
     marginBottom: 4,
   },
   statLabel: {
     fontSize: 12,
-    color: "#666",
+    color: '#666',
   },
   ratingRow: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     marginBottom: 4,
   },
   statDivider: {
     width: 1,
     height: 32,
-    backgroundColor: "#f0f0f0",
+    backgroundColor: '#f0f0f0',
     marginHorizontal: 16,
   },
   responseInfo: {
     marginBottom: 16,
   },
   responseItem: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
   },
   responseText: {
     fontSize: 14,
-    color: "#666",
+    color: '#666',
     marginLeft: 8,
   },
   viewProfileButton: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
     paddingVertical: 12,
     paddingHorizontal: 16,
-    backgroundColor: "#f8f8f8",
+    backgroundColor: '#f8f8f8',
     borderRadius: 8,
   },
   viewProfileText: {
     fontSize: 16,
-    color: "#007AFF",
-    fontWeight: "500",
+    color: '#007AFF',
+    fontWeight: '500',
   },
 });

@@ -43,19 +43,19 @@ export interface SearchFilters {
   location_features?: string[];
   safety?: string[];
   accessibility?: string[];
-  priceType: "per_night" | "total";
+  priceType: 'per_night' | 'total';
   sortBy:
-    | "relevance"
-    | "price_low"
-    | "price_high"
-    | "rating"
-    | "distance"
-    | "newest";
-  viewType: "grid" | "list" | "map";
+    | 'relevance'
+    | 'price_low'
+    | 'price_high'
+    | 'rating'
+    | 'distance'
+    | 'newest';
+  viewType: 'grid' | 'list' | 'map';
   flexibleDates: boolean;
   instantBook: boolean;
   superhost: boolean;
-  responseTime?: "within_hour" | "within_few_hours" | "within_day";
+  responseTime?: 'within_hour' | 'within_few_hours' | 'within_day';
 }
 
 export interface User {
@@ -77,7 +77,7 @@ export interface Booking {
   checkOut: string;
   guests: number;
   totalPrice: number;
-  status: "pending" | "confirmed" | "cancelled" | "completed";
+  status: 'pending' | 'confirmed' | 'cancelled' | 'completed';
   createdAt: string;
   property?: Property;
 }

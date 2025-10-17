@@ -1,7 +1,7 @@
-import React from "react";
-import { View, Text, StyleSheet, TouchableOpacity, Image } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
-import log from "../../utils/logger";
+import React from 'react';
+import { View, Text, StyleSheet, TouchableOpacity, Image } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import log from '../../utils/logger';
 
 interface PropertyReviewsProps {
   propertyId: string;
@@ -18,24 +18,24 @@ export const PropertyReviews = ({
     return React.createElement(
       View,
       { style: styles.container },
-      React.createElement(Text, { style: styles.title }, "Reviews"),
+      React.createElement(Text, { style: styles.title }, 'Reviews'),
       React.createElement(
         View,
         { style: styles.noReviews },
         React.createElement(Ionicons, {
-          name: "star-outline",
+          name: 'star-outline',
           size: 48,
-          color: "#ccc",
+          color: '#ccc',
         }),
         React.createElement(
           Text,
           { style: styles.noReviewsText },
-          "No reviews yet"
+          'No reviews yet'
         ),
         React.createElement(
           Text,
           { style: styles.noReviewsSubtext },
-          "Be the first to leave a review!"
+          'Be the first to leave a review!'
         )
       )
     );
@@ -47,14 +47,14 @@ export const PropertyReviews = ({
     React.createElement(
       View,
       { style: styles.header },
-      React.createElement(Text, { style: styles.title }, "Reviews"),
+      React.createElement(Text, { style: styles.title }, 'Reviews'),
       React.createElement(
         View,
         { style: styles.ratingOverview },
         React.createElement(Ionicons, {
-          name: "star",
+          name: 'star',
           size: 16,
-          color: "#FFD700",
+          color: '#FFD700',
         }),
         React.createElement(
           Text,
@@ -77,7 +77,7 @@ export const PropertyReviews = ({
             { style: styles.userInfo },
             React.createElement(Image, {
               source: {
-                uri: "https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&cs=tinysrgb&w=100",
+                uri: 'https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&cs=tinysrgb&w=100',
               },
               style: styles.userAvatar,
             }),
@@ -87,12 +87,12 @@ export const PropertyReviews = ({
               React.createElement(
                 Text,
                 { style: styles.userName },
-                "Sarah Johnson"
+                'Sarah Johnson'
               ),
               React.createElement(
                 Text,
                 { style: styles.reviewDate },
-                "January 2024"
+                'January 2024'
               )
             )
           ),
@@ -100,36 +100,36 @@ export const PropertyReviews = ({
             View,
             { style: styles.starsContainer },
             React.createElement(Ionicons, {
-              name: "star",
+              name: 'star',
               size: 12,
-              color: "#FFD700",
+              color: '#FFD700',
             }),
             React.createElement(Ionicons, {
-              name: "star",
+              name: 'star',
               size: 12,
-              color: "#FFD700",
+              color: '#FFD700',
             }),
             React.createElement(Ionicons, {
-              name: "star",
+              name: 'star',
               size: 12,
-              color: "#FFD700",
+              color: '#FFD700',
             }),
             React.createElement(Ionicons, {
-              name: "star",
+              name: 'star',
               size: 12,
-              color: "#FFD700",
+              color: '#FFD700',
             }),
             React.createElement(Ionicons, {
-              name: "star",
+              name: 'star',
               size: 12,
-              color: "#FFD700",
+              color: '#FFD700',
             })
           )
         ),
         React.createElement(
           Text,
           { style: styles.reviewComment },
-          "Amazing place! The apartment was exactly as described and the location was perfect. The host was very responsive and helpful. Would definitely stay here again!"
+          'Amazing place! The apartment was exactly as described and the location was perfect. The host was very responsive and helpful. Would definitely stay here again!'
         )
       ),
       React.createElement(
@@ -143,7 +143,7 @@ export const PropertyReviews = ({
             { style: styles.userInfo },
             React.createElement(Image, {
               source: {
-                uri: "https://images.pexels.com/photos/1222271/pexels-photo-1222271.jpeg?auto=compress&cs=tinysrgb&w=100",
+                uri: 'https://images.pexels.com/photos/1222271/pexels-photo-1222271.jpeg?auto=compress&cs=tinysrgb&w=100',
               },
               style: styles.userAvatar,
             }),
@@ -153,12 +153,12 @@ export const PropertyReviews = ({
               React.createElement(
                 Text,
                 { style: styles.userName },
-                "Michael Chen"
+                'Michael Chen'
               ),
               React.createElement(
                 Text,
                 { style: styles.reviewDate },
-                "January 2024"
+                'January 2024'
               )
             )
           ),
@@ -166,36 +166,36 @@ export const PropertyReviews = ({
             View,
             { style: styles.starsContainer },
             React.createElement(Ionicons, {
-              name: "star",
+              name: 'star',
               size: 12,
-              color: "#FFD700",
+              color: '#FFD700',
             }),
             React.createElement(Ionicons, {
-              name: "star",
+              name: 'star',
               size: 12,
-              color: "#FFD700",
+              color: '#FFD700',
             }),
             React.createElement(Ionicons, {
-              name: "star",
+              name: 'star',
               size: 12,
-              color: "#FFD700",
+              color: '#FFD700',
             }),
             React.createElement(Ionicons, {
-              name: "star",
+              name: 'star',
               size: 12,
-              color: "#FFD700",
+              color: '#FFD700',
             }),
             React.createElement(Ionicons, {
-              name: "star-outline",
+              name: 'star-outline',
               size: 12,
-              color: "#ddd",
+              color: '#ddd',
             })
           )
         ),
         React.createElement(
           Text,
           { style: styles.reviewComment },
-          "Great location and clean apartment. The kitchen was well-equipped and the bed was comfortable. Only minor issue was the WiFi was a bit slow, but overall a great stay."
+          'Great location and clean apartment. The kitchen was well-equipped and the bed was comfortable. Only minor issue was the WiFi was a bit slow, but overall a great stay.'
         )
       )
     ),
@@ -204,7 +204,7 @@ export const PropertyReviews = ({
       {
         style: styles.showAllButton,
         onPress: () => {
-          log.info("Show all reviews pressed", { reviewCount });
+          log.info('Show all reviews pressed', { reviewCount });
           // TODO: Implement show all reviews functionality
         },
       },
@@ -214,9 +214,9 @@ export const PropertyReviews = ({
         `Show all ${reviewCount} reviews`
       ),
       React.createElement(Ionicons, {
-        name: "chevron-forward",
+        name: 'chevron-forward',
         size: 16,
-        color: "#007AFF",
+        color: '#007AFF',
       })
     )
   );
@@ -226,27 +226,27 @@ const styles = StyleSheet.create({
   container: {
     paddingVertical: 20,
     borderBottomWidth: 1,
-    borderBottomColor: "#f0f0f0",
+    borderBottomColor: '#f0f0f0',
   },
   header: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
     marginBottom: 16,
   },
   title: {
     fontSize: 20,
-    fontWeight: "600",
-    color: "#333",
+    fontWeight: '600',
+    color: '#333',
   },
   ratingOverview: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
   },
   averageRating: {
     fontSize: 16,
-    fontWeight: "500",
-    color: "#333",
+    fontWeight: '500',
+    color: '#333',
     marginLeft: 4,
   },
   reviewsList: {
@@ -256,14 +256,14 @@ const styles = StyleSheet.create({
     marginBottom: 20,
   },
   reviewHeader: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "flex-start",
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'flex-start',
     marginBottom: 8,
   },
   userInfo: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     flex: 1,
   },
   userAvatar: {
@@ -273,59 +273,59 @@ const styles = StyleSheet.create({
     marginRight: 12,
   },
   avatarPlaceholder: {
-    backgroundColor: "#f0f0f0",
-    alignItems: "center",
-    justifyContent: "center",
+    backgroundColor: '#f0f0f0',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   userDetails: {
     flex: 1,
   },
   userName: {
     fontSize: 16,
-    fontWeight: "600",
-    color: "#333",
+    fontWeight: '600',
+    color: '#333',
   },
   reviewDate: {
     fontSize: 14,
-    color: "#666",
+    color: '#666',
     marginTop: 2,
   },
   starsContainer: {
-    flexDirection: "row",
+    flexDirection: 'row',
   },
   reviewComment: {
     fontSize: 16,
     lineHeight: 22,
-    color: "#333",
+    color: '#333',
     marginBottom: 8,
   },
   showAllButton: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
     paddingVertical: 12,
     paddingHorizontal: 16,
-    backgroundColor: "#f8f8f8",
+    backgroundColor: '#f8f8f8',
     borderRadius: 12,
   },
   showAllButtonText: {
     fontSize: 16,
-    color: "#007AFF",
-    fontWeight: "500",
+    color: '#007AFF',
+    fontWeight: '500',
   },
   noReviews: {
-    alignItems: "center",
+    alignItems: 'center',
     paddingVertical: 40,
   },
   noReviewsText: {
     fontSize: 18,
-    fontWeight: "500",
-    color: "#666",
+    fontWeight: '500',
+    color: '#666',
     marginTop: 12,
   },
   noReviewsSubtext: {
     fontSize: 14,
-    color: "#999",
+    color: '#999',
     marginTop: 4,
   },
 });

@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 import {
   View,
   Text,
@@ -6,11 +6,11 @@ import {
   Modal,
   ActivityIndicator,
   TouchableOpacity,
-} from "react-native";
-import { useSelector } from "react-redux";
-import { Ionicons } from "@expo/vector-icons";
-import { selectSyncStatus } from "../../store/slices/offlineSlice";
-import { useOfflineActions } from "../../hooks/useOfflineActions";
+} from 'react-native';
+import { useSelector } from 'react-redux';
+import { Ionicons } from '@expo/vector-icons';
+import { selectSyncStatus } from '../../store/slices/offlineSlice';
+import { useOfflineActions } from '../../hooks/useOfflineActions';
 
 interface SyncProgressProps {
   visible?: boolean;
@@ -92,7 +92,7 @@ export const SyncProgress: React.FC<SyncProgressProps> = ({
                 <Text style={styles.completedText}>Sync Complete</Text>
                 {syncStatus.lastSyncTime && (
                   <Text style={styles.lastSyncText}>
-                    Last synced:{" "}
+                    Last synced:{' '}
                     {new Date(syncStatus.lastSyncTime).toLocaleTimeString()}
                   </Text>
                 )}
@@ -132,17 +132,17 @@ export const SyncProgress: React.FC<SyncProgressProps> = ({
 const styles = StyleSheet.create({
   overlay: {
     flex: 1,
-    backgroundColor: "rgba(0, 0, 0, 0.5)",
-    justifyContent: "center",
-    alignItems: "center",
+    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   container: {
-    backgroundColor: "white",
+    backgroundColor: 'white',
     borderRadius: 12,
     margin: 20,
     minWidth: 300,
-    maxWidth: "90%",
-    shadowColor: "#000",
+    maxWidth: '90%',
+    shadowColor: '#000',
     shadowOffset: {
       width: 0,
       height: 2,
@@ -152,17 +152,17 @@ const styles = StyleSheet.create({
     elevation: 5,
   },
   header: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
     padding: 20,
     borderBottomWidth: 1,
-    borderBottomColor: "#E0E0E0",
+    borderBottomColor: '#E0E0E0',
   },
   title: {
     fontSize: 18,
-    fontWeight: "600",
-    color: "#333",
+    fontWeight: '600',
+    color: '#333',
   },
   closeButton: {
     padding: 4,
@@ -174,38 +174,38 @@ const styles = StyleSheet.create({
     marginBottom: 20,
   },
   progressContainer: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     marginBottom: 16,
   },
   progressBar: {
     flex: 1,
     height: 8,
-    backgroundColor: "#E0E0E0",
+    backgroundColor: '#E0E0E0',
     borderRadius: 4,
     marginRight: 12,
-    overflow: "hidden",
+    overflow: 'hidden',
   },
   progressFill: {
-    height: "100%",
-    backgroundColor: "#007AFF",
+    height: '100%',
+    backgroundColor: '#007AFF',
     borderRadius: 4,
   },
   progressText: {
     fontSize: 14,
-    fontWeight: "600",
-    color: "#333",
+    fontWeight: '600',
+    color: '#333',
     minWidth: 40,
-    textAlign: "right",
+    textAlign: 'right',
   },
   currentAction: {
     fontSize: 14,
-    color: "#666",
-    textAlign: "center",
-    fontStyle: "italic",
+    color: '#666',
+    textAlign: 'center',
+    fontStyle: 'italic',
   },
   completedContainer: {
-    alignItems: "center",
+    alignItems: 'center',
     paddingVertical: 20,
   },
   completedIcon: {
@@ -213,53 +213,53 @@ const styles = StyleSheet.create({
   },
   completedText: {
     fontSize: 16,
-    fontWeight: "600",
-    color: "#4CAF50",
+    fontWeight: '600',
+    color: '#4CAF50',
     marginBottom: 8,
   },
   lastSyncText: {
     fontSize: 14,
-    color: "#666",
+    color: '#666',
   },
   errorsContainer: {
     marginTop: 16,
     padding: 16,
-    backgroundColor: "#FFF5F5",
+    backgroundColor: '#FFF5F5',
     borderRadius: 8,
     borderLeftWidth: 4,
-    borderLeftColor: "#FF6B6B",
+    borderLeftColor: '#FF6B6B',
   },
   errorsTitle: {
     fontSize: 14,
-    fontWeight: "600",
-    color: "#D32F2F",
+    fontWeight: '600',
+    color: '#D32F2F',
     marginBottom: 8,
   },
   errorText: {
     fontSize: 13,
-    color: "#D32F2F",
+    color: '#D32F2F',
     marginBottom: 4,
   },
   moreErrorsText: {
     fontSize: 13,
-    color: "#D32F2F",
-    fontStyle: "italic",
+    color: '#D32F2F',
+    fontStyle: 'italic',
     marginTop: 4,
   },
   retryButton: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    backgroundColor: "#FF6B6B",
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#FF6B6B',
     paddingHorizontal: 16,
     paddingVertical: 8,
     borderRadius: 6,
     marginTop: 12,
   },
   retryButtonText: {
-    color: "white",
+    color: 'white',
     fontSize: 14,
-    fontWeight: "600",
+    fontWeight: '600',
     marginLeft: 6,
   },
 });

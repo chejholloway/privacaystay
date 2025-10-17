@@ -1,18 +1,18 @@
-import React, { useEffect } from "react";
-import { NavigationContainer } from "@react-navigation/native";
-import { createStackNavigator } from "@react-navigation/stack";
-import { AuthNavigator } from "./AuthNavigator";
-import { MainNavigator } from "./MainNavigator";
-import { PropertyDetailsScreen } from "../screens/property/PropertyDetailsScreen";
-import { BookingScreen } from "../screens/booking/BookingScreen";
-import { BookingPaymentScreen } from "../screens/booking/BookingPaymentScreen";
-import { BookingConfirmationScreen } from "../screens/booking/BookingConfirmationScreen";
-import { BookingDetailsScreen } from "../screens/booking/BookingDetailsScreen";
-import { CheckInScreen } from "../screens/booking/CheckInScreen";
-import { MessagesScreen } from "../screens/booking/MessagesScreen";
-import { LoadingSpinner } from "../components/common/LoadingSpinner";
-import { useAuth } from "../hooks/useAuth";
-import { RootStackParamList } from "./types";
+import React, { useEffect } from 'react';
+import { NavigationContainer } from '@react-navigation/native';
+import { createStackNavigator } from '@react-navigation/stack';
+import { AuthNavigator } from './AuthNavigator';
+import { MainNavigator } from './MainNavigator';
+import { PropertyDetailsScreen } from '../screens/property/PropertyDetailsScreen';
+import { BookingScreen } from '../screens/booking/BookingScreen';
+import { BookingPaymentScreen } from '../screens/booking/BookingPaymentScreen';
+import { BookingConfirmationScreen } from '../screens/booking/BookingConfirmationScreen';
+import { BookingDetailsScreen } from '../screens/booking/BookingDetailsScreen';
+import { CheckInScreen } from '../screens/booking/CheckInScreen';
+import { MessagesScreen } from '../screens/booking/MessagesScreen';
+import { LoadingSpinner } from '../components/common/LoadingSpinner';
+import { useAuth } from '../hooks/useAuth';
+import { RootStackParamList } from './types';
 
 const Stack = createStackNavigator<RootStackParamList>();
 

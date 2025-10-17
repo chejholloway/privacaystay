@@ -1,16 +1,16 @@
-import React from "react";
+import React from 'react';
 import {
   View,
   Text,
   StyleSheet,
   FlatList,
   TouchableOpacity,
-} from "react-native";
-import { useSelector } from "react-redux";
-import { Ionicons } from "@expo/vector-icons";
-import { selectQueuedActions } from "../../store/slices/offlineSlice";
-import { useOfflineActions } from "../../hooks/useOfflineActions";
-import { QueuedAction } from "../../store/slices/offlineSlice";
+} from 'react-native';
+import { useSelector } from 'react-redux';
+import { Ionicons } from '@expo/vector-icons';
+import { selectQueuedActions } from '../../store/slices/offlineSlice';
+import { useOfflineActions } from '../../hooks/useOfflineActions';
+import { QueuedAction } from '../../store/slices/offlineSlice';
 
 interface QueuedActionsListProps {
   maxItems?: number;
@@ -30,54 +30,54 @@ export const QueuedActionsList: React.FC<QueuedActionsListProps> = ({
     ? queuedActions.slice(0, maxItems)
     : queuedActions;
 
-  const getActionIcon = (type: QueuedAction["type"]) => {
+  const getActionIcon = (type: QueuedAction['type']) => {
     switch (type) {
-      case "booking":
-        return "calendar";
-      case "message":
-        return "chatbubble";
-      case "profile_update":
-        return "person";
-      case "favorite":
-        return "heart";
-      case "review":
-        return "star";
-      case "property_update":
-        return "home";
+      case 'booking':
+        return 'calendar';
+      case 'message':
+        return 'chatbubble';
+      case 'profile_update':
+        return 'person';
+      case 'favorite':
+        return 'heart';
+      case 'review':
+        return 'star';
+      case 'property_update':
+        return 'home';
       default:
-        return "cloud-upload";
+        return 'cloud-upload';
     }
   };
 
   const getActionDescription = (action: QueuedAction) => {
     switch (action.type) {
-      case "booking":
+      case 'booking':
         return `${action.method} booking`;
-      case "message":
-        return "Send message";
-      case "profile_update":
-        return "Update profile";
-      case "favorite":
-        return action.method === "POST" ? "Add favorite" : "Remove favorite";
-      case "review":
-        return "Submit review";
-      case "property_update":
-        return "Update property";
+      case 'message':
+        return 'Send message';
+      case 'profile_update':
+        return 'Update profile';
+      case 'favorite':
+        return action.method === 'POST' ? 'Add favorite' : 'Remove favorite';
+      case 'review':
+        return 'Submit review';
+      case 'property_update':
+        return 'Update property';
       default:
         return `${action.type} action`;
     }
   };
 
-  const getPriorityColor = (priority: QueuedAction["priority"]) => {
+  const getPriorityColor = (priority: QueuedAction['priority']) => {
     switch (priority) {
-      case "high":
-        return "#FF6B6B";
-      case "medium":
-        return "#4ECDC4";
-      case "low":
-        return "#95A5A6";
+      case 'high':
+        return '#FF6B6B';
+      case 'medium':
+        return '#4ECDC4';
+      case 'low':
+        return '#95A5A6';
       default:
-        return "#95A5A6";
+        return '#95A5A6';
     }
   };
 
@@ -164,7 +164,7 @@ export const QueuedActionsList: React.FC<QueuedActionsListProps> = ({
       <FlatList
         data={displayActions}
         renderItem={renderActionItem}
-        keyExtractor={(item) => item.id}
+        keyExtractor={item => item.id}
         showsVerticalScrollIndicator={false}
         style={styles.list}
       />
@@ -180,34 +180,34 @@ export const QueuedActionsList: React.FC<QueuedActionsListProps> = ({
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: "white",
+    backgroundColor: 'white',
   },
   header: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
     paddingHorizontal: 16,
     paddingVertical: 12,
     borderBottomWidth: 1,
-    borderBottomColor: "#E0E0E0",
+    borderBottomColor: '#E0E0E0',
   },
   title: {
     fontSize: 16,
-    fontWeight: "600",
-    color: "#333",
+    fontWeight: '600',
+    color: '#333',
   },
   syncButton: {
-    flexDirection: "row",
-    alignItems: "center",
-    backgroundColor: "#007AFF",
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#007AFF',
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 6,
   },
   syncButtonText: {
-    color: "white",
+    color: 'white',
     fontSize: 14,
-    fontWeight: "600",
+    fontWeight: '600',
     marginLeft: 4,
   },
   list: {
@@ -217,17 +217,17 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 12,
     borderBottomWidth: 1,
-    borderBottomColor: "#F0F0F0",
+    borderBottomColor: '#F0F0F0',
   },
   actionHeader: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "flex-start",
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'flex-start',
     marginBottom: 8,
   },
   actionInfo: {
-    flexDirection: "row",
-    alignItems: "flex-start",
+    flexDirection: 'row',
+    alignItems: 'flex-start',
     flex: 1,
   },
   actionIcon: {
@@ -239,17 +239,17 @@ const styles = StyleSheet.create({
   },
   actionDescription: {
     fontSize: 14,
-    fontWeight: "500",
-    color: "#333",
+    fontWeight: '500',
+    color: '#333',
     marginBottom: 2,
   },
   actionEndpoint: {
     fontSize: 12,
-    color: "#666",
-    fontFamily: "monospace",
+    color: '#666',
+    fontFamily: 'monospace',
   },
   actionMeta: {
-    alignItems: "flex-end",
+    alignItems: 'flex-end',
   },
   priorityBadge: {
     paddingHorizontal: 6,
@@ -258,50 +258,50 @@ const styles = StyleSheet.create({
     marginBottom: 4,
   },
   priorityText: {
-    color: "white",
+    color: 'white',
     fontSize: 10,
-    fontWeight: "600",
-    textTransform: "uppercase",
+    fontWeight: '600',
+    textTransform: 'uppercase',
   },
   retryCount: {
     fontSize: 10,
-    color: "#FF6B6B",
-    fontWeight: "500",
+    color: '#FF6B6B',
+    fontWeight: '500',
   },
   actionFooter: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
   },
   timestamp: {
     fontSize: 12,
-    color: "#999",
+    color: '#999',
   },
   removeButton: {
     padding: 4,
   },
   emptyContainer: {
-    alignItems: "center",
+    alignItems: 'center',
     paddingVertical: 40,
     paddingHorizontal: 20,
   },
   emptyText: {
     fontSize: 16,
-    fontWeight: "600",
-    color: "#4CAF50",
+    fontWeight: '600',
+    color: '#4CAF50',
     marginTop: 12,
     marginBottom: 4,
   },
   emptySubtext: {
     fontSize: 14,
-    color: "#666",
-    textAlign: "center",
+    color: '#666',
+    textAlign: 'center',
   },
   moreItemsText: {
-    textAlign: "center",
+    textAlign: 'center',
     fontSize: 12,
-    color: "#666",
+    color: '#666',
     paddingVertical: 8,
-    fontStyle: "italic",
+    fontStyle: 'italic',
   },
 });

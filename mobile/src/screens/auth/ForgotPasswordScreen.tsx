@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -7,15 +7,15 @@ import {
   KeyboardAvoidingView,
   Platform,
   Alert,
-} from "react-native";
-import { StackNavigationProp } from "@react-navigation/stack";
-import { Button } from "../../components/common/Button";
-import { Input } from "../../components/common/Input";
-import { AuthStackParamList } from "../../navigation/types";
+} from 'react-native';
+import { StackNavigationProp } from '@react-navigation/stack';
+import { Button } from '../../components/common/Button';
+import { Input } from '../../components/common/Input';
+import { AuthStackParamList } from '../../navigation/types';
 
 type ForgotPasswordScreenNavigationProp = StackNavigationProp<
   AuthStackParamList,
-  "ForgotPassword"
+  'ForgotPassword'
 >;
 
 interface Props {
@@ -23,20 +23,20 @@ interface Props {
 }
 
 export const ForgotPasswordScreen: React.FC<Props> = ({ navigation }) => {
-  const [email, setEmail] = useState("");
+  const [email, setEmail] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const [emailError, setEmailError] = useState("");
+  const [emailError, setEmailError] = useState('');
 
   const validateEmail = (): boolean => {
     if (!email.trim()) {
-      setEmailError("Email is required");
+      setEmailError('Email is required');
       return false;
     }
     if (!/\S+@\S+\.\S+/.test(email)) {
-      setEmailError("Please enter a valid email address");
+      setEmailError('Please enter a valid email address');
       return false;
     }
-    setEmailError("");
+    setEmailError('');
     return true;
   };
 
@@ -47,21 +47,21 @@ export const ForgotPasswordScreen: React.FC<Props> = ({ navigation }) => {
     try {
       // TODO: Implement password reset API call
       // For now, just simulate the request
-      await new Promise((resolve) => setTimeout(resolve, 2000));
+      await new Promise(resolve => setTimeout(resolve, 2000));
 
       Alert.alert(
-        "Reset Link Sent",
-        "If an account with this email exists, you will receive a password reset link shortly.",
+        'Reset Link Sent',
+        'If an account with this email exists, you will receive a password reset link shortly.',
         [
           {
-            text: "OK",
-            onPress: () => navigation.navigate("Login"),
+            text: 'OK',
+            onPress: () => navigation.navigate('Login'),
           },
         ]
       );
     } catch (error) {
-      Alert.alert("Error", "Failed to send reset link. Please try again.", [
-        { text: "OK" },
+      Alert.alert('Error', 'Failed to send reset link. Please try again.', [
+        { text: 'OK' },
       ]);
     } finally {
       setIsLoading(false);
@@ -71,14 +71,14 @@ export const ForgotPasswordScreen: React.FC<Props> = ({ navigation }) => {
   const handleEmailChange = (value: string) => {
     setEmail(value);
     if (emailError) {
-      setEmailError("");
+      setEmailError('');
     }
   };
 
   return (
     <KeyboardAvoidingView
       style={styles.container}
-      behavior={Platform.OS === "ios" ? "padding" : "height"}
+      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
     >
       <ScrollView
         contentContainerStyle={styles.scrollContent}
@@ -113,7 +113,7 @@ export const ForgotPasswordScreen: React.FC<Props> = ({ navigation }) => {
 
           <Button
             title="Back to Sign In"
-            onPress={() => navigation.navigate("Login")}
+            onPress={() => navigation.navigate('Login')}
             variant="outline"
             style={styles.backButton}
           />
@@ -126,27 +126,27 @@ export const ForgotPasswordScreen: React.FC<Props> = ({ navigation }) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#F2F2F7",
+    backgroundColor: '#F2F2F7',
   },
   scrollContent: {
     flexGrow: 1,
     padding: 20,
   },
   header: {
-    alignItems: "center",
+    alignItems: 'center',
     marginTop: 60,
     marginBottom: 40,
   },
   title: {
     fontSize: 28,
-    fontWeight: "bold",
-    color: "#1C1C1E",
+    fontWeight: 'bold',
+    color: '#1C1C1E',
     marginBottom: 16,
   },
   subtitle: {
     fontSize: 16,
-    color: "#8E8E93",
-    textAlign: "center",
+    color: '#8E8E93',
+    textAlign: 'center',
     lineHeight: 22,
   },
   form: {

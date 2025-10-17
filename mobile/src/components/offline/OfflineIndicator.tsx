@@ -1,18 +1,18 @@
-import React from "react";
+import React from 'react';
 import {
   View,
   Text,
   StyleSheet,
   Animated,
   TouchableOpacity,
-} from "react-native";
-import { useSelector } from "react-redux";
-import { Ionicons } from "@expo/vector-icons";
+} from 'react-native';
+import { useSelector } from 'react-redux';
+import { Ionicons } from '@expo/vector-icons';
 import {
   selectIsOnline,
   selectQueuedActionsCount,
-} from "../../store/slices/offlineSlice";
-import { useOfflineActions } from "../../hooks/useOfflineActions";
+} from '../../store/slices/offlineSlice';
+import { useOfflineActions } from '../../hooks/useOfflineActions';
 
 interface OfflineIndicatorProps {
   style?: Record<string, unknown>;
@@ -101,16 +101,16 @@ export const OfflineIndicator: React.FC<OfflineIndicatorProps> = ({
         activeOpacity={0.7}
       >
         <Ionicons
-          name={isOnline ? "cloud-upload-outline" : "cloud-offline-outline"}
+          name={isOnline ? 'cloud-upload-outline' : 'cloud-offline-outline'}
           size={16}
           color="white"
           style={styles.icon}
         />
-        <Text style={styles.text}>{isOnline ? "Sync pending" : "Offline"}</Text>
+        <Text style={styles.text}>{isOnline ? 'Sync pending' : 'Offline'}</Text>
         {showQueueCount && queuedActionsCount > 0 && (
           <View style={styles.badge}>
             <Text style={styles.badgeText}>
-              {queuedActionsCount > 99 ? "99+" : queuedActionsCount}
+              {queuedActionsCount > 99 ? '99+' : queuedActionsCount}
             </Text>
           </View>
         )}
@@ -121,19 +121,19 @@ export const OfflineIndicator: React.FC<OfflineIndicatorProps> = ({
 
 const styles = StyleSheet.create({
   container: {
-    position: "absolute",
+    position: 'absolute',
     top: 50,
     left: 16,
     right: 16,
     zIndex: 1000,
   },
   indicator: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     paddingHorizontal: 12,
     paddingVertical: 8,
     borderRadius: 20,
-    shadowColor: "#000",
+    shadowColor: '#000',
     shadowOffset: {
       width: 0,
       height: 2,
@@ -143,32 +143,32 @@ const styles = StyleSheet.create({
     elevation: 5,
   },
   offline: {
-    backgroundColor: "#FF6B6B",
+    backgroundColor: '#FF6B6B',
   },
   onlineWithQueue: {
-    backgroundColor: "#4ECDC4",
+    backgroundColor: '#4ECDC4',
   },
   icon: {
     marginRight: 6,
   },
   text: {
-    color: "white",
+    color: 'white',
     fontSize: 14,
-    fontWeight: "600",
+    fontWeight: '600',
     flex: 1,
   },
   badge: {
-    backgroundColor: "rgba(255, 255, 255, 0.3)",
+    backgroundColor: 'rgba(255, 255, 255, 0.3)',
     borderRadius: 10,
     minWidth: 20,
     height: 20,
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
     marginLeft: 8,
   },
   badgeText: {
-    color: "white",
+    color: 'white',
     fontSize: 12,
-    fontWeight: "bold",
+    fontWeight: 'bold',
   },
 });

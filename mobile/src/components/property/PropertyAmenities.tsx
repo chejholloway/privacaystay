@@ -1,24 +1,24 @@
-import React from "react";
-import { View, Text, StyleSheet } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
+import React from 'react';
+import { View, Text, StyleSheet } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 
 interface PropertyAmenitiesProps {
   amenities: string[];
 }
 
 const AMENITY_ICONS: Record<string, string> = {
-  WiFi: "wifi",
-  Kitchen: "restaurant",
-  Parking: "car",
-  "Air Conditioning": "snow",
-  Heating: "flame",
-  TV: "tv",
-  Washer: "refresh",
-  Dryer: "refresh-circle",
-  Pool: "water",
-  Gym: "fitness",
-  Elevator: "arrow-up",
-  Balcony: "home",
+  WiFi: 'wifi',
+  Kitchen: 'restaurant',
+  Parking: 'car',
+  'Air Conditioning': 'snow',
+  Heating: 'flame',
+  TV: 'tv',
+  Washer: 'refresh',
+  Dryer: 'refresh-circle',
+  Pool: 'water',
+  Gym: 'fitness',
+  Elevator: 'arrow-up',
+  Balcony: 'home',
 };
 
 export const PropertyAmenities: React.FC<PropertyAmenitiesProps> = ({
@@ -41,7 +41,7 @@ export const PropertyAmenities: React.FC<PropertyAmenitiesProps> = ({
               <Ionicons
                 name={
                   (AMENITY_ICONS[amenity] as keyof typeof Ionicons.glyphMap) ||
-                  "checkmark-circle"
+                  'checkmark-circle'
                 }
                 size={20}
                 color="#333"
@@ -65,38 +65,38 @@ const styles = StyleSheet.create({
   container: {
     paddingVertical: 20,
     borderBottomWidth: 1,
-    borderBottomColor: "#f0f0f0",
+    borderBottomColor: '#f0f0f0',
   },
   title: {
     fontSize: 20,
-    fontWeight: "600",
-    color: "#333",
+    fontWeight: '600',
+    color: '#333',
     marginBottom: 16,
   },
   amenitiesGrid: {
-    flexDirection: "row",
-    flexWrap: "wrap",
+    flexDirection: 'row',
+    flexWrap: 'wrap',
   },
   amenityItem: {
-    flexDirection: "row",
-    alignItems: "center",
-    width: "50%",
+    flexDirection: 'row',
+    alignItems: 'center',
+    width: '50%',
     paddingVertical: 8,
   },
   amenityIcon: {
     width: 24,
-    alignItems: "center",
+    alignItems: 'center',
     marginRight: 12,
   },
   amenityText: {
     flex: 1,
     fontSize: 16,
-    color: "#333",
+    color: '#333',
   },
   moreText: {
     fontSize: 14,
-    color: "#007AFF",
+    color: '#007AFF',
     marginTop: 8,
-    fontWeight: "500",
+    fontWeight: '500',
   },
 });

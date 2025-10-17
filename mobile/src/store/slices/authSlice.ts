@@ -1,12 +1,12 @@
-import { createSlice, createAsyncThunk, PayloadAction } from "@reduxjs/toolkit";
+import { createSlice, createAsyncThunk, PayloadAction } from '@reduxjs/toolkit';
 import {
   AuthState,
   User,
   LoginCredentials,
   RegisterCredentials,
   AuthTokens,
-} from "@vacation-rental/shared-types";
-import { AuthService } from "../../services/auth/AuthService";
+} from '@vacation-rental/shared-types';
+import { AuthService } from '../../services/auth/AuthService';
 
 const authService = AuthService.getInstance();
 
@@ -21,7 +21,7 @@ const initialState: AuthState = {
 
 // Async thunks
 export const initializeAuth = createAsyncThunk(
-  "auth/initialize",
+  'auth/initialize',
   async (_, { rejectWithValue }) => {
     try {
       const [user, tokens, biometricEnabled] = await Promise.all([
@@ -45,14 +45,14 @@ export const initializeAuth = createAsyncThunk(
       };
     } catch (error) {
       return rejectWithValue(
-        error instanceof Error ? error.message : "Failed to initialize auth"
+        error instanceof Error ? error.message : 'Failed to initialize auth'
       );
     }
   }
 );
 
 export const login = createAsyncThunk(
-  "auth/login",
+  'auth/login',
   async (credentials: LoginCredentials, { rejectWithValue }) => {
     try {
       const { user, tokens } = await authService.login(credentials);
@@ -66,14 +66,14 @@ export const login = createAsyncThunk(
       return { user, tokens };
     } catch (error) {
       return rejectWithValue(
-        error instanceof Error ? error.message : "Login failed"
+        error instanceof Error ? error.message : 'Login failed'
       );
     }
   }
 );
 
 export const register = createAsyncThunk(
-  "auth/register",
+  'auth/register',
   async (credentials: RegisterCredentials, { rejectWithValue }) => {
     try {
       const { user, tokens } = await authService.register(credentials);
@@ -87,45 +87,45 @@ export const register = createAsyncThunk(
       return { user, tokens };
     } catch (error) {
       return rejectWithValue(
-        error instanceof Error ? error.message : "Registration failed"
+        error instanceof Error ? error.message : 'Registration failed'
       );
     }
   }
 );
 
 export const logout = createAsyncThunk(
-  "auth/logout",
+  'auth/logout',
   async (_, { rejectWithValue }) => {
     try {
       await authService.logout();
       return null;
     } catch (error) {
       return rejectWithValue(
-        error instanceof Error ? error.message : "Logout failed"
+        error instanceof Error ? error.message : 'Logout failed'
       );
     }
   }
 );
 
 export const refreshTokens = createAsyncThunk(
-  "auth/refreshTokens",
+  'auth/refreshTokens',
   async (_, { rejectWithValue, getState }) => {
     try {
       const tokens = await authService.getValidTokens();
       if (!tokens) {
-        throw new Error("No valid tokens available");
+        throw new Error('No valid tokens available');
       }
       return tokens;
     } catch (error) {
       return rejectWithValue(
-        error instanceof Error ? error.message : "Token refresh failed"
+        error instanceof Error ? error.message : 'Token refresh failed'
       );
     }
   }
 );
 
 export const setBiometricEnabled = createAsyncThunk(
-  "auth/setBiometricEnabled",
+  'auth/setBiometricEnabled',
   async (enabled: boolean, { rejectWithValue }) => {
     try {
       await authService.setBiometricEnabled(enabled);
@@ -134,21 +134,21 @@ export const setBiometricEnabled = createAsyncThunk(
       return rejectWithValue(
         error instanceof Error
           ? error.message
-          : "Failed to update biometric setting"
+          : 'Failed to update biometric setting'
       );
     }
   }
 );
 
 export const authenticateWithBiometric = createAsyncThunk(
-  "auth/authenticateWithBiometric",
+  'auth/authenticateWithBiometric',
   async (_, { rejectWithValue }) => {
     try {
       const result = await authService.authenticateWithBiometric();
 
       if (!result.success) {
         return rejectWithValue(
-          result.error || "Biometric authentication failed"
+          result.error || 'Biometric authentication failed'
         );
       }
 
@@ -163,27 +163,27 @@ export const authenticateWithBiometric = createAsyncThunk(
       }
 
       return rejectWithValue(
-        "Authentication succeeded but no user data received"
+        'Authentication succeeded but no user data received'
       );
     } catch (error) {
       return rejectWithValue(
         error instanceof Error
           ? error.message
-          : "Biometric authentication failed"
+          : 'Biometric authentication failed'
       );
     }
   }
 );
 
 export const enableBiometricAuth = createAsyncThunk(
-  "auth/enableBiometricAuth",
+  'auth/enableBiometricAuth',
   async (credentials: LoginCredentials, { rejectWithValue }) => {
     try {
       const result = await authService.enableBiometricAuth(credentials);
 
       if (!result.success) {
         return rejectWithValue(
-          result.error || "Failed to enable biometric authentication"
+          result.error || 'Failed to enable biometric authentication'
         );
       }
 
@@ -192,14 +192,14 @@ export const enableBiometricAuth = createAsyncThunk(
       return rejectWithValue(
         error instanceof Error
           ? error.message
-          : "Failed to enable biometric authentication"
+          : 'Failed to enable biometric authentication'
       );
     }
   }
 );
 
 export const disableBiometricAuth = createAsyncThunk(
-  "auth/disableBiometricAuth",
+  'auth/disableBiometricAuth',
   async (_, { rejectWithValue }) => {
     try {
       await authService.disableBiometricAuth();
@@ -208,7 +208,7 @@ export const disableBiometricAuth = createAsyncThunk(
       return rejectWithValue(
         error instanceof Error
           ? error.message
-          : "Failed to disable biometric authentication"
+          : 'Failed to disable biometric authentication'
       );
     }
   }
@@ -216,20 +216,20 @@ export const disableBiometricAuth = createAsyncThunk(
 
 // Auth slice
 const authSlice = createSlice({
-  name: "auth",
+  name: 'auth',
   initialState,
   reducers: {
-    clearError: (state) => {
+    clearError: state => {
       state.error = null;
     },
     setLoading: (state, action: PayloadAction<boolean>) => {
       state.isLoading = action.payload;
     },
   },
-  extraReducers: (builder) => {
+  extraReducers: builder => {
     // Initialize auth
     builder
-      .addCase(initializeAuth.pending, (state) => {
+      .addCase(initializeAuth.pending, state => {
         state.isLoading = true;
         state.error = null;
       })
@@ -249,7 +249,7 @@ const authSlice = createSlice({
 
     // Login
     builder
-      .addCase(login.pending, (state) => {
+      .addCase(login.pending, state => {
         state.isLoading = true;
         state.error = null;
       })
@@ -268,7 +268,7 @@ const authSlice = createSlice({
 
     // Register
     builder
-      .addCase(register.pending, (state) => {
+      .addCase(register.pending, state => {
         state.isLoading = true;
         state.error = null;
       })
@@ -287,11 +287,11 @@ const authSlice = createSlice({
 
     // Logout
     builder
-      .addCase(logout.pending, (state) => {
+      .addCase(logout.pending, state => {
         state.isLoading = true;
         state.error = null;
       })
-      .addCase(logout.fulfilled, (state) => {
+      .addCase(logout.fulfilled, state => {
         state.isLoading = false;
         state.user = null;
         state.isAuthenticated = false;
@@ -305,7 +305,7 @@ const authSlice = createSlice({
 
     // Refresh tokens
     builder
-      .addCase(refreshTokens.fulfilled, (state) => {
+      .addCase(refreshTokens.fulfilled, state => {
         // Tokens are handled by the service, just clear any errors
         state.error = null;
       })
@@ -328,7 +328,7 @@ const authSlice = createSlice({
 
     // Authenticate with biometric
     builder
-      .addCase(authenticateWithBiometric.pending, (state) => {
+      .addCase(authenticateWithBiometric.pending, state => {
         state.isLoading = true;
         state.error = null;
       })
@@ -345,7 +345,7 @@ const authSlice = createSlice({
 
     // Enable biometric auth
     builder
-      .addCase(enableBiometricAuth.fulfilled, (state) => {
+      .addCase(enableBiometricAuth.fulfilled, state => {
         state.biometricEnabled = true;
         state.error = null;
       })
@@ -355,7 +355,7 @@ const authSlice = createSlice({
 
     // Disable biometric auth
     builder
-      .addCase(disableBiometricAuth.fulfilled, (state) => {
+      .addCase(disableBiometricAuth.fulfilled, state => {
         state.biometricEnabled = false;
         state.error = null;
       })

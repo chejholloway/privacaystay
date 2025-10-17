@@ -1,9 +1,9 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback } from 'react';
 import {
   LocationService,
   LocationInfo,
   LocationCoordinates,
-} from "../services/locationService";
+} from '../services/locationService';
 
 interface UseLocationOptions {
   enableHighAccuracy?: boolean;
@@ -22,7 +22,7 @@ interface UseLocationReturn {
   calculateDistance: (coordinates: LocationCoordinates) => number | null;
   formatDistance: (
     coordinates: LocationCoordinates,
-    unit?: "km" | "miles"
+    unit?: 'km' | 'miles'
   ) => string | null;
   clearError: () => void;
 }
@@ -64,7 +64,7 @@ export const useLocation = (
     const startWatching = async () => {
       try {
         subscription = await locationService.watchLocation(
-          (newLocation) => {
+          newLocation => {
             setLocation(newLocation);
             setError(null);
           },
@@ -74,7 +74,7 @@ export const useLocation = (
           }
         );
       } catch (err) {
-        setError("Failed to watch location changes");
+        setError('Failed to watch location changes');
       }
     };
 
@@ -94,7 +94,7 @@ export const useLocation = (
       setHasPermission(granted);
       return granted;
     } catch (err) {
-      setError("Failed to request location permission");
+      setError('Failed to request location permission');
       return false;
     }
   }, [locationService]);
@@ -111,10 +111,10 @@ export const useLocation = (
         setLocation(currentLocation);
         setHasPermission(true);
       } else {
-        setError("Unable to get current location");
+        setError('Unable to get current location');
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to get location");
+      setError(err instanceof Error ? err.message : 'Failed to get location');
     } finally {
       setIsLoading(false);
     }
@@ -131,7 +131,7 @@ export const useLocation = (
   const formatDistance = useCallback(
     (
       coordinates: LocationCoordinates,
-      unit: "km" | "miles" = "km"
+      unit: 'km' | 'miles' = 'km'
     ): string | null => {
       if (!location) return null;
       return locationService.formatDistance(location, coordinates, unit);

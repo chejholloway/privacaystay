@@ -1,10 +1,10 @@
-import * as Notifications from "expo-notifications";
-import { Linking } from "react-native";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import { log } from "../utils/logger";
+import * as Notifications from 'expo-notifications';
+import { Linking } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { log } from '../utils/logger';
 
 export interface NotificationData {
-  type: "booking" | "message" | "payment" | "general";
+  type: 'booking' | 'message' | 'payment' | 'general';
   id: string;
   title: string;
   body: string;
@@ -49,17 +49,17 @@ class NotificationHandler {
    */
   private setupNotificationListeners() {
     // Handle notifications received while app is in foreground
-    Notifications.addNotificationReceivedListener((notification) => {
+    Notifications.addNotificationReceivedListener(notification => {
       const notificationData = this.parseNotification(notification);
       this.addToHistory(notificationData);
-      this.notifyListeners("received", notificationData);
+      this.notifyListeners('received', notificationData);
     });
 
     // Handle notification taps
-    Notifications.addNotificationResponseReceivedListener((response) => {
+    Notifications.addNotificationResponseReceivedListener(response => {
       const notificationData = this.parseNotification(response.notification);
       this.markAsRead(notificationData.id);
-      this.notifyListeners("tapped", notificationData);
+      this.notifyListeners('tapped', notificationData);
       this.handleDeepLink(notificationData);
     });
   }
@@ -74,10 +74,10 @@ class NotificationHandler {
     const { content } = request;
 
     return {
-      type: (content.data?.type as NotificationData["type"]) || "general",
+      type: (content.data?.type as NotificationData['type']) || 'general',
       id: request.identifier,
-      title: content.title || "Notification",
-      body: content.body || "",
+      title: content.title || 'Notification',
+      body: content.body || '',
       data: content.data,
       timestamp: notification.date,
       read: false,
@@ -97,7 +97,7 @@ class NotificationHandler {
     }
 
     await this.saveNotificationHistory();
-    this.notifyListeners("historyUpdated");
+    this.notifyListeners('historyUpdated');
   }
 
   /**
@@ -110,7 +110,7 @@ class NotificationHandler {
         const deepLinkData = this.parseDeepLink(notification.deepLink);
         this.navigateToScreen(deepLinkData);
       } catch (error) {
-        log.error("Error handling deep link:", error);
+        log.error('Error handling deep link:', error);
       }
     }
   }
@@ -122,33 +122,33 @@ class NotificationHandler {
     // Handle different deep link formats
     // Example: vacationrental://booking/123 or vacationrental://messages/456
     const url = new URL(deepLink);
-    const pathParts = url.pathname.split("/").filter(Boolean);
+    const pathParts = url.pathname.split('/').filter(Boolean);
 
     if (pathParts.length === 0) {
-      return { screen: "Home" };
+      return { screen: 'Home' };
     }
 
     const screen = pathParts[0];
     const id = pathParts[1];
 
     switch (screen) {
-      case "booking":
+      case 'booking':
         return {
-          screen: "BookingDetails",
+          screen: 'BookingDetails',
           params: { bookingId: id },
         };
-      case "messages":
+      case 'messages':
         return {
-          screen: "Messages",
+          screen: 'Messages',
           params: { conversationId: id },
         };
-      case "property":
+      case 'property':
         return {
-          screen: "PropertyDetails",
+          screen: 'PropertyDetails',
           params: { propertyId: id },
         };
       default:
-        return { screen: "Home" };
+        return { screen: 'Home' };
     }
   }
 
@@ -158,7 +158,7 @@ class NotificationHandler {
   private navigateToScreen(deepLinkData: DeepLinkData) {
     // This would typically use a navigation service
     // For now, we'll just log the navigation intent
-    log.debug("Navigate to:", deepLinkData);
+    log.debug('Navigate to:', deepLinkData);
 
     // In a real implementation, you would use something like:
     // NavigationService.navigate(deepLinkData.screen, deepLinkData.params);
@@ -175,7 +175,7 @@ class NotificationHandler {
    * Get unread notification count
    */
   getUnreadCount(): number {
-    return this.notificationHistory.filter((n) => !n.read).length;
+    return this.notificationHistory.filter(n => !n.read).length;
   }
 
   /**
@@ -183,12 +183,12 @@ class NotificationHandler {
    */
   async markAsRead(notificationId: string) {
     const notification = this.notificationHistory.find(
-      (n) => n.id === notificationId
+      n => n.id === notificationId
     );
     if (notification && !notification.read) {
       notification.read = true;
       await this.saveNotificationHistory();
-      this.notifyListeners("historyUpdated");
+      this.notifyListeners('historyUpdated');
 
       // Update app badge
       await this.updateAppBadge();
@@ -200,7 +200,7 @@ class NotificationHandler {
    */
   async markAllAsRead() {
     let hasChanges = false;
-    this.notificationHistory.forEach((notification) => {
+    this.notificationHistory.forEach(notification => {
       if (!notification.read) {
         notification.read = true;
         hasChanges = true;
@@ -209,7 +209,7 @@ class NotificationHandler {
 
     if (hasChanges) {
       await this.saveNotificationHistory();
-      this.notifyListeners("historyUpdated");
+      this.notifyListeners('historyUpdated');
       await this.updateAppBadge();
     }
   }
@@ -219,12 +219,12 @@ class NotificationHandler {
    */
   async deleteNotification(notificationId: string) {
     const index = this.notificationHistory.findIndex(
-      (n) => n.id === notificationId
+      n => n.id === notificationId
     );
     if (index !== -1) {
       this.notificationHistory.splice(index, 1);
       await this.saveNotificationHistory();
-      this.notifyListeners("historyUpdated");
+      this.notifyListeners('historyUpdated');
       await this.updateAppBadge();
     }
   }
@@ -235,7 +235,7 @@ class NotificationHandler {
   async clearHistory() {
     this.notificationHistory = [];
     await this.saveNotificationHistory();
-    this.notifyListeners("historyUpdated");
+    this.notifyListeners('historyUpdated');
     await this.updateAppBadge();
   }
 
@@ -253,11 +253,11 @@ class NotificationHandler {
   private async saveNotificationHistory() {
     try {
       await AsyncStorage.setItem(
-        "notificationHistory",
+        'notificationHistory',
         JSON.stringify(this.notificationHistory)
       );
     } catch (error) {
-      log.error("Error saving notification history:", error);
+      log.error('Error saving notification history:', error);
     }
   }
 
@@ -266,13 +266,13 @@ class NotificationHandler {
    */
   private async loadNotificationHistory() {
     try {
-      const stored = await AsyncStorage.getItem("notificationHistory");
+      const stored = await AsyncStorage.getItem('notificationHistory');
       if (stored) {
         this.notificationHistory = JSON.parse(stored);
         await this.updateAppBadge();
       }
     } catch (error) {
-      log.error("Error loading notification history:", error);
+      log.error('Error loading notification history:', error);
     }
   }
 
@@ -301,7 +301,7 @@ class NotificationHandler {
     event: T,
     ...args: any[]
   ) {
-    this.listeners[event].forEach((listener) => {
+    this.listeners[event].forEach(listener => {
       try {
         (listener as any)(...args);
       } catch (error) {
@@ -322,7 +322,7 @@ class NotificationHandler {
         this.handleDeepLink(notificationData);
       }
     } catch (error) {
-      log.error("Error handling app launch from notification:", error);
+      log.error('Error handling app launch from notification:', error);
     }
   }
 
@@ -332,11 +332,11 @@ class NotificationHandler {
   async createTestNotification() {
     await Notifications.scheduleNotificationAsync({
       content: {
-        title: "Test Notification",
-        body: "This is a test notification from the app",
+        title: 'Test Notification',
+        body: 'This is a test notification from the app',
         data: {
-          type: "general",
-          deepLink: "vacationrental://home",
+          type: 'general',
+          deepLink: 'vacationrental://home',
         },
       },
       trigger: null, // Show immediately

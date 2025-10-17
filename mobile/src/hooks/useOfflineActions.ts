@@ -1,6 +1,6 @@
-import { useCallback } from "react";
-import { useDispatch, useSelector } from "react-redux";
-import { RootState } from "../store";
+import { useCallback } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { RootState } from '../store';
 import {
   queueAction,
   removeQueuedAction,
@@ -12,15 +12,15 @@ import {
   selectIsOnline,
   selectSyncStatus,
   QueuedAction,
-} from "../store/slices/offlineSlice";
-import { SyncService } from "../services/syncService";
-import { log } from "../utils/logger";
+} from '../store/slices/offlineSlice';
+import { SyncService } from '../services/syncService';
+import { log } from '../utils/logger';
 
 export interface OfflineActionOptions {
-  priority?: "low" | "medium" | "high";
+  priority?: 'low' | 'medium' | 'high';
   maxRetries?: number;
   endpoint: string;
-  method: "GET" | "POST" | "PUT" | "DELETE" | "PATCH";
+  method: 'GET' | 'POST' | 'PUT' | 'DELETE' | 'PATCH';
 }
 
 export const useOfflineActions = () => {
@@ -38,7 +38,7 @@ export const useOfflineActions = () => {
    */
   const queueOfflineAction = useCallback(
     (
-      type: QueuedAction["type"],
+      type: QueuedAction['type'],
       payload: Record<string, unknown>,
       options: OfflineActionOptions
     ) => {
@@ -47,7 +47,7 @@ export const useOfflineActions = () => {
         payload,
         endpoint: options.endpoint,
         method: options.method,
-        priority: options.priority || "medium",
+        priority: options.priority || 'medium',
         maxRetries: options.maxRetries || 3,
       };
 
@@ -56,7 +56,7 @@ export const useOfflineActions = () => {
       log.info(`Queued offline action: ${type} - ${options.endpoint}`);
 
       // If online and auto-sync is enabled, try to sync immediately for high priority actions
-      if (isOnline && options.priority === "high") {
+      if (isOnline && options.priority === 'high') {
         setTimeout(() => {
           syncService.syncQueuedActions();
         }, 100);
@@ -71,15 +71,15 @@ export const useOfflineActions = () => {
   const queueBookingAction = useCallback(
     (
       bookingData: Record<string, unknown>,
-      method: "POST" | "PUT" | "DELETE" = "POST"
+      method: 'POST' | 'PUT' | 'DELETE' = 'POST'
     ) => {
       const endpoint =
-        method === "POST" ? "/api/bookings" : `/api/bookings/${bookingData.id}`;
+        method === 'POST' ? '/api/bookings' : `/api/bookings/${bookingData.id}`;
 
-      queueOfflineAction("booking", bookingData, {
+      queueOfflineAction('booking', bookingData, {
         endpoint,
         method,
-        priority: "high", // Bookings are high priority
+        priority: 'high', // Bookings are high priority
         maxRetries: 5, // More retries for critical actions
       });
     },
@@ -91,10 +91,10 @@ export const useOfflineActions = () => {
    */
   const queueMessageAction = useCallback(
     (messageData: Record<string, unknown>, conversationId: string) => {
-      queueOfflineAction("message", messageData, {
+      queueOfflineAction('message', messageData, {
         endpoint: `/api/conversations/${conversationId}/messages`,
-        method: "POST",
-        priority: "medium",
+        method: 'POST',
+        priority: 'medium',
       });
     },
     [queueOfflineAction]
@@ -105,10 +105,10 @@ export const useOfflineActions = () => {
    */
   const queueProfileUpdateAction = useCallback(
     (profileData: Record<string, unknown>, userId: string) => {
-      queueOfflineAction("profile_update", profileData, {
+      queueOfflineAction('profile_update', profileData, {
         endpoint: `/api/users/${userId}`,
-        method: "PUT",
-        priority: "medium",
+        method: 'PUT',
+        priority: 'medium',
       });
     },
     [queueOfflineAction]
@@ -119,18 +119,18 @@ export const useOfflineActions = () => {
    */
   const queueFavoriteAction = useCallback(
     (propertyId: string, isFavorite: boolean) => {
-      const method = isFavorite ? "POST" : "DELETE";
+      const method = isFavorite ? 'POST' : 'DELETE';
       const endpoint = isFavorite
-        ? "/api/favorites"
+        ? '/api/favorites'
         : `/api/favorites/${propertyId}`;
 
       queueOfflineAction(
-        "favorite",
+        'favorite',
         { propertyId },
         {
           endpoint,
           method,
-          priority: "low", // Favorites are low priority
+          priority: 'low', // Favorites are low priority
         }
       );
     },
@@ -142,10 +142,10 @@ export const useOfflineActions = () => {
    */
   const queueReviewAction = useCallback(
     (reviewData: Record<string, unknown>, propertyId: string) => {
-      queueOfflineAction("review", reviewData, {
+      queueOfflineAction('review', reviewData, {
         endpoint: `/api/properties/${propertyId}/reviews`,
-        method: "POST",
-        priority: "medium",
+        method: 'POST',
+        priority: 'medium',
       });
     },
     [queueOfflineAction]
@@ -180,18 +180,18 @@ export const useOfflineActions = () => {
    */
   const triggerSync = useCallback(async () => {
     if (!isOnline) {
-      log.warn("Cannot sync: device is offline");
-      return { success: false, error: "Device is offline" };
+      log.warn('Cannot sync: device is offline');
+      return { success: false, error: 'Device is offline' };
     }
 
     try {
       const result = await syncService.syncQueuedActions();
       return { success: result.success, result };
     } catch (error) {
-      log.error("Manual sync failed:", error);
+      log.error('Manual sync failed:', error);
       return {
         success: false,
-        error: error instanceof Error ? error.message : "Unknown error",
+        error: error instanceof Error ? error.message : 'Unknown error',
       };
     }
   }, [isOnline, syncService]);
@@ -200,9 +200,9 @@ export const useOfflineActions = () => {
    * Sync specific action type
    */
   const syncActionType = useCallback(
-    async (actionType: QueuedAction["type"]) => {
+    async (actionType: QueuedAction['type']) => {
       if (!isOnline) {
-        return { success: false, error: "Device is offline" };
+        return { success: false, error: 'Device is offline' };
       }
 
       try {
@@ -211,7 +211,7 @@ export const useOfflineActions = () => {
       } catch (error) {
         return {
           success: false,
-          error: error instanceof Error ? error.message : "Unknown error",
+          error: error instanceof Error ? error.message : 'Unknown error',
         };
       }
     },
@@ -222,8 +222,8 @@ export const useOfflineActions = () => {
    * Get actions by type
    */
   const getActionsByType = useCallback(
-    (type: QueuedAction["type"]) => {
-      return queuedActions.filter((action) => action.type === type);
+    (type: QueuedAction['type']) => {
+      return queuedActions.filter(action => action.type === type);
     },
     [queuedActions]
   );
@@ -233,7 +233,7 @@ export const useOfflineActions = () => {
    */
   const getFailedActions = useCallback(() => {
     return queuedActions.filter(
-      (action) => action.retryCount >= action.maxRetries
+      action => action.retryCount >= action.maxRetries
     );
   }, [queuedActions]);
 
@@ -242,7 +242,7 @@ export const useOfflineActions = () => {
    */
   const getPendingActions = useCallback(() => {
     return queuedActions.filter(
-      (action) => action.retryCount < action.maxRetries
+      action => action.retryCount < action.maxRetries
     );
   }, [queuedActions]);
 
@@ -251,7 +251,7 @@ export const useOfflineActions = () => {
    */
   const hasQueuedAction = useCallback(
     (
-      type: QueuedAction["type"],
+      type: QueuedAction['type'],
       predicate?: (action: QueuedAction) => boolean
     ) => {
       const actionsOfType = getActionsByType(type);

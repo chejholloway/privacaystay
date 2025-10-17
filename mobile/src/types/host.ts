@@ -19,7 +19,7 @@ export interface BookingRequest {
   checkOut: string;
   guests: number;
   totalPrice: number;
-  status: "pending" | "accepted" | "declined" | "expired";
+  status: 'pending' | 'accepted' | 'declined' | 'expired';
   message?: string;
   createdAt: string;
   property?: {
@@ -38,7 +38,7 @@ export interface BookingRequest {
 
 export interface RecentActivity {
   id: string;
-  type: "booking" | "review" | "message" | "payment" | "cancellation";
+  type: 'booking' | 'review' | 'message' | 'payment' | 'cancellation';
   title: string;
   description: string;
   timestamp: string;
@@ -50,13 +50,13 @@ export interface RecentActivity {
 export interface PendingAction {
   id: string;
   type:
-    | "booking_request"
-    | "review_response"
-    | "calendar_update"
-    | "message_reply";
+    | 'booking_request'
+    | 'review_response'
+    | 'calendar_update'
+    | 'message_reply';
   title: string;
   description: string;
-  priority: "high" | "medium" | "low";
+  priority: 'high' | 'medium' | 'low';
   dueDate?: string;
   actionUrl: string;
 }
@@ -77,7 +77,7 @@ export interface HostProperty {
   longitude: number;
   images: string[];
   amenities: string[];
-  status: "active" | "inactive" | "draft";
+  status: 'active' | 'inactive' | 'draft';
   instant_book: boolean;
   average_rating?: number;
   review_count: number;
@@ -98,18 +98,18 @@ export interface ResponseTemplate {
   title: string;
   content: string;
   category:
-    | "booking_acceptance"
-    | "booking_decline"
-    | "inquiry"
-    | "check_in"
-    | "custom";
+    | 'booking_acceptance'
+    | 'booking_decline'
+    | 'inquiry'
+    | 'check_in'
+    | 'custom';
   createdAt: string;
 }
 
 export interface CalendarEvent {
   id: string;
   propertyId: string;
-  type: "booking" | "blocked" | "maintenance";
+  type: 'booking' | 'blocked' | 'maintenance';
   startDate: string;
   endDate: string;
   title: string;

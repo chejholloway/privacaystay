@@ -1,0 +1,106 @@
+name: Mobile App CI
+
+on:
+  push:
+    branches: [main, develop]
+    paths:
+      - 'mobile/**'
+      - 'packages/**'
+      - '.github/workflows/mobile-ci.yml'
+  pull_request:
+    branches: [main, develop]
+    paths:
+      - 'mobile/**'
+      - 'packages/**'
+      - '.github/workflows/mobile-ci.yml'
+
+jobs:
+  test:
+    name: Test Mobile App
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'npm'
+          cache-dependency-path: |
+            mobile/package-lock.json
+            packages/*/package-lock.json
+            
+      - name: Install root dependencies
+        run: npm ci
+        
+      - name: Install mobile dependencies
+        working-directory: mobile
+        run: npm ci
+        
+      - name: Install shared packages dependencies
+        run: |
+          cd packages/shared-types && npm ci
+          cd ../api-client && npm ci
+          cd ../shared-utils && npm ci
+          
+      - name: TypeScript type check
+        working-directory: mobile
+        run: npx tsc --noEmit
+        
+      - name: Run ESLint
+        working-directory: mobile
+        run: npx eslint . --ext .ts,.tsx --max-warnings 0
+        
+      - name: Run Prettier check
+        working-directory: mobile
+        run: npx prettier --check "**/*.{ts,tsx,js,jsx,json}"
+        
+      - name: Run unit tests
+        working-directory: mobile
+        run: npm test -- --coverage --watchAll=false
+        
+      - name: Upload coverage reports
+        uses: codecov/codecov-action@v3
+        with:
+          directory: mobile/coverage
+          flags: mobile
+          name: mobile-coverage
+          
+  security-scan:
+    name: Security Scan
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        
+      - name: Run npm audit
+        working-directory: mobile
+        run: npm audit --audit-level moderate
+        
+      - name: Run Snyk security scan
+        uses: snyk/actions/node@master
+        env:
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+        with:
+          args: --severity-threshold=high --file=mobile/package.json
+          
+  code-quality:
+    name: Code Quality Analysis
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          
+      - name: SonarCloud Scan
+        uses: SonarSource/sonarcloud-github-action@master
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        with:
+          projectBaseDir: mobile

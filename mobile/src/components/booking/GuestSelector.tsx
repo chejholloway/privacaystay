@@ -1,6 +1,6 @@
-import React from "react";
-import { View, Text, StyleSheet, TouchableOpacity } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
+import React from 'react';
+import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 
 interface GuestCounts {
   adults: number;
@@ -58,7 +58,7 @@ const GuestRow: React.FC<GuestRowProps> = ({
           <Ionicons
             name="remove"
             size={20}
-            color={canDecrement ? "#007AFF" : "#ccc"}
+            color={canDecrement ? '#007AFF' : '#ccc'}
           />
         </TouchableOpacity>
 
@@ -75,7 +75,7 @@ const GuestRow: React.FC<GuestRowProps> = ({
           <Ionicons
             name="add"
             size={20}
-            color={canIncrement ? "#007AFF" : "#ccc"}
+            color={canIncrement ? '#007AFF' : '#ccc'}
           />
         </TouchableOpacity>
       </View>
@@ -108,8 +108,8 @@ export const GuestSelector: React.FC<GuestSelectorProps> = ({
         title="Adults"
         subtitle="Age 13+"
         count={guests.adults}
-        onIncrement={() => updateGuests("adults", guests.adults + 1)}
-        onDecrement={() => updateGuests("adults", guests.adults - 1)}
+        onIncrement={() => updateGuests('adults', guests.adults + 1)}
+        onDecrement={() => updateGuests('adults', guests.adults - 1)}
         minCount={1}
         maxCount={maxGuests}
         disabled={!canAddAdults && guests.adults === 0}
@@ -120,8 +120,8 @@ export const GuestSelector: React.FC<GuestSelectorProps> = ({
         title="Children"
         subtitle="Ages 2-12"
         count={guests.children}
-        onIncrement={() => updateGuests("children", guests.children + 1)}
-        onDecrement={() => updateGuests("children", guests.children - 1)}
+        onIncrement={() => updateGuests('children', guests.children + 1)}
+        onDecrement={() => updateGuests('children', guests.children - 1)}
         minCount={0}
         maxCount={remainingCapacity + guests.children}
         disabled={!canAddChildren && guests.children === 0}
@@ -132,8 +132,8 @@ export const GuestSelector: React.FC<GuestSelectorProps> = ({
         title="Infants"
         subtitle="Under 2"
         count={guests.infants}
-        onIncrement={() => updateGuests("infants", guests.infants + 1)}
-        onDecrement={() => updateGuests("infants", guests.infants - 1)}
+        onIncrement={() => updateGuests('infants', guests.infants + 1)}
+        onDecrement={() => updateGuests('infants', guests.infants - 1)}
         minCount={0}
         maxCount={5} // Reasonable limit for infants
       />
@@ -143,8 +143,8 @@ export const GuestSelector: React.FC<GuestSelectorProps> = ({
         title="Pets"
         subtitle="Service animals welcome"
         count={guests.pets}
-        onIncrement={() => updateGuests("pets", guests.pets + 1)}
-        onDecrement={() => updateGuests("pets", guests.pets - 1)}
+        onIncrement={() => updateGuests('pets', guests.pets + 1)}
+        onDecrement={() => updateGuests('pets', guests.pets - 1)}
         minCount={0}
         maxCount={3} // Reasonable limit for pets
       />
@@ -156,7 +156,7 @@ export const GuestSelector: React.FC<GuestSelectorProps> = ({
           This property can accommodate up to {maxGuests} guests.
           {totalCountedGuests > maxGuests && (
             <Text style={styles.errorText}>
-              {" "}
+              {' '}
               You have selected {totalCountedGuests} guests, which exceeds the
               limit.
             </Text>
@@ -167,11 +167,11 @@ export const GuestSelector: React.FC<GuestSelectorProps> = ({
       {/* Summary */}
       <View style={styles.summaryContainer}>
         <Text style={styles.summaryText}>
-          Total: {totalCountedGuests} guest{totalCountedGuests !== 1 ? "s" : ""}
+          Total: {totalCountedGuests} guest{totalCountedGuests !== 1 ? 's' : ''}
           {guests.infants > 0 &&
-            `, ${guests.infants} infant${guests.infants !== 1 ? "s" : ""}`}
+            `, ${guests.infants} infant${guests.infants !== 1 ? 's' : ''}`}
           {guests.pets > 0 &&
-            `, ${guests.pets} pet${guests.pets !== 1 ? "s" : ""}`}
+            `, ${guests.pets} pet${guests.pets !== 1 ? 's' : ''}`}
         </Text>
       </View>
     </View>
@@ -183,79 +183,79 @@ const styles = StyleSheet.create({
     marginVertical: 8,
   },
   guestRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
     paddingVertical: 16,
     borderBottomWidth: 1,
-    borderBottomColor: "#f0f0f0",
+    borderBottomColor: '#f0f0f0',
   },
   guestInfo: {
     flex: 1,
   },
   guestTitle: {
     fontSize: 16,
-    fontWeight: "500",
-    color: "#333",
+    fontWeight: '500',
+    color: '#333',
     marginBottom: 2,
   },
   guestSubtitle: {
     fontSize: 14,
-    color: "#666",
+    color: '#666',
   },
   counterContainer: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
   },
   counterButton: {
     width: 36,
     height: 36,
     borderRadius: 18,
     borderWidth: 1,
-    borderColor: "#007AFF",
-    alignItems: "center",
-    justifyContent: "center",
-    backgroundColor: "#fff",
+    borderColor: '#007AFF',
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#fff',
   },
   counterButtonDisabled: {
-    borderColor: "#e0e0e0",
-    backgroundColor: "#f8f8f8",
+    borderColor: '#e0e0e0',
+    backgroundColor: '#f8f8f8',
   },
   counterText: {
     fontSize: 16,
-    fontWeight: "500",
-    color: "#333",
+    fontWeight: '500',
+    color: '#333',
     marginHorizontal: 16,
     minWidth: 20,
-    textAlign: "center",
+    textAlign: 'center',
   },
   infoContainer: {
-    flexDirection: "row",
-    alignItems: "flex-start",
+    flexDirection: 'row',
+    alignItems: 'flex-start',
     marginTop: 12,
     paddingHorizontal: 4,
   },
   infoText: {
     flex: 1,
     fontSize: 14,
-    color: "#666",
+    color: '#666',
     marginLeft: 8,
     lineHeight: 20,
   },
   errorText: {
-    color: "#FF3B30",
-    fontWeight: "500",
+    color: '#FF3B30',
+    fontWeight: '500',
   },
   summaryContainer: {
     marginTop: 16,
     paddingTop: 16,
     borderTopWidth: 1,
-    borderTopColor: "#f0f0f0",
+    borderTopColor: '#f0f0f0',
   },
   summaryText: {
     fontSize: 16,
-    fontWeight: "600",
-    color: "#333",
-    textAlign: "center",
+    fontWeight: '600',
+    color: '#333',
+    textAlign: 'center',
   },
 });

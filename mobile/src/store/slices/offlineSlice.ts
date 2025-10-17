@@ -1,22 +1,22 @@
-import { createSlice, PayloadAction } from "@reduxjs/toolkit";
-import { NetworkStatus } from "../../services/networkService";
+import { createSlice, PayloadAction } from '@reduxjs/toolkit';
+import { NetworkStatus } from '../../services/networkService';
 
 export interface QueuedAction {
   id: string;
   type:
-    | "booking"
-    | "message"
-    | "profile_update"
-    | "property_update"
-    | "favorite"
-    | "review";
+    | 'booking'
+    | 'message'
+    | 'profile_update'
+    | 'property_update'
+    | 'favorite'
+    | 'review';
   payload: Record<string, unknown>;
   timestamp: number;
   retryCount: number;
   maxRetries: number;
   endpoint: string;
-  method: "GET" | "POST" | "PUT" | "DELETE" | "PATCH";
-  priority: "low" | "medium" | "high";
+  method: 'GET' | 'POST' | 'PUT' | 'DELETE' | 'PATCH';
+  priority: 'low' | 'medium' | 'high';
 }
 
 export interface SyncStatus {
@@ -48,7 +48,7 @@ const initialState: OfflineState = {
   networkStatus: {
     isConnected: false,
     isInternetReachable: false,
-    type: "unknown",
+    type: 'unknown',
   },
   queuedActions: [],
   syncStatus: {
@@ -69,7 +69,7 @@ const initialState: OfflineState = {
 };
 
 const offlineSlice = createSlice({
-  name: "offline",
+  name: 'offline',
   initialState,
   reducers: {
     updateNetworkStatus: (state, action: PayloadAction<NetworkStatus>) => {
@@ -79,7 +79,7 @@ const offlineSlice = createSlice({
     queueAction: (
       state,
       action: PayloadAction<
-        Omit<QueuedAction, "id" | "timestamp" | "retryCount">
+        Omit<QueuedAction, 'id' | 'timestamp' | 'retryCount'>
       >
     ) => {
       const queuedAction: QueuedAction = {
@@ -91,7 +91,7 @@ const offlineSlice = createSlice({
 
       // Add to queue with priority ordering
       const insertIndex = state.queuedActions.findIndex(
-        (item) => item.priority === "low" && queuedAction.priority !== "low"
+        item => item.priority === 'low' && queuedAction.priority !== 'low'
       );
 
       if (insertIndex === -1) {
@@ -103,7 +103,7 @@ const offlineSlice = createSlice({
 
     removeQueuedAction: (state, action: PayloadAction<string>) => {
       state.queuedActions = state.queuedActions.filter(
-        (queuedAction) => queuedAction.id !== action.payload
+        queuedAction => queuedAction.id !== action.payload
       );
     },
 
@@ -112,7 +112,7 @@ const offlineSlice = createSlice({
       action: PayloadAction<{ id: string; updates: Partial<QueuedAction> }>
     ) => {
       const index = state.queuedActions.findIndex(
-        (item) => item.id === action.payload.id
+        item => item.id === action.payload.id
       );
       if (index !== -1) {
         state.queuedActions[index] = {
@@ -124,24 +124,24 @@ const offlineSlice = createSlice({
 
     incrementRetryCount: (state, action: PayloadAction<string>) => {
       const index = state.queuedActions.findIndex(
-        (item) => item.id === action.payload
+        item => item.id === action.payload
       );
       if (index !== -1) {
         state.queuedActions[index].retryCount += 1;
       }
     },
 
-    clearQueue: (state) => {
+    clearQueue: state => {
       state.queuedActions = [];
     },
 
-    clearFailedActions: (state) => {
+    clearFailedActions: state => {
       state.queuedActions = state.queuedActions.filter(
-        (action) => action.retryCount < action.maxRetries
+        action => action.retryCount < action.maxRetries
       );
     },
 
-    startSync: (state) => {
+    startSync: state => {
       state.syncStatus.isActive = true;
       state.syncStatus.progress = 0;
       state.syncStatus.errors = [];
@@ -161,7 +161,7 @@ const offlineSlice = createSlice({
       state.syncStatus.errors.push(action.payload);
     },
 
-    completeSync: (state) => {
+    completeSync: state => {
       state.syncStatus.isActive = false;
       state.syncStatus.progress = 100;
       state.syncStatus.lastSyncTime = Date.now();
@@ -170,14 +170,14 @@ const offlineSlice = createSlice({
 
     updateCacheStats: (
       state,
-      action: PayloadAction<Partial<OfflineState["cacheStats"]>>
+      action: PayloadAction<Partial<OfflineState['cacheStats']>>
     ) => {
       state.cacheStats = { ...state.cacheStats, ...action.payload };
     },
 
     updateSettings: (
       state,
-      action: PayloadAction<Partial<OfflineState["settings"]>>
+      action: PayloadAction<Partial<OfflineState['settings']>>
     ) => {
       state.settings = { ...state.settings, ...action.payload };
     },
@@ -218,7 +218,7 @@ export const selectQueuedActions = (state: { offline: OfflineState }) =>
 export const selectQueuedActionsCount = (state: { offline: OfflineState }) =>
   state.offline.queuedActions.length;
 export const selectHighPriorityActions = (state: { offline: OfflineState }) =>
-  state.offline.queuedActions.filter((action) => action.priority === "high");
+  state.offline.queuedActions.filter(action => action.priority === 'high');
 export const selectSyncStatus = (state: { offline: OfflineState }) =>
   state.offline.syncStatus;
 export const selectCacheStats = (state: { offline: OfflineState }) =>

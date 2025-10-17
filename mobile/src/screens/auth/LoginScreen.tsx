@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect } from 'react';
 import {
   View,
   Text,
@@ -7,20 +7,20 @@ import {
   KeyboardAvoidingView,
   Platform,
   Alert,
-} from "react-native";
-import { StackNavigationProp } from "@react-navigation/stack";
-import { Button } from "../../components/common/Button";
-import { Input } from "../../components/common/Input";
-import { LoadingSpinner } from "../../components/common/LoadingSpinner";
-import { BiometricLoginButton } from "../../components/auth/BiometricLoginButton";
-import { useAuth } from "../../hooks/useAuth";
-import { AuthService } from "../../services/auth/AuthService";
-import { AuthStackParamList } from "../../navigation/types";
-import log from "../../utils/logger";
+} from 'react-native';
+import { StackNavigationProp } from '@react-navigation/stack';
+import { Button } from '../../components/common/Button';
+import { Input } from '../../components/common/Input';
+import { LoadingSpinner } from '../../components/common/LoadingSpinner';
+import { BiometricLoginButton } from '../../components/auth/BiometricLoginButton';
+import { useAuth } from '../../hooks/useAuth';
+import { AuthService } from '../../services/auth/AuthService';
+import { AuthStackParamList } from '../../navigation/types';
+import log from '../../utils/logger';
 
 type LoginScreenNavigationProp = StackNavigationProp<
   AuthStackParamList,
-  "Login"
+  'Login'
 >;
 
 interface Props {
@@ -40,14 +40,14 @@ interface FormErrors {
 export const LoginScreen: React.FC<Props> = ({ navigation }) => {
   const { login, isLoading, error, clearError } = useAuth();
   const [formData, setFormData] = useState<FormData>({
-    email: "",
-    password: "",
+    email: '',
+    password: '',
   });
   const [formErrors, setFormErrors] = useState<FormErrors>({});
 
   useEffect(() => {
     if (error) {
-      Alert.alert("Login Failed", error, [{ text: "OK", onPress: clearError }]);
+      Alert.alert('Login Failed', error, [{ text: 'OK', onPress: clearError }]);
     }
   }, [error, clearError]);
 
@@ -56,16 +56,16 @@ export const LoginScreen: React.FC<Props> = ({ navigation }) => {
 
     // Email validation
     if (!formData.email.trim()) {
-      errors.email = "Email is required";
+      errors.email = 'Email is required';
     } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
-      errors.email = "Please enter a valid email address";
+      errors.email = 'Please enter a valid email address';
     }
 
     // Password validation
     if (!formData.password) {
-      errors.password = "Password is required";
+      errors.password = 'Password is required';
     } else if (formData.password.length < 6) {
-      errors.password = "Password must be at least 6 characters";
+      errors.password = 'Password must be at least 6 characters';
     }
 
     setFormErrors(errors);
@@ -90,20 +90,20 @@ export const LoginScreen: React.FC<Props> = ({ navigation }) => {
 
       if (isBiometricAvailable && !isBiometricEnabled) {
         // Navigate to biometric setup screen
-        navigation.navigate("BiometricSetup", { credentials });
+        navigation.navigate('BiometricSetup', { credentials });
       }
       // Otherwise, navigation will be handled by the auth state change
     } catch (err) {
       // Error is handled by the useAuth hook and displayed via Alert
-      log.error("Login error:", err);
+      log.error('Login error:', err);
     }
   };
 
   const handleInputChange = (field: keyof FormData, value: string) => {
-    setFormData((prev) => ({ ...prev, [field]: value }));
+    setFormData(prev => ({ ...prev, [field]: value }));
     // Clear field error when user starts typing
     if (formErrors[field]) {
-      setFormErrors((prev) => ({ ...prev, [field]: undefined }));
+      setFormErrors(prev => ({ ...prev, [field]: undefined }));
     }
   };
 
@@ -114,7 +114,7 @@ export const LoginScreen: React.FC<Props> = ({ navigation }) => {
   return (
     <KeyboardAvoidingView
       style={styles.container}
-      behavior={Platform.OS === "ios" ? "padding" : "height"}
+      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
     >
       <ScrollView
         contentContainerStyle={styles.scrollContent}
@@ -129,7 +129,7 @@ export const LoginScreen: React.FC<Props> = ({ navigation }) => {
           <Input
             label="Email"
             value={formData.email}
-            onChangeText={(value) => handleInputChange("email", value)}
+            onChangeText={value => handleInputChange('email', value)}
             placeholder="Enter your email"
             keyboardType="email-address"
             autoCapitalize="none"
@@ -140,7 +140,7 @@ export const LoginScreen: React.FC<Props> = ({ navigation }) => {
           <Input
             label="Password"
             value={formData.password}
-            onChangeText={(value) => handleInputChange("password", value)}
+            onChangeText={value => handleInputChange('password', value)}
             placeholder="Enter your password"
             secureTextEntry
             showPasswordToggle
@@ -158,7 +158,7 @@ export const LoginScreen: React.FC<Props> = ({ navigation }) => {
 
           <Button
             title="Forgot Password?"
-            onPress={() => navigation.navigate("ForgotPassword")}
+            onPress={() => navigation.navigate('ForgotPassword')}
             variant="outline"
             style={styles.forgotButton}
           />
@@ -168,7 +168,7 @@ export const LoginScreen: React.FC<Props> = ({ navigation }) => {
           <Text style={styles.footerText}>Don't have an account? </Text>
           <Button
             title="Sign Up"
-            onPress={() => navigation.navigate("Register")}
+            onPress={() => navigation.navigate('Register')}
             variant="outline"
             style={styles.signUpButton}
           />
@@ -181,26 +181,26 @@ export const LoginScreen: React.FC<Props> = ({ navigation }) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#F2F2F7",
+    backgroundColor: '#F2F2F7',
   },
   scrollContent: {
     flexGrow: 1,
     padding: 20,
   },
   header: {
-    alignItems: "center",
+    alignItems: 'center',
     marginTop: 60,
     marginBottom: 40,
   },
   title: {
     fontSize: 28,
-    fontWeight: "bold",
-    color: "#1C1C1E",
+    fontWeight: 'bold',
+    color: '#1C1C1E',
     marginBottom: 8,
   },
   subtitle: {
     fontSize: 16,
-    color: "#8E8E93",
+    color: '#8E8E93',
   },
   form: {
     flex: 1,
@@ -212,15 +212,15 @@ const styles = StyleSheet.create({
     marginTop: 16,
   },
   footer: {
-    alignItems: "center",
+    alignItems: 'center',
     marginTop: 40,
   },
   footerText: {
     fontSize: 16,
-    color: "#8E8E93",
+    color: '#8E8E93',
     marginBottom: 16,
   },
   signUpButton: {
-    width: "100%",
+    width: '100%',
   },
 });

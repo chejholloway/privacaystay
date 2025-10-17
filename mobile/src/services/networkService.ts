@@ -1,6 +1,6 @@
-import NetInfo, { NetInfoState } from "@react-native-community/netinfo";
-import { handleNetworkChange } from "./queryClient";
-import { log } from "../utils/logger";
+import NetInfo, { NetInfoState } from '@react-native-community/netinfo';
+import { handleNetworkChange } from './queryClient';
+import { log } from '../utils/logger';
 
 export interface NetworkStatus {
   isConnected: boolean;
@@ -15,7 +15,7 @@ export class NetworkService {
   private currentStatus: NetworkStatus = {
     isConnected: false,
     isInternetReachable: false,
-    type: "unknown",
+    type: 'unknown',
   };
   private listeners: ((status: NetworkStatus) => void)[] = [];
   private unsubscribe?: () => void;
@@ -38,11 +38,11 @@ export class NetworkService {
       this.updateStatus(state);
 
       // Subscribe to network state changes
-      this.unsubscribe = NetInfo.addEventListener((state) => {
+      this.unsubscribe = NetInfo.addEventListener(state => {
         this.updateStatus(state);
       });
     } catch (error) {
-      log.error("Failed to initialize network service:", error);
+      log.error('Failed to initialize network service:', error);
     }
   }
 
@@ -63,23 +63,23 @@ export class NetworkService {
     }
 
     // Notify all listeners
-    this.listeners.forEach((listener) => {
+    this.listeners.forEach(listener => {
       try {
         listener(this.currentStatus);
       } catch (error) {
-        log.error("Network status listener error:", error);
+        log.error('Network status listener error:', error);
       }
     });
 
-    log.debug("Network status updated:", this.currentStatus);
+    log.debug('Network status updated:', this.currentStatus);
   }
 
   private getSignalStrength(state: NetInfoState): number | undefined {
     // Extract signal strength based on connection type
-    if (state.type === "wifi" && state.details) {
+    if (state.type === 'wifi' && state.details) {
       return (state.details as Record<string, unknown>).strength as number;
     }
-    if (state.type === "cellular" && state.details) {
+    if (state.type === 'cellular' && state.details) {
       return (state.details as Record<string, unknown>)
         .cellularGeneration as number;
     }
@@ -105,11 +105,11 @@ export class NetworkService {
   }
 
   public isWifiConnection(): boolean {
-    return this.currentStatus.type === "wifi";
+    return this.currentStatus.type === 'wifi';
   }
 
   public isCellularConnection(): boolean {
-    return this.currentStatus.type === "cellular";
+    return this.currentStatus.type === 'cellular';
   }
 
   public addListener(listener: (status: NetworkStatus) => void): () => void {
@@ -134,7 +134,7 @@ export class NetworkService {
       this.updateStatus(state);
       return this.getCurrentStatus();
     } catch (error) {
-      log.error("Failed to refresh network status:", error);
+      log.error('Failed to refresh network status:', error);
       return this.getCurrentStatus();
     }
   }
@@ -170,4 +170,4 @@ export const useNetworkStatus = () => {
 };
 
 // React import for the hook
-import React from "react";
+import React from 'react';

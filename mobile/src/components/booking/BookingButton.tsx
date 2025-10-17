@@ -1,12 +1,12 @@
-import React from "react";
+import React from 'react';
 import {
   View,
   Text,
   StyleSheet,
   TouchableOpacity,
   ActivityIndicator,
-} from "react-native";
-import { Ionicons } from "@expo/vector-icons";
+} from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 
 interface BookingButtonProps {
   isValid: boolean;
@@ -24,9 +24,9 @@ export const BookingButton: React.FC<BookingButtonProps> = ({
   buttonText,
 }) => {
   const formatPrice = (amount: number) => {
-    return new Intl.NumberFormat("en-US", {
-      style: "currency",
-      currency: "USD",
+    return new Intl.NumberFormat('en-US', {
+      style: 'currency',
+      currency: 'USD',
       minimumFractionDigits: 0,
       maximumFractionDigits: 0,
     }).format(amount);
@@ -34,16 +34,16 @@ export const BookingButton: React.FC<BookingButtonProps> = ({
 
   const getButtonText = () => {
     if (buttonText) return buttonText;
-    if (loading) return "Processing...";
-    if (!isValid) return "Complete booking details";
+    if (loading) return 'Processing...';
+    if (!isValid) return 'Complete booking details';
     if (totalPrice) return `Reserve - ${formatPrice(totalPrice)}`;
-    return "Continue to payment";
+    return 'Continue to payment';
   };
 
   const getButtonIcon = () => {
     if (loading) return null;
-    if (!isValid) return "alert-circle-outline";
-    return "card-outline";
+    if (!isValid) return 'alert-circle-outline';
+    return 'card-outline';
   };
 
   return (
@@ -92,22 +92,22 @@ export const BookingButton: React.FC<BookingButtonProps> = ({
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: "#fff",
+    backgroundColor: '#fff',
     paddingHorizontal: 16,
     paddingTop: 16,
     paddingBottom: 34, // Safe area padding
     borderTopWidth: 1,
-    borderTopColor: "#f0f0f0",
+    borderTopColor: '#f0f0f0',
   },
   button: {
-    backgroundColor: "#007AFF",
+    backgroundColor: '#007AFF',
     borderRadius: 12,
     paddingVertical: 16,
     paddingHorizontal: 24,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    shadowColor: "#007AFF",
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    shadowColor: '#007AFF',
     shadowOffset: {
       width: 0,
       height: 4,
@@ -117,12 +117,12 @@ const styles = StyleSheet.create({
     elevation: 8,
   },
   buttonDisabled: {
-    backgroundColor: "#ccc",
+    backgroundColor: '#ccc',
     shadowOpacity: 0,
     elevation: 0,
   },
   buttonLoading: {
-    backgroundColor: "#007AFF",
+    backgroundColor: '#007AFF',
     opacity: 0.8,
   },
   buttonIcon: {
@@ -130,22 +130,22 @@ const styles = StyleSheet.create({
   },
   buttonText: {
     fontSize: 18,
-    fontWeight: "600",
-    color: "#fff",
-    textAlign: "center",
+    fontWeight: '600',
+    color: '#fff',
+    textAlign: 'center',
   },
   buttonTextDisabled: {
-    color: "#999",
+    color: '#999',
   },
   securityNotice: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
     marginTop: 12,
   },
   securityText: {
     fontSize: 12,
-    color: "#666",
+    color: '#666',
     marginLeft: 6,
   },
 });

@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 import {
   View,
   Text,
@@ -7,9 +7,9 @@ import {
   ScrollView,
   Alert,
   TouchableOpacity,
-} from "react-native";
-import { useNotifications } from "../hooks/useNotifications";
-import { NotificationPreferences } from "../services/notificationService";
+} from 'react-native';
+import { useNotifications } from '../hooks/useNotifications';
+import { NotificationPreferences } from '../services/notificationService';
 
 const NotificationPreferencesScreen: React.FC = () => {
   const {
@@ -27,11 +27,11 @@ const NotificationPreferencesScreen: React.FC = () => {
     const granted = await requestPermissions();
     if (!granted) {
       Alert.alert(
-        "Permission Required",
-        "Notifications are disabled. You can enable them in your device settings.",
+        'Permission Required',
+        'Notifications are disabled. You can enable them in your device settings.',
         [
-          { text: "Cancel", style: "cancel" },
-          { text: "Open Settings", onPress: openSettings },
+          { text: 'Cancel', style: 'cancel' },
+          { text: 'Open Settings', onPress: openSettings },
         ]
       );
     }
@@ -56,7 +56,7 @@ const NotificationPreferencesScreen: React.FC = () => {
       </View>
       <Switch
         value={preferences[key] as boolean}
-        onValueChange={(value) => handlePreferenceChange(key, value)}
+        onValueChange={value => handlePreferenceChange(key, value)}
         disabled={!hasPermission || isLoading}
       />
     </View>
@@ -84,7 +84,7 @@ const NotificationPreferencesScreen: React.FC = () => {
         <Text style={styles.sectionTitle}>Notification Permissions</Text>
         <View style={styles.permissionStatus}>
           <Text style={styles.permissionText}>
-            Status: {hasPermission ? "Enabled" : "Disabled"}
+            Status: {hasPermission ? 'Enabled' : 'Disabled'}
           </Text>
           {!hasPermission && (
             <TouchableOpacity
@@ -93,7 +93,7 @@ const NotificationPreferencesScreen: React.FC = () => {
               disabled={isLoading}
             >
               <Text style={styles.enableButtonText}>
-                {isLoading ? "Requesting..." : "Enable Notifications"}
+                {isLoading ? 'Requesting...' : 'Enable Notifications'}
               </Text>
             </TouchableOpacity>
           )}
@@ -105,38 +105,38 @@ const NotificationPreferencesScreen: React.FC = () => {
           <View style={styles.section}>
             <Text style={styles.sectionTitle}>Notification Types</Text>
             {renderPreferenceItem(
-              "bookingUpdates",
-              "Booking Updates",
-              "Get notified about booking confirmations, changes, and reminders"
+              'bookingUpdates',
+              'Booking Updates',
+              'Get notified about booking confirmations, changes, and reminders'
             )}
             {renderPreferenceItem(
-              "messages",
-              "Messages",
-              "Receive notifications for new messages from hosts or guests"
+              'messages',
+              'Messages',
+              'Receive notifications for new messages from hosts or guests'
             )}
             {renderPreferenceItem(
-              "paymentConfirmations",
-              "Payment Confirmations",
-              "Get notified when payments are processed or refunded"
+              'paymentConfirmations',
+              'Payment Confirmations',
+              'Get notified when payments are processed or refunded'
             )}
             {renderPreferenceItem(
-              "marketingUpdates",
-              "Marketing Updates",
-              "Receive promotional offers and platform updates"
+              'marketingUpdates',
+              'Marketing Updates',
+              'Receive promotional offers and platform updates'
             )}
           </View>
 
           <View style={styles.section}>
             <Text style={styles.sectionTitle}>Notification Settings</Text>
             {renderPreferenceItem(
-              "soundEnabled",
-              "Sound",
-              "Play sound when receiving notifications"
+              'soundEnabled',
+              'Sound',
+              'Play sound when receiving notifications'
             )}
             {renderPreferenceItem(
-              "vibrationEnabled",
-              "Vibration",
-              "Vibrate device when receiving notifications"
+              'vibrationEnabled',
+              'Vibration',
+              'Vibrate device when receiving notifications'
             )}
           </View>
         </>
@@ -158,10 +158,10 @@ const NotificationPreferencesScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#f5f5f5",
+    backgroundColor: '#f5f5f5',
   },
   section: {
-    backgroundColor: "white",
+    backgroundColor: 'white',
     marginVertical: 8,
     marginHorizontal: 16,
     borderRadius: 8,
@@ -169,43 +169,43 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     fontSize: 18,
-    fontWeight: "600",
+    fontWeight: '600',
     marginBottom: 16,
-    color: "#333",
+    color: '#333',
   },
   sectionDescription: {
     fontSize: 14,
-    color: "#666",
+    color: '#666',
     marginBottom: 16,
     lineHeight: 20,
   },
   permissionStatus: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
   },
   permissionText: {
     fontSize: 16,
-    color: "#333",
+    color: '#333',
   },
   enableButton: {
-    backgroundColor: "#007AFF",
+    backgroundColor: '#007AFF',
     paddingHorizontal: 16,
     paddingVertical: 8,
     borderRadius: 6,
   },
   enableButtonText: {
-    color: "white",
+    color: 'white',
     fontSize: 14,
-    fontWeight: "500",
+    fontWeight: '500',
   },
   preferenceItem: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
     paddingVertical: 12,
     borderBottomWidth: 1,
-    borderBottomColor: "#f0f0f0",
+    borderBottomColor: '#f0f0f0',
   },
   preferenceText: {
     flex: 1,
@@ -213,49 +213,49 @@ const styles = StyleSheet.create({
   },
   preferenceTitle: {
     fontSize: 16,
-    fontWeight: "500",
-    color: "#333",
+    fontWeight: '500',
+    color: '#333',
     marginBottom: 4,
   },
   preferenceDescription: {
     fontSize: 14,
-    color: "#666",
+    color: '#666',
     lineHeight: 18,
   },
   settingsButton: {
-    backgroundColor: "#f0f0f0",
+    backgroundColor: '#f0f0f0',
     paddingVertical: 12,
     paddingHorizontal: 16,
     borderRadius: 6,
-    alignItems: "center",
+    alignItems: 'center',
   },
   settingsButtonText: {
     fontSize: 16,
-    color: "#007AFF",
-    fontWeight: "500",
+    color: '#007AFF',
+    fontWeight: '500',
   },
   errorContainer: {
     flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
     padding: 20,
   },
   errorText: {
     fontSize: 16,
-    color: "#FF3B30",
-    textAlign: "center",
+    color: '#FF3B30',
+    textAlign: 'center',
     marginBottom: 20,
   },
   retryButton: {
-    backgroundColor: "#007AFF",
+    backgroundColor: '#007AFF',
     paddingHorizontal: 20,
     paddingVertical: 10,
     borderRadius: 6,
   },
   retryButtonText: {
-    color: "white",
+    color: 'white',
     fontSize: 16,
-    fontWeight: "500",
+    fontWeight: '500',
   },
 });
 

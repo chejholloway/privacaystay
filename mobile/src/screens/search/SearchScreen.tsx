@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback } from 'react';
 import {
   View,
   Text,
@@ -8,30 +8,30 @@ import {
   FlatList,
   ActivityIndicator,
   RefreshControl,
-} from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
-import { Ionicons } from "@expo/vector-icons";
-import { useNavigation } from "@react-navigation/native";
-import { useDebounce } from "../../hooks/useDebounce";
-import { useLocation } from "../../hooks/useLocation";
-import { SearchFilters } from "../../components/search/SearchFilters";
-import { LocationSearch } from "../../components/search/LocationSearch";
-import { PropertyCard } from "../../components/property/PropertyCard";
-import { EmptyState } from "../../components/common/EmptyState";
-import { LoadingSpinner } from "../../components/common/LoadingSpinner";
-import { usePropertySearch } from "../../hooks/usePropertySearch";
-import { SearchFilters as SearchFiltersType, Property } from "../../types";
+} from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { Ionicons } from '@expo/vector-icons';
+import { useNavigation } from '@react-navigation/native';
+import { useDebounce } from '../../hooks/useDebounce';
+import { useLocation } from '../../hooks/useLocation';
+import { SearchFilters } from '../../components/search/SearchFilters';
+import { LocationSearch } from '../../components/search/LocationSearch';
+import { PropertyCard } from '../../components/property/PropertyCard';
+import { EmptyState } from '../../components/common/EmptyState';
+import { LoadingSpinner } from '../../components/common/LoadingSpinner';
+import { usePropertySearch } from '../../hooks/usePropertySearch';
+import { SearchFilters as SearchFiltersType, Property } from '../../types';
 
 const INITIAL_FILTERS: SearchFiltersType = {
-  location: "",
+  location: '',
   guests: 1,
   adults: 1,
   children: 0,
   infants: 0,
   pets: 0,
-  priceType: "per_night",
-  sortBy: "relevance",
-  viewType: "grid",
+  priceType: 'per_night',
+  sortBy: 'relevance',
+  viewType: 'grid',
   flexibleDates: false,
   instantBook: false,
   superhost: false,
@@ -39,7 +39,7 @@ const INITIAL_FILTERS: SearchFiltersType = {
 
 export const SearchScreen: React.FC = () => {
   const navigation = useNavigation();
-  const [searchQuery, setSearchQuery] = useState("");
+  const [searchQuery, setSearchQuery] = useState('');
   const [filters, setFilters] = useState<SearchFiltersType>(INITIAL_FILTERS);
   const [showFilters, setShowFilters] = useState(false);
   const [page, setPage] = useState(1);
@@ -58,7 +58,7 @@ export const SearchScreen: React.FC = () => {
   // Update filters when search query changes
   useEffect(() => {
     if (debouncedQuery !== filters.location) {
-      setFilters((prev) => ({ ...prev, location: debouncedQuery }));
+      setFilters(prev => ({ ...prev, location: debouncedQuery }));
       setPage(1);
       setAllProperties([]);
     }
@@ -80,7 +80,7 @@ export const SearchScreen: React.FC = () => {
       if (page === 1) {
         setAllProperties(searchData.data);
       } else {
-        setAllProperties((prev) => [...prev, ...searchData.data]);
+        setAllProperties(prev => [...prev, ...searchData.data]);
       }
     }
   }, [searchData, page]);
@@ -99,7 +99,7 @@ export const SearchScreen: React.FC = () => {
 
   const handleLoadMore = useCallback(() => {
     if (searchData?.pagination.hasNextPage && !isFetching) {
-      setPage((prev) => prev + 1);
+      setPage(prev => prev + 1);
     }
   }, [searchData?.pagination.hasNextPage, isFetching]);
 
@@ -111,7 +111,7 @@ export const SearchScreen: React.FC = () => {
 
   const handlePropertyPress = useCallback(
     (property: Property) => {
-      (navigation as any).navigate("PropertyDetails", {
+      (navigation as any).navigate('PropertyDetails', {
         propertyId: property.id,
       });
     },
@@ -119,7 +119,7 @@ export const SearchScreen: React.FC = () => {
   );
 
   const clearSearch = useCallback(() => {
-    setSearchQuery("");
+    setSearchQuery('');
     setFilters(INITIAL_FILTERS);
     setPage(1);
     setAllProperties([]);
@@ -143,13 +143,13 @@ export const SearchScreen: React.FC = () => {
     }
 
     if (location) {
-      const locationText = location.address || location.city || "Near Me";
+      const locationText = location.address || location.city || 'Near Me';
       setSearchQuery(locationText);
       setUserLocation({
         latitude: location.latitude,
         longitude: location.longitude,
       });
-      setFilters((prev) => ({ ...prev, location: locationText }));
+      setFilters(prev => ({ ...prev, location: locationText }));
     }
   }, [hasPermission, location, requestLocation]);
 
@@ -184,13 +184,13 @@ export const SearchScreen: React.FC = () => {
         >
           <Ionicons name="options" size={20} color="#007AFF" />
           {Object.keys(filters).some(
-            (key) =>
-              key !== "location" &&
-              key !== "guests" &&
-              key !== "adults" &&
-              key !== "priceType" &&
-              key !== "sortBy" &&
-              key !== "viewType" &&
+            key =>
+              key !== 'location' &&
+              key !== 'guests' &&
+              key !== 'adults' &&
+              key !== 'priceType' &&
+              key !== 'sortBy' &&
+              key !== 'viewType' &&
               filters[key as keyof SearchFiltersType] !==
                 INITIAL_FILTERS[key as keyof SearchFiltersType]
           ) && <View style={styles.filterIndicator} />}
@@ -212,7 +212,7 @@ export const SearchScreen: React.FC = () => {
           <Ionicons
             name="locate"
             size={16}
-            color={userLocation ? "#007AFF" : "#666"}
+            color={userLocation ? '#007AFF' : '#666'}
           />
           <Text
             style={[
@@ -240,7 +240,7 @@ export const SearchScreen: React.FC = () => {
           <Ionicons
             name="people"
             size={16}
-            color={filters.guests > 1 ? "#007AFF" : "#666"}
+            color={filters.guests > 1 ? '#007AFF' : '#666'}
           />
           <Text
             style={[
@@ -248,7 +248,7 @@ export const SearchScreen: React.FC = () => {
               filters.guests > 1 && styles.quickFilterTextActive,
             ]}
           >
-            {filters.guests} Guest{filters.guests > 1 ? "s" : ""}
+            {filters.guests} Guest{filters.guests > 1 ? 's' : ''}
           </Text>
         </TouchableOpacity>
 
@@ -267,7 +267,7 @@ export const SearchScreen: React.FC = () => {
           <Ionicons
             name="flash"
             size={16}
-            color={filters.instantBook ? "#007AFF" : "#666"}
+            color={filters.instantBook ? '#007AFF' : '#666'}
           />
           <Text
             style={[
@@ -291,7 +291,7 @@ export const SearchScreen: React.FC = () => {
           <Ionicons
             name="star"
             size={16}
-            color={filters.superhost ? "#007AFF" : "#666"}
+            color={filters.superhost ? '#007AFF' : '#666'}
           />
           <Text
             style={[
@@ -315,7 +315,7 @@ export const SearchScreen: React.FC = () => {
           <Ionicons
             name="pricetag"
             size={16}
-            color={filters.minPrice || filters.maxPrice ? "#007AFF" : "#666"}
+            color={filters.minPrice || filters.maxPrice ? '#007AFF' : '#666'}
           />
           <Text
             style={[
@@ -335,7 +335,7 @@ export const SearchScreen: React.FC = () => {
         <View style={styles.resultsHeader}>
           <Text style={styles.resultsCount}>
             {searchData.pagination.totalCount} propert
-            {searchData.pagination.totalCount === 1 ? "y" : "ies"} found
+            {searchData.pagination.totalCount === 1 ? 'y' : 'ies'} found
           </Text>
           <TouchableOpacity
             style={styles.sortButton}
@@ -370,7 +370,7 @@ export const SearchScreen: React.FC = () => {
         <EmptyState
           icon="alert-circle"
           title="Search Error"
-          message={error?.message || "Something went wrong while searching"}
+          message={error?.message || 'Something went wrong while searching'}
           actionText="Try Again"
           onAction={handleRefresh}
         />
@@ -407,7 +407,7 @@ export const SearchScreen: React.FC = () => {
       <FlatList
         data={allProperties}
         renderItem={renderProperty}
-        keyExtractor={(item) => item.id}
+        keyExtractor={item => item.id}
         ListHeaderComponent={renderHeader}
         ListFooterComponent={renderFooter}
         ListEmptyComponent={renderEmptyState}
@@ -448,17 +448,17 @@ export const SearchScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#fff",
+    backgroundColor: '#fff',
   },
   header: {
     paddingHorizontal: 16,
     paddingBottom: 16,
     borderBottomWidth: 1,
-    borderBottomColor: "#f0f0f0",
+    borderBottomColor: '#f0f0f0',
   },
   searchContainer: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     marginBottom: 16,
   },
   searchBarContainer: {
@@ -469,19 +469,19 @@ const styles = StyleSheet.create({
     width: 48,
     height: 48,
     borderRadius: 12,
-    backgroundColor: "#f8f8f8",
-    alignItems: "center",
-    justifyContent: "center",
-    position: "relative",
+    backgroundColor: '#f8f8f8',
+    alignItems: 'center',
+    justifyContent: 'center',
+    position: 'relative',
   },
   filterIndicator: {
-    position: "absolute",
+    position: 'absolute',
     top: 8,
     right: 8,
     width: 8,
     height: 8,
     borderRadius: 4,
-    backgroundColor: "#007AFF",
+    backgroundColor: '#007AFF',
   },
   quickFilters: {
     marginBottom: 16,
@@ -490,45 +490,45 @@ const styles = StyleSheet.create({
     paddingRight: 16,
   },
   quickFilter: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     paddingHorizontal: 12,
     paddingVertical: 8,
     borderRadius: 20,
-    backgroundColor: "#f8f8f8",
+    backgroundColor: '#f8f8f8',
     marginRight: 8,
   },
   quickFilterActive: {
-    backgroundColor: "#e3f2fd",
+    backgroundColor: '#e3f2fd',
     borderWidth: 1,
-    borderColor: "#007AFF",
+    borderColor: '#007AFF',
   },
   quickFilterText: {
     marginLeft: 4,
     fontSize: 14,
-    color: "#666",
-    fontWeight: "500",
+    color: '#666',
+    fontWeight: '500',
   },
   quickFilterTextActive: {
-    color: "#007AFF",
+    color: '#007AFF',
   },
   resultsHeader: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
   },
   resultsCount: {
     fontSize: 16,
-    fontWeight: "600",
-    color: "#333",
+    fontWeight: '600',
+    color: '#333',
   },
   sortButton: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
   },
   sortButtonText: {
     fontSize: 14,
-    color: "#007AFF",
+    color: '#007AFF',
     marginRight: 4,
   },
   listContent: {
@@ -539,21 +539,21 @@ const styles = StyleSheet.create({
     flexGrow: 1,
   },
   row: {
-    justifyContent: "space-between",
+    justifyContent: 'space-between',
   },
   propertyCard: {
-    width: "48%",
+    width: '48%',
     marginBottom: 16,
   },
   loadingFooter: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
     paddingVertical: 20,
   },
   loadingText: {
     marginLeft: 8,
     fontSize: 14,
-    color: "#666",
+    color: '#666',
   },
 });

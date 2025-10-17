@@ -1,4 +1,4 @@
-import React, { useState, useCallback } from "react";
+import React, { useState, useCallback } from 'react';
 import {
   View,
   Text,
@@ -6,16 +6,16 @@ import {
   FlatList,
   TouchableOpacity,
   RefreshControl,
-} from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
-import { Ionicons } from "@expo/vector-icons";
-import { useNavigation, useFocusEffect } from "@react-navigation/native";
-import { ApiClient } from "@vacation-rental/api-client";
-import { ConversationCard } from "../../components/booking/ConversationCard";
-import { EmptyState } from "../../components/common/EmptyState";
-import { LoadingSpinner } from "../../components/common/LoadingSpinner";
-import { useAuth } from "../../hooks/useAuth";
-import log from "../../utils/logger";
+} from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { Ionicons } from '@expo/vector-icons';
+import { useNavigation, useFocusEffect } from '@react-navigation/native';
+import { ApiClient } from '@vacation-rental/api-client';
+import { ConversationCard } from '../../components/booking/ConversationCard';
+import { EmptyState } from '../../components/common/EmptyState';
+import { LoadingSpinner } from '../../components/common/LoadingSpinner';
+import { useAuth } from '../../hooks/useAuth';
+import log from '../../utils/logger';
 
 interface Conversation {
   id: string;
@@ -44,9 +44,9 @@ export const ConversationsScreen: React.FC = () => {
 
   // Initialize API client
   const _apiClient = new ApiClient({
-    baseUrl: __DEV__ ? "http://localhost:3000" : "https://your-api-domain.com",
+    baseUrl: __DEV__ ? 'http://localhost:3000' : 'https://your-api-domain.com',
     getAuthToken: async () => {
-      return "your-auth-token";
+      return 'your-auth-token';
     },
   });
 
@@ -69,59 +69,59 @@ export const ConversationsScreen: React.FC = () => {
       // Mock conversations data - in real app, this would come from API
       const mockConversations: Conversation[] = [
         {
-          id: "conv-1",
-          recipientId: "host-1",
-          recipientName: "Sarah Johnson",
+          id: 'conv-1',
+          recipientId: 'host-1',
+          recipientName: 'Sarah Johnson',
           recipientAvatar: undefined,
           lastMessage: {
             content:
-              "Welcome to my property! Let me know if you need anything.",
+              'Welcome to my property! Let me know if you need anything.',
             timestamp: new Date(Date.now() - 1800000).toISOString(),
             isRead: true,
-            senderId: "host-1",
+            senderId: 'host-1',
           },
-          propertyTitle: "Beautiful Modern Apartment",
-          bookingId: "booking-1",
+          propertyTitle: 'Beautiful Modern Apartment',
+          bookingId: 'booking-1',
           unreadCount: 0,
         },
         {
-          id: "conv-2",
-          recipientId: "host-2",
-          recipientName: "Michael Chen",
+          id: 'conv-2',
+          recipientId: 'host-2',
+          recipientName: 'Michael Chen',
           recipientAvatar: undefined,
           lastMessage: {
-            content: "Your check-in instructions are ready!",
+            content: 'Your check-in instructions are ready!',
             timestamp: new Date(Date.now() - 3600000).toISOString(),
             isRead: false,
-            senderId: "host-2",
+            senderId: 'host-2',
           },
-          propertyTitle: "Cozy Downtown Loft",
-          bookingId: "booking-2",
+          propertyTitle: 'Cozy Downtown Loft',
+          bookingId: 'booking-2',
           unreadCount: 2,
         },
         {
-          id: "conv-3",
-          recipientId: "host-3",
-          recipientName: "Emma Wilson",
+          id: 'conv-3',
+          recipientId: 'host-3',
+          recipientName: 'Emma Wilson',
           recipientAvatar: undefined,
           lastMessage: {
             content:
-              "Thank you for staying with us! Hope you enjoyed your visit.",
+              'Thank you for staying with us! Hope you enjoyed your visit.',
             timestamp: new Date(Date.now() - 86400000).toISOString(),
             isRead: true,
-            senderId: "host-3",
+            senderId: 'host-3',
           },
-          propertyTitle: "Seaside Villa",
-          bookingId: "booking-3",
+          propertyTitle: 'Seaside Villa',
+          bookingId: 'booking-3',
           unreadCount: 0,
         },
       ];
 
       setConversations(mockConversations);
     } catch (error) {
-      log.error("Failed to load conversations:", error);
+      log.error('Failed to load conversations:', error);
       setError(
-        error instanceof Error ? error.message : "Failed to load conversations"
+        error instanceof Error ? error.message : 'Failed to load conversations'
       );
     } finally {
       setIsLoading(false);
@@ -134,7 +134,7 @@ export const ConversationsScreen: React.FC = () => {
       navigation as unknown as {
         navigate: (screen: string, params?: unknown) => void;
       }
-    ).navigate("Messages", {
+    ).navigate('Messages', {
       conversationId: conversation.id,
       recipientId: conversation.recipientId,
       bookingId: conversation.bookingId,
@@ -195,7 +195,7 @@ export const ConversationsScreen: React.FC = () => {
       <FlatList
         data={conversations}
         renderItem={renderConversation}
-        keyExtractor={(item) => item.id}
+        keyExtractor={item => item.id}
         contentContainerStyle={
           conversations.length === 0
             ? styles.emptyContainer
@@ -218,37 +218,37 @@ export const ConversationsScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#f8f8f8",
+    backgroundColor: '#f8f8f8',
   },
   header: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
     paddingHorizontal: 16,
     paddingVertical: 12,
-    backgroundColor: "#fff",
+    backgroundColor: '#fff',
     borderBottomWidth: 1,
-    borderBottomColor: "#f0f0f0",
+    borderBottomColor: '#f0f0f0',
   },
   headerTitle: {
     fontSize: 24,
-    fontWeight: "700",
-    color: "#333",
+    fontWeight: '700',
+    color: '#333',
   },
   headerButton: {
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: "#f8f8f8",
-    alignItems: "center",
-    justifyContent: "center",
+    backgroundColor: '#f8f8f8',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   listContent: {
     paddingVertical: 8,
   },
   emptyContainer: {
     flexGrow: 1,
-    justifyContent: "center",
+    justifyContent: 'center',
     padding: 16,
   },
 });

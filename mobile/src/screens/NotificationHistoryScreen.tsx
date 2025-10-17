@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 import {
   View,
   Text,
@@ -7,9 +7,9 @@ import {
   TouchableOpacity,
   Alert,
   RefreshControl,
-} from "react-native";
-import { useNotificationHandler } from "../hooks/useNotificationHandler";
-import { NotificationData } from "../services/notificationHandler";
+} from 'react-native';
+import { useNotificationHandler } from '../hooks/useNotificationHandler';
+import { NotificationData } from '../services/notificationHandler';
 
 const NotificationHistoryScreen: React.FC = () => {
   const {
@@ -30,18 +30,18 @@ const NotificationHistoryScreen: React.FC = () => {
 
     // Handle navigation based on notification type
     // This would typically navigate to the relevant screen
-    console.log("Navigate to notification content:", notification);
+    console.log('Navigate to notification content:', notification);
   };
 
   const handleDeleteNotification = (notification: NotificationData) => {
     Alert.alert(
-      "Delete Notification",
-      "Are you sure you want to delete this notification?",
+      'Delete Notification',
+      'Are you sure you want to delete this notification?',
       [
-        { text: "Cancel", style: "cancel" },
+        { text: 'Cancel', style: 'cancel' },
         {
-          text: "Delete",
-          style: "destructive",
+          text: 'Delete',
+          style: 'destructive',
           onPress: () => deleteNotification(notification.id),
         },
       ]
@@ -52,13 +52,13 @@ const NotificationHistoryScreen: React.FC = () => {
     if (notifications.length === 0) return;
 
     Alert.alert(
-      "Clear All Notifications",
-      "Are you sure you want to clear all notification history?",
+      'Clear All Notifications',
+      'Are you sure you want to clear all notification history?',
       [
-        { text: "Cancel", style: "cancel" },
+        { text: 'Cancel', style: 'cancel' },
         {
-          text: "Clear All",
-          style: "destructive",
+          text: 'Clear All',
+          style: 'destructive',
           onPress: clearHistory,
         },
       ]
@@ -72,25 +72,25 @@ const NotificationHistoryScreen: React.FC = () => {
 
     if (diffInHours < 1) {
       const diffInMinutes = Math.floor(diffInHours * 60);
-      return diffInMinutes <= 1 ? "Just now" : `${diffInMinutes}m ago`;
+      return diffInMinutes <= 1 ? 'Just now' : `${diffInMinutes}m ago`;
     } else if (diffInHours < 24) {
       return `${Math.floor(diffInHours)}h ago`;
     } else {
       const diffInDays = Math.floor(diffInHours / 24);
-      return diffInDays === 1 ? "1 day ago" : `${diffInDays} days ago`;
+      return diffInDays === 1 ? '1 day ago' : `${diffInDays} days ago`;
     }
   };
 
-  const getNotificationIcon = (type: NotificationData["type"]) => {
+  const getNotificationIcon = (type: NotificationData['type']) => {
     switch (type) {
-      case "booking":
-        return "📅";
-      case "message":
-        return "💬";
-      case "payment":
-        return "💳";
+      case 'booking':
+        return '📅';
+      case 'message':
+        return '💬';
+      case 'payment':
+        return '💳';
       default:
-        return "🔔";
+        return '🔔';
     }
   };
 
@@ -159,7 +159,7 @@ const NotificationHistoryScreen: React.FC = () => {
       </View>
       {unreadCount > 0 && (
         <Text style={styles.unreadCountText}>
-          {unreadCount} unread notification{unreadCount !== 1 ? "s" : ""}
+          {unreadCount} unread notification{unreadCount !== 1 ? 's' : ''}
         </Text>
       )}
     </View>
@@ -171,14 +171,14 @@ const NotificationHistoryScreen: React.FC = () => {
       <FlatList
         data={notifications}
         renderItem={renderNotificationItem}
-        keyExtractor={(item) => item.id}
+        keyExtractor={item => item.id}
         ListEmptyComponent={renderEmptyState}
         refreshControl={
           <RefreshControl
             refreshing={isLoading}
             onRefresh={() => {
               // Refresh would typically reload from server
-              console.log("Refreshing notifications...");
+              console.log('Refreshing notifications...');
             }}
           />
         }
@@ -204,60 +204,60 @@ const NotificationHistoryScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#f5f5f5",
+    backgroundColor: '#f5f5f5',
   },
   header: {
-    backgroundColor: "white",
+    backgroundColor: 'white',
     paddingHorizontal: 16,
     paddingVertical: 16,
     borderBottomWidth: 1,
-    borderBottomColor: "#e0e0e0",
+    borderBottomColor: '#e0e0e0',
   },
   headerTop: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
     marginBottom: 4,
   },
   headerTitle: {
     fontSize: 24,
-    fontWeight: "600",
-    color: "#333",
+    fontWeight: '600',
+    color: '#333',
   },
   markAllButton: {
     paddingHorizontal: 12,
     paddingVertical: 6,
-    backgroundColor: "#007AFF",
+    backgroundColor: '#007AFF',
     borderRadius: 6,
   },
   markAllButtonText: {
-    color: "white",
+    color: 'white',
     fontSize: 14,
-    fontWeight: "500",
+    fontWeight: '500',
   },
   unreadCountText: {
     fontSize: 14,
-    color: "#666",
+    color: '#666',
   },
   notificationItem: {
-    backgroundColor: "white",
+    backgroundColor: 'white',
     marginHorizontal: 16,
     marginVertical: 4,
     borderRadius: 8,
     padding: 16,
     borderLeftWidth: 3,
-    borderLeftColor: "transparent",
+    borderLeftColor: 'transparent',
   },
   unreadNotification: {
-    borderLeftColor: "#007AFF",
-    backgroundColor: "#f8f9ff",
+    borderLeftColor: '#007AFF',
+    backgroundColor: '#f8f9ff',
   },
   notificationContent: {
     flex: 1,
   },
   notificationHeader: {
-    flexDirection: "row",
-    alignItems: "flex-start",
+    flexDirection: 'row',
+    alignItems: 'flex-start',
     marginBottom: 8,
   },
   notificationIcon: {
@@ -270,28 +270,28 @@ const styles = StyleSheet.create({
   },
   notificationTitle: {
     fontSize: 16,
-    fontWeight: "500",
-    color: "#333",
+    fontWeight: '500',
+    color: '#333',
     marginBottom: 2,
   },
   unreadText: {
-    fontWeight: "600",
+    fontWeight: '600',
   },
   notificationTime: {
     fontSize: 12,
-    color: "#999",
+    color: '#999',
   },
   unreadDot: {
     width: 8,
     height: 8,
     borderRadius: 4,
-    backgroundColor: "#007AFF",
+    backgroundColor: '#007AFF',
     marginLeft: 8,
     marginTop: 6,
   },
   notificationBody: {
     fontSize: 14,
-    color: "#666",
+    color: '#666',
     lineHeight: 20,
     marginLeft: 32,
   },
@@ -300,8 +300,8 @@ const styles = StyleSheet.create({
   },
   emptyState: {
     flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
     padding: 40,
   },
   emptyStateIcon: {
@@ -310,45 +310,45 @@ const styles = StyleSheet.create({
   },
   emptyStateTitle: {
     fontSize: 20,
-    fontWeight: "600",
-    color: "#333",
+    fontWeight: '600',
+    color: '#333',
     marginBottom: 8,
   },
   emptyStateDescription: {
     fontSize: 16,
-    color: "#666",
-    textAlign: "center",
+    color: '#666',
+    textAlign: 'center',
     lineHeight: 22,
     marginBottom: 24,
   },
   testButton: {
-    backgroundColor: "#007AFF",
+    backgroundColor: '#007AFF',
     paddingHorizontal: 20,
     paddingVertical: 10,
     borderRadius: 6,
   },
   testButtonText: {
-    color: "white",
+    color: 'white',
     fontSize: 16,
-    fontWeight: "500",
+    fontWeight: '500',
   },
   footer: {
-    backgroundColor: "white",
+    backgroundColor: 'white',
     paddingHorizontal: 16,
     paddingVertical: 12,
     borderTopWidth: 1,
-    borderTopColor: "#e0e0e0",
+    borderTopColor: '#e0e0e0',
   },
   clearAllButton: {
-    backgroundColor: "#FF3B30",
+    backgroundColor: '#FF3B30',
     paddingVertical: 12,
     borderRadius: 6,
-    alignItems: "center",
+    alignItems: 'center',
   },
   clearAllButtonText: {
-    color: "white",
+    color: 'white',
     fontSize: 16,
-    fontWeight: "500",
+    fontWeight: '500',
   },
 });
 
