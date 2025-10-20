@@ -55,3 +55,4 @@ vite.config.*.timestamp*
 vitest.config.*.timestamp*
 
 mobile/node_modules
+WARP.md

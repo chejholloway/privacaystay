@@ -1,0 +1,36 @@
+{
+  "compilerOptions": {
+    "allowJs": true,
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true,
+    "isolatedModules": true,
+    "jsx": "react-jsx",
+    "jsxImportSource": "react",
+    "lib": ["es2017", "es2018", "es2019", "es2020"],
+    "moduleResolution": "node",
+    "noEmit": true,
+    "strict": true,
+    "skipLibCheck": true,
+    "target": "esnext",
+    "baseUrl": "..",
+    "paths": {
+      "@/*": ["./src/*"],
+      "@/shared/*": ["../packages/shared-types/*"]
+    },
+    "types": ["react", "react-native", "jest", "detox"],
+    "resolveJsonModule": true,
+    "module": "esnext"
+  },
+  "include": [
+    "**/*.ts",
+    "**/*.tsx",
+    "../src/**/*.ts",
+    "../src/**/*.tsx"
+  ],
+  "exclude": [
+    "node_modules",
+    "reports",
+    "logs",
+    "screenshots"
+  ]
+}

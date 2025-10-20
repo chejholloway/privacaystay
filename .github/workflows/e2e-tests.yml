@@ -1,0 +1,172 @@
+name: E2E Testing CI
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    strategy:
+      matrix:
+        platform: [ios, android]
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'npm'
+          cache-dependency-path: 'mobile/package-lock.json'
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Ruby (for iOS)
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.2'
+          bundler-cache: true
+        if: matrix.platform == 'ios'
+
+      - name: Install dependencies
+        run: |
+          cd mobile
+          npm ci
+
+      - name: Install EAS CLI
+        run: npm install -g @expo/eas-cli
+
+      - name: Setup EAS credentials
+        run: |
+          cd mobile
+          echo "${{ secrets.EXPO_ACCESS_TOKEN }}" > ~/.expo/credentials.json
+        if: github.event_name != 'pull_request'
+
+      - name: Build app for testing
+        run: |
+          cd mobile
+          if [ "${{ matrix.platform }}" = "ios" ]; then
+            eas build --platform ios --profile development --non-interactive --no-wait
+          else
+            eas build --platform android --profile development --non-interactive --no-wait
+          fi
+
+      - name: Wait for build to complete
+        run: |
+          cd mobile
+          # Wait for build to be ready (this would need to be implemented based on EAS build status checking)
+
+      - name: Download build artifacts
+        run: |
+          cd mobile
+          # Download the built app for testing (implementation depends on EAS build output)
+
+      - name: Setup iOS Simulator (iOS only)
+        run: |
+          if [ "${{ matrix.platform }}" = "ios" ]; then
+            # Setup iOS simulator using Xcode or similar
+            echo "Setting up iOS simulator..."
+          fi
+
+      - name: Setup Android Emulator (Android only)
+        run: |
+          if [ "${{ matrix.platform }}" = "android" ]; then
+            # Setup Android emulator
+            echo "Setting up Android emulator..."
+            # You might need to use Android SDK tools or third-party actions
+          fi
+
+      - name: Run E2E tests
+        run: |
+          cd mobile
+          if [ "${{ matrix.platform }}" = "ios" ]; then
+            npm run test:e2e:ios
+          else
+            npm run test:e2e:android
+          fi
+        continue-on-error: false
+
+      - name: Upload test results
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e2e-test-results-${{ matrix.platform }}
+          path: |
+            mobile/e2e/reports/
+            mobile/e2e/logs/
+            mobile/e2e/screenshots/
+          retention-days: 30
+
+      - name: Upload coverage reports
+        uses: codecov/codecov-action@v4
+        if: matrix.platform == 'ios' # Only upload once
+        with:
+          file: mobile/coverage/lcov.info
+          flags: e2e-${{ matrix.platform }}
+          name: E2E Tests
+
+  performance-benchmark:
+    runs-on: ubuntu-latest
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Download test results
+        uses: actions/download-artifact@v4
+        with:
+          name: e2e-test-results-ios
+          path: test-results/
+
+      - name: Analyze performance metrics
+        run: |
+          # Analyze performance metrics from test results
+          # This could involve parsing logs, checking memory usage, etc.
+          echo "Analyzing performance metrics..."
+
+      - name: Compare with baseline
+        run: |
+          # Compare current performance with historical baseline
+          echo "Comparing with performance baseline..."
+
+      - name: Generate performance report
+        run: |
+          # Generate a performance report for stakeholders
+          echo "Generating performance report..."
+
+      - name: Upload performance report
+        uses: actions/upload-artifact@v4
+        with:
+          name: performance-report
+          path: performance-report/
+          retention-days: 90
+
+  cleanup:
+    runs-on: ubuntu-latest
+    if: always()
+    needs: [test, performance-benchmark]
+
+    steps:
+      - name: Cleanup build artifacts
+        run: |
+          # Clean up any temporary build artifacts
+          echo "Cleaning up build artifacts..."
+
+      - name: Notify on failure
+        if: failure()
+        run: |
+          # Send notifications about test failures
+          echo "Sending failure notifications..."

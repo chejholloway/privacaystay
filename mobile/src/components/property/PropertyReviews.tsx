@@ -1,7 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Image } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import log from '../../utils/logger';
 
 interface PropertyReviewsProps {
   propertyId: string;
@@ -9,216 +8,105 @@ interface PropertyReviewsProps {
   reviewCount: number;
 }
 
-export const PropertyReviews = ({
+export const PropertyReviews: React.FC<PropertyReviewsProps> = ({
   propertyId: _propertyId,
   averageRating,
   reviewCount,
-}: PropertyReviewsProps) => {
+}) => {
   if (reviewCount === 0) {
-    return React.createElement(
-      View,
-      { style: styles.container },
-      React.createElement(Text, { style: styles.title }, 'Reviews'),
-      React.createElement(
-        View,
-        { style: styles.noReviews },
-        React.createElement(Ionicons, {
-          name: 'star-outline',
-          size: 48,
-          color: '#ccc',
-        }),
-        React.createElement(
-          Text,
-          { style: styles.noReviewsText },
-          'No reviews yet'
-        ),
-        React.createElement(
-          Text,
-          { style: styles.noReviewsSubtext },
-          'Be the first to leave a review!'
-        )
-      )
+    return (
+      <View style={styles.container}>
+        <Text style={styles.title}>Reviews</Text>
+        <View style={styles.noReviews}>
+          <Ionicons name="star-outline" size={48} color="#ccc" />
+          <Text style={styles.noReviewsText}>No reviews yet</Text>
+          <Text style={styles.noReviewsSubtext}>
+            Be the first to leave a review!
+          </Text>
+        </View>
+      </View>
     );
   }
 
-  return React.createElement(
-    View,
-    { style: styles.container },
-    React.createElement(
-      View,
-      { style: styles.header },
-      React.createElement(Text, { style: styles.title }, 'Reviews'),
-      React.createElement(
-        View,
-        { style: styles.ratingOverview },
-        React.createElement(Ionicons, {
-          name: 'star',
-          size: 16,
-          color: '#FFD700',
-        }),
-        React.createElement(
-          Text,
-          { style: styles.averageRating },
-          `${averageRating?.toFixed(1)} • ${reviewCount} reviews`
-        )
-      )
-    ),
-    React.createElement(
-      View,
-      { style: styles.reviewsList },
-      React.createElement(
-        View,
-        { style: styles.reviewItem },
-        React.createElement(
-          View,
-          { style: styles.reviewHeader },
-          React.createElement(
-            View,
-            { style: styles.userInfo },
-            React.createElement(Image, {
-              source: {
-                uri: 'https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&cs=tinysrgb&w=100',
-              },
-              style: styles.userAvatar,
-            }),
-            React.createElement(
-              View,
-              { style: styles.userDetails },
-              React.createElement(
-                Text,
-                { style: styles.userName },
-                'Sarah Johnson'
-              ),
-              React.createElement(
-                Text,
-                { style: styles.reviewDate },
-                'January 2024'
-              )
-            )
-          ),
-          React.createElement(
-            View,
-            { style: styles.starsContainer },
-            React.createElement(Ionicons, {
-              name: 'star',
-              size: 12,
-              color: '#FFD700',
-            }),
-            React.createElement(Ionicons, {
-              name: 'star',
-              size: 12,
-              color: '#FFD700',
-            }),
-            React.createElement(Ionicons, {
-              name: 'star',
-              size: 12,
-              color: '#FFD700',
-            }),
-            React.createElement(Ionicons, {
-              name: 'star',
-              size: 12,
-              color: '#FFD700',
-            }),
-            React.createElement(Ionicons, {
-              name: 'star',
-              size: 12,
-              color: '#FFD700',
-            })
-          )
-        ),
-        React.createElement(
-          Text,
-          { style: styles.reviewComment },
-          'Amazing place! The apartment was exactly as described and the location was perfect. The host was very responsive and helpful. Would definitely stay here again!'
-        )
-      ),
-      React.createElement(
-        View,
-        { style: styles.reviewItem },
-        React.createElement(
-          View,
-          { style: styles.reviewHeader },
-          React.createElement(
-            View,
-            { style: styles.userInfo },
-            React.createElement(Image, {
-              source: {
-                uri: 'https://images.pexels.com/photos/1222271/pexels-photo-1222271.jpeg?auto=compress&cs=tinysrgb&w=100',
-              },
-              style: styles.userAvatar,
-            }),
-            React.createElement(
-              View,
-              { style: styles.userDetails },
-              React.createElement(
-                Text,
-                { style: styles.userName },
-                'Michael Chen'
-              ),
-              React.createElement(
-                Text,
-                { style: styles.reviewDate },
-                'January 2024'
-              )
-            )
-          ),
-          React.createElement(
-            View,
-            { style: styles.starsContainer },
-            React.createElement(Ionicons, {
-              name: 'star',
-              size: 12,
-              color: '#FFD700',
-            }),
-            React.createElement(Ionicons, {
-              name: 'star',
-              size: 12,
-              color: '#FFD700',
-            }),
-            React.createElement(Ionicons, {
-              name: 'star',
-              size: 12,
-              color: '#FFD700',
-            }),
-            React.createElement(Ionicons, {
-              name: 'star',
-              size: 12,
-              color: '#FFD700',
-            }),
-            React.createElement(Ionicons, {
-              name: 'star-outline',
-              size: 12,
-              color: '#ddd',
-            })
-          )
-        ),
-        React.createElement(
-          Text,
-          { style: styles.reviewComment },
-          'Great location and clean apartment. The kitchen was well-equipped and the bed was comfortable. Only minor issue was the WiFi was a bit slow, but overall a great stay.'
-        )
-      )
-    ),
-    React.createElement(
-      TouchableOpacity,
-      {
-        style: styles.showAllButton,
-        onPress: () => {
-          log.info('Show all reviews pressed', { reviewCount });
-          // TODO: Implement show all reviews functionality
-        },
-      },
-      React.createElement(
-        Text,
-        { style: styles.showAllButtonText },
-        `Show all ${reviewCount} reviews`
-      ),
-      React.createElement(Ionicons, {
-        name: 'chevron-forward',
-        size: 16,
-        color: '#007AFF',
-      })
-    )
+  return (
+    <View style={styles.container}>
+      <View style={styles.header}>
+        <Text style={styles.title}>Reviews</Text>
+        <View style={styles.ratingOverview}>
+          <Ionicons name="star" size={16} color="#FFD700" />
+          <Text style={styles.averageRating}>
+            {averageRating?.toFixed(1)} • {reviewCount} reviews
+          </Text>
+        </View>
+      </View>
+      <View style={styles.reviewsList}>
+        <View style={styles.reviewItem}>
+          <View style={styles.reviewHeader}>
+            <View style={styles.userInfo}>
+              <Image
+                source={{
+                  uri: 'https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&cs=tinysrgb&w=100',
+                }}
+                style={styles.userAvatar}
+              />
+              <View style={styles.userDetails}>
+                <Text style={styles.userName}>Sarah Johnson</Text>
+                <Text style={styles.reviewDate}>January 2024</Text>
+              </View>
+            </View>
+            <View style={styles.starsContainer}>
+              <Ionicons name="star" size={12} color="#FFD700" />
+              <Ionicons name="star" size={12} color="#FFD700" />
+              <Ionicons name="star" size={12} color="#FFD700" />
+              <Ionicons name="star" size={12} color="#FFD700" />
+              <Ionicons name="star" size={12} color="#FFD700" />
+            </View>
+          </View>
+          <Text style={styles.reviewComment}>
+            Amazing place! The apartment was exactly as described and the
+            location was perfect. The host was very responsive and helpful.
+            Would definitely stay here again!
+          </Text>
+        </View>
+        <View style={styles.reviewItem}>
+          <View style={styles.reviewHeader}>
+            <View style={styles.userInfo}>
+              <Image
+                source={{
+                  uri: 'https://images.pexels.com/photos/1222271/pexels-photo-1222271.jpeg?auto=compress&cs=tinysrgb&w=100',
+                }}
+                style={styles.userAvatar}
+              />
+              <View style={styles.userDetails}>
+                <Text style={styles.userName}>Michael Chen</Text>
+                <Text style={styles.reviewDate}>January 2024</Text>
+              </View>
+            </View>
+            <View style={styles.starsContainer}>
+              <Ionicons name="star" size={12} color="#FFD700" />
+              <Ionicons name="star" size={12} color="#FFD700" />
+              <Ionicons name="star" size={12} color="#FFD700" />
+              <Ionicons name="star" size={12} color="#FFD700" />
+              <Ionicons name="star-outline" size={12} color="#ddd" />
+            </View>
+          </View>
+          <Text style={styles.reviewComment}>
+            Great location and clean apartment. The kitchen was well-equipped
+            and the bed was comfortable. Only minor issue was the WiFi was a bit
+            slow, but overall a great stay.
+          </Text>
+        </View>
+      </View>
+      <TouchableOpacity
+        style={styles.showAllButton}
+        onPress={() => console.log('Show all reviews')}
+      >
+        <Text style={styles.showAllButtonText}>
+          Show all {reviewCount} reviews
+        </Text>
+        <Ionicons name="chevron-forward" size={16} color="#007AFF" />
+      </TouchableOpacity>
+    </View>
   );
 };
 

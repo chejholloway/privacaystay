@@ -1,10 +1,13 @@
 {
-  "*.{ts,tsx}": [
+  "mobile/**/*.{ts,tsx}": [
     "eslint --fix",
     "prettier --write"
   ],
-  "*.{js,jsx}": [
-    "eslint --fix", 
+  "mobile/**/*.{js,jsx}": [
+    "eslint --fix",
+    "prettier --write"
+  ],
+  "mobile/**/*.json": [
     "prettier --write"
   ],
   "*.{json,md,css,scss,yaml,yml}": [

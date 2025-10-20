@@ -1,7 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Image } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import log from '../../utils/logger';
 
 interface Host {
   id: string;
@@ -34,181 +33,85 @@ const MOCK_HOST: Host = {
   isSuperhost: true,
 };
 
-export const HostInfo = ({ hostId: _hostId }: HostInfoProps) => {
+export const HostInfo: React.FC<HostInfoProps> = ({ hostId: _hostId }) => {
   const host = MOCK_HOST; // In a real app, fetch host data by hostId
 
-  return React.createElement(
-    View,
-    { style: styles.container },
-    React.createElement(Text, { style: styles.title }, 'Meet your host'),
-    React.createElement(
-      View,
-      { style: styles.hostCard },
-      React.createElement(
-        View,
-        { style: styles.hostHeader },
-        React.createElement(
-          View,
-          { style: styles.hostInfo },
-          React.createElement(
-            View,
-            { style: styles.avatarContainer },
-            host.avatar
-              ? React.createElement(Image, {
-                  source: { uri: host.avatar },
-                  style: styles.avatar,
-                })
-              : React.createElement(
-                  View,
-                  { style: [styles.avatar, styles.avatarPlaceholder] },
-                  React.createElement(Ionicons, {
-                    name: 'person',
-                    size: 32,
-                    color: '#666',
-                  })
-                ),
-            host.isSuperhost &&
-              React.createElement(
-                View,
-                { style: styles.superhostBadge },
-                React.createElement(Ionicons, {
-                  name: 'star',
-                  size: 12,
-                  color: '#fff',
-                })
-              )
-          ),
-          React.createElement(
-            View,
-            { style: styles.hostDetails },
-            React.createElement(
-              View,
-              { style: styles.nameRow },
-              React.createElement(Text, { style: styles.hostName }, host.name),
-              host.isVerified &&
-                React.createElement(Ionicons, {
-                  name: 'checkmark-circle',
-                  size: 16,
-                  color: '#007AFF',
-                })
-            ),
-            host.isSuperhost &&
-              React.createElement(
-                Text,
-                { style: styles.superhostText },
-                'Superhost'
-              ),
-            React.createElement(
-              Text,
-              { style: styles.joinedText },
-              'Joined in March 2019'
-            )
-          )
-        ),
-        React.createElement(
-          TouchableOpacity,
-          {
-            style: styles.contactButton,
-            onPress: () => {
-              log.info('Contact host pressed', { hostId: host.id });
-              // TODO: Implement contact host functionality
-            },
-          },
-          React.createElement(
-            Text,
-            { style: styles.contactButtonText },
-            'Contact host'
-          )
-        )
-      ),
-      React.createElement(
-        View,
-        { style: styles.hostStats },
-        React.createElement(
-          View,
-          { style: styles.statItem },
-          React.createElement(
-            Text,
-            { style: styles.statValue },
-            host.reviewCount.toString()
-          ),
-          React.createElement(Text, { style: styles.statLabel }, 'Reviews')
-        ),
-        React.createElement(View, { style: styles.statDivider }),
-        React.createElement(
-          View,
-          { style: styles.statItem },
-          React.createElement(
-            View,
-            { style: styles.ratingRow },
-            React.createElement(
-              Text,
-              { style: styles.statValue },
-              host.averageRating.toString()
-            ),
-            React.createElement(Ionicons, {
-              name: 'star',
-              size: 16,
-              color: '#FFD700',
-            })
-          ),
-          React.createElement(Text, { style: styles.statLabel }, 'Rating')
-        ),
-        React.createElement(View, { style: styles.statDivider }),
-        React.createElement(
-          View,
-          { style: styles.statItem },
-          React.createElement(
-            Text,
-            { style: styles.statValue },
-            `${host.responseRate}%`
-          ),
-          React.createElement(
-            Text,
-            { style: styles.statLabel },
-            'Response rate'
-          )
-        )
-      ),
-      React.createElement(
-        View,
-        { style: styles.responseInfo },
-        React.createElement(
-          View,
-          { style: styles.responseItem },
-          React.createElement(Ionicons, {
-            name: 'time-outline',
-            size: 16,
-            color: '#666',
-          }),
-          React.createElement(
-            Text,
-            { style: styles.responseText },
-            `Responds ${host.responseTime}`
-          )
-        )
-      ),
-      React.createElement(
-        TouchableOpacity,
-        {
-          style: styles.viewProfileButton,
-          onPress: () => {
-            log.info('View host profile pressed', { hostId: host.id });
-            // TODO: Implement view host profile functionality
-          },
-        },
-        React.createElement(
-          Text,
-          { style: styles.viewProfileText },
-          'View host profile'
-        ),
-        React.createElement(Ionicons, {
-          name: 'chevron-forward',
-          size: 16,
-          color: '#007AFF',
-        })
-      )
-    )
+  return (
+    <View style={styles.container}>
+      <Text style={styles.title}>Meet your host</Text>
+      <View style={styles.hostCard}>
+        <View style={styles.hostHeader}>
+          <View style={styles.hostInfo}>
+            <View style={styles.avatarContainer}>
+              {host.avatar ? (
+                <Image source={{ uri: host.avatar }} style={styles.avatar} />
+              ) : (
+                <View style={[styles.avatar, styles.avatarPlaceholder]}>
+                  <Ionicons name="person" size={32} color="#666" />
+                </View>
+              )}
+              {host.isSuperhost && (
+                <View style={styles.superhostBadge}>
+                  <Ionicons name="star" size={12} color="#fff" />
+                </View>
+              )}
+            </View>
+            <View style={styles.hostDetails}>
+              <View style={styles.nameRow}>
+                <Text style={styles.hostName}>{host.name}</Text>
+                {host.isVerified && (
+                  <Ionicons name="checkmark-circle" size={16} color="#007AFF" />
+                )}
+              </View>
+              {host.isSuperhost && (
+                <Text style={styles.superhostText}>Superhost</Text>
+              )}
+              <Text style={styles.joinedText}>Joined in March 2019</Text>
+            </View>
+          </View>
+          <TouchableOpacity
+            style={styles.contactButton}
+            onPress={() => console.log('Contact host:', host.id)}
+          >
+            <Text style={styles.contactButtonText}>Contact host</Text>
+          </TouchableOpacity>
+        </View>
+        <View style={styles.hostStats}>
+          <View style={styles.statItem}>
+            <Text style={styles.statValue}>{host.reviewCount}</Text>
+            <Text style={styles.statLabel}>Reviews</Text>
+          </View>
+          <View style={styles.statDivider} />
+          <View style={styles.statItem}>
+            <View style={styles.ratingRow}>
+              <Text style={styles.statValue}>{host.averageRating}</Text>
+              <Ionicons name="star" size={16} color="#FFD700" />
+            </View>
+            <Text style={styles.statLabel}>Rating</Text>
+          </View>
+          <View style={styles.statDivider} />
+          <View style={styles.statItem}>
+            <Text style={styles.statValue}>{host.responseRate}%</Text>
+            <Text style={styles.statLabel}>Response rate</Text>
+          </View>
+        </View>
+        <View style={styles.responseInfo}>
+          <View style={styles.responseItem}>
+            <Ionicons name="time-outline" size={16} color="#666" />
+            <Text style={styles.responseText}>
+              Responds {host.responseTime}
+            </Text>
+          </View>
+        </View>
+        <TouchableOpacity
+          style={styles.viewProfileButton}
+          onPress={() => console.log('View host profile:', host.id)}
+        >
+          <Text style={styles.viewProfileText}>View host profile</Text>
+          <Ionicons name="chevron-forward" size={16} color="#007AFF" />
+        </TouchableOpacity>
+      </View>
+    </View>
   );
 };
 
