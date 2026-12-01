@@ -2,14 +2,12 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { Separator } from "@/components/ui/separator";
 import {
   Send,
   Paperclip,
@@ -20,7 +18,6 @@ import {
   MoreVertical,
   Archive,
   Star,
-  Clock,
   CheckCheck,
   Check,
   FileText as Template,
@@ -37,7 +34,7 @@ import {
   MessageTemplate,
 } from "@/lib/messaging-service";
 import { cn } from "@/lib/utils";
-import { format, formatDistanceToNow, isToday, isYesterday } from "date-fns";
+import { format, isToday, isYesterday } from "date-fns";
 import { TemplateSelector } from "./template-selector";
 
 interface MessagingInterfaceProps {

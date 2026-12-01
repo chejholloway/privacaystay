@@ -1,4 +1,4 @@
-import type { APIResponse, NetworkStatus } from "../types";
+import type { APIResponse } from "../types";
 
 export interface OfflineAction {
   id: string;

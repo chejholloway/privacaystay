@@ -4,17 +4,12 @@ import React, { useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Separator } from "@/components/ui/separator";
 import {
-  Heart,
   Star,
   MapPin,
   Users,
   Bed,
   Bath,
-  Wifi,
-  Car,
-  Utensils,
   ChevronLeft,
   ChevronRight,
   ExternalLink,
@@ -23,7 +18,6 @@ import { cn } from "@/lib/utils";
 import { Property } from "@/types";
 import { SearchFilters } from "@/types/search";
 import { FavoritesButton } from "@/components/favorites-button";
-import { PropertyAmenities } from "@/components/property-amenities";
 import { MapSearch } from "./map-search";
 import Link from "next/link";
 

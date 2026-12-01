@@ -1,10 +1,10 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import {
   Bell,
@@ -19,8 +19,6 @@ import {
   MessageSquare,
   TrendingUp,
   AlertCircle,
-  Clock,
-  X,
 } from "lucide-react";
 import {
   Notification,
@@ -28,7 +26,7 @@ import {
   NotificationPreferences,
 } from "@/lib/notification-service";
 import { cn } from "@/lib/utils";
-import { format, formatDistanceToNow } from "date-fns";
+import { formatDistanceToNow } from "date-fns";
 import { NotificationPreferencesModal } from "./notification-preferences-modal";
 
 interface NotificationCenterProps {

@@ -1,6 +1,4 @@
 "use client";
-
-import React from "react";
 import { Loader2, Search, RefreshCw } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";

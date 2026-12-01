@@ -13,17 +13,11 @@ import {
   SearchFilters,
   SearchState,
   SavedSearch,
-  SearchResult,
   MapBounds,
   DEFAULT_SEARCH_FILTERS,
 } from "@/types/search";
 import { Property } from "@/types";
-import {
-  debounce,
-  createCacheKey,
-  areFiltersEqual,
-  generateSearchId,
-} from "@/lib/search-utils";
+import { debounce, createCacheKey, generateSearchId } from "@/lib/search-utils";
 import { validateSearchFilters } from "@/lib/search-validation";
 
 // Action Types

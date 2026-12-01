@@ -1,7 +1,7 @@
 // Advanced Booking Management System
 
 import { supabase } from "@/lib/supabase";
-import { format, differenceInDays, addDays, isBefore, isAfter } from "date-fns";
+import { format, differenceInDays, isAfter } from "date-fns";
 import { MessagingService } from "@/lib/messaging-service";
 import { NotificationService } from "@/lib/notification-service";
 

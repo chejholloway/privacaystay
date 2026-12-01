@@ -1,7 +1,7 @@
 // Availability management service for hosts
 
 import { supabase } from "@/lib/supabase";
-import { format, eachDayOfInterval, startOfDay, endOfDay } from "date-fns";
+import { format, eachDayOfInterval } from "date-fns";
 
 export interface AvailabilityRecord {
   id?: string;

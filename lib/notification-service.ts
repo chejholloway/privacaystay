@@ -1,7 +1,7 @@
 // Smart Notifications & Alerts Service
 
 import { supabase } from "@/lib/supabase";
-import { format, isAfter, isBefore, addDays, subDays } from "date-fns";
+import { format, addDays, subDays } from "date-fns";
 
 export interface Notification {
   id: string;

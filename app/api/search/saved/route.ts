@@ -4,7 +4,6 @@ import {
   validateSaveSearchRequest,
   validateUpdateSearchRequest,
 } from "@/lib/search-validation";
-import { SavedSearch } from "@/types/search";
 
 // Force dynamic rendering for this route
 export const dynamic = "force-dynamic";

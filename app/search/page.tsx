@@ -1,14 +1,12 @@
 "use client";
 
-import { useState, useEffect, useCallback, Suspense } from "react";
+import { useState, useEffect, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ProtectedRoute } from "@/components/protected-route";
 import { AdvancedSearch } from "@/components/search/advanced-search";
 import { PaginatedPropertyGrid } from "@/components/paginated-property-grid";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Separator } from "@/components/ui/separator";
 import {
   Search,
   Bookmark,
@@ -18,15 +16,9 @@ import {
   Calendar,
   Users,
 } from "lucide-react";
-import { Property } from "@/types";
-import {
-  SearchFilters,
-  SearchResponse,
-  DEFAULT_SEARCH_FILTERS,
-} from "@/types/search";
+import { SearchFilters, DEFAULT_SEARCH_FILTERS } from "@/types/search";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/contexts/auth-context";
-import { supabase } from "@/lib/supabase";
 
 function SearchPageContent() {
   const router = useRouter();

@@ -13,13 +13,12 @@ import {
   PaginationErrorBoundary,
 } from "./query-error-boundary";
 import {
-  PropertyGridSkeleton,
   PaginationLoadingOverlay,
   InitialLoadingState,
   StaleDataIndicator,
 } from "./query-loading-states";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { AlertCircle, Loader2 } from "lucide-react";
+import { AlertCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 interface PaginatedPropertyGridProps {

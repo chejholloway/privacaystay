@@ -1,0 +1,17 @@
+node_modules/
+.next/
+**/.next/
+**/node_modules/
+dist/
+build/
+*.d.ts
+.nx/
+.git/
+coverage/
+.vscode/
+.husky/
+**/.expo/
+mobile/android/
+mobile/ios/
+*.tsbuildinfo
+package-lock.json

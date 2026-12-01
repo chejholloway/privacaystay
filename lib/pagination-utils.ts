@@ -2,7 +2,6 @@ import type {
   PaginationState,
   PaginationParams,
   PaginatedResponse,
-  PaginationConfig,
   PageSize,
 } from "@/types/pagination";
 import {

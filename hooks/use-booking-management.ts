@@ -7,7 +7,6 @@ import {
   Booking,
   BookingModification,
   ModificationType,
-  ModificationStatus,
 } from "@/lib/booking-management";
 import { useToast } from "@/hooks/use-toast";
 

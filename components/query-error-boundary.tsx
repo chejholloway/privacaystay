@@ -10,7 +10,7 @@ import {
   QueryErrorResetBoundary,
   useQueryErrorResetBoundary,
 } from "@tanstack/react-query";
-import { AlertTriangle, RefreshCw, Home, Wifi, WifiOff } from "lucide-react";
+import { AlertTriangle, RefreshCw, Home, WifiOff } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 

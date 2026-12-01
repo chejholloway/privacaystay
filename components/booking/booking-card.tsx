@@ -8,7 +8,6 @@ import {
   Users,
   DollarSign,
   MapPin,
-  Clock,
   Send,
   LogOut,
   X,

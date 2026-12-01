@@ -2,14 +2,12 @@
 
 import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
-import Image from "next/image";
 import { ProtectedRoute } from "@/components/protected-route";
 import { Property, Review } from "@/types";
 import { supabase } from "@/lib/supabase";
 import { useAuth } from "@/contexts/auth-context";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Separator } from "@/components/ui/separator";
 import { MapPin, Users, Bed, Bath, Star, Calendar } from "lucide-react";
@@ -17,7 +15,6 @@ import { BookingModal } from "@/components/booking-modal";
 import { FavoritesButton } from "@/components/favorites-button";
 import { ImageGallery } from "@/components/image-gallery";
 import { PropertyAmenities } from "@/components/property-amenities";
-import { PriceCalculator } from "@/components/price-calculator";
 
 export default function PropertyDetailsPage() {
   const params = useParams();

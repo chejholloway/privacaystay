@@ -1,7 +1,4 @@
-import type {
-  APIResponse as SharedAPIResponse,
-  PaginatedResponse,
-} from "@vacation-rental/shared-types";
+import type { APIResponse as SharedAPIResponse } from "@vacation-rental/shared-types";
 
 export interface APIResponse<T = any> extends SharedAPIResponse<T> {
   status?: number;

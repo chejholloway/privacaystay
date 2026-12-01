@@ -1,4 +1,4 @@
-import { apiClient } from './api/apiClient';
+import { apiClient } from "./api/apiClient";
 import {
   HostDashboardMetrics,
   BookingRequest,
@@ -8,21 +8,21 @@ import {
   PropertyAvailability,
   ResponseTemplate,
   CalendarEvent,
-} from '../types/host';
-import { ApiResponse, PaginatedResponse } from '../types';
+} from "../types/host";
+import { ApiResponse } from "../types";
 
 class HostService {
   // Dashboard metrics
   async getDashboardMetrics(): Promise<HostDashboardMetrics> {
     const response = await apiClient.get<ApiResponse<HostDashboardMetrics>>(
-      '/api/host/dashboard/metrics'
+      "/api/host/dashboard/metrics"
     );
     return response.data.data;
   }
 
   async getRecentActivity(limit: number = 10): Promise<RecentActivity[]> {
     const response = await apiClient.get<ApiResponse<RecentActivity[]>>(
-      '/api/host/dashboard/activity',
+      "/api/host/dashboard/activity",
       { params: { limit } }
     );
     return response.data.data;
@@ -30,17 +30,17 @@ class HostService {
 
   async getPendingActions(): Promise<PendingAction[]> {
     const response = await apiClient.get<ApiResponse<PendingAction[]>>(
-      '/api/host/dashboard/pending-actions'
+      "/api/host/dashboard/pending-actions"
     );
     return response.data.data;
   }
 
   // Booking requests
   async getBookingRequests(
-    status?: 'pending' | 'accepted' | 'declined'
+    status?: "pending" | "accepted" | "declined"
   ): Promise<BookingRequest[]> {
     const response = await apiClient.get<ApiResponse<BookingRequest[]>>(
-      '/api/host/booking-requests',
+      "/api/host/booking-requests",
       { params: { status } }
     );
     return response.data.data;
@@ -78,7 +78,7 @@ class HostService {
   // Property management
   async getHostProperties(): Promise<HostProperty[]> {
     const response = await apiClient.get<ApiResponse<HostProperty[]>>(
-      '/api/host/properties'
+      "/api/host/properties"
     );
     return response.data.data;
   }
@@ -103,7 +103,7 @@ class HostService {
 
   async updatePropertyStatus(
     propertyId: string,
-    status: 'active' | 'inactive'
+    status: "active" | "inactive"
   ): Promise<HostProperty> {
     const response = await apiClient.patch<ApiResponse<HostProperty>>(
       `/api/host/properties/${propertyId}/status`,
@@ -149,16 +149,16 @@ class HostService {
   // Response templates
   async getResponseTemplates(): Promise<ResponseTemplate[]> {
     const response = await apiClient.get<ApiResponse<ResponseTemplate[]>>(
-      '/api/host/response-templates'
+      "/api/host/response-templates"
     );
     return response.data.data;
   }
 
   async createResponseTemplate(
-    template: Omit<ResponseTemplate, 'id' | 'createdAt'>
+    template: Omit<ResponseTemplate, "id" | "createdAt">
   ): Promise<ResponseTemplate> {
     const response = await apiClient.post<ApiResponse<ResponseTemplate>>(
-      '/api/host/response-templates',
+      "/api/host/response-templates",
       template
     );
     return response.data.data;
@@ -175,14 +175,14 @@ class HostService {
   ): Promise<{ url: string }> {
     const formData = new FormData();
 
-    formData.append('photo', photo as any);
+    formData.append("photo", photo as any);
 
     const response = await apiClient.post<ApiResponse<{ url: string }>>(
       `/api/host/properties/${propertyId}/photos`,
       formData,
       {
         headers: {
-          'Content-Type': 'multipart/form-data',
+          "Content-Type": "multipart/form-data",
         },
       }
     );

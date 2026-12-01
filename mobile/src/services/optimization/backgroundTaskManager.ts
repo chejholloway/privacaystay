@@ -1,13 +1,12 @@
-import { AppState, AppStateStatus } from 'react-native';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { batteryOptimizer } from './BatteryOptimizer';
-import { NetworkService } from '../networkService';
-import { logger } from '../logging/Logger';
+import { AppState, AppStateStatus } from "react-native";
+import { batteryOptimizer } from "./BatteryOptimizer";
+import { NetworkService } from "../networkService";
+import { logger } from "../logging/Logger";
 
 export interface BackgroundTask {
   id: string;
   name: string;
-  priority: 'high' | 'medium' | 'low';
+  priority: "high" | "medium" | "low";
   interval: number; // milliseconds
   lastRun: number;
   nextRun: number;
@@ -46,18 +45,18 @@ class BackgroundTaskManagerService {
 
   private initialize(): void {
     // Monitor app state changes
-    AppState.addEventListener('change', this.handleAppStateChange.bind(this));
+    AppState.addEventListener("change", this.handleAppStateChange.bind(this));
 
     // Monitor battery optimization state
     batteryOptimizer.addListener(this.handleOptimizationStateChange.bind(this));
 
-    logger.info('Background task manager initialized');
+    logger.info("Background task manager initialized");
   }
 
   private handleAppStateChange(nextAppState: AppStateStatus): void {
     const wasBackground = this.isBackgroundMode;
     this.isBackgroundMode =
-      nextAppState === 'background' || nextAppState === 'inactive';
+      nextAppState === "background" || nextAppState === "inactive";
 
     if (wasBackground !== this.isBackgroundMode) {
       if (this.isBackgroundMode) {
@@ -74,11 +73,11 @@ class BackgroundTaskManagerService {
   }
 
   private optimizeForBackground(): void {
-    logger.info('Optimizing tasks for background mode');
+    logger.info("Optimizing tasks for background mode");
 
     // Pause low-priority tasks that can't run in background
-    this.tasks.forEach(task => {
-      if (!task.canRunInBackground && task.priority === 'low') {
+    this.tasks.forEach((task) => {
+      if (!task.canRunInBackground && task.priority === "low") {
         this.pauseTask(task.id);
       }
     });
@@ -88,10 +87,10 @@ class BackgroundTaskManagerService {
   }
 
   private optimizeForForeground(): void {
-    logger.info('Optimizing tasks for foreground mode');
+    logger.info("Optimizing tasks for foreground mode");
 
     // Resume all paused tasks
-    this.tasks.forEach(task => {
+    this.tasks.forEach((task) => {
       if (!task.isActive) {
         this.resumeTask(task.id);
       }
@@ -102,7 +101,7 @@ class BackgroundTaskManagerService {
   }
 
   public registerTask(
-    task: Omit<BackgroundTask, 'lastRun' | 'nextRun' | 'isActive'>
+    task: Omit<BackgroundTask, "lastRun" | "nextRun" | "isActive">
   ): void {
     const fullTask: BackgroundTask = {
       ...task,
@@ -191,10 +190,10 @@ class BackgroundTaskManagerService {
     // Apply battery optimization multipliers
     let multiplier = 1;
 
-    if (optimizationState.optimizationLevel === 'conservative') {
-      multiplier = task.priority === 'high' ? 1.5 : 2;
-    } else if (optimizationState.optimizationLevel === 'aggressive') {
-      multiplier = task.priority === 'high' ? 2 : 4;
+    if (optimizationState.optimizationLevel === "conservative") {
+      multiplier = task.priority === "high" ? 1.5 : 2;
+    } else if (optimizationState.optimizationLevel === "aggressive") {
+      multiplier = task.priority === "high" ? 2 : 4;
     }
 
     // Additional delay for background mode
@@ -204,7 +203,7 @@ class BackgroundTaskManagerService {
 
     // Network-based adjustments
     const networkService = NetworkService.getInstance();
-    if (!networkService.isOnline() && task.name.includes('sync')) {
+    if (!networkService.isOnline() && task.name.includes("sync")) {
       multiplier *= 3; // Delay sync tasks when offline
     }
 
@@ -236,7 +235,7 @@ class BackgroundTaskManagerService {
       task.nextRun = task.lastRun + task.interval;
     } catch (err) {
       success = false;
-      error = err instanceof Error ? err.message : 'Unknown error';
+      error = err instanceof Error ? err.message : "Unknown error";
       logger.error(`Background task failed: ${task.name}`, err);
 
       // Exponential backoff for failed tasks
@@ -269,15 +268,15 @@ class BackgroundTaskManagerService {
 
     // Check battery optimization constraints
     if (
-      batteryOptimizer.shouldThrottleTask('background') &&
-      task.priority === 'low'
+      batteryOptimizer.shouldThrottleTask("background") &&
+      task.priority === "low"
     ) {
       return false;
     }
 
     // Check network requirements for sync tasks
     if (
-      task.name.includes('sync') &&
+      task.name.includes("sync") &&
       !NetworkService.getInstance().isOnline()
     ) {
       return false;
@@ -289,7 +288,7 @@ class BackgroundTaskManagerService {
   private getBackoffMultiplier(taskId: string): number {
     // Count recent failures for this task
     const recentFailures = this.executionHistory.filter(
-      result =>
+      (result) =>
         result.taskId === taskId &&
         !result.success &&
         result.timestamp > Date.now() - 60 * 60 * 1000 // Last hour
@@ -334,7 +333,7 @@ class BackgroundTaskManagerService {
 
   public getExecutionHistory(taskId?: string): TaskExecutionResult[] {
     if (taskId) {
-      return this.executionHistory.filter(result => result.taskId === taskId);
+      return this.executionHistory.filter((result) => result.taskId === taskId);
     }
     return [...this.executionHistory];
   }
@@ -356,14 +355,14 @@ class BackgroundTaskManagerService {
       };
     }
 
-    const successes = taskHistory.filter(result => result.success).length;
+    const successes = taskHistory.filter((result) => result.success).length;
     const totalDuration = taskHistory.reduce(
       (sum, result) => sum + result.duration,
       0
     );
-    const failures = taskHistory.filter(result => !result.success).length;
+    const failures = taskHistory.filter((result) => !result.success).length;
     const lastExecution = Math.max(
-      ...taskHistory.map(result => result.timestamp)
+      ...taskHistory.map((result) => result.timestamp)
     );
 
     return {
@@ -376,7 +375,7 @@ class BackgroundTaskManagerService {
 
   public cleanup(): void {
     // Clear all timers
-    this.taskTimers.forEach(timer => clearTimeout(timer));
+    this.taskTimers.forEach((timer) => clearTimeout(timer));
     this.taskTimers.clear();
 
     // Clear tasks
@@ -385,7 +384,7 @@ class BackgroundTaskManagerService {
     // Clear history
     this.executionHistory = [];
 
-    logger.info('Background task manager cleaned up');
+    logger.info("Background task manager cleaned up");
   }
 }
 

@@ -1,8 +1,4 @@
-import type {
-  Booking,
-  APIResponse,
-  PaginatedResponse,
-} from "@vacation-rental/shared-types";
+import type { Booking, PaginatedResponse } from "@vacation-rental/shared-types";
 import { BaseAPIClient } from "./base-api-client";
 
 export interface CreateBookingParams {

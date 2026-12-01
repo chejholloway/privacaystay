@@ -1,7 +1,4 @@
-import type {
-  APIResponse,
-  PaginatedResponse,
-} from "@vacation-rental/shared-types";
+import type { APIResponse } from "@vacation-rental/shared-types";
 import type {
   APIClientConfig,
   RequestConfig,

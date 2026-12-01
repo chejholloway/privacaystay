@@ -2,7 +2,6 @@ import {
   User,
   LoginCredentials,
   RegisterCredentials,
-  AuthTokens,
 } from "@vacation-rental/shared-types";
 
 export interface ApiClientConfig {

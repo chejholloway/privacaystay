@@ -1,5 +1,5 @@
-import React from 'react';
-import { View, Text, StyleSheet, Dimensions } from 'react-native';
+import React from "react";
+import { View, Text, StyleSheet } from "react-native";
 
 interface QRCodeDisplayProps {
   value: string;
@@ -15,7 +15,7 @@ export const QRCodeDisplay: React.FC<QRCodeDisplayProps> = ({
 
   const generateQRPattern = (value: string) => {
     // Simple pattern generation based on the value
-    const hash = value.split('').reduce((a, b) => {
+    const hash = value.split("").reduce((a, b) => {
       a = (a << 5) - a + b.charCodeAt(0);
       return a & a;
     }, 0);
@@ -48,7 +48,7 @@ export const QRCodeDisplay: React.FC<QRCodeDisplayProps> = ({
                   {
                     width: cellSize,
                     height: cellSize,
-                    backgroundColor: cell ? '#000' : '#fff',
+                    backgroundColor: cell ? "#000" : "#fff",
                   },
                 ]}
               />
@@ -70,32 +70,32 @@ export const QRCodeDisplay: React.FC<QRCodeDisplayProps> = ({
 
 const styles = StyleSheet.create({
   container: {
-    alignItems: 'center',
+    alignItems: "center",
     paddingVertical: 16,
   },
   qrContainer: {
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
     padding: 16,
     borderRadius: 12,
-    shadowColor: '#000',
+    shadowColor: "#000",
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 8,
     elevation: 4,
-    position: 'relative',
+    position: "relative",
   },
   qrRow: {
-    flexDirection: 'row',
+    flexDirection: "row",
   },
   qrCell: {
     // Individual QR code cells
   },
   cornerMarker: {
-    position: 'absolute',
+    position: "absolute",
     width: 40,
     height: 40,
     borderWidth: 3,
-    borderColor: '#000',
+    borderColor: "#000",
   },
   topLeft: {
     top: 16,
@@ -117,14 +117,14 @@ const styles = StyleSheet.create({
   },
   qrLabel: {
     fontSize: 16,
-    fontWeight: '600',
-    color: '#333',
+    fontWeight: "600",
+    color: "#333",
     marginTop: 12,
     marginBottom: 4,
   },
   qrValue: {
     fontSize: 12,
-    color: '#666',
-    fontFamily: 'monospace',
+    color: "#666",
+    fontFamily: "monospace",
   },
 });

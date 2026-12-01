@@ -1,4 +1,4 @@
-import type { User, APIResponse } from "@vacation-rental/shared-types";
+import type { User } from "@vacation-rental/shared-types";
 import { BaseAPIClient } from "./base-api-client";
 
 export interface UserProfileUpdateParams {

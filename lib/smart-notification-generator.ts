@@ -5,14 +5,7 @@ import {
   NotificationType,
 } from "@/lib/notification-service";
 import { supabase } from "@/lib/supabase";
-import {
-  format,
-  addDays,
-  subDays,
-  isAfter,
-  isBefore,
-  differenceInDays,
-} from "date-fns";
+import { format, addDays, subDays, differenceInDays } from "date-fns";
 
 export interface SmartNotificationRule {
   id: string;

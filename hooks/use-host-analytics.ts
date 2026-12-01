@@ -12,7 +12,6 @@ import {
   AnalyticsPeriod,
   ANALYTICS_PERIODS,
 } from "@/lib/host-analytics";
-import { Property } from "@/types";
 import { useToast } from "@/hooks/use-toast";
 
 interface UseHostAnalyticsOptions {

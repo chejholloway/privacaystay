@@ -1,20 +1,13 @@
-import React, { useState } from 'react';
-import {
-  View,
-  StyleSheet,
-  ScrollView,
-  Image,
-  TouchableOpacity,
-  Dimensions,
-} from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import React, { useState } from "react";
+import { View, StyleSheet, ScrollView, Image, Dimensions } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
 
 interface ImageGalleryProps {
   images: string[];
   onImageChange?: (index: number) => void;
 }
 
-const { width: screenWidth } = Dimensions.get('window');
+const { width: screenWidth } = Dimensions.get("window");
 
 export const ImageGallery: React.FC<ImageGalleryProps> = ({
   images,
@@ -80,42 +73,42 @@ export const ImageGallery: React.FC<ImageGalleryProps> = ({
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    position: 'relative',
+    position: "relative",
   },
   imageContainer: {
     width: screenWidth,
-    height: '100%',
+    height: "100%",
   },
   image: {
-    width: '100%',
-    height: '100%',
+    width: "100%",
+    height: "100%",
   },
   dotsContainer: {
-    position: 'absolute',
+    position: "absolute",
     bottom: 16,
     left: 0,
     right: 0,
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "center",
+    alignItems: "center",
   },
   dot: {
     width: 8,
     height: 8,
     borderRadius: 4,
-    backgroundColor: 'rgba(255, 255, 255, 0.5)',
+    backgroundColor: "rgba(255, 255, 255, 0.5)",
     marginHorizontal: 4,
   },
   activeDot: {
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
     width: 10,
     height: 10,
     borderRadius: 5,
   },
   emptyContainer: {
     flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: '#f8f8f8',
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: "#f8f8f8",
   },
 });

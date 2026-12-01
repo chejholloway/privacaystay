@@ -3,7 +3,7 @@
  * Provides paginated search functionality with proper error handling and response typing
  */
 
-import { SearchFilters, SearchResponse, Property } from "@/types";
+import { SearchFilters, SearchResponse } from "@/types";
 
 // Enhanced search response for pagination
 export interface PaginatedSearchResponse extends SearchResponse {

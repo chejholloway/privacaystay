@@ -21,16 +21,14 @@ import {
 import {
   CalendarIcon,
   TrendingUp,
-  TrendingDown,
   DollarSign,
   Users,
   Clock,
   BarChart3,
   Calendar as CalendarLucide,
-  Settings,
 } from "lucide-react";
 import { useAvailabilityManagement } from "@/hooks/use-availability-management";
-import { format, addDays, startOfMonth, endOfMonth } from "date-fns";
+import { format } from "date-fns";
 import { useToast } from "@/hooks/use-toast";
 
 export default function HostCalendarPage() {

@@ -1,13 +1,6 @@
 // Mock availability data for development
 
-import {
-  format,
-  addDays,
-  eachDayOfInterval,
-  startOfMonth,
-  endOfMonth,
-  addMonths,
-} from "date-fns";
+import { format, addDays, eachDayOfInterval } from "date-fns";
 
 export interface MockAvailabilityDay {
   date: string;

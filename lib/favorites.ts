@@ -1,5 +1,4 @@
 import { supabase } from "./supabase";
-import { useAuth } from "@/contexts/auth-context";
 
 export interface FavoriteProperty {
   id: string;

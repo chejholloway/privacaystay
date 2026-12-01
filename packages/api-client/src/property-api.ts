@@ -3,10 +3,8 @@ import type {
   SearchFilters,
   SearchResponse,
   PaginatedResponse,
-  APIResponse,
 } from "@vacation-rental/shared-types";
 import { BaseAPIClient } from "./base-api-client";
-import type { RequestConfig } from "./types";
 
 export interface PropertySearchParams extends Partial<SearchFilters> {
   page?: number;

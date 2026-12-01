@@ -3,12 +3,11 @@
  * This is the main integration point that components should use
  */
 
-import { useCallback, useEffect, useMemo } from "react";
+import { useCallback, useMemo } from "react";
 import { useSearch } from "@/contexts/search-context";
 import { useEnhancedSearch } from "@/contexts/enhanced-search-context";
 import { useSearchIntegration } from "@/hooks/use-search-integration";
-import { usePropertySearch } from "@/hooks/use-property-search";
-import { SearchFilters, Property } from "@/types";
+import { SearchFilters } from "@/types";
 
 export interface SearchContextIntegrationOptions {
   preferQuerySearch?: boolean;

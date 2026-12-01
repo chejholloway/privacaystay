@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, ReactNode } from "react";
+import { createContext, useContext, ReactNode } from "react";
 import { ViewType } from "@/components/view-toggle";
 import { useViewPreference } from "@/hooks/use-view-preference";
 

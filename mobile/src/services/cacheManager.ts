@@ -1,6 +1,6 @@
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { Property, Booking, User } from '@vacation-rental/shared-types';
-import { log } from '../utils/logger';
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { Property, Booking } from "@vacation-rental/shared-types";
+import { log } from "../utils/logger";
 
 export interface CacheEntry<T> {
   data: T;
@@ -18,14 +18,14 @@ export interface CacheConfig {
 export class CacheManager {
   private static instance: CacheManager;
   private config: CacheConfig;
-  private readonly CACHE_PREFIX = '@vacation_rental_cache:';
-  private readonly CACHE_INDEX_KEY = '@vacation_rental_cache_index';
+  private readonly CACHE_PREFIX = "@vacation_rental_cache:";
+  private readonly CACHE_INDEX_KEY = "@vacation_rental_cache_index";
 
   private constructor() {
     this.config = {
       defaultTTL: 24 * 60 * 60 * 1000, // 24 hours
       maxSize: 50 * 1024 * 1024, // 50MB
-      version: '1.0.0',
+      version: "1.0.0",
     };
   }
 
@@ -58,7 +58,7 @@ export class CacheManager {
       // Check if we need to cleanup old entries
       await this.cleanupIfNeeded();
     } catch (error) {
-      log.error('Cache set error:', error);
+      log.error("Cache set error:", error);
     }
   }
 
@@ -90,7 +90,7 @@ export class CacheManager {
 
       return cacheEntry.data;
     } catch (error) {
-      log.error('Cache get error:', error);
+      log.error("Cache get error:", error);
       return null;
     }
   }
@@ -104,7 +104,7 @@ export class CacheManager {
       await AsyncStorage.removeItem(cacheKey);
       await this.removeFromCacheIndex(key);
     } catch (error) {
-      log.error('Cache remove error:', error);
+      log.error("Cache remove error:", error);
     }
   }
 
@@ -114,11 +114,11 @@ export class CacheManager {
   async clear(): Promise<void> {
     try {
       const index = await this.getCacheIndex();
-      const keys = Object.keys(index).map(key => this.getCacheKey(key));
+      const keys = Object.keys(index).map((key) => this.getCacheKey(key));
 
       await AsyncStorage.multiRemove([...keys, this.CACHE_INDEX_KEY]);
     } catch (error) {
-      log.error('Cache clear error:', error);
+      log.error("Cache clear error:", error);
     }
   }
 
@@ -140,15 +140,15 @@ export class CacheManager {
         totalSize: entries.reduce((sum, entry) => sum + entry.size, 0),
         oldestEntry:
           entries.length > 0
-            ? Math.min(...entries.map(e => e.timestamp))
+            ? Math.min(...entries.map((e) => e.timestamp))
             : null,
         newestEntry:
           entries.length > 0
-            ? Math.max(...entries.map(e => e.timestamp))
+            ? Math.max(...entries.map((e) => e.timestamp))
             : null,
       };
     } catch (error) {
-      log.error('Cache stats error:', error);
+      log.error("Cache stats error:", error);
       return {
         totalEntries: 0,
         totalSize: 0,
@@ -209,7 +209,7 @@ export class CacheManager {
 
       result.isValid = result.corruptedKeys.length === 0;
     } catch (error) {
-      log.error('Cache validation error:', error);
+      log.error("Cache validation error:", error);
       result.isValid = false;
     }
 
@@ -227,7 +227,7 @@ export class CacheManager {
       const indexData = await AsyncStorage.getItem(this.CACHE_INDEX_KEY);
       return indexData ? JSON.parse(indexData) : {};
     } catch (error) {
-      log.error('Cache index get error:', error);
+      log.error("Cache index get error:", error);
       return {};
     }
   }
@@ -238,7 +238,7 @@ export class CacheManager {
       index[key] = { size, timestamp: Date.now() };
       await AsyncStorage.setItem(this.CACHE_INDEX_KEY, JSON.stringify(index));
     } catch (error) {
-      log.error('Cache index update error:', error);
+      log.error("Cache index update error:", error);
     }
   }
 
@@ -248,7 +248,7 @@ export class CacheManager {
       delete index[key];
       await AsyncStorage.setItem(this.CACHE_INDEX_KEY, JSON.stringify(index));
     } catch (error) {
-      log.error('Cache index remove error:', error);
+      log.error("Cache index remove error:", error);
     }
   }
 
@@ -260,7 +260,7 @@ export class CacheManager {
         await this.performCleanup();
       }
     } catch (error) {
-      log.error('Cache cleanup check error:', error);
+      log.error("Cache cleanup check error:", error);
     }
   }
 
@@ -281,7 +281,7 @@ export class CacheManager {
         currentSize -= entry.size;
       }
     } catch (error) {
-      log.error('Cache cleanup error:', error);
+      log.error("Cache cleanup error:", error);
     }
   }
 }
@@ -289,8 +289,8 @@ export class CacheManager {
 // Specialized cache managers for different data types
 export class PropertyCacheManager {
   private cacheManager = CacheManager.getInstance();
-  private readonly PROPERTY_PREFIX = 'property:';
-  private readonly PROPERTY_LIST_PREFIX = 'property_list:';
+  private readonly PROPERTY_PREFIX = "property:";
+  private readonly PROPERTY_LIST_PREFIX = "property_list:";
 
   async cacheProperty(property: Property): Promise<void> {
     const key = `${this.PROPERTY_PREFIX}${property.id}`;
@@ -318,8 +318,8 @@ export class PropertyCacheManager {
 
 export class BookingCacheManager {
   private cacheManager = CacheManager.getInstance();
-  private readonly BOOKING_PREFIX = 'booking:';
-  private readonly USER_BOOKINGS_PREFIX = 'user_bookings:';
+  private readonly BOOKING_PREFIX = "booking:";
+  private readonly USER_BOOKINGS_PREFIX = "user_bookings:";
 
   async cacheBooking(booking: Booking): Promise<void> {
     const key = `${this.BOOKING_PREFIX}${booking.id}`;

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useCallback } from "react";
+import { useState, useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -28,21 +28,15 @@ import {
   MapPin,
   Calendar as CalendarIcon,
   Users,
-  Bed,
-  Bath,
-  DollarSign,
   Filter,
   X,
-  ChevronDown,
   Star,
   Zap,
-  Shield,
-  Heart,
   Map,
   List,
   SlidersHorizontal,
 } from "lucide-react";
-import { format, addDays } from "date-fns";
+import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 import {
   SearchFilters,

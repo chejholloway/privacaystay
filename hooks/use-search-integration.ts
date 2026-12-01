@@ -6,7 +6,6 @@
 import { useCallback, useEffect } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useSearch } from "@/contexts/search-context";
-import { usePropertySearch } from "@/hooks/use-property-search";
 import { queryKeys } from "@/lib/query-keys";
 import { SearchFilters, Property } from "@/types";
 

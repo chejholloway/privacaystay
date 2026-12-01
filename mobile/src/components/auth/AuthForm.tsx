@@ -1,19 +1,21 @@
-import React, { useState, useCallback } from 'react';
+import { useState, useCallback } from "react";
 import {
   View,
   Text,
   TextInput,
   TouchableOpacity,
   StyleSheet,
-  Alert,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
-} from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
-import { useNavigation } from '@react-navigation/native';
-import { useAuth } from '../../hooks/useAuth';
-import { LoginCredentials, RegisterCredentials } from '@vacation-rental/shared-types';
+} from "react-native";
+import { Ionicons } from "@expo/vector-icons";
+import { useNavigation } from "@react-navigation/native";
+import { useAuth } from "../../hooks/useAuth";
+import {
+  LoginCredentials,
+  RegisterCredentials,
+} from "@vacation-rental/shared-types";
 
 interface FormErrors {
   email?: string;
@@ -31,11 +33,11 @@ function AuthForm() {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [formData, setFormData] = useState({
-    email: '',
-    password: '',
-    firstName: '',
-    lastName: '',
-    confirmPassword: '',
+    email: "",
+    password: "",
+    firstName: "",
+    lastName: "",
+    confirmPassword: "",
   });
   const [formErrors, setFormErrors] = useState<FormErrors>({});
 
@@ -49,30 +51,30 @@ function AuthForm() {
 
     // Email validation
     if (!formData.email) {
-      errors.email = 'Email is required';
+      errors.email = "Email is required";
     } else if (!validateEmail(formData.email)) {
-      errors.email = 'Please enter a valid email address';
+      errors.email = "Please enter a valid email address";
     }
 
     // Password validation
     if (!formData.password) {
-      errors.password = 'Password is required';
+      errors.password = "Password is required";
     } else if (formData.password.length < 6) {
-      errors.password = 'Password must be at least 6 characters';
+      errors.password = "Password must be at least 6 characters";
     }
 
     // Registration-specific validation
     if (!isLoginMode) {
       if (!formData.firstName) {
-        errors.firstName = 'First name is required';
+        errors.firstName = "First name is required";
       }
       if (!formData.lastName) {
-        errors.lastName = 'Last name is required';
+        errors.lastName = "Last name is required";
       }
       if (!formData.confirmPassword) {
-        errors.confirmPassword = 'Please confirm your password';
+        errors.confirmPassword = "Please confirm your password";
       } else if (formData.password !== formData.confirmPassword) {
-        errors.confirmPassword = 'Passwords do not match';
+        errors.confirmPassword = "Passwords do not match";
       }
     }
 
@@ -103,44 +105,44 @@ function AuthForm() {
       }
     } catch (err) {
       // Error is handled by the auth hook
-      console.error('Authentication error:', err);
+      console.error("Authentication error:", err);
     }
   }, [formData, isLoginMode, login, register]);
 
   const handleInputChange = (field: keyof typeof formData, value: string) => {
-    setFormData(prev => ({ ...prev, [field]: value }));
+    setFormData((prev) => ({ ...prev, [field]: value }));
     // Clear error for this field when user starts typing
     if (formErrors[field as keyof FormErrors]) {
-      setFormErrors(prev => ({ ...prev, [field]: undefined }));
+      setFormErrors((prev) => ({ ...prev, [field]: undefined }));
     }
   };
 
   const switchMode = () => {
     setIsLoginMode(!isLoginMode);
     setFormData({
-      email: '',
-      password: '',
-      firstName: '',
-      lastName: '',
-      confirmPassword: '',
+      email: "",
+      password: "",
+      firstName: "",
+      lastName: "",
+      confirmPassword: "",
     });
     setFormErrors({});
     clearError();
   };
 
   const handleForgotPassword = () => {
-    navigation.navigate('ForgotPassword' as never);
+    navigation.navigate("ForgotPassword" as never);
   };
 
   return (
     <KeyboardAvoidingView
       style={styles.container}
-      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      behavior={Platform.OS === "ios" ? "padding" : "height"}
     >
       <ScrollView contentContainerStyle={styles.scrollContainer}>
         <View style={styles.formContainer}>
           <Text style={styles.title}>
-            {isLoginMode ? 'Welcome Back' : 'Create Account'}
+            {isLoginMode ? "Welcome Back" : "Create Account"}
           </Text>
 
           {error && (
@@ -153,10 +155,15 @@ function AuthForm() {
             <>
               <View style={styles.inputContainer}>
                 <TextInput
-                  style={[styles.input, formErrors.firstName && styles.inputError]}
+                  style={[
+                    styles.input,
+                    formErrors.firstName && styles.inputError,
+                  ]}
                   placeholder="First Name"
                   value={formData.firstName}
-                  onChangeText={(value) => handleInputChange('firstName', value)}
+                  onChangeText={(value) =>
+                    handleInputChange("firstName", value)
+                  }
                   autoCapitalize="words"
                   accessibilityLabel="First name input"
                 />
@@ -167,10 +174,13 @@ function AuthForm() {
 
               <View style={styles.inputContainer}>
                 <TextInput
-                  style={[styles.input, formErrors.lastName && styles.inputError]}
+                  style={[
+                    styles.input,
+                    formErrors.lastName && styles.inputError,
+                  ]}
                   placeholder="Last Name"
                   value={formData.lastName}
-                  onChangeText={(value) => handleInputChange('lastName', value)}
+                  onChangeText={(value) => handleInputChange("lastName", value)}
                   autoCapitalize="words"
                   accessibilityLabel="Last name input"
                 />
@@ -186,7 +196,7 @@ function AuthForm() {
               style={[styles.input, formErrors.email && styles.inputError]}
               placeholder="Email"
               value={formData.email}
-              onChangeText={(value) => handleInputChange('email', value)}
+              onChangeText={(value) => handleInputChange("email", value)}
               keyboardType="email-address"
               autoCapitalize="none"
               autoCorrect={false}
@@ -200,10 +210,13 @@ function AuthForm() {
           <View style={styles.inputContainer}>
             <View style={styles.passwordContainer}>
               <TextInput
-                style={[styles.passwordInput, formErrors.password && styles.inputError]}
+                style={[
+                  styles.passwordInput,
+                  formErrors.password && styles.inputError,
+                ]}
                 placeholder="Password"
                 value={formData.password}
-                onChangeText={(value) => handleInputChange('password', value)}
+                onChangeText={(value) => handleInputChange("password", value)}
                 secureTextEntry={!showPassword}
                 autoCapitalize="none"
                 autoCorrect={false}
@@ -215,7 +228,7 @@ function AuthForm() {
                 testID="password-visibility-toggle"
               >
                 <Ionicons
-                  name={showPassword ? 'eye-off' : 'eye'}
+                  name={showPassword ? "eye-off" : "eye"}
                   size={24}
                   color="#666"
                 />
@@ -230,10 +243,15 @@ function AuthForm() {
             <View style={styles.inputContainer}>
               <View style={styles.passwordContainer}>
                 <TextInput
-                  style={[styles.passwordInput, formErrors.confirmPassword && styles.inputError]}
+                  style={[
+                    styles.passwordInput,
+                    formErrors.confirmPassword && styles.inputError,
+                  ]}
                   placeholder="Confirm Password"
                   value={formData.confirmPassword}
-                  onChangeText={(value) => handleInputChange('confirmPassword', value)}
+                  onChangeText={(value) =>
+                    handleInputChange("confirmPassword", value)
+                  }
                   secureTextEntry={!showConfirmPassword}
                   autoCapitalize="none"
                   autoCorrect={false}
@@ -244,32 +262,39 @@ function AuthForm() {
                   onPress={() => setShowConfirmPassword(!showConfirmPassword)}
                 >
                   <Ionicons
-                    name={showConfirmPassword ? 'eye-off' : 'eye'}
+                    name={showConfirmPassword ? "eye-off" : "eye"}
                     size={24}
                     color="#666"
                   />
                 </TouchableOpacity>
               </View>
               {formErrors.confirmPassword && (
-                <Text style={styles.fieldError}>{formErrors.confirmPassword}</Text>
+                <Text style={styles.fieldError}>
+                  {formErrors.confirmPassword}
+                </Text>
               )}
             </View>
           )}
 
           <TouchableOpacity
-            style={[styles.submitButton, isLoading && styles.submitButtonDisabled]}
+            style={[
+              styles.submitButton,
+              isLoading && styles.submitButtonDisabled,
+            ]}
             onPress={handleSubmit}
             disabled={isLoading}
-            accessibilityLabel={isLoginMode ? 'Sign in button' : 'Sign up button'}
+            accessibilityLabel={
+              isLoginMode ? "Sign in button" : "Sign up button"
+            }
           >
             <Text style={styles.submitButtonText}>
               {isLoading
                 ? isLoginMode
-                  ? 'Signing In...'
-                  : 'Signing Up...'
+                  ? "Signing In..."
+                  : "Signing Up..."
                 : isLoginMode
-                ? 'Sign In'
-                : 'Sign Up'}
+                  ? "Sign In"
+                  : "Sign Up"}
             </Text>
           </TouchableOpacity>
 
@@ -282,11 +307,14 @@ function AuthForm() {
             </TouchableOpacity>
           )}
 
-          <TouchableOpacity style={styles.switchModeButton} onPress={switchMode}>
+          <TouchableOpacity
+            style={styles.switchModeButton}
+            onPress={switchMode}
+          >
             <Text style={styles.switchModeText}>
               {isLoginMode
                 ? "Don't have an account? Sign Up"
-                : 'Already have an account? Sign In'}
+                : "Already have an account? Sign In"}
             </Text>
           </TouchableOpacity>
         </View>
@@ -298,109 +326,108 @@ function AuthForm() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
   },
   scrollContainer: {
     flexGrow: 1,
-    justifyContent: 'center',
+    justifyContent: "center",
     padding: 20,
   },
   formContainer: {
-    width: '100%',
+    width: "100%",
     maxWidth: 400,
-    alignSelf: 'center',
+    alignSelf: "center",
   },
   title: {
     fontSize: 28,
-    fontWeight: 'bold',
-    textAlign: 'center',
+    fontWeight: "bold",
+    textAlign: "center",
     marginBottom: 30,
-    color: '#333',
+    color: "#333",
   },
   errorContainer: {
-    backgroundColor: '#ffebee',
+    backgroundColor: "#ffebee",
     padding: 12,
     borderRadius: 8,
     marginBottom: 20,
     borderLeftWidth: 4,
-    borderLeftColor: '#f44336',
+    borderLeftColor: "#f44336",
   },
   errorText: {
-    color: '#c62828',
+    color: "#c62828",
     fontSize: 14,
-    fontWeight: '500',
+    fontWeight: "500",
   },
   inputContainer: {
     marginBottom: 20,
   },
   input: {
     borderWidth: 1,
-    borderColor: '#ddd',
+    borderColor: "#ddd",
     borderRadius: 8,
     padding: 15,
     fontSize: 16,
-    backgroundColor: '#f9f9f9',
+    backgroundColor: "#f9f9f9",
   },
   inputError: {
-    borderColor: '#f44336',
-    backgroundColor: '#ffebee',
+    borderColor: "#f44336",
+    backgroundColor: "#ffebee",
   },
   passwordContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     borderWidth: 1,
-    borderColor: '#ddd',
+    borderColor: "#ddd",
     borderRadius: 8,
-    backgroundColor: '#f9f9f9',
+    backgroundColor: "#f9f9f9",
   },
   passwordInput: {
     flex: 1,
     padding: 15,
     fontSize: 16,
     borderWidth: 0,
-    backgroundColor: 'transparent',
+    backgroundColor: "transparent",
   },
   eyeIcon: {
     padding: 15,
   },
   fieldError: {
-    color: '#f44336',
+    color: "#f44336",
     fontSize: 12,
     marginTop: 5,
     marginLeft: 5,
   },
   submitButton: {
-    backgroundColor: '#2196f3',
+    backgroundColor: "#2196f3",
     padding: 15,
     borderRadius: 8,
-    alignItems: 'center',
+    alignItems: "center",
     marginTop: 10,
   },
   submitButtonDisabled: {
-    backgroundColor: '#bbbbbb',
+    backgroundColor: "#bbbbbb",
   },
   submitButtonText: {
-    color: '#fff',
+    color: "#fff",
     fontSize: 16,
-    fontWeight: 'bold',
+    fontWeight: "bold",
   },
   forgotPasswordButton: {
-    alignItems: 'center',
+    alignItems: "center",
     marginTop: 15,
   },
   forgotPasswordText: {
-    color: '#2196f3',
+    color: "#2196f3",
     fontSize: 14,
   },
   switchModeButton: {
-    alignItems: 'center',
+    alignItems: "center",
     marginTop: 20,
   },
   switchModeText: {
-    color: '#2196f3',
+    color: "#2196f3",
     fontSize: 14,
-    fontWeight: '500',
+    fontWeight: "500",
   },
 });
-export def
-ault AuthForm;
+export default AuthForm;

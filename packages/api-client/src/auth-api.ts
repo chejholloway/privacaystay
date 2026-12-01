@@ -1,8 +1,4 @@
-import type {
-  User,
-  AuthTokens,
-  APIResponse,
-} from "@vacation-rental/shared-types";
+import type { User, AuthTokens } from "@vacation-rental/shared-types";
 import { BaseAPIClient } from "./base-api-client";
 
 export interface SignInParams {
