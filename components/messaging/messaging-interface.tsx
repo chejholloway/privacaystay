@@ -80,9 +80,10 @@ function ConversationItem({
   };
 
   return (
-    <div
+    <button
+      type="button"
       className={cn(
-        "p-4 cursor-pointer hover:bg-slate-50 transition-colors border-b",
+        "p-4 cursor-pointer hover:bg-slate-50 transition-colors border-b w-full text-left",
         isActive && "bg-blue-50 border-r-2 border-r-blue-500"
       )}
       onClick={onClick}
@@ -145,7 +146,7 @@ function ConversationItem({
           )}
         </div>
       </div>
-    </div>
+    </button>
   );
 }
 

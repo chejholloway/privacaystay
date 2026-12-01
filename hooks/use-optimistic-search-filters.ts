@@ -56,19 +56,24 @@ export function useOptimisticSearchFilters() {
           : newFilters;
 
       // Optimistically set loading state
-      queryClient.setQueryData(queryKey, (old: unknown) => ({
-        ...(old as object),
-        isLoading: true,
-        data: old?.data || [],
-        pagination: old?.pagination || {
-          currentPage: page,
-          totalPages: 1,
-          pageSize: limit,
-          totalCount: 0,
-          hasNextPage: false,
-          hasPreviousPage: false,
-        },
-      }));
+      queryClient.setQueryData(queryKey, (old: unknown) => {
+        const oldData = old as
+          | { data?: unknown[]; pagination?: Record<string, unknown> }
+          | undefined;
+        return {
+          ...(oldData ?? {}),
+          isLoading: true,
+          data: oldData?.data || [],
+          pagination: oldData?.pagination || {
+            currentPage: page,
+            totalPages: 1,
+            pageSize: limit,
+            totalCount: 0,
+            hasNextPage: false,
+            hasPreviousPage: false,
+          },
+        };
+      });
 
       return { previousFilters, previousResults };
     },
@@ -101,7 +106,7 @@ export function useOptimisticSearchFilters() {
           const queryFilters = (
             query.queryKey[2] as { filters?: SearchFilters }
           )?.filters;
-          return queryFilters && !areFiltersEqual(queryFilters, newFilters);
+          return !!queryFilters && !areFiltersEqual(queryFilters, newFilters);
         },
       });
     },

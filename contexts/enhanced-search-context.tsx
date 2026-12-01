@@ -277,7 +277,7 @@ export function EnhancedSearchProvider({
   const contextValue: EnhancedSearchContextType = useMemo(
     () => ({
       // TanStack Query integration
-      useQuerySearch,
+      useQuerySearch: usePropertySearch,
 
       // Cache management
       prefetchNextPage,
@@ -302,7 +302,7 @@ export function EnhancedSearchProvider({
       invalidateOnFilterChange,
     }),
     [
-      useQuerySearch,
+      usePropertySearch,
       prefetchNextPage,
       prefetchPreviousPage,
       prefetchAroundPage,

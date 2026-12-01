@@ -10,6 +10,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { RefreshCw, MessageSquare, Plus } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { Conversation } from "@/lib/messaging-service";
 
 export default function MessagesPage() {
   const { user } = useAuth();
@@ -43,7 +44,7 @@ export default function MessagesPage() {
     }
   }, [user, router]);
 
-  const handleConversationSelect = async (conversation: unknown) => {
+  const handleConversationSelect = async (conversation: Conversation) => {
     setCurrentConversation(conversation);
     await loadMessages(conversation.id);
   };

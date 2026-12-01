@@ -102,7 +102,15 @@ export function useListPerformanceMonitor(
   // Monitor memory usage for large lists
   useEffect(() => {
     if (itemCount > 100 && "memory" in performance) {
-      const memoryInfo = (performance as { memory?: unknown }).memory;
+      const memoryInfo = (
+        performance as {
+          memory?: {
+            usedJSHeapSize: number;
+            totalJSHeapSize: number;
+            jsHeapSizeLimit: number;
+          };
+        }
+      ).memory;
       if (memoryInfo) {
         console.log(
           `💾 Memory usage for ${componentName} with ${itemCount} items:`,

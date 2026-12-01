@@ -31,6 +31,18 @@ import { useAvailabilityManagement } from "@/hooks/use-availability-management";
 import { format } from "date-fns";
 import { useToast } from "@/hooks/use-toast";
 
+// Shape of upcoming bookings returned by useAvailabilityManagement
+// (normalized to snake_case fields, with an optional guest profile).
+interface UpcomingBooking {
+  id: string;
+  status: string;
+  check_in: string;
+  check_out: string;
+  guests: number;
+  total_price: number;
+  guest?: { full_name?: string | null } | null;
+}
+
 export default function HostCalendarPage() {
   const { user } = useAuth();
   const router = useRouter();
@@ -266,45 +278,50 @@ export default function HostCalendarPage() {
                         </div>
                       ) : (
                         <div className="space-y-4">
-                          {upcomingBookings.map((booking) => (
-                            <div
-                              key={booking.id}
-                              className="flex items-center justify-between p-4 border rounded-lg"
-                            >
-                              <div className="flex-1">
-                                <div className="flex items-center gap-3 mb-2">
-                                  <h4 className="font-semibold">
-                                    {booking.guest?.full_name || "Guest"}
-                                  </h4>
-                                  <Badge
-                                    variant={
-                                      booking.status === "confirmed"
-                                        ? "default"
-                                        : "secondary"
-                                    }
-                                  >
-                                    {booking.status}
-                                  </Badge>
+                          {(upcomingBookings as UpcomingBooking[]).map(
+                            (booking) => (
+                              <div
+                                key={booking.id}
+                                className="flex items-center justify-between p-4 border rounded-lg"
+                              >
+                                <div className="flex-1">
+                                  <div className="flex items-center gap-3 mb-2">
+                                    <h4 className="font-semibold">
+                                      {booking.guest?.full_name || "Guest"}
+                                    </h4>
+                                    <Badge
+                                      variant={
+                                        booking.status === "confirmed"
+                                          ? "default"
+                                          : "secondary"
+                                      }
+                                    >
+                                      {booking.status}
+                                    </Badge>
+                                  </div>
+                                  <p className="text-sm text-slate-600">
+                                    {format(
+                                      new Date(booking.check_in),
+                                      "MMM d"
+                                    )}{" "}
+                                    -{" "}
+                                    {format(
+                                      new Date(booking.check_out),
+                                      "MMM d, yyyy"
+                                    )}
+                                  </p>
+                                  <p className="text-sm text-slate-500">
+                                    {booking.guests} guest
+                                    {booking.guests !== 1 ? "s" : ""} • $
+                                    {booking.total_price}
+                                  </p>
                                 </div>
-                                <p className="text-sm text-slate-600">
-                                  {format(new Date(booking.check_in), "MMM d")}{" "}
-                                  -{" "}
-                                  {format(
-                                    new Date(booking.check_out),
-                                    "MMM d, yyyy"
-                                  )}
-                                </p>
-                                <p className="text-sm text-slate-500">
-                                  {booking.guests} guest
-                                  {booking.guests !== 1 ? "s" : ""} • $
-                                  {booking.total_price}
-                                </p>
+                                <Button variant="outline" size="sm">
+                                  View Details
+                                </Button>
                               </div>
-                              <Button variant="outline" size="sm">
-                                View Details
-                              </Button>
-                            </div>
-                          ))}
+                            )
+                          )}
                         </div>
                       )}
                     </CardContent>

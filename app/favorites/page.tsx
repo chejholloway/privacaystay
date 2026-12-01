@@ -11,6 +11,12 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Heart, Search } from "lucide-react";
 
+interface FavoriteWithProperty {
+  id: string;
+  property: Property;
+  created_at: string;
+}
+
 export default function FavoritesPage() {
   const { user } = useAuth();
   const [favoriteProperties, setFavoriteProperties] = useState<unknown[]>([]);
@@ -121,17 +127,19 @@ export default function FavoritesPage() {
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-                {favoriteProperties.map((favorite) => (
-                  <div key={favorite.id} className="relative">
-                    <PropertyCard property={favorite.property as Property} />
-                    <div className="absolute top-2 right-2 bg-white/90 backdrop-blur-sm rounded-full p-1">
-                      <div className="text-xs text-slate-500 px-2 py-1">
-                        Saved{" "}
-                        {new Date(favorite.created_at).toLocaleDateString()}
+                {(favoriteProperties as FavoriteWithProperty[]).map(
+                  (favorite) => (
+                    <div key={favorite.id} className="relative">
+                      <PropertyCard property={favorite.property as Property} />
+                      <div className="absolute top-2 right-2 bg-white/90 backdrop-blur-sm rounded-full p-1">
+                        <div className="text-xs text-slate-500 px-2 py-1">
+                          Saved{" "}
+                          {new Date(favorite.created_at).toLocaleDateString()}
+                        </div>
                       </div>
                     </div>
-                  </div>
-                ))}
+                  )
+                )}
               </div>
             </>
           )}

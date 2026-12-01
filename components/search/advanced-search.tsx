@@ -40,6 +40,7 @@ import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 import {
   SearchFilters,
+  PropertyType,
   PROPERTY_TYPES,
   AMENITY_CATEGORIES,
   SORT_OPTIONS,
@@ -198,7 +199,7 @@ export function AdvancedSearch({
     });
   };
 
-  const handlePropertyTypeToggle = (type: string) => {
+  const handlePropertyTypeToggle = (type: PropertyType) => {
     const currentTypes = filters.propertyTypes || [];
     const newTypes = currentTypes.includes(type)
       ? currentTypes.filter((t) => t !== type)

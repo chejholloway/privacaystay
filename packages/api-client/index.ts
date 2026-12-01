@@ -21,6 +21,12 @@ export class ApiClient {
     this.onTokenExpired = config.onTokenExpired;
   }
 
+  private toQueryString(params: Record<string, unknown>): string {
+    return new URLSearchParams(
+      Object.entries(params).map(([key, value]) => [key, String(value)])
+    ).toString();
+  }
+
   private async makeRequest<T>(
     endpoint: string,
     options: RequestInit = {}
@@ -99,9 +105,7 @@ export class ApiClient {
 
   // Property endpoints (to be implemented later)
   async getProperties(filters?: Record<string, unknown>): Promise<unknown> {
-    const queryParams = filters
-      ? `?${new URLSearchParams(filters).toString()}`
-      : "";
+    const queryParams = filters ? `?${this.toQueryString(filters)}` : "";
     return this.makeRequest(`/api/properties${queryParams}`);
   }
 
@@ -111,9 +115,7 @@ export class ApiClient {
 
   // Booking endpoints
   async getBookings(params?: Record<string, unknown>): Promise<unknown> {
-    const queryParams = params
-      ? `?${new URLSearchParams(params).toString()}`
-      : "";
+    const queryParams = params ? `?${this.toQueryString(params)}` : "";
     return this.makeRequest(`/api/bookings${queryParams}`);
   }
 

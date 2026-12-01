@@ -313,8 +313,12 @@ export function useAnalyticsComparison(hostId: string) {
         const percentageChanges: Record<string, number> = {};
 
         Object.keys(currentStats).forEach((key) => {
-          const currentValue = (currentStats as Record<string, unknown>)[key];
-          const previousValue = (previousStats as Record<string, unknown>)[key];
+          const currentValue = (
+            currentStats as unknown as Record<string, unknown>
+          )[key];
+          const previousValue = (
+            previousStats as unknown as Record<string, unknown>
+          )[key];
 
           if (
             typeof currentValue === "number" &&

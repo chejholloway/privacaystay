@@ -37,7 +37,9 @@ export function BookingModal({ property, open, onClose }: BookingModalProps) {
   const [guests, setGuests] = useState(1);
   const [specialRequests, setSpecialRequests] = useState("");
   const [loading, setLoading] = useState(false);
-  const [priceBreakdown, setPriceBreakdown] = useState<unknown>(null);
+  const [priceBreakdown, setPriceBreakdown] = useState<{
+    total?: number;
+  } | null>(null);
 
   const nights = checkIn && checkOut ? differenceInDays(checkOut, checkIn) : 0;
   const totalPrice = priceBreakdown?.total || nights * property.price_per_night;

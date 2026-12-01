@@ -212,6 +212,15 @@ export function MapSearch({
         {propertyMarkers.map((marker) => (
           <div
             key={marker.id}
+            role="button"
+            tabIndex={0}
+            aria-label={`${marker.title}, $${marker.price} per night`}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                handleMarkerClick(marker.id);
+              }
+            }}
             className={cn(
               "absolute transform -translate-x-1/2 -translate-y-1/2 cursor-pointer transition-all duration-200",
               selectedProperty === marker.id ? "z-20 scale-110" : "z-10",

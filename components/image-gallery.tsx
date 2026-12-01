@@ -222,9 +222,11 @@ export function ImageGallery({ images, title, className }: ImageGalleryProps) {
             </div>
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
               {images.map((image, index) => (
-                <div
+                <button
                   key={index}
-                  className="relative aspect-square rounded-lg overflow-hidden cursor-pointer group"
+                  type="button"
+                  aria-label={`View photo ${index + 1} of ${title}`}
+                  className="relative aspect-square rounded-lg overflow-hidden cursor-pointer group w-full"
                   onClick={() => {
                     setCurrentIndex(index);
                     setShowAllPhotos(false);
@@ -241,7 +243,7 @@ export function ImageGallery({ images, title, className }: ImageGalleryProps) {
                   <div className="absolute bottom-2 left-2 bg-black/50 text-white text-xs px-2 py-1 rounded">
                     {index + 1}
                   </div>
-                </div>
+                </button>
               ))}
             </div>
           </div>

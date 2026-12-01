@@ -74,8 +74,9 @@ function TemplateCard({
   const Icon = categoryIcons[template.category];
 
   return (
-    <div
-      className="p-4 border rounded-lg hover:bg-slate-50 cursor-pointer transition-colors"
+    <button
+      type="button"
+      className="p-4 border rounded-lg hover:bg-slate-50 cursor-pointer transition-colors w-full text-left"
       onClick={onSelect}
     >
       <div className="flex items-start justify-between mb-2">
@@ -96,7 +97,7 @@ function TemplateCard({
         <span>Used {template.usageCount} times</span>
         <span>{template.variables.length} variables</span>
       </div>
-    </div>
+    </button>
   );
 }
 

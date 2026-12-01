@@ -10,12 +10,15 @@ import {
   APIResponse,
 } from "./base-api-service";
 import { supabase } from "@/lib/supabase";
+import type { PostgrestFilterBuilder } from "@supabase/supabase-js";
 import {
   Property,
   SearchFilters,
   AvailabilityResponse,
   PriceBreakdown,
 } from "@/types";
+
+type PropertyQueryBuilder = PostgrestFilterBuilder<any, any, any, any>;
 
 // Property search parameters interface
 export interface PropertySearchParams {
@@ -426,10 +429,10 @@ export class PropertyAPIService extends BaseAPIService {
   /**
    * Apply search filters to Supabase query
    */
-  private static applySearchFilters(
-    query: unknown,
+  private static applySearchFilters<T extends PropertyQueryBuilder>(
+    query: T,
     filters: SearchFilters
-  ): unknown {
+  ): T {
     // Location filter
     if (filters.location) {
       query = query.or(
@@ -481,11 +484,11 @@ export class PropertyAPIService extends BaseAPIService {
   /**
    * Apply availability filter to query
    */
-  private static applyAvailabilityFilter(
-    query: unknown,
+  private static applyAvailabilityFilter<T extends PropertyQueryBuilder>(
+    query: T,
     checkIn: string,
     checkOut: string
-  ): unknown {
+  ): T {
     // This would typically involve a more complex subquery
     // For now, we'll handle availability checking separately
     return query;
@@ -494,7 +497,10 @@ export class PropertyAPIService extends BaseAPIService {
   /**
    * Apply sorting to query
    */
-  private static applySorting(query: unknown, sortBy: string): unknown {
+  private static applySorting<T extends PropertyQueryBuilder>(
+    query: T,
+    sortBy: string
+  ): T {
     switch (sortBy) {
       case "price_low":
         return query.order("price_per_night", { ascending: true });
@@ -515,7 +521,7 @@ export class PropertyAPIService extends BaseAPIService {
    * Enhance property data with calculated fields
    */
   private static enhancePropertyData(
-    properties: unknown[],
+    properties: Array<Property & { reviews?: Array<{ rating: number }> }>,
     filters?: SearchFilters
   ): Property[] {
     return properties.map((property) => {

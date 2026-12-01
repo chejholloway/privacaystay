@@ -27,5 +27,14 @@
     }
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
-  "exclude": ["node_modules"]
+  "exclude": [
+    "node_modules",
+    "mobile",
+    "e2e",
+    "**/*.test.ts",
+    "**/*.test.tsx",
+    "**/*.e2e.ts",
+    "**/__tests__",
+    "**/dist"
+  ]
 }

@@ -16,7 +16,12 @@ import {
   Calendar,
   Users,
 } from "lucide-react";
-import { SearchFilters, DEFAULT_SEARCH_FILTERS } from "@/types/search";
+import {
+  SearchFilters,
+  DEFAULT_SEARCH_FILTERS,
+  PropertyType,
+  SavedSearch,
+} from "@/types/search";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/contexts/auth-context";
 
@@ -68,7 +73,7 @@ function SearchPageContent() {
       initialFilters.maxPrice = parseInt(maxPrice, 10);
     }
     if (propertyTypes) {
-      initialFilters.propertyTypes = propertyTypes.split(",") as string[];
+      initialFilters.propertyTypes = propertyTypes.split(",") as PropertyType[];
     }
     if (sortBy) {
       initialFilters.sortBy = sortBy as
@@ -86,7 +91,7 @@ function SearchPageContent() {
   });
 
   const [loading, setLoading] = useState(false);
-  const [savedSearches, setSavedSearches] = useState<unknown[]>([]);
+  const [savedSearches, setSavedSearches] = useState<SavedSearch[]>([]);
   const [recentSearches, setRecentSearches] = useState<string[]>([]);
   const [popularDestinations] = useState([
     "San Francisco, CA",
@@ -198,7 +203,7 @@ function SearchPageContent() {
 
   // Removed handleLoadMore - TanStack Query handles pagination
 
-  const handleSavedSearchClick = (savedSearch: unknown) => {
+  const handleSavedSearchClick = (savedSearch: SavedSearch) => {
     setFilters(savedSearch.filters);
   };
 

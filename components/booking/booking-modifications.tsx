@@ -341,8 +341,8 @@ export function BookingModifications({
                       <DialogHeader>
                         <DialogTitle>Approve Modification</DialogTitle>
                         <DialogDescription>
-                          You're about to approve this modification request. You
-                          can optionally add a response message.
+                          You&apos;re about to approve this modification
+                          request. You can optionally add a response message.
                         </DialogDescription>
                       </DialogHeader>
 
@@ -394,8 +394,8 @@ export function BookingModifications({
                       <DialogHeader>
                         <DialogTitle>Decline Modification</DialogTitle>
                         <DialogDescription>
-                          You're about to decline this modification request.
-                          Please provide a reason for declining.
+                          You&apos;re about to decline this modification
+                          request. Please provide a reason for declining.
                         </DialogDescription>
                       </DialogHeader>
 

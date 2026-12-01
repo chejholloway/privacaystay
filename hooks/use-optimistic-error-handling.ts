@@ -4,6 +4,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useCallback } from "react";
 import { useToast } from "@/hooks/use-toast";
 import { queryKeys } from "@/lib/query-keys";
+import { Property, SearchFilters } from "@/types";
 
 export interface OptimisticErrorContext {
   operation: "favorite" | "search" | "pagination";
@@ -11,6 +12,16 @@ export interface OptimisticErrorContext {
   filters?: unknown;
   page?: number;
   previousData?: unknown;
+}
+
+interface FavoriteRollbackData {
+  userId?: string;
+  favorites?: unknown;
+  wasFavorited?: boolean;
+}
+
+interface PaginatedSearchData {
+  data?: Property[];
 }
 
 export function useOptimisticErrorHandling() {
@@ -21,14 +32,17 @@ export function useOptimisticErrorHandling() {
   const rollbackOptimisticUpdate = useCallback(
     (context: OptimisticErrorContext) => {
       switch (context.operation) {
-        case "favorite":
-          if (context.propertyId && context.previousData) {
+        case "favorite": {
+          const previousData = context.previousData as
+            | FavoriteRollbackData
+            | undefined;
+          if (context.propertyId && previousData) {
             // Rollback favorites list
-            const userId = context.previousData.userId;
+            const userId = previousData.userId;
             if (userId) {
               queryClient.setQueryData(
                 queryKeys.users.favorites(userId),
-                context.previousData.favorites
+                previousData.favorites
               );
             }
 
@@ -39,18 +53,19 @@ export function useOptimisticErrorHandling() {
                 queryKey: queryKeys.paginatedProperties.lists(),
               })
               .forEach((query) => {
-                const data = query.state.data as unknown;
+                const data = query.state.data as
+                  | PaginatedSearchData
+                  | undefined;
                 if (data?.data) {
                   const updatedData = {
                     ...data,
-                    data: (data as { data: unknown[] }).data.map(
-                      (property: unknown) =>
-                        property.id === context.propertyId
-                          ? {
-                              ...property,
-                              _isFavorited: context.previousData.wasFavorited,
-                            }
-                          : property
+                    data: data.data.map((property) =>
+                      property.id === context.propertyId
+                        ? {
+                            ...property,
+                            _isFavorited: previousData.wasFavorited,
+                          }
+                        : property
                     ),
                   };
                   queryClient.setQueryData(query.queryKey, updatedData);
@@ -58,11 +73,12 @@ export function useOptimisticErrorHandling() {
               });
           }
           break;
+        }
 
         case "search":
           if (context.filters && context.previousData) {
             const queryKey = queryKeys.paginatedProperties.list(
-              context.filters,
+              context.filters as SearchFilters,
               context.page || 1,
               9
             );
@@ -73,7 +89,7 @@ export function useOptimisticErrorHandling() {
         case "pagination":
           if (context.filters && context.page && context.previousData) {
             const queryKey = queryKeys.paginatedProperties.list(
-              context.filters,
+              context.filters as SearchFilters,
               context.page,
               9
             );

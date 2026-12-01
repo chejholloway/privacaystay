@@ -93,6 +93,15 @@ export function BookingCard({
 
   return (
     <Card
+      role="button"
+      tabIndex={0}
+      aria-label={`Booking for ${booking.property?.title ?? "property"}`}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onSelect?.();
+        }
+      }}
       className={`cursor-pointer transition-all hover:shadow-md ${
         isSelected ? "ring-2 ring-blue-500 shadow-md" : ""
       }`}

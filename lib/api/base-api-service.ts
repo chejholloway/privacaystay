@@ -5,6 +5,21 @@
 
 import { supabase } from "@/lib/supabase";
 
+// Minimal shapes for Supabase-style errors
+interface SupabaseErrorShape {
+  message?: string;
+  status?: number;
+  code?: string;
+  details?: unknown;
+}
+
+interface ErrorResponseData {
+  error?: string;
+  message?: string;
+  code?: string;
+  details?: Record<string, unknown>;
+}
+
 // Base API Error class
 export class APIError extends Error {
   constructor(
@@ -18,18 +33,20 @@ export class APIError extends Error {
   }
 
   static fromSupabaseError(error: unknown): APIError {
+    const supabaseError = error as SupabaseErrorShape;
     return new APIError(
-      error.message || "An error occurred",
-      error.status || 500,
-      error.code,
-      error.details
+      supabaseError.message || "An error occurred",
+      supabaseError.status || 500,
+      supabaseError.code,
+      supabaseError.details
     );
   }
 
   static fromFetchError(error: unknown, response?: Response): APIError {
     if (response) {
+      const fetchError = error as { message?: string };
       return new APIError(
-        error.message || "Request failed",
+        fetchError.message || "Request failed",
         response.status,
         undefined,
         { url: response.url, statusText: response.statusText }
@@ -166,7 +183,7 @@ export abstract class BaseAPIService {
       clearTimeout(timeoutId);
 
       if (!response.ok) {
-        let errorData: unknown = {};
+        let errorData: ErrorResponseData = {};
         try {
           errorData = await response.json();
         } catch {
@@ -232,7 +249,7 @@ export abstract class BaseAPIService {
    * Make Supabase query with standardized error handling
    */
   protected static async makeSupabaseQuery<T>(
-    queryBuilder: unknown,
+    queryBuilder: PromiseLike<{ data: T | null; error: unknown }>,
     options: { requireAuth?: boolean; operation?: string } = {}
   ): Promise<APIResponse<T>> {
     const { requireAuth = false, operation = "supabase_query" } = options;
@@ -255,7 +272,7 @@ export abstract class BaseAPIService {
       }
 
       const apiResponse: APIResponse<T> = {
-        data,
+        data: data as T,
         status: 200,
         meta: {
           timestamp: new Date().toISOString(),

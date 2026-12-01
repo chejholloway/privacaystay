@@ -376,7 +376,7 @@ export function ModificationRequestDialog({
               <p className="text-sm text-red-800">
                 <strong>Cancellation Policy:</strong> Refund amount will depend
                 on how far in advance you cancel. You may be eligible for a
-                partial refund based on the property's cancellation policy.
+                partial refund based on the property&apos;s cancellation policy.
               </p>
             </div>
           )}

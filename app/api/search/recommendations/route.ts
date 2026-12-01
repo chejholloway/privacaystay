@@ -1,6 +1,36 @@
 import { NextRequest, NextResponse } from "next/server";
 import { supabase } from "@/lib/supabase";
-import { RecommendationsResponse } from "@/types/search";
+import { Property, RecommendationsResponse } from "@/types/search";
+
+// Subset of Property fields accessed when generating recommendation reasons
+// (Property rows from the untyped Supabase client are `any`).
+interface RecommendedProperty {
+  id: string;
+  city?: string | null;
+  property_type?: string | null;
+  instant_book?: boolean | null;
+  amenities?: string[];
+  cleaning_fee?: number | null;
+  view_count?: number;
+  average_rating?: number | null;
+  review_count?: number;
+}
+
+// Rows used for preference analysis
+interface PreferenceProperty {
+  city?: string;
+  property_type?: string;
+  price_per_night?: number;
+  amenities?: unknown;
+}
+
+interface SearchHistoryEntry {
+  search_filters?: { location?: string } | null;
+}
+
+interface RelatedPropertyEntry {
+  property?: PreferenceProperty | PreferenceProperty[] | null;
+}
 
 // Force dynamic rendering for this route
 export const dynamic = "force-dynamic";
@@ -23,7 +53,7 @@ export async function GET(request: NextRequest) {
       user = authUser;
     }
 
-    let properties = [];
+    let properties: Property[] = [];
     const reasons: Record<string, string[]> = {};
 
     switch (category) {
@@ -344,7 +374,7 @@ async function getPersonalizedRecommendations(userId: string, limit: number) {
 }
 
 // Enhance properties with ratings and additional data
-async function enhanceProperties(properties: unknown[]) {
+async function enhanceProperties(properties: Property[]) {
   return await Promise.all(
     properties.map(async (property) => {
       // Get average rating and review count
@@ -378,9 +408,9 @@ async function enhanceProperties(properties: unknown[]) {
 
 // Analyze user preferences from history
 function analyzeUserPreferences(
-  searchHistory: unknown[],
-  favorites: unknown[],
-  bookings: unknown[]
+  searchHistory: SearchHistoryEntry[],
+  favorites: RelatedPropertyEntry[],
+  bookings: RelatedPropertyEntry[]
 ) {
   const preferences = {
     preferredLocations: [] as string[],
@@ -393,7 +423,7 @@ function analyzeUserPreferences(
   if (searchHistory) {
     searchHistory.forEach((search) => {
       const filters = search.search_filters;
-      if (filters.location) {
+      if (filters?.location) {
         const city = filters.location.split(",")[0].trim();
         if (!preferences.preferredLocations.includes(city)) {
           preferences.preferredLocations.push(city);
@@ -404,8 +434,12 @@ function analyzeUserPreferences(
 
   // Analyze favorites and bookings
   const allProperties = [
-    ...(favorites || []).map((f) => f.property).filter(Boolean),
-    ...(bookings || []).map((b) => b.property).filter(Boolean),
+    ...(favorites || [])
+      .map((f) => (Array.isArray(f.property) ? f.property[0] : f.property))
+      .filter((p): p is PreferenceProperty => Boolean(p)),
+    ...(bookings || [])
+      .map((b) => (Array.isArray(b.property) ? b.property[0] : b.property))
+      .filter((p): p is PreferenceProperty => Boolean(p)),
   ];
 
   if (allProperties.length > 0) {
@@ -420,7 +454,9 @@ function analyzeUserPreferences(
     });
 
     // Calculate price range
-    const prices = allProperties.map((p) => p.price_per_night).filter(Boolean);
+    const prices = allProperties
+      .map((p) => p.price_per_night)
+      .filter((price): price is number => typeof price === "number");
     if (prices.length > 0) {
       preferences.priceRange.min = Math.min(...prices) * 0.8;
       preferences.priceRange.max = Math.max(...prices) * 1.2;
@@ -452,18 +488,21 @@ function analyzeUserPreferences(
 }
 
 // Generate reasons for recommendations
-function generateReasons(property: unknown, category: string): string[] {
-  const reasons = [];
+function generateReasons(
+  property: RecommendedProperty,
+  category: string
+): string[] {
+  const reasons: string[] = [];
 
   switch (category) {
     case "popular":
-      if (property.view_count > 100) {
+      if ((property.view_count ?? 0) > 100) {
         reasons.push("Highly viewed");
       }
-      if (property.average_rating >= 4.5) {
+      if ((property.average_rating ?? 0) >= 4.5) {
         reasons.push("Excellent rating");
       }
-      if (property.review_count > 10) {
+      if ((property.review_count ?? 0) > 10) {
         reasons.push("Many positive reviews");
       }
       break;
@@ -477,7 +516,7 @@ function generateReasons(property: unknown, category: string): string[] {
 
     case "nearby":
       reasons.push("Close to your location");
-      if (property.average_rating >= 4.0) {
+      if ((property.average_rating ?? 0) >= 4.0) {
         reasons.push("Well-rated nearby option");
       }
       break;

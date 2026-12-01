@@ -2,7 +2,7 @@
 
 import { useRouter, useSearchParams, usePathname } from "next/navigation";
 import { useCallback, useMemo } from "react";
-import { SearchFilters } from "@/types";
+import { PropertyType, SearchFilters } from "@/types";
 
 // Hook for managing pagination URL parameters
 export function usePaginationRouter() {
@@ -229,7 +229,7 @@ export function useFilterRouter() {
     // Property types
     const propertyTypes = searchParams.getAll("propertyType");
     if (propertyTypes.length > 0) {
-      filters.propertyTypes = propertyTypes as string[];
+      filters.propertyTypes = propertyTypes as PropertyType[];
     }
 
     // Boolean filters

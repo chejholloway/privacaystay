@@ -131,8 +131,12 @@ export function useSearchIntegration(options: SearchIntegrationOptions = {}) {
       ];
 
       const hasSignificantChange = significantFields.some((field) => {
-        const oldValue = (currentFilters as Record<string, unknown>)[field];
-        const newValue = (newFilters as Record<string, unknown>)[field];
+        const oldValue = (currentFilters as unknown as Record<string, unknown>)[
+          field
+        ];
+        const newValue = (newFilters as unknown as Record<string, unknown>)[
+          field
+        ];
 
         // Handle array comparisons
         if (Array.isArray(oldValue) && Array.isArray(newValue)) {

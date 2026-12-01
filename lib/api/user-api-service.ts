@@ -5,6 +5,7 @@
 
 import { BaseAPIService, APIError, APIResponse } from "./base-api-service";
 import { supabase } from "@/lib/supabase";
+import type { AuthUser } from "@supabase/supabase-js";
 import { User } from "@/types";
 
 // User profile update parameters
@@ -452,11 +453,13 @@ export class UserAPIService extends BaseAPIService {
   /**
    * Create user from auth user (for existing auth users without profile)
    */
-  private static async createUserFromAuth(authUser: unknown): Promise<User> {
+  private static async createUserFromAuth(authUser: AuthUser): Promise<User> {
     return this.createUserProfile(authUser.id, {
-      email: authUser.email,
+      email: authUser.email ?? "",
       full_name:
-        authUser.user_metadata?.full_name || authUser.email.split("@")[0],
+        authUser.user_metadata?.full_name ||
+        authUser.email?.split("@")[0] ||
+        "",
     });
   }
 

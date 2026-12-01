@@ -2,7 +2,7 @@
 
 import { useCallback, useMemo } from "react";
 import { useSearch } from "@/contexts/search-context";
-import { SearchFilters, PropertyMarker } from "@/types/search";
+import { PropertyMarker, PropertyType, SearchFilters } from "@/types/search";
 import { Property } from "@/types";
 import {
   propertiesToMarkers,
@@ -19,16 +19,18 @@ export function useSearchOperations() {
   const applyQuickFilter = useCallback(
     (filterType: string, value: unknown) => {
       switch (filterType) {
-        case "price_range":
+        case "price_range": {
+          const range = value as { min: number; max: number };
           search.updateFilters({
-            minPrice: value.min,
-            maxPrice: value.max,
+            minPrice: range.min,
+            maxPrice: range.max,
           });
           break;
+        }
 
         case "property_type":
           search.updateFilters({
-            propertyTypes: [value],
+            propertyTypes: [value as PropertyType],
           });
           break;
 
@@ -92,7 +94,13 @@ export function useSearchOperations() {
   const searchByAmenities = useCallback(
     async (amenities: string[], category: string = "essentials") => {
       const filterUpdate: Partial<SearchFilters> = {};
-      filterUpdate[category as keyof SearchFilters] = amenities as string[];
+      const amenityKey = category as
+        | "essentials"
+        | "features"
+        | "locationFeatures"
+        | "safety"
+        | "accessibility";
+      filterUpdate[amenityKey] = amenities;
       search.updateFilters(filterUpdate);
       await search.search();
     },
@@ -217,7 +225,9 @@ export function useSearchOperations() {
       if (filters.propertyTypes && filters.propertyTypes.length > 0) {
         if (
           !property.property_type ||
-          !filters.propertyTypes.includes(property.property_type as string)
+          !filters.propertyTypes.includes(
+            property.property_type as PropertyType
+          )
         ) {
           return false;
         }
@@ -401,7 +411,9 @@ export function useSearchOperations() {
     hasResults: search.state.results.length > 0,
     resultCount: search.state.results.length,
     hasFilters: Object.keys(search.state.filters).some((key) => {
-      const value = (search.state.filters as Record<string, unknown>)[key];
+      const value = (
+        search.state.filters as unknown as Record<string, unknown>
+      )[key];
       return (
         value !== undefined &&
         value !== null &&

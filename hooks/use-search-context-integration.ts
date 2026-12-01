@@ -7,7 +7,7 @@ import { useCallback, useMemo } from "react";
 import { useSearch } from "@/contexts/search-context";
 import { useEnhancedSearch } from "@/contexts/enhanced-search-context";
 import { useSearchIntegration } from "@/hooks/use-search-integration";
-import { SearchFilters } from "@/types";
+import { Property, SavedSearch, SearchFilters } from "@/types";
 
 export interface SearchContextIntegrationOptions {
   preferQuerySearch?: boolean;
@@ -176,21 +176,29 @@ export function useSearchContextIntegration(
       const isFavorited = legacySearch.state.favorites.includes(propertyId);
 
       // Optimistic update - add/remove from favorites list
-      enhancedSearch.updatePropertyInCache(propertyId, (property) => ({
-        ...property,
-        // Add a temporary flag to track favorite status in cache
-        _isFavorited: !isFavorited,
-      }));
+      enhancedSearch.updatePropertyInCache(
+        propertyId,
+        (property) =>
+          ({
+            ...property,
+            // Add a temporary flag to track favorite status in cache
+            _isFavorited: !isFavorited,
+          }) as Property
+      );
 
       try {
         // Perform actual favorite toggle
         await legacySearch.toggleFavorite(propertyId);
       } catch (error) {
         // Revert optimistic update on error
-        enhancedSearch.updatePropertyInCache(propertyId, (property) => ({
-          ...property,
-          _isFavorited: isFavorited, // Revert to original state
-        }));
+        enhancedSearch.updatePropertyInCache(
+          propertyId,
+          (property) =>
+            ({
+              ...property,
+              _isFavorited: isFavorited, // Revert to original state
+            }) as Property
+        );
         throw error;
       }
     },
@@ -209,7 +217,7 @@ export function useSearchContextIntegration(
 
   // Apply saved search
   const applySavedSearch = useCallback(
-    (savedSearch: unknown) => {
+    (savedSearch: SavedSearch) => {
       legacySearch.applySavedSearch(savedSearch);
       enhancedSearch.invalidateSearchCache();
     },

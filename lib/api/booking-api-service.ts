@@ -10,7 +10,10 @@ import {
   APIResponse,
 } from "./base-api-service";
 import { supabase } from "@/lib/supabase";
+import type { PostgrestFilterBuilder } from "@supabase/supabase-js";
 import { Booking, BookingFilters } from "@/types";
+
+type BookingQueryBuilder = PostgrestFilterBuilder<any, any, any, any>;
 
 // Booking creation parameters
 export interface CreateBookingParams {
@@ -567,10 +570,10 @@ export class BookingAPIService extends BaseAPIService {
   /**
    * Apply booking filters to query
    */
-  private static applyBookingFilters(
-    query: unknown,
+  private static applyBookingFilters<T extends BookingQueryBuilder>(
+    query: T,
     filters: BookingFilters
-  ): unknown {
+  ): T {
     if (filters.status) {
       query = query.eq("status", filters.status);
     }
