@@ -76,24 +76,44 @@ export function PropertyGrid({
   return (
     <div className={className}>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {properties.slice(0, pageSize).map((property, index) => (
+        {properties.map((property, index) => (
           <PropertyListErrorBoundary key={property.id}>
             <PropertyCardGrid
               property={property}
-              priority={index < 6} // Prioritize first 6 images for LCP
-              index={index} // Pass index for optimization decisions
+              priority={index < 6}
+              index={index}
             />
           </PropertyListErrorBoundary>
         ))}
       </div>
 
+      {loading && (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
+          {[...Array(pageSize)].map((_, i) => (
+            <div key={`loading-${i}`} className="animate-pulse">
+              <div className="bg-slate-200 h-48 rounded-t-lg"></div>
+              <div className="bg-white p-4 rounded-b-lg space-y-3 border border-t-0">
+                <div className="h-4 bg-slate-200 rounded w-3/4"></div>
+                <div className="h-3 bg-slate-200 rounded w-1/2"></div>
+                <div className="flex space-x-4">
+                  <div className="h-3 bg-slate-200 rounded w-12"></div>
+                  <div className="h-3 bg-slate-200 rounded w-12"></div>
+                  <div className="h-3 bg-slate-200 rounded w-12"></div>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
       {hasMore && onLoadMore && (
-        <div className="mt-8 text-center">
+        <div className="flex justify-center mt-8">
           <button
             onClick={onLoadMore}
-            className="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+            disabled={loading}
+            className="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors disabled:bg-slate-400 disabled:cursor-not-allowed"
           >
-            Load More Properties
+            {loading ? "Loading..." : "Load More Properties"}
           </button>
         </div>
       )}

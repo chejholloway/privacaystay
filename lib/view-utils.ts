@@ -32,8 +32,8 @@ export const viewUtils = {
 
     try {
       sessionStorage.setItem(VIEW_PREFERENCE_KEY, view);
-    } catch (_error) {
-      // Warning: "Failed to save view preference:", error
+    } catch (error) {
+      console.warn("Failed to save view preference:", error);
     }
   },
 
@@ -47,8 +47,8 @@ export const viewUtils = {
 
     try {
       sessionStorage.removeItem(VIEW_PREFERENCE_KEY);
-    } catch (_error) {
-      // Warning: "Failed to clear view preference:", error
+    } catch (error) {
+      console.warn("Failed to clear view preference:", error);
     }
   },
 

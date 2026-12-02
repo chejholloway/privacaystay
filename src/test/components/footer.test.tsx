@@ -24,7 +24,7 @@ describe("Footer Component", () => {
 
     // Copyright
     expect(
-      screen.getByText("© 2024 Private Stays. All rights reserved.")
+      screen.getByText("© 2025 Private Stays. All rights reserved.")
     ).toBeInTheDocument();
   });
 
@@ -34,7 +34,7 @@ describe("Footer Component", () => {
     // Should have brand and copyright only
     expect(screen.getByText("Private Stays")).toBeInTheDocument();
     expect(
-      screen.getByText("© 2024 Private Stays. All rights reserved.")
+      screen.getByText("© 2025 Private Stays. All rights reserved.")
     ).toBeInTheDocument();
 
     // Should not have detailed sections
@@ -49,7 +49,7 @@ describe("Footer Component", () => {
     expect(
       screen.getByRole("link", { name: "Browse Properties" })
     ).toHaveAttribute("href", "/");
-    expect(screen.getByRole("link", { name: "My Bookings" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "My Trips" })).toHaveAttribute(
       "href",
       "/bookings"
     );
@@ -57,9 +57,9 @@ describe("Footer Component", () => {
       "href",
       "/messages"
     );
-    expect(screen.getByRole("link", { name: "Profile" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Wishlist" })).toHaveAttribute(
       "href",
-      "/profile"
+      "/favorites"
     );
   });
 
@@ -69,6 +69,10 @@ describe("Footer Component", () => {
     expect(
       screen.getByRole("link", { name: "Manage Listings" })
     ).toHaveAttribute("href", "/host/properties");
+    expect(screen.getByRole("link", { name: "Add Property" })).toHaveAttribute(
+      "href",
+      "/host/properties/new"
+    );
     expect(screen.getByRole("link", { name: "Calendar" })).toHaveAttribute(
       "href",
       "/host/calendar"
@@ -77,9 +81,10 @@ describe("Footer Component", () => {
       "href",
       "/host/earnings"
     );
-    expect(
-      screen.getByRole("link", { name: "Host Resources" })
-    ).toHaveAttribute("href", "/host/resources");
+    expect(screen.getByRole("link", { name: "Resources" })).toHaveAttribute(
+      "href",
+      "/host/resources"
+    );
   });
 
   it("renders all support and legal links", () => {
@@ -129,14 +134,10 @@ describe("Footer Component", () => {
 
     // Check for responsive grid classes
     const gridContainer = container.querySelector(".grid");
-    expect(gridContainer).toHaveClass(
-      "grid-cols-1",
-      "md:grid-cols-2",
-      "lg:grid-cols-4"
-    );
+    expect(gridContainer).toHaveClass("grid-cols-1", "md:grid-cols-4", "gap-8");
 
     // Check for responsive flex classes in bottom bar
-    const bottomBar = container.querySelector(".border-t.border-slate-200");
+    const bottomBar = container.querySelector(".border-t.mt-8.pt-8");
     expect(bottomBar?.firstElementChild).toHaveClass("flex-col", "md:flex-row");
   });
 

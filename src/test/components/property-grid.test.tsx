@@ -78,7 +78,7 @@ describe("PropertyGrid Component", () => {
 
     expect(screen.getByText("No properties found")).toBeInTheDocument();
     expect(
-      screen.getByText(/try adjusting your search criteria/i)
+      screen.getByText(/try adjusting your filters or search terms/i)
     ).toBeInTheDocument();
   });
 
