@@ -307,7 +307,7 @@ export default function HostTemplatesPage() {
   const [editingTemplate, setEditingTemplate] =
     useState<MessageTemplate | null>(null);
 
-  const { templates, loadTemplates } = useMessaging({
+  const { templates } = useMessaging({
     userId: user?.id || "",
     autoLoad: true,
   });

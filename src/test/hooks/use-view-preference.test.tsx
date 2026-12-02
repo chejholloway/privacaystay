@@ -177,7 +177,7 @@ describe("useViewPreference Hook", () => {
   it("provides stable function references", () => {
     const { result, rerender } = renderHook(() => useViewPreference("grid"));
 
-    const initialSetViewPreference = result.current.setViewPreference;
+    const _initialSetViewPreference = result.current.setViewPreference;
 
     rerender();
 

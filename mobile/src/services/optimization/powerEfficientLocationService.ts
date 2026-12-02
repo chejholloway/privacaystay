@@ -1,14 +1,14 @@
-import * as Location from 'expo-location';
-import { AppState, AppStateStatus } from 'react-native';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { batteryOptimizer } from './BatteryOptimizer';
-import { NetworkService } from '../networkService';
+import * as Location from "expo-location";
+import { AppState, AppStateStatus } from "react-native";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { batteryOptimizer } from "./BatteryOptimizer";
+import { NetworkService } from "../networkService";
 import {
   LocationService,
   LocationInfo,
   LocationCoordinates,
-} from '../locationService';
-import { logger } from '../logging/Logger';
+} from "../locationService";
+import { logger } from "../logging/Logger";
 
 export interface LocationTrackingConfig {
   enableAdaptiveAccuracy: boolean;
@@ -23,7 +23,7 @@ export interface LocationUpdate {
   location: LocationInfo;
   timestamp: number;
   accuracy: number;
-  source: 'gps' | 'network' | 'passive' | 'cached';
+  source: "gps" | "network" | "passive" | "cached";
   batteryLevel?: number;
   networkType?: string;
 }
@@ -52,8 +52,8 @@ class PowerEfficientLocationService {
   private isTracking: boolean = false;
   private trackingListeners: ((update: LocationUpdate) => void)[] = [];
 
-  private readonly LOCATION_CACHE_KEY = '@cached_location';
-  private readonly CONFIG_CACHE_KEY = '@location_config';
+  private readonly LOCATION_CACHE_KEY = "@cached_location";
+  private readonly CONFIG_CACHE_KEY = "@location_config";
   private readonly MAX_HISTORY_SIZE = 50;
 
   private constructor() {
@@ -87,15 +87,15 @@ class PowerEfficientLocationService {
       await this.loadCachedLocation();
 
       // Set up app state monitoring
-      AppState.addEventListener('change', this.handleAppStateChange.bind(this));
+      AppState.addEventListener("change", this.handleAppStateChange.bind(this));
 
       // Monitor battery optimization changes
       batteryOptimizer.addListener(this.handleOptimizationChange.bind(this));
 
-      logger.info('Power-efficient location service initialized');
+      logger.info("Power-efficient location service initialized");
     } catch (error) {
       logger.error(
-        'Failed to initialize power-efficient location service:',
+        "Failed to initialize power-efficient location service:",
         error
       );
     }
@@ -103,7 +103,7 @@ class PowerEfficientLocationService {
 
   private handleAppStateChange(nextAppState: AppStateStatus): void {
     const wasActive = this.isAppActive;
-    this.isAppActive = nextAppState === 'active';
+    this.isAppActive = nextAppState === "active";
 
     if (wasActive !== this.isAppActive) {
       if (this.isTracking) {
@@ -151,11 +151,11 @@ class PowerEfficientLocationService {
       );
 
       this.isTracking = true;
-      logger.info('Power-efficient location tracking started', trackingConfig);
+      logger.info("Power-efficient location tracking started", trackingConfig);
 
       return true;
     } catch (error) {
-      logger.error('Failed to start location tracking:', error);
+      logger.error("Failed to start location tracking:", error);
       return false;
     }
   }
@@ -167,12 +167,12 @@ class PowerEfficientLocationService {
     }
 
     this.isTracking = false;
-    logger.info('Location tracking stopped');
+    logger.info("Location tracking stopped");
   }
 
   private getOptimalTrackingConfig(userOptions: any): Location.LocationOptions {
     const optimizationState = batteryOptimizer.getOptimizationState();
-    const baseConfig: Location.LocationOptions = {
+    let baseConfig: Location.LocationOptions = {
       accuracy: Location.Accuracy.Balanced,
       timeInterval: 30000, // 30 seconds
       distanceInterval: this.config.minDistanceThreshold,
@@ -215,7 +215,7 @@ class PowerEfficientLocationService {
     const optimizedConfig = { ...config };
 
     switch (optimizationState.optimizationLevel) {
-      case 'aggressive':
+      case "aggressive":
         optimizedConfig.accuracy = Location.Accuracy.Low;
         optimizedConfig.timeInterval = Math.max(
           optimizedConfig.timeInterval! * 4,
@@ -227,7 +227,7 @@ class PowerEfficientLocationService {
         ); // Min 200m
         break;
 
-      case 'conservative':
+      case "conservative":
         optimizedConfig.accuracy = Location.Accuracy.Balanced;
         optimizedConfig.timeInterval = Math.max(
           optimizedConfig.timeInterval! * 2,
@@ -311,7 +311,7 @@ class PowerEfficientLocationService {
           }
         } catch (error) {
           // Ignore geocoding errors to avoid blocking location updates
-          logger.debug('Geocoding failed for location update:', error);
+          logger.debug("Geocoding failed for location update:", error);
         }
       }
 
@@ -343,30 +343,30 @@ class PowerEfficientLocationService {
       // Notify listeners
       this.notifyListeners(update);
 
-      logger.debug('Location update processed', {
+      logger.debug("Location update processed", {
         lat: location.latitude,
         lng: location.longitude,
         accuracy: update.accuracy,
         source: update.source,
       });
     } catch (error) {
-      logger.error('Error processing location update:', error);
+      logger.error("Error processing location update:", error);
     }
   }
 
   private determineLocationSource(
     locationData: Location.LocationObject
-  ): 'gps' | 'network' | 'passive' {
+  ): "gps" | "network" | "passive" {
     // This is a simplified determination - in practice, you might have more sophisticated logic
     if (locationData.coords.accuracy && locationData.coords.accuracy < 20) {
-      return 'gps';
+      return "gps";
     } else if (
       locationData.coords.accuracy &&
       locationData.coords.accuracy < 100
     ) {
-      return 'network';
+      return "network";
     } else {
-      return 'passive';
+      return "passive";
     }
   }
 
@@ -447,11 +447,11 @@ class PowerEfficientLocationService {
   }
 
   private notifyListeners(update: LocationUpdate): void {
-    this.trackingListeners.forEach(listener => {
+    this.trackingListeners.forEach((listener) => {
       try {
         listener(update);
       } catch (error) {
-        logger.error('Location listener error:', error);
+        logger.error("Location listener error:", error);
       }
     });
   }
@@ -512,7 +512,7 @@ class PowerEfficientLocationService {
       const freshLocation = await Promise.race([
         this.locationService.getCurrentLocation(),
         new Promise<null>((_, reject) =>
-          setTimeout(() => reject(new Error('Location timeout')), timeout)
+          setTimeout(() => reject(new Error("Location timeout")), timeout)
         ),
       ]);
 
@@ -521,7 +521,7 @@ class PowerEfficientLocationService {
           location: freshLocation,
           timestamp: Date.now(),
           accuracy: 0, // Unknown accuracy for manual fetch
-          source: 'gps',
+          source: "gps",
         };
 
         this.lastKnownLocation = update;
@@ -529,7 +529,7 @@ class PowerEfficientLocationService {
         return update;
       }
     } catch (error) {
-      logger.warn('Failed to get fresh location:', error);
+      logger.warn("Failed to get fresh location:", error);
     }
 
     // Fallback to any cached location if allowed
@@ -565,7 +565,7 @@ class PowerEfficientLocationService {
 
   public getLocationHistory(since?: number): LocationUpdate[] {
     if (since) {
-      return this.locationHistory.filter(update => update.timestamp >= since);
+      return this.locationHistory.filter((update) => update.timestamp >= since);
     }
     return [...this.locationHistory];
   }
@@ -592,7 +592,7 @@ class PowerEfficientLocationService {
         this.config = { ...this.config, ...JSON.parse(stored) };
       }
     } catch (error) {
-      logger.error('Failed to load location configuration:', error);
+      logger.error("Failed to load location configuration:", error);
     }
   }
 
@@ -603,7 +603,7 @@ class PowerEfficientLocationService {
         JSON.stringify(this.config)
       );
     } catch (error) {
-      logger.error('Failed to save location configuration:', error);
+      logger.error("Failed to save location configuration:", error);
     }
   }
 
@@ -614,7 +614,7 @@ class PowerEfficientLocationService {
         this.lastKnownLocation = JSON.parse(stored);
       }
     } catch (error) {
-      logger.error('Failed to load cached location:', error);
+      logger.error("Failed to load cached location:", error);
     }
   }
 
@@ -625,7 +625,7 @@ class PowerEfficientLocationService {
         JSON.stringify(update)
       );
     } catch (error) {
-      logger.error('Failed to cache location:', error);
+      logger.error("Failed to cache location:", error);
     }
   }
 
@@ -635,7 +635,7 @@ class PowerEfficientLocationService {
     this.geofenceRegions.clear();
     this.locationHistory = [];
 
-    logger.info('Power-efficient location service cleaned up');
+    logger.info("Power-efficient location service cleaned up");
   }
 }
 

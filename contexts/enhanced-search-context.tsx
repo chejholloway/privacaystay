@@ -94,7 +94,7 @@ export function EnhancedSearchProvider({
   const optimisticSearch = useOptimisticSearch();
 
   // Wrapper for usePropertySearch hook to integrate with context
-  const createQuerySearch = useCallback(
+  const _createQuerySearch = useCallback(
     (filters: SearchFilters, page: number = 1, limit: number = 9) => {
       // Return search configuration instead of calling hook
       return {

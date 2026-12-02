@@ -543,7 +543,7 @@ export async function GET(request: NextRequest) {
       executionTime: 300,
       searchId: `search_${Date.now()}`,
     });
-  } catch (error) {
+  } catch (_error) {
     // Error: "Search API error:", error
     return NextResponse.json(
       { error: "Internal server error" },

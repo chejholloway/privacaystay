@@ -51,13 +51,7 @@ export default function HostCalendarPage() {
   const [selectedPropertyId, setSelectedPropertyId] = useState<string>("");
   const [loading, setLoading] = useState(true);
 
-  const {
-    stats,
-    upcomingBookings,
-    loading: availabilityLoading,
-    error,
-    refresh,
-  } = useAvailabilityManagement({
+  const { stats, upcomingBookings } = useAvailabilityManagement({
     propertyId: selectedPropertyId,
     autoLoad: true,
   });
@@ -89,7 +83,7 @@ export default function HostCalendarPage() {
       if (data && data.length > 0 && !selectedPropertyId) {
         setSelectedPropertyId(data[0].id);
       }
-    } catch (error) {
+    } catch (_error) {
       // Error: "Error loading properties:", error
       toast({
         variant: "destructive",

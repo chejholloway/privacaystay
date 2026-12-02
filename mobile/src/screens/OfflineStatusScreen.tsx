@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 import {
   View,
   Text,
@@ -7,26 +7,26 @@ import {
   TouchableOpacity,
   Alert,
   RefreshControl,
-} from 'react-native';
-import { useSelector } from 'react-redux';
-import { Ionicons } from '@expo/vector-icons';
+} from "react-native";
+import { useSelector } from "react-redux";
+import { Ionicons } from "@expo/vector-icons";
 import {
   selectNetworkStatus,
   selectQueuedActions,
   selectSyncStatus,
   selectCacheStats,
   selectOfflineSettings,
-} from '../store/slices/offlineSlice';
-import { useOfflineActions } from '../hooks/useOfflineActions';
-import { QueuedActionsList } from '../components/offline/QueuedActionsList';
-import { SyncProgress } from '../components/offline/SyncProgress';
+} from "../store/slices/offlineSlice";
+import { useOfflineActions } from "../hooks/useOfflineActions";
+import { QueuedActionsList } from "../components/offline/QueuedActionsList";
+import { SyncProgress } from "../components/offline/SyncProgress";
 
 export const OfflineStatusScreen: React.FC = () => {
   const networkStatus = useSelector(selectNetworkStatus);
   const queuedActions = useSelector(selectQueuedActions);
   const syncStatus = useSelector(selectSyncStatus);
   const cacheStats = useSelector(selectCacheStats);
-  const offlineSettings = useSelector(selectOfflineSettings);
+  const _offlineSettings = useSelector(selectOfflineSettings);
 
   const {
     triggerSync,
@@ -53,8 +53,8 @@ export const OfflineStatusScreen: React.FC = () => {
   const handleSyncAll = async () => {
     if (!networkStatus.isConnected) {
       Alert.alert(
-        'No Connection',
-        'Please check your internet connection and try again.'
+        "No Connection",
+        "Please check your internet connection and try again."
       );
       return;
     }
@@ -66,13 +66,13 @@ export const OfflineStatusScreen: React.FC = () => {
 
   const handleClearAll = () => {
     Alert.alert(
-      'Clear All Actions',
-      'Are you sure you want to clear all pending actions? This cannot be undone.',
+      "Clear All Actions",
+      "Are you sure you want to clear all pending actions? This cannot be undone.",
       [
-        { text: 'Cancel', style: 'cancel' },
+        { text: "Cancel", style: "cancel" },
         {
-          text: 'Clear All',
-          style: 'destructive',
+          text: "Clear All",
+          style: "destructive",
           onPress: clearAllActions,
         },
       ]
@@ -81,18 +81,18 @@ export const OfflineStatusScreen: React.FC = () => {
 
   const handleClearFailed = () => {
     if (failedActions.length === 0) {
-      Alert.alert('No Failed Actions', 'There are no failed actions to clear.');
+      Alert.alert("No Failed Actions", "There are no failed actions to clear.");
       return;
     }
 
     Alert.alert(
-      'Clear Failed Actions',
+      "Clear Failed Actions",
       `Clear ${failedActions.length} failed actions?`,
       [
-        { text: 'Cancel', style: 'cancel' },
+        { text: "Cancel", style: "cancel" },
         {
-          text: 'Clear Failed',
-          style: 'destructive',
+          text: "Clear Failed",
+          style: "destructive",
           onPress: clearFailedActionsOnly,
         },
       ]
@@ -100,24 +100,24 @@ export const OfflineStatusScreen: React.FC = () => {
   };
 
   const formatBytes = (bytes: number) => {
-    if (bytes === 0) return '0 B';
+    if (bytes === 0) return "0 B";
     const k = 1024;
-    const sizes = ['B', 'KB', 'MB', 'GB'];
+    const sizes = ["B", "KB", "MB", "GB"];
     const i = Math.floor(Math.log(bytes) / Math.log(k));
-    return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+    return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + " " + sizes[i];
   };
 
   const getConnectionIcon = () => {
-    if (!networkStatus.isConnected) return 'cloud-offline';
-    if (networkStatus.type === 'wifi') return 'wifi';
-    if (networkStatus.type === 'cellular') return 'cellular';
-    return 'cloud-done';
+    if (!networkStatus.isConnected) return "cloud-offline";
+    if (networkStatus.type === "wifi") return "wifi";
+    if (networkStatus.type === "cellular") return "cellular";
+    return "cloud-done";
   };
 
   const getConnectionColor = () => {
-    if (!networkStatus.isConnected) return '#FF6B6B';
-    if (networkStatus.isInternetReachable) return '#4CAF50';
-    return '#FF9800';
+    if (!networkStatus.isConnected) return "#FF6B6B";
+    if (networkStatus.isInternetReachable) return "#4CAF50";
+    return "#FF9800";
   };
 
   return (
@@ -145,9 +145,9 @@ export const OfflineStatusScreen: React.FC = () => {
             <Text style={[styles.statusText, { color: getConnectionColor() }]}>
               {networkStatus.isConnected
                 ? networkStatus.isInternetReachable
-                  ? 'Online'
-                  : 'Connected (No Internet)'
-                : 'Offline'}
+                  ? "Online"
+                  : "Connected (No Internet)"
+                : "Offline"}
             </Text>
           </View>
 
@@ -157,7 +157,7 @@ export const OfflineStatusScreen: React.FC = () => {
             </Text>
             {networkStatus.isWifiEnabled !== undefined && (
               <Text style={styles.statusDetail}>
-                WiFi: {networkStatus.isWifiEnabled ? 'Enabled' : 'Disabled'}
+                WiFi: {networkStatus.isWifiEnabled ? "Enabled" : "Disabled"}
               </Text>
             )}
           </View>
@@ -173,7 +173,7 @@ export const OfflineStatusScreen: React.FC = () => {
             <Text style={styles.syncValue}>
               {syncStatus.lastSyncTime
                 ? new Date(syncStatus.lastSyncTime).toLocaleString()
-                : 'Never'}
+                : "Never"}
             </Text>
           </View>
 
@@ -195,12 +195,12 @@ export const OfflineStatusScreen: React.FC = () => {
             disabled={!networkStatus.isConnected || syncStatus.isActive}
           >
             <Ionicons
-              name={syncStatus.isActive ? 'hourglass' : 'refresh'}
+              name={syncStatus.isActive ? "hourglass" : "refresh"}
               size={16}
               color="white"
             />
             <Text style={styles.syncButtonText}>
-              {syncStatus.isActive ? 'Syncing...' : 'Sync Now'}
+              {syncStatus.isActive ? "Syncing..." : "Sync Now"}
             </Text>
           </TouchableOpacity>
         </View>
@@ -216,14 +216,14 @@ export const OfflineStatusScreen: React.FC = () => {
           </View>
 
           <View style={styles.statCard}>
-            <Text style={[styles.statNumber, { color: '#4CAF50' }]}>
+            <Text style={[styles.statNumber, { color: "#4CAF50" }]}>
               {pendingActions.length}
             </Text>
             <Text style={styles.statLabel}>Pending</Text>
           </View>
 
           <View style={styles.statCard}>
-            <Text style={[styles.statNumber, { color: '#FF6B6B' }]}>
+            <Text style={[styles.statNumber, { color: "#FF6B6B" }]}>
               {failedActions.length}
             </Text>
             <Text style={styles.statLabel}>Failed</Text>
@@ -290,44 +290,44 @@ export const OfflineStatusScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F5F5F5',
+    backgroundColor: "#F5F5F5",
   },
   section: {
     marginBottom: 16,
   },
   sectionTitle: {
     fontSize: 18,
-    fontWeight: '600',
-    color: '#333',
+    fontWeight: "600",
+    color: "#333",
     marginBottom: 12,
     paddingHorizontal: 16,
   },
   sectionHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
     paddingHorizontal: 16,
     marginBottom: 12,
   },
   statusCard: {
-    backgroundColor: 'white',
+    backgroundColor: "white",
     marginHorizontal: 16,
     padding: 16,
     borderRadius: 8,
-    shadowColor: '#000',
+    shadowColor: "#000",
     shadowOffset: { width: 0, height: 1 },
     shadowOpacity: 0.1,
     shadowRadius: 2,
     elevation: 2,
   },
   statusHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     marginBottom: 12,
   },
   statusText: {
     fontSize: 16,
-    fontWeight: '600',
+    fontWeight: "600",
     marginLeft: 8,
   },
   statusDetails: {
@@ -335,54 +335,54 @@ const styles = StyleSheet.create({
   },
   statusDetail: {
     fontSize: 14,
-    color: '#666',
+    color: "#666",
     marginBottom: 4,
   },
   syncInfo: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
     marginBottom: 8,
   },
   syncLabel: {
     fontSize: 14,
-    color: '#666',
+    color: "#666",
   },
   syncValue: {
     fontSize: 14,
-    fontWeight: '500',
-    color: '#333',
+    fontWeight: "500",
+    color: "#333",
   },
   syncButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: '#007AFF',
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: "#007AFF",
     paddingVertical: 10,
     borderRadius: 6,
     marginTop: 8,
   },
   syncButtonDisabled: {
-    backgroundColor: '#CCCCCC',
+    backgroundColor: "#CCCCCC",
   },
   syncButtonText: {
-    color: 'white',
+    color: "white",
     fontSize: 14,
-    fontWeight: '600',
+    fontWeight: "600",
     marginLeft: 6,
   },
   statsGrid: {
-    flexDirection: 'row',
+    flexDirection: "row",
     paddingHorizontal: 16,
   },
   statCard: {
     flex: 1,
-    backgroundColor: 'white',
+    backgroundColor: "white",
     padding: 16,
     borderRadius: 8,
-    alignItems: 'center',
+    alignItems: "center",
     marginHorizontal: 4,
-    shadowColor: '#000',
+    shadowColor: "#000",
     shadowOffset: { width: 0, height: 1 },
     shadowOpacity: 0.1,
     shadowRadius: 2,
@@ -390,32 +390,32 @@ const styles = StyleSheet.create({
   },
   statNumber: {
     fontSize: 24,
-    fontWeight: 'bold',
-    color: '#333',
+    fontWeight: "bold",
+    color: "#333",
     marginBottom: 4,
   },
   statLabel: {
     fontSize: 12,
-    color: '#666',
-    textAlign: 'center',
+    color: "#666",
+    textAlign: "center",
   },
   cacheInfo: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
     marginBottom: 8,
   },
   cacheLabel: {
     fontSize: 14,
-    color: '#666',
+    color: "#666",
   },
   cacheValue: {
     fontSize: 14,
-    fontWeight: '500',
-    color: '#333',
+    fontWeight: "500",
+    color: "#333",
   },
   actionButtons: {
-    flexDirection: 'row',
+    flexDirection: "row",
   },
   actionButton: {
     paddingHorizontal: 12,
@@ -424,14 +424,14 @@ const styles = StyleSheet.create({
     marginLeft: 8,
   },
   clearFailedButton: {
-    backgroundColor: '#FF9800',
+    backgroundColor: "#FF9800",
   },
   clearAllButton: {
-    backgroundColor: '#FF6B6B',
+    backgroundColor: "#FF6B6B",
   },
   actionButtonText: {
-    color: 'white',
+    color: "white",
     fontSize: 12,
-    fontWeight: '600',
+    fontWeight: "600",
   },
 });

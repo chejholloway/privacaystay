@@ -43,7 +43,7 @@ export const useIntegratedNotifications =
   (): UseIntegratedNotificationsReturn => {
     const dispatch = useAppDispatch();
     const { isAuthenticated } = useAppSelector((state) => state.auth);
-    const notificationState = useAppSelector((state) => state.notifications);
+    const _notificationState = useAppSelector((state) => state.notifications);
 
     // Local notification hooks
     const localNotifications = useNotifications();

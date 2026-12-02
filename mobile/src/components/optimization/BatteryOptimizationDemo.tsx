@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState } from "react";
 import {
   View,
   Text,
@@ -7,13 +7,13 @@ import {
   TouchableOpacity,
   Switch,
   Alert,
-} from 'react-native';
+} from "react-native";
 import {
   useBatteryOptimization,
   useComponentBatteryOptimization,
   useOptimizedApi,
   useOptimizedLocation,
-} from '../../hooks/useBatteryOptimization';
+} from "../../hooks/useBatteryOptimization";
 
 export const BatteryOptimizationDemo: React.FC = () => {
   const {
@@ -29,7 +29,7 @@ export const BatteryOptimizationDemo: React.FC = () => {
     shouldEnableAnimations,
     shouldPreloadImages,
     getUpdateInterval,
-  } = useComponentBatteryOptimization('BatteryOptimizationDemo');
+  } = useComponentBatteryOptimization("BatteryOptimizationDemo");
 
   const { get: apiGet, shouldBatchRequests } = useOptimizedApi();
 
@@ -48,40 +48,40 @@ export const BatteryOptimizationDemo: React.FC = () => {
   useEffect(() => {
     // Register a demo background task
     registerBackgroundTask({
-      id: 'demo_sync_task',
-      name: 'Demo Data Sync',
-      priority: 'medium',
+      id: "demo_sync_task",
+      name: "Demo Data Sync",
+      priority: "medium",
       interval: 60000, // 1 minute
       canRunInBackground: true,
       execute: async () => {
-        console.log('Demo background task executed');
+        console.log("Demo background task executed");
         // Simulate some work
-        await new Promise(resolve => setTimeout(resolve, 1000));
+        await new Promise((resolve) => setTimeout(resolve, 1000));
       },
     });
 
     // Register a demo refresh strategy
     registerRefreshStrategy({
-      id: 'demo_refresh_strategy',
-      name: 'Demo Data Refresh',
+      id: "demo_refresh_strategy",
+      name: "Demo Data Refresh",
       baseInterval: 30000, // 30 seconds
-      priority: 'medium',
+      priority: "medium",
       conditions: [
         {
-          type: 'app_state',
-          condition: 'background',
+          type: "app_state",
+          condition: "background",
           multiplier: 3, // 3x slower in background
         },
         {
-          type: 'battery',
-          condition: 'low',
+          type: "battery",
+          condition: "low",
           multiplier: 2, // 2x slower on low battery
         },
       ],
       refreshFunction: async () => {
-        console.log('Demo refresh strategy executed');
+        console.log("Demo refresh strategy executed");
         // Simulate data refresh
-        await new Promise(resolve => setTimeout(resolve, 500));
+        await new Promise((resolve) => setTimeout(resolve, 500));
       },
     });
 
@@ -93,8 +93,8 @@ export const BatteryOptimizationDemo: React.FC = () => {
   const handleUserInteraction = () => {
     updateUserActivity();
     Alert.alert(
-      'User Activity',
-      'User activity updated - this will affect refresh strategies'
+      "User Activity",
+      "User activity updated - this will affect refresh strategies"
     );
   };
 
@@ -106,19 +106,22 @@ export const BatteryOptimizationDemo: React.FC = () => {
   const handleApiTest = async () => {
     try {
       // This would make an optimized API request
-      const result = await apiGet(
-        'https://jsonplaceholder.typicode.com/posts/1',
+      const _result = await apiGet(
+        "https://jsonplaceholder.typicode.com/posts/1",
         {
-          priority: 'medium',
+          priority: "medium",
           maxAge: 60000, // Cache for 1 minute
         }
       );
       Alert.alert(
-        'API Test',
+        "API Test",
         `Request successful! Batching: ${shouldBatchRequests()}`
       );
     } catch (error) {
-      Alert.alert('API Test', `Request failed: ${error.message}`);
+      Alert.alert(
+        "API Test",
+        `Request failed: ${error instanceof Error ? error.message : String(error)}`
+      );
     }
   };
 
@@ -131,19 +134,19 @@ export const BatteryOptimizationDemo: React.FC = () => {
         enableBackgroundTracking: true,
       });
       if (!success) {
-        Alert.alert('Location Error', 'Failed to start location tracking');
+        Alert.alert("Location Error", "Failed to start location tracking");
       }
     }
   };
 
   const getOptimizationLevelColor = () => {
     switch (optimizationState.optimizationLevel) {
-      case 'aggressive':
-        return '#ff4444';
-      case 'conservative':
-        return '#ffaa00';
+      case "aggressive":
+        return "#ff4444";
+      case "conservative":
+        return "#ffaa00";
       default:
-        return '#44ff44';
+        return "#44ff44";
     }
   };
 
@@ -166,10 +169,10 @@ export const BatteryOptimizationDemo: React.FC = () => {
           </Text>
         </View>
         <Text style={styles.infoText}>
-          Low Battery: {optimizationState.isLowBattery ? 'Yes' : 'No'}
+          Low Battery: {optimizationState.isLowBattery ? "Yes" : "No"}
         </Text>
         <Text style={styles.infoText}>
-          Background Mode: {optimizationState.isBackgroundMode ? 'Yes' : 'No'}
+          Background Mode: {optimizationState.isBackgroundMode ? "Yes" : "No"}
         </Text>
         <Text style={styles.infoText}>
           Network: {optimizationState.networkType}
@@ -180,14 +183,14 @@ export const BatteryOptimizationDemo: React.FC = () => {
       <View style={styles.section}>
         <Text style={styles.sectionTitle}>Component Optimizations</Text>
         <Text style={styles.infoText}>
-          Expensive Content:{' '}
-          {shouldRenderExpensiveContent() ? 'Enabled' : 'Disabled'}
+          Expensive Content:{" "}
+          {shouldRenderExpensiveContent() ? "Enabled" : "Disabled"}
         </Text>
         <Text style={styles.infoText}>
-          Animations: {shouldEnableAnimations() ? 'Enabled' : 'Disabled'}
+          Animations: {shouldEnableAnimations() ? "Enabled" : "Disabled"}
         </Text>
         <Text style={styles.infoText}>
-          Image Preloading: {shouldPreloadImages() ? 'Enabled' : 'Disabled'}
+          Image Preloading: {shouldPreloadImages() ? "Enabled" : "Disabled"}
         </Text>
         <Text style={styles.infoText}>
           Update Interval: {getUpdateInterval(1000)}ms
@@ -206,7 +209,7 @@ export const BatteryOptimizationDemo: React.FC = () => {
       <View style={styles.section}>
         <Text style={styles.sectionTitle}>API Optimization</Text>
         <Text style={styles.infoText}>
-          Request Batching: {shouldBatchRequests() ? 'Enabled' : 'Disabled'}
+          Request Batching: {shouldBatchRequests() ? "Enabled" : "Disabled"}
         </Text>
         <TouchableOpacity style={styles.button} onPress={handleApiTest}>
           <Text style={styles.buttonText}>Test Optimized API Request</Text>
@@ -221,14 +224,14 @@ export const BatteryOptimizationDemo: React.FC = () => {
           <Switch value={isTracking} onValueChange={handleLocationToggle} />
         </View>
         <Text style={styles.infoText}>
-          High Accuracy: {shouldUseHighAccuracy() ? 'Enabled' : 'Disabled'}
+          High Accuracy: {shouldUseHighAccuracy() ? "Enabled" : "Disabled"}
         </Text>
         <Text style={styles.infoText}>
           Update Interval: {getOptimalUpdateInterval()}ms
         </Text>
         {currentLocation && (
           <Text style={styles.infoText}>
-            Current Location: {currentLocation.location.latitude.toFixed(4)},{' '}
+            Current Location: {currentLocation.location.latitude.toFixed(4)},{" "}
             {currentLocation.location.longitude.toFixed(4)}
           </Text>
         )}
@@ -283,21 +286,21 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     padding: 16,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: "#f5f5f5",
   },
   title: {
     fontSize: 24,
-    fontWeight: 'bold',
-    textAlign: 'center',
+    fontWeight: "bold",
+    textAlign: "center",
     marginBottom: 20,
-    color: '#333',
+    color: "#333",
   },
   section: {
-    backgroundColor: 'white',
+    backgroundColor: "white",
     padding: 16,
     marginBottom: 16,
     borderRadius: 8,
-    shadowColor: '#000',
+    shadowColor: "#000",
     shadowOffset: {
       width: 0,
       height: 2,
@@ -308,13 +311,13 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     fontSize: 18,
-    fontWeight: 'bold',
+    fontWeight: "bold",
     marginBottom: 12,
-    color: '#333',
+    color: "#333",
   },
   stateContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     marginBottom: 8,
   },
   statusIndicator: {
@@ -325,52 +328,52 @@ const styles = StyleSheet.create({
   },
   stateText: {
     fontSize: 16,
-    fontWeight: '600',
-    color: '#333',
+    fontWeight: "600",
+    color: "#333",
   },
   infoText: {
     fontSize: 14,
-    color: '#666',
+    color: "#666",
     marginBottom: 4,
   },
   expensiveContent: {
-    backgroundColor: '#e8f4fd',
+    backgroundColor: "#e8f4fd",
     padding: 12,
     borderRadius: 6,
     marginTop: 8,
   },
   expensiveText: {
     fontSize: 16,
-    textAlign: 'center',
-    color: '#0066cc',
+    textAlign: "center",
+    color: "#0066cc",
   },
   switchContainer: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
     marginBottom: 8,
   },
   button: {
-    backgroundColor: '#007AFF',
+    backgroundColor: "#007AFF",
     padding: 12,
     borderRadius: 6,
     marginTop: 8,
   },
   buttonText: {
-    color: 'white',
-    textAlign: 'center',
+    color: "white",
+    textAlign: "center",
     fontSize: 16,
-    fontWeight: '600',
+    fontWeight: "600",
   },
   metricsContainer: {
-    backgroundColor: '#f8f9fa',
+    backgroundColor: "#f8f9fa",
     padding: 12,
     borderRadius: 6,
     marginTop: 8,
   },
   metricsText: {
     fontSize: 14,
-    color: '#495057',
+    color: "#495057",
     marginBottom: 4,
   },
 });

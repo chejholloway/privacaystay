@@ -1,6 +1,6 @@
-import { useEffect, useCallback, useRef } from 'react';
-import { useNavigation } from '@react-navigation/native';
-import { performanceMonitor } from '../services/performance/PerformanceMonitor';
+import { useEffect, useCallback, useRef } from "react";
+import { useNavigation } from "@react-navigation/native";
+import { performanceMonitor } from "../services/performance/PerformanceMonitor";
 
 export interface UsePerformanceMonitorOptions {
   trackNavigation?: boolean;
@@ -25,7 +25,7 @@ export const usePerformanceMonitor = (
   useEffect(() => {
     if (trackScreenRender && screenName) {
       const renderTime = Date.now() - screenRenderStartTime.current;
-      performanceMonitor.recordMetric('screen_render_time', renderTime, {
+      performanceMonitor.recordMetric("screen_render_time", renderTime, {
         screenName,
       });
     }
@@ -35,17 +35,17 @@ export const usePerformanceMonitor = (
   useEffect(() => {
     if (!trackNavigation) return;
 
-    const unsubscribeFocus = navigation.addListener('focus', e => {
+    const unsubscribeFocus = navigation.addListener("focus", (e) => {
       const targetScreenName =
-        screenName || e.target?.split('-')[0] || 'unknown';
+        screenName || e.target?.split("-")[0] || "unknown";
       if (navigationStartTime.current > 0) {
         performanceMonitor.recordNavigationComplete(targetScreenName);
       }
     });
 
-    const unsubscribeBlur = navigation.addListener('beforeRemove', e => {
+    const unsubscribeBlur = navigation.addListener("beforeRemove", (e) => {
       const targetScreenName =
-        screenName || e.target?.split('-')[0] || 'unknown';
+        screenName || e.target?.split("-")[0] || "unknown";
       performanceMonitor.recordNavigationStart(targetScreenName);
       navigationStartTime.current = Date.now();
     });
@@ -91,7 +91,7 @@ export const useComponentPerformance = (componentName: string) => {
     // Record mount time
     mountTime.current = Date.now();
     const mountDuration = mountTime.current - renderStartTime.current;
-    performanceMonitor.recordMetric('component_mount_time', mountDuration, {
+    performanceMonitor.recordMetric("component_mount_time", mountDuration, {
       componentName,
     });
 
@@ -99,7 +99,7 @@ export const useComponentPerformance = (componentName: string) => {
     return () => {
       const unmountTime = Date.now();
       const lifetimeDuration = unmountTime - mountTime.current;
-      performanceMonitor.recordMetric('component_lifetime', lifetimeDuration, {
+      performanceMonitor.recordMetric("component_lifetime", lifetimeDuration, {
         componentName,
       });
     };
@@ -107,7 +107,7 @@ export const useComponentPerformance = (componentName: string) => {
 
   const recordRenderTime = useCallback(() => {
     const renderTime = Date.now() - renderStartTime.current;
-    performanceMonitor.recordMetric('component_render_time', renderTime, {
+    performanceMonitor.recordMetric("component_render_time", renderTime, {
       componentName,
     });
     renderStartTime.current = Date.now();
@@ -124,7 +124,7 @@ export const useApiPerformance = () => {
     async <T>(
       apiCall: () => Promise<T>,
       endpoint: string,
-      method: string = 'GET'
+      method: string = "GET"
     ): Promise<T> => {
       const startTime = Date.now();
 
@@ -149,7 +149,7 @@ export const useApiPerformance = () => {
           url: endpoint,
           method,
           duration,
-          status: error.status || 500,
+          status: (error as { status?: number }).status || 500,
           size: 0,
           timestamp: Date.now(),
         });

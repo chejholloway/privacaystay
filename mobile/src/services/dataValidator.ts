@@ -67,13 +67,14 @@ export class DataValidator {
 
     // Location validation
     if (property.location) {
-      if (!property.location.latitude || !property.location.longitude) {
+      const location = property.location as Record<string, unknown>;
+      if (!location.latitude || !location.longitude) {
         result.warnings.push("Property location missing coordinates");
       }
 
       if (
-        typeof property.location.latitude !== "number" ||
-        typeof property.location.longitude !== "number"
+        typeof location.latitude !== "number" ||
+        typeof location.longitude !== "number"
       ) {
         result.errors.push("Property coordinates must be numbers");
         result.isValid = false;
@@ -128,8 +129,8 @@ export class DataValidator {
 
     // Date validation
     if (booking.checkIn && booking.checkOut) {
-      const checkIn = new Date(booking.checkIn);
-      const checkOut = new Date(booking.checkOut);
+      const checkIn = new Date(booking.checkIn as string);
+      const checkOut = new Date(booking.checkOut as string);
 
       if (isNaN(checkIn.getTime()) || isNaN(checkOut.getTime())) {
         result.errors.push("Invalid check-in or check-out date format");
@@ -142,7 +143,7 @@ export class DataValidator {
 
     // Status validation
     const validStatuses = ["pending", "confirmed", "cancelled", "completed"];
-    if (booking.status && !validStatuses.includes(booking.status)) {
+    if (booking.status && !validStatuses.includes(booking.status as string)) {
       result.errors.push(`Invalid booking status: ${booking.status}`);
       result.isValid = false;
     }
@@ -190,7 +191,7 @@ export class DataValidator {
     // Email validation
     if (user.email) {
       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailRegex.test(user.email)) {
+      if (!emailRegex.test(user.email as string)) {
         result.errors.push("Invalid email format");
         result.isValid = false;
       }
@@ -199,7 +200,7 @@ export class DataValidator {
     // Phone validation (if provided)
     if (user.phone) {
       const phoneRegex = /^\+?[\d\s\-()]+$/;
-      if (!phoneRegex.test(user.phone)) {
+      if (!phoneRegex.test(user.phone as string)) {
         result.warnings.push("Phone number format may be invalid");
       }
     }
@@ -253,7 +254,7 @@ export class DataValidator {
   /**
    * Validate array of data items
    */
-  validateArray<T>(
+  validateArray<_T>(
     items: Record<string, unknown>[],
     validator: (item: Record<string, unknown>) => ValidationResult
   ): ValidationResult {
@@ -311,7 +312,7 @@ export class DataValidator {
         hostId: property.hostId,
         createdAt: property.createdAt,
         updatedAt: property.updatedAt,
-      } as Property;
+      } as unknown as Property;
     } catch (error) {
       log.error("Property sanitization error:", error);
       return null;
@@ -340,7 +341,7 @@ export class DataValidator {
         totalPrice: booking.totalPrice,
         createdAt: booking.createdAt,
         updatedAt: booking.updatedAt,
-      } as Booking;
+      } as unknown as Booking;
     } catch (error) {
       log.error("Booking sanitization error:", error);
       return null;
@@ -376,7 +377,7 @@ export class DataValidator {
             invalid.push(item);
           }
         } else {
-          valid.push(item);
+          valid.push(item as unknown as T);
         }
       } else {
         invalid.push(item);

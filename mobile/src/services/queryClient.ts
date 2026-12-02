@@ -1,37 +1,37 @@
-import { QueryClient } from '@tanstack/react-query';
-import { persistQueryClient } from '@tanstack/react-query-persist-client-core';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { CacheManager } from './cacheManager';
-import { log } from '../utils/logger';
+import { QueryClient } from "@tanstack/react-query";
+import { persistQueryClient } from "@tanstack/react-query-persist-client";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { CacheManager } from "./cacheManager";
+import { log } from "../utils/logger";
 
 // Custom persister for AsyncStorage
 const asyncStoragePersister = {
   persistClient: async (client: unknown) => {
     try {
       await AsyncStorage.setItem(
-        'REACT_QUERY_OFFLINE_CACHE',
+        "REACT_QUERY_OFFLINE_CACHE",
         JSON.stringify(client)
       );
     } catch (error) {
-      log.error('Failed to persist query client:', error);
+      log.error("Failed to persist query client:", error);
     }
   },
   restoreClient: async () => {
     try {
       const cachedClient = await AsyncStorage.getItem(
-        'REACT_QUERY_OFFLINE_CACHE'
+        "REACT_QUERY_OFFLINE_CACHE"
       );
       return cachedClient ? JSON.parse(cachedClient) : undefined;
     } catch (error) {
-      log.error('Failed to restore query client:', error);
+      log.error("Failed to restore query client:", error);
       return undefined;
     }
   },
   removeClient: async () => {
     try {
-      await AsyncStorage.removeItem('REACT_QUERY_OFFLINE_CACHE');
+      await AsyncStorage.removeItem("REACT_QUERY_OFFLINE_CACHE");
     } catch (error) {
-      log.error('Failed to remove query client:', error);
+      log.error("Failed to remove query client:", error);
     }
   },
 };
@@ -43,23 +43,23 @@ export const queryClient = new QueryClient({
       // Cache data for 24 hours
       staleTime: 24 * 60 * 60 * 1000,
       // Keep data in cache for 7 days
-      cacheTime: 7 * 24 * 60 * 60 * 1000,
+      gcTime: 7 * 24 * 60 * 60 * 1000,
       // Retry failed requests 3 times
       retry: 3,
       // Retry with exponential backoff
-      retryDelay: attemptIndex => Math.min(1000 * 2 ** attemptIndex, 30000),
+      retryDelay: (attemptIndex) => Math.min(1000 * 2 ** attemptIndex, 30000),
       // Don't refetch on window focus in mobile
       refetchOnWindowFocus: false,
       // Don't refetch on reconnect by default (we'll handle this manually)
       refetchOnReconnect: false,
       // Use network-first strategy but fallback to cache
-      networkMode: 'offlineFirst',
+      networkMode: "offlineFirst",
     },
     mutations: {
       // Retry mutations 2 times
       retry: 2,
       // Use offline-first for mutations too
-      networkMode: 'offlineFirst',
+      networkMode: "offlineFirst",
     },
   },
 });
@@ -67,6 +67,8 @@ export const queryClient = new QueryClient({
 // Initialize persistence
 export const initializeQueryPersistence = async () => {
   try {
+    // ponytail: dual @tanstack/query-core type instances (5.90.3 vs 5.90.5)
+    // make the generics nominally incompatible; runtime is identical.
     await persistQueryClient({
       queryClient,
       persister: asyncStoragePersister,
@@ -74,44 +76,42 @@ export const initializeQueryPersistence = async () => {
       hydrateOptions: {
         // Don't refetch immediately on hydration
         defaultOptions: {
-          queries: {
-            refetchOnMount: false,
-          },
+          queries: {},
         },
       },
-    });
+    } as never);
   } catch (error) {
-    log.error('Failed to initialize query persistence:', error);
+    log.error("Failed to initialize query persistence:", error);
   }
 };
 
 // Query key factories for consistent caching
 export const queryKeys = {
   // Properties
-  properties: ['properties'] as const,
+  properties: ["properties"] as const,
   property: (id: string) => [...queryKeys.properties, id] as const,
   propertySearch: (params: Record<string, any>) =>
-    [...queryKeys.properties, 'search', params] as const,
+    [...queryKeys.properties, "search", params] as const,
 
   // Bookings
-  bookings: ['bookings'] as const,
+  bookings: ["bookings"] as const,
   booking: (id: string) => [...queryKeys.bookings, id] as const,
   userBookings: (userId: string) =>
-    [...queryKeys.bookings, 'user', userId] as const,
+    [...queryKeys.bookings, "user", userId] as const,
 
   // User
-  user: ['user'] as const,
-  userProfile: (id: string) => [...queryKeys.user, 'profile', id] as const,
+  user: ["user"] as const,
+  userProfile: (id: string) => [...queryKeys.user, "profile", id] as const,
 
   // Messages
-  messages: ['messages'] as const,
+  messages: ["messages"] as const,
   conversation: (id: string) =>
-    [...queryKeys.messages, 'conversation', id] as const,
+    [...queryKeys.messages, "conversation", id] as const,
 
   // Notifications
-  notifications: ['notifications'] as const,
+  notifications: ["notifications"] as const,
   userNotifications: (userId: string) =>
-    [...queryKeys.notifications, 'user', userId] as const,
+    [...queryKeys.notifications, "user", userId] as const,
 };
 
 // Cache invalidation helpers
@@ -162,7 +162,7 @@ export const warmCache = async (userId?: string) => {
     const validation = await cacheManager.validateIntegrity();
     if (!validation.isValid) {
       log.info(
-        'Cache integrity issues found and repaired:',
+        "Cache integrity issues found and repaired:",
         validation.repairedKeys.length
       );
     }
@@ -174,9 +174,9 @@ export const warmCache = async (userId?: string) => {
       // await prefetchQueries.userBookings(userId);
     }
 
-    log.debug('Cache warming completed');
+    log.debug("Cache warming completed");
   } catch (error) {
-    log.error('Cache warming failed:', error);
+    log.error("Cache warming failed:", error);
   }
 };
 
@@ -185,7 +185,7 @@ export const handleNetworkChange = (isConnected: boolean) => {
   if (isConnected) {
     // When network comes back, refetch stale queries
     queryClient.refetchQueries({
-      type: 'active',
+      type: "active",
       stale: true,
     });
   }
@@ -197,7 +197,7 @@ export const cleanupCache = async () => {
     const cacheManager = CacheManager.getInstance();
     const stats = await cacheManager.getStats();
 
-    log.debug('Cache stats before cleanup:', stats);
+    log.debug("Cache stats before cleanup:", stats);
 
     // Remove expired queries
     queryClient.clear();
@@ -205,8 +205,8 @@ export const cleanupCache = async () => {
     // Validate and repair cache
     await cacheManager.validateIntegrity();
 
-    log.debug('Cache cleanup completed');
+    log.debug("Cache cleanup completed");
   } catch (error) {
-    log.error('Cache cleanup failed:', error);
+    log.error("Cache cleanup failed:", error);
   }
 };

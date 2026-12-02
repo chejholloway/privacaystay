@@ -313,7 +313,7 @@ export function useSearchCacheManager() {
     limit: number = 9,
     range: number = 1
   ) => {
-    const prefetchPromises: Promise<void>[] = [];
+    const _prefetchPromises: Promise<void>[] = [];
     const maxConcurrentPrefetches = 3; // Limit concurrent requests
 
     // Calculate pages to prefetch

@@ -17,16 +17,11 @@
       "@/*": ["./src/*"],
       "@/shared/*": ["../packages/shared-types/*"]
     },
-    "types": ["react", "react-native", "jest"],
+    "types": ["react", "react-native", "jest", "node"],
     "resolveJsonModule": true,
     "module": "esnext"
   },
-  "include": [
-    "**/*.ts",
-    "**/*.tsx",
-    "App.tsx",
-    "app.config.js"
-  ],
+  "include": ["**/*.ts", "**/*.tsx", "App.tsx", "app.config.js"],
   "exclude": [
     "node_modules",
     "babel.config.js",

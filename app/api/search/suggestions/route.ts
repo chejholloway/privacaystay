@@ -50,7 +50,7 @@ export async function GET(request: NextRequest) {
       suggestions: filteredSuggestions,
       query,
     });
-  } catch (error) {
+  } catch (_error) {
     // Error: "Suggestions API error:", error
     return NextResponse.json(
       { error: "Internal server error" },

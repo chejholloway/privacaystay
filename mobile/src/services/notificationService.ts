@@ -1,9 +1,9 @@
-import * as Notifications from 'expo-notifications';
-import * as Device from 'expo-device';
-import Constants from 'expo-constants';
-import { Platform } from 'react-native';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { log } from '../utils/logger';
+import * as Notifications from "expo-notifications";
+import * as Device from "expo-device";
+import Constants from "expo-constants";
+import { Platform } from "react-native";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { log } from "../utils/logger";
 
 // Configure notification behavior
 Notifications.setNotificationHandler({
@@ -11,8 +11,6 @@ Notifications.setNotificationHandler({
     shouldShowAlert: true,
     shouldPlaySound: true,
     shouldSetBadge: true,
-    shouldShowBanner: true,
-    shouldShowList: true,
   }),
 });
 
@@ -27,9 +25,9 @@ export interface NotificationPreferences {
 
 export interface PushToken {
   token: string;
-  type: 'expo' | 'fcm' | 'apns';
+  type: "expo" | "fcm" | "apns";
   deviceId: string;
-  platform: 'ios' | 'android';
+  platform: "ios" | "android";
 }
 
 class NotificationService {
@@ -64,7 +62,7 @@ class NotificationService {
       // Request permissions
       const hasPermission = await this.requestPermissions();
       if (!hasPermission) {
-        log.warn('Notification permissions not granted');
+        log.warn("Notification permissions not granted");
         return false;
       }
 
@@ -78,7 +76,7 @@ class NotificationService {
 
       return false;
     } catch (error) {
-      log.error('Failed to initialize notification service:', error);
+      log.error("Failed to initialize notification service:", error);
       return false;
     }
   }
@@ -89,7 +87,7 @@ class NotificationService {
   async requestPermissions(): Promise<boolean> {
     try {
       if (!Device.isDevice) {
-        log.warn('Push notifications only work on physical devices');
+        log.warn("Push notifications only work on physical devices");
         return false;
       }
 
@@ -97,19 +95,19 @@ class NotificationService {
         await Notifications.getPermissionsAsync();
       let finalStatus = existingStatus;
 
-      if (existingStatus !== 'granted') {
+      if (existingStatus !== "granted") {
         const { status } = await Notifications.requestPermissionsAsync();
         finalStatus = status;
       }
 
-      if (finalStatus !== 'granted') {
-        log.warn('Notification permission denied');
+      if (finalStatus !== "granted") {
+        log.warn("Notification permission denied");
         return false;
       }
 
       return true;
     } catch (error) {
-      log.error('Error requesting notification permissions:', error);
+      log.error("Error requesting notification permissions:", error);
       return false;
     }
   }
@@ -120,7 +118,7 @@ class NotificationService {
   async registerForPushNotifications(): Promise<string | null> {
     try {
       if (!Device.isDevice) {
-        log.warn('Push notifications only work on physical devices');
+        log.warn("Push notifications only work on physical devices");
         return null;
       }
 
@@ -129,18 +127,18 @@ class NotificationService {
         projectId: Constants.expoConfig?.extra?.eas?.projectId,
       });
 
-      if (Platform.OS === 'android') {
-        await Notifications.setNotificationChannelAsync('default', {
-          name: 'default',
+      if (Platform.OS === "android") {
+        await Notifications.setNotificationChannelAsync("default", {
+          name: "default",
           importance: Notifications.AndroidImportance.MAX,
           vibrationPattern: [0, 250, 250, 250],
-          lightColor: '#FF231F7C',
+          lightColor: "#FF231F7C",
         });
       }
 
       return tokenData.data;
     } catch (error) {
-      log.error('Error registering for push notifications:', error);
+      log.error("Error registering for push notifications:", error);
       return null;
     }
   }
@@ -162,9 +160,9 @@ class NotificationService {
 
     return {
       token: this.pushToken,
-      type: 'expo',
-      deviceId: Constants.deviceId || 'unknown',
-      platform: Platform.OS as 'ios' | 'android',
+      type: "expo",
+      deviceId: Constants.deviceId || "unknown",
+      platform: Platform.OS as "ios" | "android",
     };
   }
 
@@ -173,9 +171,9 @@ class NotificationService {
    */
   private async savePushToken(token: string): Promise<void> {
     try {
-      await AsyncStorage.setItem('pushToken', token);
+      await AsyncStorage.setItem("pushToken", token);
     } catch (error) {
-      log.error('Error saving push token:', error);
+      log.error("Error saving push token:", error);
     }
   }
 
@@ -184,13 +182,13 @@ class NotificationService {
    */
   async loadPushToken(): Promise<string | null> {
     try {
-      const token = await AsyncStorage.getItem('pushToken');
+      const token = await AsyncStorage.getItem("pushToken");
       if (token) {
         this.pushToken = token;
       }
       return token;
     } catch (error) {
-      log.error('Error loading push token:', error);
+      log.error("Error loading push token:", error);
       return null;
     }
   }
@@ -204,11 +202,11 @@ class NotificationService {
     try {
       this.preferences = { ...this.preferences, ...newPreferences };
       await AsyncStorage.setItem(
-        'notificationPreferences',
+        "notificationPreferences",
         JSON.stringify(this.preferences)
       );
     } catch (error) {
-      log.error('Error updating notification preferences:', error);
+      log.error("Error updating notification preferences:", error);
     }
   }
 
@@ -224,12 +222,12 @@ class NotificationService {
    */
   private async loadPreferences(): Promise<void> {
     try {
-      const stored = await AsyncStorage.getItem('notificationPreferences');
+      const stored = await AsyncStorage.getItem("notificationPreferences");
       if (stored) {
         this.preferences = { ...this.preferences, ...JSON.parse(stored) };
       }
     } catch (error) {
-      log.error('Error loading notification preferences:', error);
+      log.error("Error loading notification preferences:", error);
     }
   }
 
@@ -245,7 +243,7 @@ class NotificationService {
    */
   async clearNotificationData(): Promise<void> {
     try {
-      await AsyncStorage.multiRemove(['pushToken', 'notificationPreferences']);
+      await AsyncStorage.multiRemove(["pushToken", "notificationPreferences"]);
       this.pushToken = null;
       this.preferences = {
         bookingUpdates: true,
@@ -256,7 +254,7 @@ class NotificationService {
         vibrationEnabled: true,
       };
     } catch (error) {
-      log.error('Error clearing notification data:', error);
+      log.error("Error clearing notification data:", error);
     }
   }
 
@@ -274,7 +272,7 @@ class NotificationService {
         title,
         body,
         data,
-        sound: this.preferences.soundEnabled ? 'default' : undefined,
+        sound: this.preferences.soundEnabled ? "default" : undefined,
       },
       trigger: trigger || null,
     });
@@ -306,13 +304,13 @@ class NotificationService {
    * Open device notification settings
    */
   async openNotificationSettings(): Promise<void> {
-    if (Platform.OS === 'ios') {
+    if (Platform.OS === "ios") {
       // Use Linking to open iOS settings since openSettingsAsync may not be available
-      const { Linking } = require('react-native');
-      await Linking.openURL('app-settings:');
+      const { Linking } = require("react-native");
+      await Linking.openURL("app-settings:");
     } else {
       // For Android, we would need to use a different approach
-      log.info('Opening notification settings not supported on Android');
+      log.info("Opening notification settings not supported on Android");
     }
   }
 }

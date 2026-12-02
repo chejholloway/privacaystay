@@ -1,6 +1,6 @@
-import { Platform } from 'react-native';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { logger } from '../logging/Logger';
+import { Platform } from "react-native";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { logger } from "../logging/Logger";
 
 export interface PerformanceMetric {
   name: string;
@@ -41,11 +41,11 @@ class PerformanceMonitorService {
   private metrics: PerformanceMetric[] = [];
   private startupMetrics: Partial<AppStartupMetrics> = {};
   private navigationStartTime: number = 0;
-  private memoryCheckInterval: NodeJS.Timeout | null = null;
+  private memoryCheckInterval: ReturnType<typeof setInterval> | null = null;
   private isMonitoring: boolean = false;
 
   // Storage keys
-  private readonly METRICS_STORAGE_KEY = '@performance_metrics';
+  private readonly METRICS_STORAGE_KEY = "@performance_metrics";
   private readonly MAX_STORED_METRICS = 1000;
 
   constructor() {
@@ -61,9 +61,9 @@ class PerformanceMonitorService {
       this.startMemoryMonitoring();
 
       this.isMonitoring = true;
-      logger.info('Performance monitoring initialized');
+      logger.info("Performance monitoring initialized");
     } catch (error) {
-      logger.error('Failed to initialize performance monitoring:', error);
+      logger.error("Failed to initialize performance monitoring:", error);
     }
   }
 
@@ -87,7 +87,7 @@ class PerformanceMonitorService {
         this.startupMetrics.firstScreenRenderTime;
 
       this.recordMetric(
-        'app_startup_total',
+        "app_startup_total",
         this.startupMetrics.totalStartupTime,
         {
           jsLoadTime: this.startupMetrics.jsLoadTime,
@@ -99,14 +99,14 @@ class PerformanceMonitorService {
   }
 
   // Navigation Performance
-  public recordNavigationStart(screenName: string): void {
+  public recordNavigationStart(_screenName: string): void {
     this.navigationStartTime = Date.now();
   }
 
   public recordNavigationComplete(screenName: string): void {
     if (this.navigationStartTime > 0) {
       const transitionTime = Date.now() - this.navigationStartTime;
-      this.recordMetric('navigation_transition', transitionTime, {
+      this.recordMetric("navigation_transition", transitionTime, {
         screenName,
         platform: Platform.OS,
       });
@@ -127,11 +127,11 @@ class PerformanceMonitorService {
   }
 
   private recordMemoryUsage(): void {
-    if (Platform.OS === 'android') {
+    if (Platform.OS === "android") {
       // On Android, we can get memory info from the native module
       // For now, we'll use a placeholder implementation
       const estimatedMemory = this.getEstimatedMemoryUsage();
-      this.recordMetric('memory_usage', estimatedMemory, {
+      this.recordMetric("memory_usage", estimatedMemory, {
         platform: Platform.OS,
       });
     }
@@ -145,7 +145,7 @@ class PerformanceMonitorService {
 
   // Network Performance
   public recordNetworkRequest(metrics: NetworkMetrics): void {
-    this.recordMetric('network_request', metrics.duration, {
+    this.recordMetric("network_request", metrics.duration, {
       url: metrics.url,
       method: metrics.method,
       status: metrics.status,
@@ -205,7 +205,7 @@ class PerformanceMonitorService {
       const duration = Date.now() - startTime;
       this.recordMetric(name, duration, {
         success: false,
-        error: error.message,
+        error: error instanceof Error ? error.message : String(error),
       });
       throw error;
     }
@@ -216,12 +216,14 @@ class PerformanceMonitorService {
     let filteredMetrics = this.metrics;
 
     if (name) {
-      filteredMetrics = filteredMetrics.filter(metric => metric.name === name);
+      filteredMetrics = filteredMetrics.filter(
+        (metric) => metric.name === name
+      );
     }
 
     if (since) {
       filteredMetrics = filteredMetrics.filter(
-        metric => metric.timestamp >= since
+        (metric) => metric.timestamp >= since
       );
     }
 
@@ -249,26 +251,26 @@ class PerformanceMonitorService {
     const now = Date.now();
     const lastHour = now - 60 * 60 * 1000;
 
-    const navigationMetrics = this.getMetrics(
-      'navigation_transition',
+    const _navigationMetrics = this.getMetrics(
+      "navigation_transition",
       lastHour
     );
-    const memoryMetrics = this.getMetrics('memory_usage', lastHour);
-    const networkMetrics = this.getMetrics('network_request', lastHour);
+    const _memoryMetrics = this.getMetrics("memory_usage", lastHour);
+    const networkMetrics = this.getMetrics("network_request", lastHour);
 
     const networkErrors = networkMetrics.filter(
-      metric => metric.metadata?.status >= 400
+      (metric) => metric.metadata?.status >= 400
     ).length;
 
     return {
       startupMetrics: this.startupMetrics,
       averageNavigationTime: this.getAverageMetric(
-        'navigation_transition',
+        "navigation_transition",
         lastHour
       ),
-      averageMemoryUsage: this.getAverageMetric('memory_usage', lastHour),
+      averageMemoryUsage: this.getAverageMetric("memory_usage", lastHour),
       networkMetrics: {
-        averageRequestTime: this.getAverageMetric('network_request', lastHour),
+        averageRequestTime: this.getAverageMetric("network_request", lastHour),
         totalRequests: networkMetrics.length,
         errorRate:
           networkMetrics.length > 0 ? networkErrors / networkMetrics.length : 0,
@@ -286,7 +288,7 @@ class PerformanceMonitorService {
         JSON.stringify(recentMetrics)
       );
     } catch (error) {
-      logger.error('Failed to store performance metrics:', error);
+      logger.error("Failed to store performance metrics:", error);
     }
   }
 
@@ -299,7 +301,7 @@ class PerformanceMonitorService {
         this.metrics = JSON.parse(storedMetrics);
       }
     } catch (error) {
-      logger.error('Failed to load stored performance metrics:', error);
+      logger.error("Failed to load stored performance metrics:", error);
     }
   }
 

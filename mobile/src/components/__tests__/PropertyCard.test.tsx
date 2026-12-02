@@ -1,5 +1,5 @@
 import { render, fireEvent } from "@testing-library/react-native";
-import PropertyCard from "../property/PropertyCard";
+import { PropertyCard } from "../property/PropertyCard";
 import { Property } from "../../types";
 
 // Mock react-native-fast-image

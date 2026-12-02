@@ -56,7 +56,7 @@ export class SmartNotificationGenerator {
         this.checkGuestMessages(userId),
         this.checkReviewReminders(userId, properties),
       ]);
-    } catch (error) {
+    } catch (_error) {
       // Error: "Error generating smart notifications:", error
     }
   }
@@ -403,8 +403,8 @@ export class SmartNotificationGenerator {
    * Check property performance and send insights
    */
   private static async checkPropertyPerformance(
-    userId: string,
-    properties: any[]
+    _userId: string,
+    _properties: any[]
   ): Promise<void> {
     // This would analyze property performance trends and send insights
     // Implementation would compare current month vs previous month performance
@@ -465,8 +465,8 @@ export class SmartNotificationGenerator {
    * Check for competitor pricing alerts
    */
   private static async checkCompetitorAlerts(
-    userId: string,
-    properties: any[]
+    _userId: string,
+    _properties: any[]
   ): Promise<void> {
     // This would integrate with market data APIs to compare competitor pricing
     // For now, we'll create sample alerts based on local market analysis
@@ -475,7 +475,7 @@ export class SmartNotificationGenerator {
   /**
    * Check for unread guest messages
    */
-  private static async checkGuestMessages(userId: string): Promise<void> {
+  private static async checkGuestMessages(_userId: string): Promise<void> {
     // This would check for unread messages from guests
     // Implementation would depend on messaging system structure
   }
@@ -558,7 +558,7 @@ export class SmartNotificationGenerator {
         // Add delay to avoid overwhelming the system
         await new Promise((resolve) => setTimeout(resolve, 1000));
       }
-    } catch (error) {
+    } catch (_error) {
       // Error: "Error scheduling notifications:", error
     }
   }

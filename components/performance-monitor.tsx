@@ -83,7 +83,7 @@ export function PerformanceMonitor() {
       observer.observe({
         entryTypes: ["largest-contentful-paint", "first-input", "layout-shift"],
       });
-    } catch (error) {
+    } catch (_error) {
       // Fallback for browsers that don't support all entry types
       // Performance monitoring not fully supported in this browser
     }

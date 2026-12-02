@@ -147,7 +147,7 @@ export class AvailabilityManagementService {
     propertyId: string,
     startDate: Date,
     endDate: Date,
-    reason?: string
+    _reason?: string
   ): Promise<void> {
     return this.bulkUpdateAvailability({
       property_id: propertyId,
@@ -352,8 +352,8 @@ export class AvailabilityManagementService {
    * Sync availability with external calendar (iCal)
    */
   static async syncExternalCalendar(
-    propertyId: string,
-    icalUrl: string
+    _propertyId: string,
+    _icalUrl: string
   ): Promise<void> {
     // This would integrate with external calendar services
     // For now, we'll just throw a not implemented error

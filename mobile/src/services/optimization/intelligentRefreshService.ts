@@ -1,14 +1,14 @@
-import { AppState, AppStateStatus } from 'react-native';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { batteryOptimizer } from './BatteryOptimizer';
-import { NetworkService } from '../networkService';
-import { logger } from '../logging/Logger';
+import { AppState, AppStateStatus } from "react-native";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { batteryOptimizer } from "./BatteryOptimizer";
+import { NetworkService } from "../networkService";
+import { logger } from "../logging/Logger";
 
 export interface RefreshStrategy {
   id: string;
   name: string;
   baseInterval: number; // milliseconds
-  priority: 'critical' | 'high' | 'medium' | 'low';
+  priority: "critical" | "high" | "medium" | "low";
   conditions: RefreshCondition[];
   lastRefresh: number;
   nextRefresh: number;
@@ -17,7 +17,7 @@ export interface RefreshStrategy {
 }
 
 export interface RefreshCondition {
-  type: 'app_state' | 'network' | 'battery' | 'time' | 'user_activity';
+  type: "app_state" | "network" | "battery" | "time" | "user_activity";
   condition: any;
   multiplier: number; // Interval multiplier when condition is met
 }
@@ -34,13 +34,13 @@ export interface RefreshMetrics {
 class IntelligentRefreshService {
   private static instance: IntelligentRefreshService;
   private strategies: Map<string, RefreshStrategy> = new Map();
-  private refreshTimers: Map<string, NodeJS.Timeout> = new Map();
+  private refreshTimers: Map<string, ReturnType<typeof setTimeout>> = new Map();
   private metrics: RefreshMetrics[] = [];
   private userActivityTimestamp: number = Date.now();
   private isAppActive: boolean = true;
   private maxMetricsHistory: number = 500;
 
-  private readonly METRICS_STORAGE_KEY = '@refresh_metrics';
+  private readonly METRICS_STORAGE_KEY = "@refresh_metrics";
 
   private constructor() {
     this.initialize();
@@ -55,7 +55,7 @@ class IntelligentRefreshService {
 
   private initialize(): void {
     // Monitor app state changes
-    AppState.addEventListener('change', this.handleAppStateChange.bind(this));
+    AppState.addEventListener("change", this.handleAppStateChange.bind(this));
 
     // Monitor battery optimization changes
     batteryOptimizer.addListener(this.handleOptimizationChange.bind(this));
@@ -63,12 +63,12 @@ class IntelligentRefreshService {
     // Load stored metrics
     this.loadMetrics();
 
-    logger.info('Intelligent refresh service initialized');
+    logger.info("Intelligent refresh service initialized");
   }
 
   private handleAppStateChange(nextAppState: AppStateStatus): void {
     const wasActive = this.isAppActive;
-    this.isAppActive = nextAppState === 'active';
+    this.isAppActive = nextAppState === "active";
 
     if (wasActive !== this.isAppActive) {
       if (this.isAppActive) {
@@ -87,14 +87,14 @@ class IntelligentRefreshService {
   }
 
   private handleAppActivation(): void {
-    logger.info('App activated - triggering critical refreshes');
+    logger.info("App activated - triggering critical refreshes");
 
     // Update user activity timestamp
     this.userActivityTimestamp = Date.now();
 
     // Trigger immediate refresh for critical strategies that are stale
-    this.strategies.forEach(async strategy => {
-      if (strategy.priority === 'critical' && this.isStrategyStale(strategy)) {
+    this.strategies.forEach(async (strategy) => {
+      if (strategy.priority === "critical" && this.isStrategyStale(strategy)) {
         await this.executeRefresh(strategy.id);
       }
     });
@@ -104,12 +104,12 @@ class IntelligentRefreshService {
   }
 
   private handleAppDeactivation(): void {
-    logger.info('App deactivated - adjusting refresh intervals');
+    logger.info("App deactivated - adjusting refresh intervals");
     this.recalculateAllIntervals();
   }
 
   public registerStrategy(
-    strategy: Omit<RefreshStrategy, 'lastRefresh' | 'nextRefresh' | 'isActive'>
+    strategy: Omit<RefreshStrategy, "lastRefresh" | "nextRefresh" | "isActive">
   ): void {
     const fullStrategy: RefreshStrategy = {
       ...strategy,
@@ -167,7 +167,7 @@ class IntelligentRefreshService {
     // Recalculate intervals for strategies that depend on user activity
     this.strategies.forEach((strategy, strategyId) => {
       const hasUserActivityCondition = strategy.conditions.some(
-        condition => condition.type === 'user_activity'
+        (condition) => condition.type === "user_activity"
       );
 
       if (hasUserActivityCondition) {
@@ -226,7 +226,7 @@ class IntelligentRefreshService {
     interval *= networkMultiplier;
 
     // Ensure minimum and maximum bounds
-    const minInterval = strategy.priority === 'critical' ? 30000 : 60000; // 30s or 1min
+    const minInterval = strategy.priority === "critical" ? 30000 : 60000; // 30s or 1min
     const maxInterval = 30 * 60 * 1000; // 30 minutes
 
     return Math.max(minInterval, Math.min(interval, maxInterval));
@@ -234,37 +234,37 @@ class IntelligentRefreshService {
 
   private evaluateCondition(condition: RefreshCondition): number {
     switch (condition.type) {
-      case 'app_state':
+      case "app_state":
         return this.isAppActive ? 1 : condition.multiplier;
 
-      case 'network':
+      case "network":
         const networkService = NetworkService.getInstance();
-        if (condition.condition === 'offline' && !networkService.isOnline()) {
+        if (condition.condition === "offline" && !networkService.isOnline()) {
           return condition.multiplier;
         }
         if (
-          condition.condition === 'cellular' &&
+          condition.condition === "cellular" &&
           networkService.isCellularConnection()
         ) {
           return condition.multiplier;
         }
         return 1;
 
-      case 'battery':
+      case "battery":
         const optimizationState = batteryOptimizer.getOptimizationState();
-        if (condition.condition === 'low' && optimizationState.isLowBattery) {
+        if (condition.condition === "low" && optimizationState.isLowBattery) {
           return condition.multiplier;
         }
         return 1;
 
-      case 'time':
+      case "time":
         const currentHour = new Date().getHours();
         if (condition.condition.includes(currentHour)) {
           return condition.multiplier;
         }
         return 1;
 
-      case 'user_activity':
+      case "user_activity":
         const timeSinceActivity = Date.now() - this.userActivityTimestamp;
         const inactiveThreshold =
           condition.condition.threshold || 5 * 60 * 1000; // 5 minutes
@@ -279,7 +279,7 @@ class IntelligentRefreshService {
   }
 
   private getPriorityMultiplier(
-    priority: 'critical' | 'high' | 'medium' | 'low'
+    priority: "critical" | "high" | "medium" | "low"
   ): number {
     const multipliers = {
       critical: 0.5, // Refresh more frequently
@@ -292,8 +292,8 @@ class IntelligentRefreshService {
   }
 
   private getBatteryOptimizationMultiplier(
-    level: 'normal' | 'conservative' | 'aggressive',
-    priority: 'critical' | 'high' | 'medium' | 'low'
+    level: "normal" | "conservative" | "aggressive",
+    priority: "critical" | "high" | "medium" | "low"
   ): number {
     const multipliers = {
       normal: { critical: 1, high: 1, medium: 1, low: 1 },
@@ -313,7 +313,7 @@ class IntelligentRefreshService {
 
     if (networkService.isCellularConnection()) {
       // Reduce frequency on cellular to save data
-      return strategy.priority === 'critical' ? 1.5 : 2;
+      return strategy.priority === "critical" ? 1.5 : 2;
     }
 
     return 1; // Normal frequency on WiFi
@@ -351,7 +351,7 @@ class IntelligentRefreshService {
         strategy.lastRefresh + this.calculateIntelligentInterval(strategy);
     } catch (err) {
       success = false;
-      error = err instanceof Error ? err.message : 'Unknown error';
+      error = err instanceof Error ? err.message : "Unknown error";
       logger.error(`Refresh failed for ${strategy.name}:`, err);
 
       // Apply exponential backoff for failed refreshes
@@ -380,20 +380,20 @@ class IntelligentRefreshService {
 
   private shouldExecuteRefresh(strategy: RefreshStrategy): boolean {
     // Don't refresh if app is in background and strategy is not critical
-    if (!this.isAppActive && strategy.priority !== 'critical') {
+    if (!this.isAppActive && strategy.priority !== "critical") {
       return false;
     }
 
     // Don't refresh if offline (unless it's a local data refresh)
     const networkService = NetworkService.getInstance();
-    if (!networkService.isOnline() && !strategy.name.includes('local')) {
+    if (!networkService.isOnline() && !strategy.name.includes("local")) {
       return false;
     }
 
     // Check battery optimization constraints
     if (
-      batteryOptimizer.shouldThrottleTask('network') &&
-      strategy.priority === 'low'
+      batteryOptimizer.shouldThrottleTask("network") &&
+      strategy.priority === "low"
     ) {
       return false;
     }
@@ -426,7 +426,7 @@ class IntelligentRefreshService {
   private getBackoffMultiplier(strategyId: string): number {
     // Count recent failures for this strategy
     const recentFailures = this.metrics.filter(
-      metric =>
+      (metric) =>
         metric.strategyId === strategyId &&
         !metric.success &&
         metric.timestamp > Date.now() - 60 * 60 * 1000 // Last hour
@@ -472,7 +472,7 @@ class IntelligentRefreshService {
         this.metrics = JSON.parse(stored);
       }
     } catch (error) {
-      logger.error('Failed to load refresh metrics:', error);
+      logger.error("Failed to load refresh metrics:", error);
     }
   }
 
@@ -483,7 +483,7 @@ class IntelligentRefreshService {
         JSON.stringify(this.metrics)
       );
     } catch (error) {
-      logger.error('Failed to save refresh metrics:', error);
+      logger.error("Failed to save refresh metrics:", error);
     }
   }
 
@@ -501,13 +501,13 @@ class IntelligentRefreshService {
 
     if (strategyId) {
       filteredMetrics = filteredMetrics.filter(
-        metric => metric.strategyId === strategyId
+        (metric) => metric.strategyId === strategyId
       );
     }
 
     if (since) {
       filteredMetrics = filteredMetrics.filter(
-        metric => metric.timestamp >= since
+        (metric) => metric.timestamp >= since
       );
     }
 
@@ -531,16 +531,16 @@ class IntelligentRefreshService {
       };
     }
 
-    const successes = strategyMetrics.filter(metric => metric.success).length;
+    const successes = strategyMetrics.filter((metric) => metric.success).length;
     const dataChanges = strategyMetrics.filter(
-      metric => metric.dataChanged
+      (metric) => metric.dataChanged
     ).length;
     const totalDuration = strategyMetrics.reduce(
       (sum, metric) => sum + metric.duration,
       0
     );
     const lastRefresh = Math.max(
-      ...strategyMetrics.map(metric => metric.timestamp)
+      ...strategyMetrics.map((metric) => metric.timestamp)
     );
 
     return {
@@ -553,7 +553,7 @@ class IntelligentRefreshService {
 
   public cleanup(): void {
     // Clear all timers
-    this.refreshTimers.forEach(timer => clearTimeout(timer));
+    this.refreshTimers.forEach((timer) => clearTimeout(timer));
     this.refreshTimers.clear();
 
     // Clear strategies
@@ -562,7 +562,7 @@ class IntelligentRefreshService {
     // Save final metrics
     this.saveMetrics();
 
-    logger.info('Intelligent refresh service cleaned up');
+    logger.info("Intelligent refresh service cleaned up");
   }
 }
 

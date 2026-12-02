@@ -1,21 +1,21 @@
-import React from 'react';
+import React from "react";
 import {
   View,
   Text,
   StyleSheet,
   ScrollView,
   TouchableOpacity,
-} from 'react-native';
-import { StackNavigationProp } from '@react-navigation/stack';
-import { Ionicons } from '@expo/vector-icons';
-import { Button } from '../../components/common/Button';
-import { useAuth } from '../../hooks/useAuth';
-import { ProfileStackParamList } from '../../navigation/types';
-import log from '../../utils/logger';
+} from "react-native";
+import { StackNavigationProp } from "@react-navigation/stack";
+import { Ionicons } from "@expo/vector-icons";
+import { Button } from "../../components/common/Button";
+import { useAuth } from "../../hooks/useAuth";
+import { ProfileStackParamList } from "../../navigation/types";
+import log from "../../utils/logger";
 
 type ProfileHomeScreenNavigationProp = StackNavigationProp<
   ProfileStackParamList,
-  'ProfileHome'
+  "ProfileHome"
 >;
 
 interface Props {
@@ -29,16 +29,16 @@ export const ProfileHomeScreen: React.FC<Props> = ({ navigation }) => {
     try {
       await logout();
     } catch (error) {
-      log.error('Logout error:', error);
+      log.error("Logout error:", error);
     }
   };
 
   const settingsOptions = [
     {
-      title: 'Biometric Authentication',
-      subtitle: 'Manage fingerprint and face recognition',
-      icon: 'finger-print' as const,
-      onPress: () => navigation.navigate('BiometricSettings'),
+      title: "Biometric Authentication",
+      subtitle: "Manage fingerprint and face recognition",
+      icon: "finger-print" as const,
+      onPress: () => navigation.navigate("BiometricSettings"),
     },
   ];
 
@@ -48,7 +48,7 @@ export const ProfileHomeScreen: React.FC<Props> = ({ navigation }) => {
         <View style={styles.avatar}>
           <Ionicons name="person" size={40} color="#8E8E93" />
         </View>
-        <Text style={styles.name}>{user?.full_name || 'User'}</Text>
+        <Text style={styles.name}>{user?.fullName || "User"}</Text>
         <Text style={styles.email}>{user?.email}</Text>
       </View>
 
@@ -87,35 +87,35 @@ export const ProfileHomeScreen: React.FC<Props> = ({ navigation }) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F2F2F7',
+    backgroundColor: "#F2F2F7",
   },
   header: {
-    alignItems: 'center',
+    alignItems: "center",
     padding: 20,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: "#FFFFFF",
     marginBottom: 20,
   },
   avatar: {
     width: 80,
     height: 80,
     borderRadius: 40,
-    backgroundColor: '#F2F2F7',
-    justifyContent: 'center',
-    alignItems: 'center',
+    backgroundColor: "#F2F2F7",
+    justifyContent: "center",
+    alignItems: "center",
     marginBottom: 16,
   },
   name: {
     fontSize: 24,
-    fontWeight: 'bold',
-    color: '#1C1C1E',
+    fontWeight: "bold",
+    color: "#1C1C1E",
     marginBottom: 4,
   },
   email: {
     fontSize: 16,
-    color: '#8E8E93',
+    color: "#8E8E93",
   },
   section: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: "#FFFFFF",
     marginHorizontal: 16,
     marginBottom: 20,
     borderRadius: 12,
@@ -123,22 +123,22 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     fontSize: 18,
-    fontWeight: '600',
-    color: '#1C1C1E',
+    fontWeight: "600",
+    color: "#1C1C1E",
     marginBottom: 16,
   },
   settingItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     paddingVertical: 12,
   },
   settingIcon: {
     width: 32,
     height: 32,
     borderRadius: 16,
-    backgroundColor: '#F2F2F7',
-    justifyContent: 'center',
-    alignItems: 'center',
+    backgroundColor: "#F2F2F7",
+    justifyContent: "center",
+    alignItems: "center",
     marginRight: 12,
   },
   settingContent: {
@@ -146,13 +146,13 @@ const styles = StyleSheet.create({
   },
   settingTitle: {
     fontSize: 16,
-    fontWeight: '500',
-    color: '#1C1C1E',
+    fontWeight: "500",
+    color: "#1C1C1E",
     marginBottom: 2,
   },
   settingSubtitle: {
     fontSize: 14,
-    color: '#8E8E93',
+    color: "#8E8E93",
   },
   logoutButton: {
     marginTop: 8,

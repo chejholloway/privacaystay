@@ -149,7 +149,6 @@ function MetricCard({
 }
 
 export function AnalyticsDashboard({
-  hostId,
   properties,
   bookingStats,
   revenueData,

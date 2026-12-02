@@ -1,14 +1,14 @@
-import { batteryOptimizer } from './BatteryOptimizer';
-import { NetworkService } from '../networkService';
-import { logger } from '../logging/Logger';
+import { batteryOptimizer } from "./BatteryOptimizer";
+import { NetworkService } from "../networkService";
+import { logger } from "../logging/Logger";
 
 export interface BatchableRequest {
   id: string;
   endpoint: string;
-  method: 'GET' | 'POST' | 'PUT' | 'DELETE';
+  method: "GET" | "POST" | "PUT" | "DELETE";
   data?: any;
   headers?: Record<string, string>;
-  priority: 'high' | 'medium' | 'low';
+  priority: "high" | "medium" | "low";
   maxAge?: number; // milliseconds
   resolve: (result: any) => void;
   reject: (error: any) => void;
@@ -29,7 +29,7 @@ export interface BatchConfig {
 class ApiBatchingService {
   private static instance: ApiBatchingService;
   private pendingRequests: Map<string, BatchableRequest[]> = new Map();
-  private batchTimers: Map<string, NodeJS.Timeout> = new Map();
+  private batchTimers: Map<string, ReturnType<typeof setTimeout>> = new Map();
   private requestCache: Map<string, { data: any; timestamp: number }> =
     new Map();
   private config: BatchConfig;
@@ -58,22 +58,22 @@ class ApiBatchingService {
 
   private initialize(): void {
     // Monitor battery optimization state to adjust batching behavior
-    batteryOptimizer.addListener(state => {
+    batteryOptimizer.addListener((state) => {
       this.adjustBatchingForOptimization(state.optimizationLevel);
     });
 
-    logger.info('API batching service initialized');
+    logger.info("API batching service initialized");
   }
 
   private adjustBatchingForOptimization(
-    level: 'normal' | 'conservative' | 'aggressive'
+    level: "normal" | "conservative" | "aggressive"
   ): void {
     switch (level) {
-      case 'aggressive':
+      case "aggressive":
         this.config.batchTimeout = 5000; // 5 seconds
         this.config.maxBatchSize = 20;
         break;
-      case 'conservative':
+      case "conservative":
         this.config.batchTimeout = 2000; // 2 seconds
         this.config.maxBatchSize = 15;
         break;
@@ -87,25 +87,25 @@ class ApiBatchingService {
   public async makeRequest<T>(
     endpoint: string,
     options: {
-      method?: 'GET' | 'POST' | 'PUT' | 'DELETE';
+      method?: "GET" | "POST" | "PUT" | "DELETE";
       data?: any;
       headers?: Record<string, string>;
-      priority?: 'high' | 'medium' | 'low';
+      priority?: "high" | "medium" | "low";
       maxAge?: number;
       bypassBatching?: boolean;
     } = {}
   ): Promise<T> {
     const {
-      method = 'GET',
+      method = "GET",
       data,
       headers,
-      priority = 'medium',
+      priority = "medium",
       maxAge = 5 * 60 * 1000, // 5 minutes default
       bypassBatching = false,
     } = options;
 
     // Check cache first for GET requests
-    if (method === 'GET') {
+    if (method === "GET") {
       const cached = this.getCachedResponse<T>(endpoint, maxAge);
       if (cached) {
         return cached;
@@ -113,7 +113,7 @@ class ApiBatchingService {
     }
 
     // Bypass batching for high priority requests or when explicitly requested
-    if (bypassBatching || priority === 'high' || !this.config.enableBatching) {
+    if (bypassBatching || priority === "high" || !this.config.enableBatching) {
       return this.executeImmediateRequest<T>(endpoint, method, data, headers);
     }
 
@@ -161,7 +161,7 @@ class ApiBatchingService {
       );
 
       // Cache GET responses
-      if (method === 'GET') {
+      if (method === "GET") {
         this.requestCache.set(endpoint, {
           data: response,
           timestamp: Date.now(),
@@ -195,7 +195,7 @@ class ApiBatchingService {
 
   private getBatchKey(request: BatchableRequest): string {
     // Group requests by method and base endpoint
-    const baseEndpoint = request.endpoint.split('?')[0];
+    const baseEndpoint = request.endpoint.split("?")[0];
     return `${request.method}:${baseEndpoint}`;
   }
 
@@ -206,7 +206,7 @@ class ApiBatchingService {
     }
 
     // Execute if there are high priority requests
-    const hasHighPriority = batch.some(req => req.priority === 'high');
+    const hasHighPriority = batch.some((req) => req.priority === "high");
     if (hasHighPriority) {
       return true;
     }
@@ -222,7 +222,7 @@ class ApiBatchingService {
 
   private scheduleBatchExecution(
     batchKey: string,
-    priority: 'high' | 'medium' | 'low'
+    priority: "high" | "medium" | "low"
   ): void {
     // Clear existing timer
     const existingTimer = this.batchTimers.get(batchKey);
@@ -239,15 +239,15 @@ class ApiBatchingService {
     this.batchTimers.set(batchKey, timer);
   }
 
-  private getBatchTimeout(priority: 'high' | 'medium' | 'low'): number {
+  private getBatchTimeout(priority: "high" | "medium" | "low"): number {
     const baseTimeout = this.config.priorityThresholds[priority];
     const optimizationState = batteryOptimizer.getOptimizationState();
 
     // Adjust timeout based on optimization level
     let multiplier = 1;
-    if (optimizationState.optimizationLevel === 'conservative') {
+    if (optimizationState.optimizationLevel === "conservative") {
       multiplier = 1.5;
-    } else if (optimizationState.optimizationLevel === 'aggressive') {
+    } else if (optimizationState.optimizationLevel === "aggressive") {
       multiplier = 2;
     }
 
@@ -301,10 +301,10 @@ class ApiBatchingService {
     groupKey: string,
     requests: BatchableRequest[]
   ): Promise<void> {
-    const [method, endpoint] = groupKey.split(':', 2);
+    const [method, endpoint] = groupKey.split(":", 2);
 
     try {
-      if (method === 'GET' && requests.length > 1) {
+      if (method === "GET" && requests.length > 1) {
         // For GET requests, we can potentially combine them into a single request
         await this.executeBatchedGETRequests(endpoint, requests);
       } else {
@@ -315,7 +315,7 @@ class ApiBatchingService {
       logger.error(`Batch execution failed for ${groupKey}:`, error);
 
       // Reject all requests in the batch
-      requests.forEach(request => {
+      requests.forEach((request) => {
         request.reject(error);
       });
     }
@@ -333,7 +333,7 @@ class ApiBatchingService {
       const batchedEndpoint = this.createBatchedEndpoint(endpoint, requests);
 
       try {
-        const response = await this.performHttpRequest(batchedEndpoint, 'GET');
+        const response = await this.performHttpRequest(batchedEndpoint, "GET");
 
         // Distribute response to individual requests
         this.distributeBatchedResponse(response, requests);
@@ -343,7 +343,7 @@ class ApiBatchingService {
           data: response,
           timestamp: Date.now(),
         });
-      } catch (error) {
+      } catch (_error) {
         // Fall back to individual requests
         await this.executeParallelRequests(requests);
       }
@@ -356,7 +356,7 @@ class ApiBatchingService {
   private canBatchGETRequests(requests: BatchableRequest[]): boolean {
     // Check if all requests are to the same base endpoint with different query parameters
     const baseEndpoints = new Set(
-      requests.map(req => req.endpoint.split('?')[0])
+      requests.map((req) => req.endpoint.split("?")[0])
     );
     return baseEndpoints.size === 1;
   }
@@ -368,14 +368,14 @@ class ApiBatchingService {
     // This is a simplified example - in practice, you'd need to implement
     // endpoint-specific batching logic based on your API design
     const ids = requests
-      .map(req => {
-        const url = new URL(req.endpoint, 'http://example.com');
-        return url.searchParams.get('id');
+      .map((req) => {
+        const url = new URL(req.endpoint, "http://example.com");
+        return url.searchParams.get("id");
       })
       .filter(Boolean);
 
     if (ids.length > 0) {
-      return `${baseEndpoint}?ids=${ids.join(',')}`;
+      return `${baseEndpoint}?ids=${ids.join(",")}`;
     }
 
     return baseEndpoint;
@@ -392,12 +392,12 @@ class ApiBatchingService {
         if (response[index]) {
           request.resolve(response[index]);
         } else {
-          request.reject(new Error('No data in batched response'));
+          request.reject(new Error("No data in batched response"));
         }
       });
     } else {
       // If response can't be distributed, resolve all with the same response
-      requests.forEach(request => {
+      requests.forEach((request) => {
         request.resolve(response);
       });
     }
@@ -406,7 +406,7 @@ class ApiBatchingService {
   private async executeParallelRequests(
     requests: BatchableRequest[]
   ): Promise<void> {
-    const promises = requests.map(async request => {
+    const promises = requests.map(async (request) => {
       try {
         const response = await this.performHttpRequest(
           request.endpoint,
@@ -416,7 +416,7 @@ class ApiBatchingService {
         );
 
         // Cache GET responses
-        if (request.method === 'GET') {
+        if (request.method === "GET") {
           this.requestCache.set(request.endpoint, {
             data: response,
             timestamp: Date.now(),
@@ -443,7 +443,7 @@ class ApiBatchingService {
     const response = await fetch(endpoint, {
       method,
       headers: {
-        'Content-Type': 'application/json',
+        "Content-Type": "application/json",
         ...headers,
       },
       body: data ? JSON.stringify(data) : undefined,
@@ -463,7 +463,7 @@ class ApiBatchingService {
   // Public configuration methods
   public updateConfig(newConfig: Partial<BatchConfig>): void {
     this.config = { ...this.config, ...newConfig };
-    logger.info('API batching configuration updated', this.config);
+    logger.info("API batching configuration updated", this.config);
   }
 
   public getConfig(): BatchConfig {
@@ -472,7 +472,7 @@ class ApiBatchingService {
 
   public clearCache(): void {
     this.requestCache.clear();
-    logger.info('API request cache cleared');
+    logger.info("API request cache cleared");
   }
 
   public getCacheStats(): {
@@ -481,7 +481,7 @@ class ApiBatchingService {
     newestEntry: number;
   } {
     const entries = Array.from(this.requestCache.values());
-    const timestamps = entries.map(entry => entry.timestamp);
+    const timestamps = entries.map((entry) => entry.timestamp);
 
     return {
       size: this.requestCache.size,
@@ -492,13 +492,13 @@ class ApiBatchingService {
 
   public cleanup(): void {
     // Clear all pending batches
-    this.batchTimers.forEach(timer => clearTimeout(timer));
+    this.batchTimers.forEach((timer) => clearTimeout(timer));
     this.batchTimers.clear();
 
     // Reject all pending requests
-    this.pendingRequests.forEach(batch => {
-      batch.forEach(request => {
-        request.reject(new Error('Service shutting down'));
+    this.pendingRequests.forEach((batch) => {
+      batch.forEach((request) => {
+        request.reject(new Error("Service shutting down"));
       });
     });
     this.pendingRequests.clear();
@@ -506,7 +506,7 @@ class ApiBatchingService {
     // Clear cache
     this.requestCache.clear();
 
-    logger.info('API batching service cleaned up');
+    logger.info("API batching service cleaned up");
   }
 }
 

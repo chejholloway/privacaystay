@@ -473,7 +473,7 @@ export abstract class BaseAPIService {
     status: number,
     error?: Error
   ): void {
-    const logData = {
+    const _logData = {
       method,
       url,
       duration,

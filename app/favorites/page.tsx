@@ -49,7 +49,7 @@ export default function FavoritesPage() {
       }
 
       setFavoriteProperties(favorites);
-    } catch (error) {
+    } catch (_error) {
       // Error: "Error loading favorite properties:", error
     } finally {
       setLoading(false);

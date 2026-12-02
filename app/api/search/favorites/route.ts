@@ -94,7 +94,7 @@ export async function GET(request: NextRequest) {
     );
 
     return NextResponse.json(enhancedFavorites);
-  } catch (error) {
+  } catch (_error) {
     // Error: "Favorites GET API error:", error
     return NextResponse.json(
       { error: "Internal server error" },
@@ -193,7 +193,7 @@ export async function POST(request: NextRequest) {
     }
 
     return NextResponse.json(favorite, { status: 201 });
-  } catch (error) {
+  } catch (_error) {
     // Error: "Favorites POST API error:", error
     return NextResponse.json(
       { error: "Internal server error" },
@@ -268,7 +268,7 @@ export async function DELETE(request: NextRequest) {
     }
 
     return NextResponse.json({ success: true });
-  } catch (error) {
+  } catch (_error) {
     // Error: "Favorites DELETE API error:", error
     return NextResponse.json(
       { error: "Internal server error" },

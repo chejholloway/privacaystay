@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef } from "react";
 import {
   View,
   Image,
@@ -8,12 +8,13 @@ import {
   Animated,
   ActivityIndicator,
   Text,
-} from 'react-native';
-import FastImage, { FastImageProps, ResizeMode } from 'react-native-fast-image';
-import { performanceMonitor } from '../../services/performance/PerformanceMonitor';
-import { logger } from '../../services/logging/Logger';
+} from "react-native";
+import FastImage, { FastImageProps, ResizeMode } from "react-native-fast-image";
+import { performanceMonitor } from "../../services/performance/PerformanceMonitor";
+import { logger } from "../../services/logging/Logger";
 
-export interface OptimizedImageProps extends Omit<FastImageProps, 'source'> {
+export interface OptimizedImageProps
+  extends Omit<FastImageProps, "source" | "style" | "onError" | "fallback"> {
   source: string | { uri: string } | number;
   placeholder?: string | number;
   fallback?: string | number;
@@ -27,8 +28,8 @@ export interface OptimizedImageProps extends Omit<FastImageProps, 'source'> {
   onLoadStart?: () => void;
   onLoadEnd?: () => void;
   onError?: (error: any) => void;
-  priority?: 'low' | 'normal' | 'high';
-  cache?: 'immutable' | 'web' | 'cacheOnly';
+  priority?: "low" | "normal" | "high";
+  cache?: "immutable" | "web" | "cacheOnly";
   preload?: boolean;
   progressive?: boolean;
   quality?: number; // 0-100
@@ -42,7 +43,7 @@ export const OptimizedImage: React.FC<OptimizedImageProps> = ({
   fallback,
   width,
   height,
-  resizeMode = 'cover',
+  resizeMode = "cover",
   style,
   containerStyle,
   showLoadingIndicator = true,
@@ -50,8 +51,8 @@ export const OptimizedImage: React.FC<OptimizedImageProps> = ({
   onLoadStart,
   onLoadEnd,
   onError,
-  priority = 'normal',
-  cache = 'immutable',
+  priority = "normal",
+  cache = "immutable",
   preload = false,
   progressive = true,
   quality = 85,
@@ -66,9 +67,9 @@ export const OptimizedImage: React.FC<OptimizedImageProps> = ({
   const placeholderFadeAnim = useRef(new Animated.Value(1)).current;
 
   const imageUri =
-    typeof source === 'string'
+    typeof source === "string"
       ? source
-      : typeof source === 'object' && 'uri' in source
+      : typeof source === "object" && "uri" in source
         ? source.uri
         : null;
 
@@ -89,7 +90,7 @@ export const OptimizedImage: React.FC<OptimizedImageProps> = ({
     const loadTime = Date.now() - loadStartTime;
 
     // Record image load performance
-    performanceMonitor.recordMetric('image_load_time', loadTime, {
+    performanceMonitor.recordMetric("image_load_time", loadTime, {
       uri: imageUri,
       width,
       height,
@@ -118,12 +119,12 @@ export const OptimizedImage: React.FC<OptimizedImageProps> = ({
     logger.debug(`Image loaded in ${loadTime}ms: ${imageUri}`);
   };
 
-  const handleError = (error: any) => {
+  const handleError = (error?: any) => {
     const loadTime = Date.now() - loadStartTime;
 
-    performanceMonitor.recordMetric('image_load_error', loadTime, {
+    performanceMonitor.recordMetric("image_load_error", loadTime, {
       uri: imageUri,
-      error: error.nativeEvent?.error || 'Unknown error',
+      error: error?.nativeEvent?.error || "Unknown error",
     });
 
     setIsLoading(false);
@@ -134,10 +135,10 @@ export const OptimizedImage: React.FC<OptimizedImageProps> = ({
 
   const getImageSource = () => {
     if (hasError && fallback) {
-      return typeof fallback === 'string' ? { uri: fallback } : fallback;
+      return typeof fallback === "string" ? { uri: fallback } : fallback;
     }
 
-    if (typeof source === 'string') {
+    if (typeof source === "string") {
       return { uri: source };
     }
 
@@ -163,7 +164,7 @@ export const OptimizedImage: React.FC<OptimizedImageProps> = ({
 
     return {
       source: fastImageSource,
-      style: getImageStyle(),
+      style: getImageStyle() as unknown as FastImageProps["style"],
       resizeMode,
       onLoadStart: handleLoadStart,
       onLoadEnd: handleLoadEnd,
@@ -190,7 +191,7 @@ export const OptimizedImage: React.FC<OptimizedImageProps> = ({
         {placeholder ? (
           <Image
             source={
-              typeof placeholder === 'string'
+              typeof placeholder === "string"
                 ? { uri: placeholder }
                 : placeholder
             }
@@ -245,14 +246,14 @@ export class ImagePreloader {
 
   public static async preloadImages(
     urls: string[],
-    priority: 'low' | 'normal' | 'high' = 'normal'
+    priority: "low" | "normal" | "high" = "normal"
   ): Promise<void> {
     const startTime = Date.now();
 
     try {
       const imagesToPreload = urls
-        .filter(url => !this.preloadedImages.has(url))
-        .map(uri => ({ uri, priority }));
+        .filter((url) => !this.preloadedImages.has(url))
+        .map((uri) => ({ uri, priority }));
 
       if (imagesToPreload.length === 0) {
         return;
@@ -261,10 +262,10 @@ export class ImagePreloader {
       await FastImage.preload(imagesToPreload);
 
       // Mark images as preloaded
-      urls.forEach(url => this.preloadedImages.add(url));
+      urls.forEach((url) => this.preloadedImages.add(url));
 
       const preloadTime = Date.now() - startTime;
-      performanceMonitor.recordMetric('image_preload_batch', preloadTime, {
+      performanceMonitor.recordMetric("image_preload_batch", preloadTime, {
         count: imagesToPreload.length,
         priority,
       });
@@ -274,11 +275,11 @@ export class ImagePreloader {
       );
     } catch (error) {
       const preloadTime = Date.now() - startTime;
-      performanceMonitor.recordMetric('image_preload_error', preloadTime, {
+      performanceMonitor.recordMetric("image_preload_error", preloadTime, {
         count: urls.length,
-        error: error.message,
+        error: error instanceof Error ? error.message : String(error),
       });
-      logger.error('Image preload failed:', error);
+      logger.error("Image preload failed:", error);
     }
   }
 
@@ -286,7 +287,7 @@ export class ImagePreloader {
     FastImage.clearMemoryCache();
     FastImage.clearDiskCache();
     this.preloadedImages.clear();
-    logger.info('Image cache cleared');
+    logger.info("Image cache cleared");
   }
 
   public static isPreloaded(url: string): boolean {
@@ -301,7 +302,7 @@ export const ProgressiveImage: React.FC<
     highResSource: string;
   }
 > = ({ lowResSource, highResSource, ...props }) => {
-  const [highResLoaded, setHighResLoaded] = useState(false);
+  const [_highResLoaded, setHighResLoaded] = useState(false);
   const highResOpacity = useRef(new Animated.Value(0)).current;
 
   const handleHighResLoad = () => {
@@ -320,7 +321,7 @@ export const ProgressiveImage: React.FC<
         <OptimizedImage
           {...props}
           source={lowResSource}
-          style={[props.style, { position: 'absolute' }]}
+          style={{ ...props.style, position: "absolute" }}
           blurRadius={1}
         />
       )}
@@ -339,32 +340,32 @@ export const ProgressiveImage: React.FC<
 
 const styles = StyleSheet.create({
   container: {
-    position: 'relative',
+    position: "relative",
   },
   placeholder: {
-    position: 'absolute',
+    position: "absolute",
     top: 0,
     left: 0,
-    backgroundColor: '#f0f0f0',
-    justifyContent: 'center',
-    alignItems: 'center',
+    backgroundColor: "#f0f0f0",
+    justifyContent: "center",
+    alignItems: "center",
   },
   placeholderContent: {
-    justifyContent: 'center',
-    alignItems: 'center',
+    justifyContent: "center",
+    alignItems: "center",
     flex: 1,
   },
   errorContainer: {
-    backgroundColor: '#f5f5f5',
-    justifyContent: 'center',
-    alignItems: 'center',
+    backgroundColor: "#f5f5f5",
+    justifyContent: "center",
+    alignItems: "center",
     borderWidth: 1,
-    borderColor: '#ddd',
-    borderStyle: 'dashed',
+    borderColor: "#ddd",
+    borderStyle: "dashed",
   },
   errorText: {
-    color: '#999',
+    color: "#999",
     fontSize: 12,
-    textAlign: 'center',
+    textAlign: "center",
   },
 });

@@ -1,7 +1,7 @@
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import FastImage from 'react-native-fast-image';
-import { performanceMonitor } from '../performance/PerformanceMonitor';
-import { logger } from '../logging/Logger';
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import FastImage from "react-native-fast-image";
+import { performanceMonitor } from "../performance/PerformanceMonitor";
+import { logger } from "../logging/Logger";
 
 export interface CacheConfig {
   maxCacheSize: number; // in MB
@@ -24,7 +24,7 @@ export class ImageCacheManager {
   private static instance: ImageCacheManager;
   private config: CacheConfig;
   private cacheInfo: Map<string, CachedImageInfo> = new Map();
-  private readonly CACHE_INFO_KEY = '@image_cache_info';
+  private readonly CACHE_INFO_KEY = "@image_cache_info";
   private readonly DEFAULT_CONFIG: CacheConfig = {
     maxCacheSize: 100, // 100MB
     maxCacheAge: 7 * 24 * 60 * 60 * 1000, // 7 days
@@ -49,9 +49,9 @@ export class ImageCacheManager {
     try {
       await this.loadCacheInfo();
       await this.cleanupExpiredCache();
-      logger.info('Image cache manager initialized');
+      logger.info("Image cache manager initialized");
     } catch (error) {
-      logger.error('Failed to initialize image cache manager:', error);
+      logger.error("Failed to initialize image cache manager:", error);
     }
   }
 
@@ -60,10 +60,12 @@ export class ImageCacheManager {
       const cacheInfoJson = await AsyncStorage.getItem(this.CACHE_INFO_KEY);
       if (cacheInfoJson) {
         const cacheInfoArray: CachedImageInfo[] = JSON.parse(cacheInfoJson);
-        this.cacheInfo = new Map(cacheInfoArray.map(info => [info.uri, info]));
+        this.cacheInfo = new Map(
+          cacheInfoArray.map((info) => [info.uri, info])
+        );
       }
     } catch (error) {
-      logger.error('Failed to load cache info:', error);
+      logger.error("Failed to load cache info:", error);
     }
   }
 
@@ -75,32 +77,32 @@ export class ImageCacheManager {
         JSON.stringify(cacheInfoArray)
       );
     } catch (error) {
-      logger.error('Failed to save cache info:', error);
+      logger.error("Failed to save cache info:", error);
     }
   }
 
   public async preloadImages(
     urls: string[],
-    priority: 'low' | 'normal' | 'high' = 'normal'
+    priority: "low" | "normal" | "high" = "normal"
   ): Promise<void> {
     const startTime = Date.now();
 
     try {
       // Filter out already cached images
-      const uncachedUrls = urls.filter(url => !this.isCached(url));
+      const uncachedUrls = urls.filter((url) => !this.isCached(url));
 
       if (uncachedUrls.length === 0) {
-        logger.debug('All images already cached');
+        logger.debug("All images already cached");
         return;
       }
 
       // Preload images using FastImage
-      const imagesToPreload = uncachedUrls.map(uri => ({ uri, priority }));
+      const imagesToPreload = uncachedUrls.map((uri) => ({ uri, priority }));
       await FastImage.preload(imagesToPreload);
 
       // Update cache info
       const timestamp = Date.now();
-      uncachedUrls.forEach(url => {
+      uncachedUrls.forEach((url) => {
         this.cacheInfo.set(url, {
           uri: url,
           size: 0, // Size will be updated when we have actual data
@@ -113,7 +115,7 @@ export class ImageCacheManager {
       await this.saveCacheInfo();
 
       const preloadTime = Date.now() - startTime;
-      performanceMonitor.recordMetric('image_cache_preload', preloadTime, {
+      performanceMonitor.recordMetric("image_cache_preload", preloadTime, {
         count: uncachedUrls.length,
         priority,
       });
@@ -124,14 +126,14 @@ export class ImageCacheManager {
     } catch (error) {
       const preloadTime = Date.now() - startTime;
       performanceMonitor.recordMetric(
-        'image_cache_preload_error',
+        "image_cache_preload_error",
         preloadTime,
         {
           count: urls.length,
-          error: error.message,
+          error: error instanceof Error ? error.message : String(error),
         }
       );
-      logger.error('Image preload failed:', error);
+      logger.error("Image preload failed:", error);
     }
   }
 
@@ -187,7 +189,7 @@ export class ImageCacheManager {
     }
 
     const totalSize = images.reduce((sum, img) => sum + img.size, 0);
-    const timestamps = images.map(img => img.timestamp);
+    const timestamps = images.map((img) => img.timestamp);
     const mostAccessed = images.reduce((max, img) =>
       img.accessCount > max.accessCount ? img : max
     );
@@ -238,7 +240,7 @@ export class ImageCacheManager {
     }
 
     const cleanupTime = Date.now() - startTime;
-    performanceMonitor.recordMetric('image_cache_cleanup', cleanupTime, {
+    performanceMonitor.recordMetric("image_cache_cleanup", cleanupTime, {
       removedCount,
     });
 
@@ -260,17 +262,17 @@ export class ImageCacheManager {
       await AsyncStorage.removeItem(this.CACHE_INFO_KEY);
 
       const clearTime = Date.now() - startTime;
-      performanceMonitor.recordMetric('image_cache_clear', clearTime);
+      performanceMonitor.recordMetric("image_cache_clear", clearTime);
 
       logger.info(`Image cache cleared in ${clearTime}ms`);
     } catch (error) {
-      logger.error('Failed to clear image cache:', error);
+      logger.error("Failed to clear image cache:", error);
     }
   }
 
   public updateConfig(newConfig: Partial<CacheConfig>): void {
     this.config = { ...this.config, ...newConfig };
-    logger.info('Image cache config updated', newConfig);
+    logger.info("Image cache config updated", newConfig);
   }
 
   public getConfig(): CacheConfig {
@@ -281,7 +283,7 @@ export class ImageCacheManager {
   public async intelligentPreload(
     currentImages: string[],
     nextProbableImages: string[] = [],
-    userScrollDirection: 'up' | 'down' | 'none' = 'none'
+    userScrollDirection: "up" | "down" | "none" = "none"
   ): Promise<void> {
     const imagesToPreload: string[] = [];
 
@@ -289,21 +291,21 @@ export class ImageCacheManager {
     imagesToPreload.push(...currentImages);
 
     // Preload next probable images based on scroll direction
-    if (userScrollDirection === 'down' && nextProbableImages.length > 0) {
+    if (userScrollDirection === "down" && nextProbableImages.length > 0) {
       // Preload next 3-5 images when scrolling down
       imagesToPreload.push(...nextProbableImages.slice(0, 5));
-    } else if (userScrollDirection === 'up' && nextProbableImages.length > 0) {
+    } else if (userScrollDirection === "up" && nextProbableImages.length > 0) {
       // Preload previous 2-3 images when scrolling up
       imagesToPreload.push(...nextProbableImages.slice(0, 3));
     }
 
     // Remove duplicates and already cached images
     const uniqueImages = [...new Set(imagesToPreload)].filter(
-      url => !this.isCached(url)
+      (url) => !this.isCached(url)
     );
 
     if (uniqueImages.length > 0) {
-      await this.preloadImages(uniqueImages, 'normal');
+      await this.preloadImages(uniqueImages, "normal");
     }
   }
 }

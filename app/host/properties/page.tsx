@@ -60,7 +60,7 @@ export default function HostPropertiesPage() {
         }
       }
       setFavoriteCounts(counts);
-    } catch (error) {
+    } catch (_error) {
       // Error: "Error loading properties:", error
     } finally {
       setLoading(false);

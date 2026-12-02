@@ -1,25 +1,25 @@
 #!/usr/bin/env node
 
-const { execSync } = require('child_process');
-const fs = require('fs');
-const path = require('path');
+const { execSync } = require("child_process");
+const fs = require("fs");
+const _path = require("path");
 
 const RELEASE_TYPES = {
-  patch: 'patch',
-  minor: 'minor',
-  major: 'major',
-  beta: 'prerelease --preid=beta',
-  alpha: 'prerelease --preid=alpha',
+  patch: "patch",
+  minor: "minor",
+  major: "major",
+  beta: "prerelease --preid=beta",
+  alpha: "prerelease --preid=alpha",
 };
 
 function getCurrentVersion() {
-  const packageJson = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+  const packageJson = JSON.parse(fs.readFileSync("package.json", "utf8"));
   return packageJson.version;
 }
 
 function updateAppConfig(newVersion) {
-  const appConfigPath = 'app.config.js';
-  let appConfig = fs.readFileSync(appConfigPath, 'utf8');
+  const appConfigPath = "app.config.js";
+  let appConfig = fs.readFileSync(appConfigPath, "utf8");
 
   // Update version
   appConfig = appConfig.replace(/version: '[^']*'/, `version: '${newVersion}'`);
@@ -44,7 +44,7 @@ function updateAppConfig(newVersion) {
 function generateReleaseNotes(version) {
   try {
     const gitLog = execSync('git log --oneline -20 --pretty=format:"- %s"', {
-      encoding: 'utf8',
+      encoding: "utf8",
     });
     const releaseNotes = `# Release Notes - v${version}
 
@@ -80,8 +80,8 @@ Please report any issues or feedback through:
     fs.writeFileSync(`release-notes-v${version}.md`, releaseNotes);
     console.log(`✅ Generated release notes: release-notes-v${version}.md`);
     return releaseNotes;
-  } catch (error) {
-    console.warn('⚠️ Could not generate git log for release notes');
+  } catch (_error) {
+    console.warn("⚠️ Could not generate git log for release notes");
     return `# Release Notes - v${version}\n\nNew version released.`;
   }
 }
@@ -95,11 +95,11 @@ function createGitTag(version) {
     );
     console.log(`✅ Created git tag: mobile-v${version}`);
 
-    console.log('\n📤 To push the release:');
+    console.log("\n📤 To push the release:");
     console.log(`git push origin main`);
     console.log(`git push origin mobile-v${version}`);
   } catch (error) {
-    console.warn('⚠️ Could not create git tag:', error.message);
+    console.warn("⚠️ Could not create git tag:", error.message);
   }
 }
 
@@ -108,29 +108,29 @@ function main() {
   const releaseType = args[0];
 
   if (!releaseType || !RELEASE_TYPES[releaseType]) {
-    console.log('🚀 Mobile App Release Management');
-    console.log('\nUsage: npm run release <type>');
-    console.log('\nRelease types:');
-    Object.keys(RELEASE_TYPES).forEach(type => {
+    console.log("🚀 Mobile App Release Management");
+    console.log("\nUsage: npm run release <type>");
+    console.log("\nRelease types:");
+    Object.keys(RELEASE_TYPES).forEach((type) => {
       console.log(
         `  ${type.padEnd(8)} - ${
-          type === 'patch'
-            ? 'Bug fixes'
-            : type === 'minor'
-              ? 'New features'
-              : type === 'major'
-                ? 'Breaking changes'
-                : type === 'beta'
-                  ? 'Beta release'
-                  : 'Alpha release'
+          type === "patch"
+            ? "Bug fixes"
+            : type === "minor"
+              ? "New features"
+              : type === "major"
+                ? "Breaking changes"
+                : type === "beta"
+                  ? "Beta release"
+                  : "Alpha release"
         }`
       );
     });
-    console.log('\nExamples:');
-    console.log('  npm run release patch   # 1.0.0 -> 1.0.1');
-    console.log('  npm run release minor   # 1.0.0 -> 1.1.0');
-    console.log('  npm run release major   # 1.0.0 -> 2.0.0');
-    console.log('  npm run release beta    # 1.0.0 -> 1.0.1-beta.0');
+    console.log("\nExamples:");
+    console.log("  npm run release patch   # 1.0.0 -> 1.0.1");
+    console.log("  npm run release minor   # 1.0.0 -> 1.1.0");
+    console.log("  npm run release major   # 1.0.0 -> 2.0.0");
+    console.log("  npm run release beta    # 1.0.0 -> 1.0.1-beta.0");
     return;
   }
 
@@ -150,20 +150,20 @@ function main() {
   updateAppConfig(newVersion);
 
   // Generate release notes
-  const releaseNotes = generateReleaseNotes(newVersion);
+  const _releaseNotes = generateReleaseNotes(newVersion);
 
   // Create git tag
   createGitTag(newVersion);
 
-  console.log('\n🎉 Release preparation complete!');
-  console.log('\nNext steps:');
-  console.log('1. Review the changes and release notes');
-  console.log('2. Push to trigger automated builds:');
-  console.log('   git push origin main');
+  console.log("\n🎉 Release preparation complete!");
+  console.log("\nNext steps:");
+  console.log("1. Review the changes and release notes");
+  console.log("2. Push to trigger automated builds:");
+  console.log("   git push origin main");
   console.log(`   git push origin mobile-v${newVersion}`);
-  console.log('3. Monitor the GitHub Actions for build status');
-  console.log('4. Test the builds in TestFlight/Google Play Internal Testing');
-  console.log('5. Create a GitHub release when ready for production');
+  console.log("3. Monitor the GitHub Actions for build status");
+  console.log("4. Test the builds in TestFlight/Google Play Internal Testing");
+  console.log("5. Create a GitHub release when ready for production");
 }
 
 if (require.main === module) {

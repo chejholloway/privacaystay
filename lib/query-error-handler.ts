@@ -111,7 +111,7 @@ export class QueryErrorHandler {
   static handleMutationError(
     error: QueryError,
     variables: any,
-    context: any,
+    _context: any,
     mutationKey?: string[]
   ): void {
     // Log mutation error
@@ -194,7 +194,7 @@ export const errorBoundaryHelpers = {
   /**
    * Create error info for error boundaries
    */
-  createErrorInfo: (error: QueryError, queryKey?: QueryKey) => ({
+  createErrorInfo: (_error: QueryError, queryKey?: QueryKey) => ({
     componentStack: queryKey
       ? `Query: ${JSON.stringify(queryKey)}`
       : "Unknown Query",

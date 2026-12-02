@@ -45,7 +45,7 @@ export function isValidDateRange(checkIn: string, checkOut: string): boolean {
     const checkInDate = parseISO(checkIn);
     const checkOutDate = parseISO(checkOut);
     return isAfter(checkOutDate, checkInDate);
-  } catch (error) {
+  } catch (_error) {
     return false;
   }
 }

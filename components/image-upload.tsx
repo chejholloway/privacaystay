@@ -61,7 +61,7 @@ export function ImageUpload({
           setUploadingImages((prev) =>
             prev.filter((img) => img.id !== uploadingImage.id)
           );
-        } catch (error) {
+        } catch (_error) {
           // Handle upload error
           setUploadingImages((prev) =>
             prev.map((img) =>
@@ -77,7 +77,7 @@ export function ImageUpload({
   );
 
   const simulateUpload = async (imageId: string) => {
-    return new Promise<void>((resolve, reject) => {
+    return new Promise<void>((resolve, _reject) => {
       let progress = 0;
       const interval = setInterval(() => {
         progress += Math.random() * 30;

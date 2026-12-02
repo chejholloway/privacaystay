@@ -1,20 +1,21 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback } from "react";
 import {
   batteryOptimizer,
   OptimizationState,
-} from '../services/optimization/BatteryOptimizer';
-import { backgroundTaskManager } from '../services/optimization/backgroundTaskManager';
-import { apiBatchingService } from '../services/optimization/apiBatchingService';
-import { intelligentRefreshService } from '../services/optimization/intelligentRefreshService';
-import { powerEfficientLocationService } from '../services/optimization/powerEfficientLocationService';
+} from "../services/optimization/BatteryOptimizer";
+import { backgroundTaskManager } from "../services/optimization/backgroundTaskManager";
+import { apiBatchingService } from "../services/optimization/apiBatchingService";
+import { intelligentRefreshService } from "../services/optimization/intelligentRefreshService";
+import { powerEfficientLocationService } from "../services/optimization/powerEfficientLocationService";
+import type { LocationUpdate } from "../services/optimization/powerEfficientLocationService";
 
 export interface BatteryOptimizationHookReturn {
   optimizationState: OptimizationState;
   shouldThrottleTask: (
-    taskType: 'network' | 'location' | 'background'
+    taskType: "network" | "location" | "background"
   ) => boolean;
   getThrottleInterval: (
-    taskType: 'network' | 'location' | 'background'
+    taskType: "network" | "location" | "background"
   ) => number;
   makeOptimizedApiRequest: <T>(endpoint: string, options?: any) => Promise<T>;
   registerBackgroundTask: (task: any) => void;
@@ -38,14 +39,14 @@ export const useBatteryOptimization = (): BatteryOptimizationHookReturn => {
   }, []);
 
   const shouldThrottleTask = useCallback(
-    (taskType: 'network' | 'location' | 'background') => {
+    (taskType: "network" | "location" | "background") => {
       return batteryOptimizer.shouldThrottleTask(taskType);
     },
     []
   );
 
   const getThrottleInterval = useCallback(
-    (taskType: 'network' | 'location' | 'background') => {
+    (taskType: "network" | "location" | "background") => {
       return batteryOptimizer.getThrottleInterval(taskType);
     },
     []
@@ -55,10 +56,10 @@ export const useBatteryOptimization = (): BatteryOptimizationHookReturn => {
     async <T>(
       endpoint: string,
       options: {
-        method?: 'GET' | 'POST' | 'PUT' | 'DELETE';
+        method?: "GET" | "POST" | "PUT" | "DELETE";
         data?: any;
         headers?: Record<string, string>;
-        priority?: 'high' | 'medium' | 'low';
+        priority?: "high" | "medium" | "low";
         maxAge?: number;
         bypassBatching?: boolean;
       } = {}
@@ -72,7 +73,7 @@ export const useBatteryOptimization = (): BatteryOptimizationHookReturn => {
     (task: {
       id: string;
       name: string;
-      priority: 'high' | 'medium' | 'low';
+      priority: "high" | "medium" | "low";
       interval: number;
       canRunInBackground: boolean;
       execute: () => Promise<void>;
@@ -87,7 +88,7 @@ export const useBatteryOptimization = (): BatteryOptimizationHookReturn => {
       id: string;
       name: string;
       baseInterval: number;
-      priority: 'critical' | 'high' | 'medium' | 'low';
+      priority: "critical" | "high" | "medium" | "low";
       conditions: any[];
       refreshFunction: () => Promise<void>;
     }) => {
@@ -145,34 +146,34 @@ export const useBatteryOptimization = (): BatteryOptimizationHookReturn => {
 };
 
 // Hook for component-level battery optimization
-export const useComponentBatteryOptimization = (componentName: string) => {
+export const useComponentBatteryOptimization = (_componentName: string) => {
   const { optimizationState, shouldThrottleTask, getThrottleInterval } =
     useBatteryOptimization();
 
   const shouldRenderExpensiveContent = useCallback(() => {
     // Don't render expensive content in aggressive optimization mode
-    return optimizationState.optimizationLevel !== 'aggressive';
+    return optimizationState.optimizationLevel !== "aggressive";
   }, [optimizationState.optimizationLevel]);
 
   const shouldEnableAnimations = useCallback(() => {
     // Disable animations in conservative or aggressive mode
-    return optimizationState.optimizationLevel === 'normal';
+    return optimizationState.optimizationLevel === "normal";
   }, [optimizationState.optimizationLevel]);
 
   const shouldPreloadImages = useCallback(() => {
     // Only preload images in normal mode and when not on cellular
     return (
-      optimizationState.optimizationLevel === 'normal' &&
-      optimizationState.networkType !== 'cellular'
+      optimizationState.optimizationLevel === "normal" &&
+      optimizationState.networkType !== "cellular"
     );
   }, [optimizationState.optimizationLevel, optimizationState.networkType]);
 
   const getUpdateInterval = useCallback(
     (baseInterval: number) => {
       const multiplier =
-        optimizationState.optimizationLevel === 'aggressive'
+        optimizationState.optimizationLevel === "aggressive"
           ? 4
-          : optimizationState.optimizationLevel === 'conservative'
+          : optimizationState.optimizationLevel === "conservative"
             ? 2
             : 1;
       return baseInterval * multiplier;
@@ -200,13 +201,13 @@ export const useOptimizedApi = () => {
     <T>(
       endpoint: string,
       options: {
-        priority?: 'high' | 'medium' | 'low';
+        priority?: "high" | "medium" | "low";
         maxAge?: number;
         bypassBatching?: boolean;
       } = {}
     ) => {
       return makeOptimizedApiRequest<T>(endpoint, {
-        method: 'GET',
+        method: "GET",
         ...options,
       });
     },
@@ -218,13 +219,13 @@ export const useOptimizedApi = () => {
       endpoint: string,
       data: any,
       options: {
-        priority?: 'high' | 'medium' | 'low';
+        priority?: "high" | "medium" | "low";
         headers?: Record<string, string>;
         bypassBatching?: boolean;
       } = {}
     ) => {
       return makeOptimizedApiRequest<T>(endpoint, {
-        method: 'POST',
+        method: "POST",
         data,
         ...options,
       });
@@ -237,13 +238,13 @@ export const useOptimizedApi = () => {
       endpoint: string,
       data: any,
       options: {
-        priority?: 'high' | 'medium' | 'low';
+        priority?: "high" | "medium" | "low";
         headers?: Record<string, string>;
         bypassBatching?: boolean;
       } = {}
     ) => {
       return makeOptimizedApiRequest<T>(endpoint, {
-        method: 'PUT',
+        method: "PUT",
         data,
         ...options,
       });
@@ -255,13 +256,13 @@ export const useOptimizedApi = () => {
     <T>(
       endpoint: string,
       options: {
-        priority?: 'high' | 'medium' | 'low';
+        priority?: "high" | "medium" | "low";
         headers?: Record<string, string>;
         bypassBatching?: boolean;
       } = {}
     ) => {
       return makeOptimizedApiRequest<T>(endpoint, {
-        method: 'DELETE',
+        method: "DELETE",
         ...options,
       });
     },
@@ -270,7 +271,7 @@ export const useOptimizedApi = () => {
 
   const shouldBatchRequests = useCallback(() => {
     // Enable batching in conservative or aggressive modes
-    return optimizationState.optimizationLevel !== 'normal';
+    return optimizationState.optimizationLevel !== "normal";
   }, [optimizationState.optimizationLevel]);
 
   return {
@@ -286,7 +287,9 @@ export const useOptimizedApi = () => {
 // Hook for location optimization
 export const useOptimizedLocation = () => {
   const [isTracking, setIsTracking] = useState(false);
-  const [currentLocation, setCurrentLocation] = useState(null);
+  const [currentLocation, setCurrentLocation] = useState<LocationUpdate | null>(
+    null
+  );
 
   const { optimizationState } = useBatteryOptimization();
 
@@ -312,7 +315,7 @@ export const useOptimizedLocation = () => {
   useEffect(() => {
     // Subscribe to location updates
     const unsubscribe = powerEfficientLocationService.addTrackingListener(
-      update => {
+      (update) => {
         setCurrentLocation(update);
       }
     );
@@ -322,15 +325,15 @@ export const useOptimizedLocation = () => {
 
   const shouldUseHighAccuracy = useCallback(() => {
     // Only use high accuracy in normal optimization mode
-    return optimizationState.optimizationLevel === 'normal';
+    return optimizationState.optimizationLevel === "normal";
   }, [optimizationState.optimizationLevel]);
 
   const getOptimalUpdateInterval = useCallback(() => {
     const baseInterval = 30000; // 30 seconds
     const multiplier =
-      optimizationState.optimizationLevel === 'aggressive'
+      optimizationState.optimizationLevel === "aggressive"
         ? 8
-        : optimizationState.optimizationLevel === 'conservative'
+        : optimizationState.optimizationLevel === "conservative"
           ? 4
           : 1;
     return baseInterval * multiplier;

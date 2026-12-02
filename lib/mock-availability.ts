@@ -23,14 +23,14 @@ export interface MockBooking {
 
 export class MockAvailabilityService {
   private static generateMockAvailability(
-    propertyId: string,
+    _propertyId: string,
     startDate: Date,
     endDate: Date
   ): MockAvailabilityDay[] {
     const days = eachDayOfInterval({ start: startDate, end: endDate });
     const mockData: MockAvailabilityDay[] = [];
 
-    days.forEach((date, index) => {
+    days.forEach((date, _index) => {
       const dateStr = format(date, "yyyy-MM-dd");
       const dayOfWeek = date.getDay();
 
@@ -74,7 +74,7 @@ export class MockAvailabilityService {
     return this.generateMockAvailability(propertyId, startDate, endDate);
   }
 
-  static getMockBookings(propertyId: string): MockBooking[] {
+  static getMockBookings(_propertyId: string): MockBooking[] {
     const today = new Date();
     const bookings: MockBooking[] = [];
 
@@ -106,7 +106,7 @@ export class MockAvailabilityService {
     );
   }
 
-  static getMockStats(propertyId: string): {
+  static getMockStats(_propertyId: string): {
     total_days: number;
     available_days: number;
     blocked_days: number;

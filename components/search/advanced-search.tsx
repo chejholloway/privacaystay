@@ -154,7 +154,7 @@ export function AdvancedSearch({
       );
 
       setLocationSuggestions(mockSuggestions.slice(0, 5));
-    } catch (error) {
+    } catch (_error) {
       // Error: "Error loading location suggestions:", error
     }
   };

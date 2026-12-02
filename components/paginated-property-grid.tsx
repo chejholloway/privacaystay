@@ -40,7 +40,6 @@ export function PaginatedPropertyGrid({
   pageSize = 9,
   className = "",
   onPageChange,
-  onFiltersChange,
 }: PaginatedPropertyGridProps) {
   const { getCurrentPage, goToPage, handleInvalidPage } = usePaginationRouter();
 
@@ -64,7 +63,6 @@ export function PaginatedPropertyGrid({
     isPlaceholderData,
     prefetchNextPage,
     prefetchPreviousPage,
-    invalidateSearch,
     refetch,
   } = query;
 
@@ -76,8 +74,7 @@ export function PaginatedPropertyGrid({
   } = useAutomaticPrefetching(filters, currentPage, pageSize);
 
   // Set up optimistic updates
-  const { optimisticPageChange, prefetchRelatedSearches } =
-    useOptimisticSearchFilters();
+  const { optimisticPageChange } = useOptimisticSearchFilters();
 
   // Use initial data if available and no cached data exists
   const displayProperties = useMemo(() => {

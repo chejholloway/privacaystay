@@ -47,7 +47,7 @@ async function runPerformanceTest() {
     console.log("📊 Running Lighthouse CI...");
 
     // Run Lighthouse CI
-    const result = execSync("npx lhci autorun", {
+    const _result = execSync("npx lhci autorun", {
       encoding: "utf8",
       stdio: "inherit",
     });

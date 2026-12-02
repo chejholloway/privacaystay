@@ -71,7 +71,7 @@ export default function HostDashboardPage() {
       } else {
         throw new Error("Failed to generate notifications");
       }
-    } catch (error) {
+    } catch (_error) {
       // Error: "Error generating notifications:", error
       toast({
         variant: "destructive",

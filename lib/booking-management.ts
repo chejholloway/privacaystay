@@ -232,7 +232,7 @@ export class BookingManagementService {
    */
   static async respondToModification(
     modificationId: string,
-    responderId: string,
+    _responderId: string,
     approved: boolean,
     hostResponse?: string
   ): Promise<BookingModification> {
@@ -312,7 +312,7 @@ export class BookingManagementService {
   static async cancelBooking(
     bookingId: string,
     cancelledBy: string,
-    reason: string,
+    _reason: string,
     refundAmount?: number
   ): Promise<Booking> {
     try {
@@ -553,7 +553,7 @@ export class BookingManagementService {
     requestedData: Record<string, any>,
     priceAdjustment: number,
     reason?: string,
-    recipientRole?: string
+    _recipientRole?: string
   ): string {
     const baseMessage = `I'd like to request a ${modificationType.replace("_", " ")} for this booking.`;
 
@@ -713,7 +713,7 @@ export class BookingManagementService {
           this.processCheckOut(bookingId);
         }, checkOutDate.getTime() - now.getTime());
       }
-    } catch (error) {
+    } catch (_error) {
       // Error: "Error scheduling booking communications:", error
     }
   }
@@ -721,7 +721,7 @@ export class BookingManagementService {
 
 // Mock booking management service for development
 export class MockBookingManagementService {
-  static getMockBookings(userId: string): Booking[] {
+  static getMockBookings(_userId: string): Booking[] {
     return [
       {
         id: "1",

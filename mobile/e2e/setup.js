@@ -1,4 +1,4 @@
-const { device, expect, element, by, waitFor } = require('detox');
+const { device, element, waitFor } = require("detox");
 
 beforeAll(async () => {
   await device.launchApp();
@@ -9,16 +9,12 @@ beforeEach(async () => {
 });
 
 // Global test utilities
-global.sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+global.sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 global.waitForElementToBeVisible = async (elementMatcher, timeout = 10000) => {
-  await waitFor(element(elementMatcher))
-    .toBeVisible()
-    .withTimeout(timeout);
+  await waitFor(element(elementMatcher)).toBeVisible().withTimeout(timeout);
 };
 
 global.waitForElementToExist = async (elementMatcher, timeout = 10000) => {
-  await waitFor(element(elementMatcher))
-    .toExist()
-    .withTimeout(timeout);
+  await waitFor(element(elementMatcher)).toExist().withTimeout(timeout);
 };

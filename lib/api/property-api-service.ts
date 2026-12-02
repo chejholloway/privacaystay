@@ -363,7 +363,7 @@ export class PropertyAPIService extends BaseAPIService {
           timestamp: new Date().toISOString(),
         },
       };
-    } catch (error) {
+    } catch (_error) {
       // Don't throw for suggestions - return empty array
       // Warning: "Failed to fetch search suggestions:", error
       return {
@@ -382,7 +382,7 @@ export class PropertyAPIService extends BaseAPIService {
   static async prefetchProperty(propertyId: string): Promise<void> {
     try {
       await this.getPropertyDetails(propertyId);
-    } catch (error) {
+    } catch (_error) {
       // Silently fail for prefetch operations
       // Warning: "Failed to prefetch property:", propertyId, error
     }
@@ -486,8 +486,8 @@ export class PropertyAPIService extends BaseAPIService {
    */
   private static applyAvailabilityFilter<T extends PropertyQueryBuilder>(
     query: T,
-    checkIn: string,
-    checkOut: string
+    _checkIn: string,
+    _checkOut: string
   ): T {
     // This would typically involve a more complex subquery
     // For now, we'll handle availability checking separately
@@ -522,7 +522,7 @@ export class PropertyAPIService extends BaseAPIService {
    */
   private static enhancePropertyData(
     properties: Array<Property & { reviews?: Array<{ rating: number }> }>,
-    filters?: SearchFilters
+    _filters?: SearchFilters
   ): Property[] {
     return properties.map((property) => {
       // Calculate average rating
@@ -552,7 +552,7 @@ export class PropertyAPIService extends BaseAPIService {
     propertyId: string,
     checkIn: string,
     checkOut: string,
-    guests?: number
+    _guests?: number
   ): Promise<PriceBreakdown | undefined> {
     try {
       const { data: property, error } = await supabase
@@ -587,7 +587,7 @@ export class PropertyAPIService extends BaseAPIService {
         totalPrice,
         pricePerNight: property.price_per_night,
       };
-    } catch (error) {
+    } catch (_error) {
       // Warning: "Failed to calculate price breakdown:", error
       return undefined;
     }

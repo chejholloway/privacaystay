@@ -4,7 +4,7 @@ import { Property } from "@/types";
 // Memoization utilities for property lists
 export function usePropertyMemoization(properties: Property[]) {
   // Memoize property IDs to detect changes efficiently
-  const propertyIds = useMemo(
+  const _propertyIds = useMemo(
     () => properties.map((p) => p.id).join(","),
     [properties]
   );
@@ -157,10 +157,10 @@ export function useMemoryOptimization() {
 }
 
 // Performance measurement utilities
-export function measurePerformance<T>(name: string, fn: () => T): T {
-  const start = performance.now();
+export function measurePerformance<T>(_name: string, fn: () => T): T {
+  const _start = performance.now();
   const result = fn();
-  const end = performance.now();
+  const _end = performance.now();
 
   if (process.env.NODE_ENV === "development") {
     // Debug: `⚡ ${name} took ${(end - start.toFixed(2)}ms`);
@@ -170,12 +170,12 @@ export function measurePerformance<T>(name: string, fn: () => T): T {
 }
 
 export async function measureAsyncPerformance<T>(
-  name: string,
+  _name: string,
   fn: () => Promise<T>
 ): Promise<T> {
-  const start = performance.now();
+  const _start = performance.now();
   const result = await fn();
-  const end = performance.now();
+  const _end = performance.now();
 
   if (process.env.NODE_ENV === "development") {
     // Debug: `⚡ ${name} took ${(end - start.toFixed(2)}ms`);

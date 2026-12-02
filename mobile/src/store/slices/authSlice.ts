@@ -107,7 +107,7 @@ export const logout = createAsyncThunk(
 
 export const refreshTokens = createAsyncThunk(
   "auth/refreshTokens",
-  async (_, { rejectWithValue, getState }) => {
+  async (_, { rejectWithValue }) => {
     try {
       const tokens = await authService.getValidTokens();
       if (!tokens) {
@@ -233,7 +233,7 @@ const authSlice = createSlice({
       })
       .addCase(initializeAuth.fulfilled, (state, action) => {
         state.isLoading = false;
-        state.user = action.payload.user;
+        state.user = action.payload.user as unknown as AuthState["user"];
         state.isAuthenticated = !!action.payload.user;
         state.biometricEnabled = action.payload.biometricEnabled;
         state.error = null;
@@ -253,7 +253,7 @@ const authSlice = createSlice({
       })
       .addCase(login.fulfilled, (state, action) => {
         state.isLoading = false;
-        state.user = action.payload.user;
+        state.user = action.payload.user as unknown as AuthState["user"];
         state.isAuthenticated = true;
         state.error = null;
       })
@@ -272,7 +272,7 @@ const authSlice = createSlice({
       })
       .addCase(register.fulfilled, (state, action) => {
         state.isLoading = false;
-        state.user = action.payload.user;
+        state.user = action.payload.user as unknown as AuthState["user"];
         state.isAuthenticated = true;
         state.error = null;
       })
@@ -332,7 +332,7 @@ const authSlice = createSlice({
       })
       .addCase(authenticateWithBiometric.fulfilled, (state, action) => {
         state.isLoading = false;
-        state.user = action.payload.user;
+        state.user = action.payload.user as unknown as AuthState["user"];
         state.isAuthenticated = true;
         state.error = null;
       })

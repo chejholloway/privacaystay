@@ -63,7 +63,6 @@ function NotificationItem({
   notification,
   onMarkAsRead,
   onArchive,
-  compact = true,
 }: {
   notification: Notification;
   onMarkAsRead: (id: string) => void;

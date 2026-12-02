@@ -6,7 +6,7 @@
  */
 
 const fs = require("fs");
-const path = require("path");
+const _path = require("path");
 const { execSync } = require("child_process");
 
 // Files to fix console statements (replace with proper logging)
@@ -83,7 +83,7 @@ function fixUnusedVariables() {
         cwd: process.cwd(),
       }
     );
-  } catch (error) {
+  } catch (_error) {
     console.log("ESLint autofix completed with some remaining issues");
   }
 }
@@ -128,7 +128,7 @@ function addEslintDisableComments() {
   patterns.forEach(({ file, comment }) => {
     if (fs.existsSync(file)) {
       let content = fs.readFileSync(file, "utf8");
-      const lines = content.split("\n");
+      const _lines = content.split("\n");
 
       // Add comment before problematic lines
       content = comment + "\n" + content;

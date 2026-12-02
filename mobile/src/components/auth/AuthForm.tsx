@@ -157,7 +157,7 @@ function AuthForm() {
                 <TextInput
                   style={[
                     styles.input,
-                    formErrors.firstName && styles.inputError,
+                    !!formErrors.firstName && styles.inputError,
                   ]}
                   placeholder="First Name"
                   value={formData.firstName}
@@ -176,7 +176,7 @@ function AuthForm() {
                 <TextInput
                   style={[
                     styles.input,
-                    formErrors.lastName && styles.inputError,
+                    !!formErrors.lastName && styles.inputError,
                   ]}
                   placeholder="Last Name"
                   value={formData.lastName}
@@ -193,7 +193,7 @@ function AuthForm() {
 
           <View style={styles.inputContainer}>
             <TextInput
-              style={[styles.input, formErrors.email && styles.inputError]}
+              style={[styles.input, !!formErrors.email && styles.inputError]}
               placeholder="Email"
               value={formData.email}
               onChangeText={(value) => handleInputChange("email", value)}
@@ -212,7 +212,7 @@ function AuthForm() {
               <TextInput
                 style={[
                   styles.passwordInput,
-                  formErrors.password && styles.inputError,
+                  !!formErrors.password && styles.inputError,
                 ]}
                 placeholder="Password"
                 value={formData.password}
@@ -245,7 +245,7 @@ function AuthForm() {
                 <TextInput
                   style={[
                     styles.passwordInput,
-                    formErrors.confirmPassword && styles.inputError,
+                    !!formErrors.confirmPassword && styles.inputError,
                   ]}
                   placeholder="Confirm Password"
                   value={formData.confirmPassword}

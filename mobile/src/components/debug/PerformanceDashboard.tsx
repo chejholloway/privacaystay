@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from "react";
 import {
   View,
   Text,
@@ -7,9 +7,9 @@ import {
   TouchableOpacity,
   Alert,
   Share,
-} from 'react-native';
-import { performanceMonitor } from '../../services/performance/PerformanceMonitor';
-import { logger } from '../../services/logging/Logger';
+} from "react-native";
+import { performanceMonitor } from "../../services/performance/PerformanceMonitor";
+import { logger } from "../../services/logging/Logger";
 
 interface PerformanceStats {
   startupTime: number;
@@ -56,28 +56,28 @@ export const PerformanceDashboard: React.FC = () => {
 
       await Share.share({
         message: JSON.stringify(exportData, null, 2),
-        title: 'Performance Metrics Export',
+        title: "Performance Metrics Export",
       });
     } catch (error) {
-      Alert.alert('Export Failed', 'Could not export performance data');
-      logger.error('Failed to export performance data:', error);
+      Alert.alert("Export Failed", "Could not export performance data");
+      logger.error("Failed to export performance data:", error);
     }
   };
 
   const handleClearData = () => {
     Alert.alert(
-      'Clear Performance Data',
-      'Are you sure you want to clear all performance metrics and logs?',
+      "Clear Performance Data",
+      "Are you sure you want to clear all performance metrics and logs?",
       [
-        { text: 'Cancel', style: 'cancel' },
+        { text: "Cancel", style: "cancel" },
         {
-          text: 'Clear',
-          style: 'destructive',
+          text: "Clear",
+          style: "destructive",
           onPress: () => {
             logger.clearLogs();
             // Note: We don't have a clear method for performance monitor
             // In a real implementation, you'd add this method
-            Alert.alert('Success', 'Performance data cleared');
+            Alert.alert("Success", "Performance data cleared");
           },
         },
       ]
@@ -127,7 +127,7 @@ export const PerformanceDashboard: React.FC = () => {
             <View style={styles.section}>
               <Text style={styles.sectionTitle}>Network</Text>
               <Text style={styles.metric}>
-                Average Request:{' '}
+                Average Request:{" "}
                 {stats.networkStats.averageRequestTime.toFixed(0)}ms
               </Text>
               <Text style={styles.metric}>
@@ -159,38 +159,38 @@ export const PerformanceDashboard: React.FC = () => {
 
 const styles = StyleSheet.create({
   container: {
-    position: 'absolute',
+    position: "absolute",
     top: 50,
     right: 10,
     width: 250,
-    backgroundColor: 'rgba(0, 0, 0, 0.9)',
+    backgroundColor: "rgba(0, 0, 0, 0.9)",
     borderRadius: 8,
     padding: 10,
     zIndex: 1000,
   },
   header: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
     marginBottom: 10,
   },
   title: {
-    color: 'white',
+    color: "white",
     fontSize: 14,
-    fontWeight: 'bold',
+    fontWeight: "bold",
   },
   closeButton: {
     width: 24,
     height: 24,
     borderRadius: 12,
-    backgroundColor: 'rgba(255, 255, 255, 0.2)',
-    justifyContent: 'center',
-    alignItems: 'center',
+    backgroundColor: "rgba(255, 255, 255, 0.2)",
+    justifyContent: "center",
+    alignItems: "center",
   },
   closeButtonText: {
-    color: 'white',
+    color: "white",
     fontSize: 16,
-    fontWeight: 'bold',
+    fontWeight: "bold",
   },
   content: {
     maxHeight: 400,
@@ -199,13 +199,13 @@ const styles = StyleSheet.create({
     marginBottom: 15,
   },
   sectionTitle: {
-    color: '#4CAF50',
+    color: "#4CAF50",
     fontSize: 12,
-    fontWeight: 'bold',
+    fontWeight: "bold",
     marginBottom: 5,
   },
   metric: {
-    color: 'white',
+    color: "white",
     fontSize: 11,
     marginBottom: 2,
   },
@@ -213,19 +213,19 @@ const styles = StyleSheet.create({
     marginTop: 10,
   },
   button: {
-    backgroundColor: '#2196F3',
+    backgroundColor: "#2196F3",
     padding: 8,
     borderRadius: 4,
     marginBottom: 8,
   },
   dangerButton: {
-    backgroundColor: '#F44336',
+    backgroundColor: "#F44336",
   },
   buttonText: {
-    color: 'white',
+    color: "white",
     fontSize: 12,
-    textAlign: 'center',
-    fontWeight: 'bold',
+    textAlign: "center",
+    fontWeight: "bold",
   },
 });
 
@@ -240,10 +240,10 @@ export const PerformanceDebugToggle: React.FC = () => {
   return (
     <>
       <TouchableOpacity
-        style={styles.debugToggle}
+        style={debugToggleStyles.debugToggle}
         onPress={() => setShowDashboard(!showDashboard)}
       >
-        <Text style={styles.debugToggleText}>📊</Text>
+        <Text style={debugToggleStyles.debugToggleText}>📊</Text>
       </TouchableOpacity>
       {showDashboard && <PerformanceDashboard />}
     </>
@@ -252,15 +252,15 @@ export const PerformanceDebugToggle: React.FC = () => {
 
 const debugToggleStyles = StyleSheet.create({
   debugToggle: {
-    position: 'absolute',
+    position: "absolute",
     top: 50,
     left: 10,
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: 'rgba(0, 0, 0, 0.7)',
-    justifyContent: 'center',
-    alignItems: 'center',
+    backgroundColor: "rgba(0, 0, 0, 0.7)",
+    justifyContent: "center",
+    alignItems: "center",
     zIndex: 999,
   },
   debugToggleText: {

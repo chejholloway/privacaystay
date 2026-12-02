@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState } from "react";
 import {
   View,
   Text,
@@ -7,16 +7,15 @@ import {
   TouchableOpacity,
   Alert,
   TextInput,
-} from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { Ionicons } from '@expo/vector-icons';
-import { useNavigation, useRoute, RouteProp } from '@react-navigation/native';
-import { PriceBreakdown } from '../../components/booking/PriceBreakdown';
-import { BookingButton } from '../../components/booking/BookingButton';
-import { LoadingSpinner } from '../../components/common/LoadingSpinner';
-import { ApiClient } from '@vacation-rental/api-client';
-import { useAuth } from '../../hooks/useAuth';
-import log from '../../utils/logger';
+} from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { Ionicons } from "@expo/vector-icons";
+import { useNavigation, useRoute, RouteProp } from "@react-navigation/native";
+import { PriceBreakdown } from "../../components/booking/PriceBreakdown";
+import { BookingButton } from "../../components/booking/BookingButton";
+import { LoadingSpinner } from "../../components/common/LoadingSpinner";
+import { ApiClient } from "@vacation-rental/api-client";
+import log from "../../utils/logger";
 
 interface BookingData {
   property: any;
@@ -33,55 +32,54 @@ interface BookingData {
 
 type BookingPaymentRouteProp = RouteProp<
   { BookingPayment: { bookingData: BookingData } },
-  'BookingPayment'
+  "BookingPayment"
 >;
 
 export const BookingPaymentScreen: React.FC = () => {
   const navigation = useNavigation();
   const route = useRoute<BookingPaymentRouteProp>();
   const { bookingData } = route.params;
-  const { user } = useAuth();
 
   const [isLoading, setIsLoading] = useState(false);
-  const [paymentMethod, setPaymentMethod] = useState<'card' | 'paypal'>('card');
+  const [paymentMethod, setPaymentMethod] = useState<"card" | "paypal">("card");
   const [cardDetails, setCardDetails] = useState({
-    number: '',
-    expiry: '',
-    cvv: '',
-    name: '',
+    number: "",
+    expiry: "",
+    cvv: "",
+    name: "",
   });
-  const [billingAddress, setBillingAddress] = useState({
-    address: '',
-    city: '',
-    state: '',
-    zipCode: '',
-    country: 'US',
+  const [billingAddress, _setBillingAddress] = useState({
+    address: "",
+    city: "",
+    state: "",
+    zipCode: "",
+    country: "US",
   });
   const [agreedToTerms, setAgreedToTerms] = useState(false);
 
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
-    return date.toLocaleDateString('en-US', {
-      weekday: 'short',
-      month: 'short',
-      day: 'numeric',
-      year: 'numeric',
+    return date.toLocaleDateString("en-US", {
+      weekday: "short",
+      month: "short",
+      day: "numeric",
+      year: "numeric",
     });
   };
 
   const handlePayment = async () => {
     if (!agreedToTerms) {
       Alert.alert(
-        'Terms Required',
-        'Please agree to the terms and conditions to continue.'
+        "Terms Required",
+        "Please agree to the terms and conditions to continue."
       );
       return;
     }
 
-    if (paymentMethod === 'card' && !validateCardDetails()) {
+    if (paymentMethod === "card" && !validateCardDetails()) {
       Alert.alert(
-        'Invalid Card Details',
-        'Please check your card information and try again.'
+        "Invalid Card Details",
+        "Please check your card information and try again."
       );
       return;
     }
@@ -92,11 +90,11 @@ export const BookingPaymentScreen: React.FC = () => {
       // Create booking
       const apiClient = new ApiClient({
         baseUrl: __DEV__
-          ? 'http://localhost:3000'
-          : 'https://your-api-domain.com',
+          ? "http://localhost:3000"
+          : "https://your-api-domain.com",
         getAuthToken: async () => {
           // Get token from auth service
-          return 'your-auth-token';
+          return "your-auth-token";
         },
       });
 
@@ -108,42 +106,43 @@ export const BookingPaymentScreen: React.FC = () => {
         special_requests: bookingData.specialRequests,
       };
 
-      const booking = await apiClient.createBooking(bookingParams);
+      const booking: any = await apiClient.createBooking(bookingParams);
 
       // Process payment
       const paymentData = {
         payment_method: paymentMethod,
-        card_details: paymentMethod === 'card' ? cardDetails : undefined,
+        card_details: paymentMethod === "card" ? cardDetails : undefined,
         billing_address: billingAddress,
         amount: bookingData.priceBreakdown.totalPrice,
       };
 
-      const paymentResult = await apiClient.processPayment(
+      const paymentResult: any = await apiClient.processPayment(
         booking.id,
         paymentData
       );
 
       if (paymentResult.success) {
         // Navigate to confirmation screen
-        navigation.navigate(
-          'BookingConfirmation' as never,
-          {
-            booking: {
-              ...booking,
-              payment_intent_id: paymentResult.payment_intent_id,
-            },
-          } as never
-        );
+        (
+          navigation as unknown as {
+            navigate: (screen: string, params?: unknown) => void;
+          }
+        ).navigate("BookingConfirmation", {
+          booking: {
+            ...booking,
+            payment_intent_id: paymentResult.payment_intent_id,
+          },
+        });
       } else {
-        throw new Error(paymentResult.error || 'Payment failed');
+        throw new Error(paymentResult.error || "Payment failed");
       }
     } catch (error) {
-      log.error('Payment error:', error);
+      log.error("Payment error:", error);
       Alert.alert(
-        'Payment Failed',
+        "Payment Failed",
         error instanceof Error
           ? error.message
-          : 'Something went wrong. Please try again.'
+          : "Something went wrong. Please try again."
       );
     } finally {
       setIsLoading(false);
@@ -154,7 +153,7 @@ export const BookingPaymentScreen: React.FC = () => {
     const { number, expiry, cvv, name } = cardDetails;
 
     // Basic validation
-    if (!number || number.replace(/\s/g, '').length < 13) return false;
+    if (!number || number.replace(/\s/g, "").length < 13) return false;
     if (!expiry || !/^\d{2}\/\d{2}$/.test(expiry)) return false;
     if (!cvv || cvv.length < 3) return false;
     if (!name.trim()) return false;
@@ -163,15 +162,15 @@ export const BookingPaymentScreen: React.FC = () => {
   };
 
   const formatCardNumber = (text: string) => {
-    const cleaned = text.replace(/\s/g, '');
+    const cleaned = text.replace(/\s/g, "");
     const match = cleaned.match(/.{1,4}/g);
-    return match ? match.join(' ') : cleaned;
+    return match ? match.join(" ") : cleaned;
   };
 
   const formatExpiry = (text: string) => {
-    const cleaned = text.replace(/\D/g, '');
+    const cleaned = text.replace(/\D/g, "");
     if (cleaned.length >= 2) {
-      return cleaned.substring(0, 2) + '/' + cleaned.substring(2, 4);
+      return cleaned.substring(0, 2) + "/" + cleaned.substring(2, 4);
     }
     return cleaned;
   };
@@ -203,11 +202,11 @@ export const BookingPaymentScreen: React.FC = () => {
               {bookingData.property.title}
             </Text>
             <Text style={styles.bookingDates}>
-              {formatDate(bookingData.checkInDate)} -{' '}
+              {formatDate(bookingData.checkInDate)} -{" "}
               {formatDate(bookingData.checkOutDate)}
             </Text>
             <Text style={styles.bookingGuests}>
-              {bookingData.guests} guest{bookingData.guests !== 1 ? 's' : ''}
+              {bookingData.guests} guest{bookingData.guests !== 1 ? "s" : ""}
             </Text>
           </View>
         </View>
@@ -229,14 +228,14 @@ export const BookingPaymentScreen: React.FC = () => {
             <TouchableOpacity
               style={[
                 styles.paymentMethod,
-                paymentMethod === 'card' && styles.paymentMethodActive,
+                paymentMethod === "card" && styles.paymentMethodActive,
               ]}
-              onPress={() => setPaymentMethod('card')}
+              onPress={() => setPaymentMethod("card")}
             >
               <Ionicons name="card-outline" size={24} color="#333" />
               <Text style={styles.paymentMethodText}>Credit/Debit Card</Text>
               <View style={styles.paymentMethodRadio}>
-                {paymentMethod === 'card' && (
+                {paymentMethod === "card" && (
                   <View style={styles.paymentMethodRadioActive} />
                 )}
               </View>
@@ -245,14 +244,14 @@ export const BookingPaymentScreen: React.FC = () => {
             <TouchableOpacity
               style={[
                 styles.paymentMethod,
-                paymentMethod === 'paypal' && styles.paymentMethodActive,
+                paymentMethod === "paypal" && styles.paymentMethodActive,
               ]}
-              onPress={() => setPaymentMethod('paypal')}
+              onPress={() => setPaymentMethod("paypal")}
             >
-              <Ionicons name="logo-paypal" size={24} color="#003087" />
+              <Ionicons name="wallet-outline" size={24} color="#003087" />
               <Text style={styles.paymentMethodText}>PayPal</Text>
               <View style={styles.paymentMethodRadio}>
-                {paymentMethod === 'paypal' && (
+                {paymentMethod === "paypal" && (
                   <View style={styles.paymentMethodRadioActive} />
                 )}
               </View>
@@ -261,7 +260,7 @@ export const BookingPaymentScreen: React.FC = () => {
         </View>
 
         {/* Card Details */}
-        {paymentMethod === 'card' && (
+        {paymentMethod === "card" && (
           <View style={styles.section}>
             <Text style={styles.sectionTitle}>Card Details</Text>
 
@@ -270,7 +269,7 @@ export const BookingPaymentScreen: React.FC = () => {
                 style={styles.input}
                 placeholder="Card number"
                 value={cardDetails.number}
-                onChangeText={text =>
+                onChangeText={(text) =>
                   setCardDetails({
                     ...cardDetails,
                     number: formatCardNumber(text),
@@ -285,7 +284,7 @@ export const BookingPaymentScreen: React.FC = () => {
                   style={[styles.input, styles.inputHalf]}
                   placeholder="MM/YY"
                   value={cardDetails.expiry}
-                  onChangeText={text =>
+                  onChangeText={(text) =>
                     setCardDetails({
                       ...cardDetails,
                       expiry: formatExpiry(text),
@@ -299,10 +298,10 @@ export const BookingPaymentScreen: React.FC = () => {
                   style={[styles.input, styles.inputHalf]}
                   placeholder="CVV"
                   value={cardDetails.cvv}
-                  onChangeText={text =>
+                  onChangeText={(text) =>
                     setCardDetails({
                       ...cardDetails,
-                      cvv: text.replace(/\D/g, ''),
+                      cvv: text.replace(/\D/g, ""),
                     })
                   }
                   keyboardType="numeric"
@@ -315,7 +314,7 @@ export const BookingPaymentScreen: React.FC = () => {
                 style={styles.input}
                 placeholder="Cardholder name"
                 value={cardDetails.name}
-                onChangeText={text =>
+                onChangeText={(text) =>
                   setCardDetails({ ...cardDetails, name: text })
                 }
                 autoCapitalize="words"
@@ -338,8 +337,8 @@ export const BookingPaymentScreen: React.FC = () => {
               )}
             </View>
             <Text style={styles.termsText}>
-              I agree to the{' '}
-              <Text style={styles.termsLink}>Terms of Service</Text> and{' '}
+              I agree to the{" "}
+              <Text style={styles.termsLink}>Terms of Service</Text> and{" "}
               <Text style={styles.termsLink}>Privacy Policy</Text>
             </Text>
           </TouchableOpacity>
@@ -360,14 +359,14 @@ export const BookingPaymentScreen: React.FC = () => {
       {/* Payment Button */}
       <BookingButton
         isValid={
-          agreedToTerms && (paymentMethod === 'paypal' || validateCardDetails())
+          agreedToTerms && (paymentMethod === "paypal" || validateCardDetails())
         }
         totalPrice={bookingData.priceBreakdown.totalPrice}
         onPress={handlePayment}
         loading={isLoading}
-        buttonText={`Pay ${new Intl.NumberFormat('en-US', {
-          style: 'currency',
-          currency: 'USD',
+        buttonText={`Pay ${new Intl.NumberFormat("en-US", {
+          style: "currency",
+          currency: "USD",
           minimumFractionDigits: 0,
         }).format(bookingData.priceBreakdown.totalPrice)}`}
       />
@@ -378,29 +377,29 @@ export const BookingPaymentScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
   },
   header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
     paddingHorizontal: 16,
     paddingVertical: 12,
     borderBottomWidth: 1,
-    borderBottomColor: '#f0f0f0',
+    borderBottomColor: "#f0f0f0",
   },
   backButton: {
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: '#f8f8f8',
-    alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: "#f8f8f8",
+    alignItems: "center",
+    justifyContent: "center",
   },
   headerTitle: {
     fontSize: 18,
-    fontWeight: '600',
-    color: '#333',
+    fontWeight: "600",
+    color: "#333",
   },
   placeholder: {
     width: 40,
@@ -411,55 +410,55 @@ const styles = StyleSheet.create({
   section: {
     padding: 16,
     borderBottomWidth: 1,
-    borderBottomColor: '#f0f0f0',
+    borderBottomColor: "#f0f0f0",
   },
   sectionTitle: {
     fontSize: 18,
-    fontWeight: '600',
-    color: '#333',
+    fontWeight: "600",
+    color: "#333",
     marginBottom: 12,
   },
   bookingSummary: {
-    backgroundColor: '#f8f8f8',
+    backgroundColor: "#f8f8f8",
     borderRadius: 8,
     padding: 16,
   },
   propertyTitle: {
     fontSize: 16,
-    fontWeight: '600',
-    color: '#333',
+    fontWeight: "600",
+    color: "#333",
     marginBottom: 4,
   },
   bookingDates: {
     fontSize: 14,
-    color: '#666',
+    color: "#666",
     marginBottom: 2,
   },
   bookingGuests: {
     fontSize: 14,
-    color: '#666',
+    color: "#666",
   },
   paymentMethods: {
     gap: 12,
   },
   paymentMethod: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     padding: 16,
-    backgroundColor: '#f8f8f8',
+    backgroundColor: "#f8f8f8",
     borderRadius: 8,
     borderWidth: 2,
-    borderColor: 'transparent',
+    borderColor: "transparent",
   },
   paymentMethodActive: {
-    borderColor: '#007AFF',
-    backgroundColor: '#f0f8ff',
+    borderColor: "#007AFF",
+    backgroundColor: "#f0f8ff",
   },
   paymentMethodText: {
     flex: 1,
     fontSize: 16,
-    fontWeight: '500',
-    color: '#333',
+    fontWeight: "500",
+    color: "#333",
     marginLeft: 12,
   },
   paymentMethodRadio: {
@@ -467,73 +466,73 @@ const styles = StyleSheet.create({
     height: 20,
     borderRadius: 10,
     borderWidth: 2,
-    borderColor: '#ccc',
-    alignItems: 'center',
-    justifyContent: 'center',
+    borderColor: "#ccc",
+    alignItems: "center",
+    justifyContent: "center",
   },
   paymentMethodRadioActive: {
     width: 10,
     height: 10,
     borderRadius: 5,
-    backgroundColor: '#007AFF',
+    backgroundColor: "#007AFF",
   },
   cardForm: {
     gap: 12,
   },
   input: {
     borderWidth: 1,
-    borderColor: '#e0e0e0',
+    borderColor: "#e0e0e0",
     borderRadius: 8,
     paddingHorizontal: 16,
     paddingVertical: 12,
     fontSize: 16,
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
   },
   inputRow: {
-    flexDirection: 'row',
+    flexDirection: "row",
     gap: 12,
   },
   inputHalf: {
     flex: 1,
   },
   termsContainer: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
+    flexDirection: "row",
+    alignItems: "flex-start",
   },
   checkbox: {
     width: 20,
     height: 20,
     borderRadius: 4,
     borderWidth: 2,
-    borderColor: '#ccc',
-    alignItems: 'center',
-    justifyContent: 'center',
+    borderColor: "#ccc",
+    alignItems: "center",
+    justifyContent: "center",
     marginRight: 12,
     marginTop: 2,
   },
   checkboxActive: {
-    backgroundColor: '#007AFF',
-    borderColor: '#007AFF',
+    backgroundColor: "#007AFF",
+    borderColor: "#007AFF",
   },
   termsText: {
     flex: 1,
     fontSize: 14,
-    color: '#666',
+    color: "#666",
     lineHeight: 20,
   },
   termsLink: {
-    color: '#007AFF',
-    textDecorationLine: 'underline',
+    color: "#007AFF",
+    textDecorationLine: "underline",
   },
   securityNotice: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
     padding: 16,
   },
   securityText: {
     fontSize: 14,
-    color: '#666',
+    color: "#666",
     marginLeft: 8,
   },
   bottomSpacing: {

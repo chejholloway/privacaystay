@@ -19,7 +19,7 @@ export class FavoritesService {
         throw error;
       }
       return data?.map((fav) => fav.property_id) || [];
-    } catch (error) {
+    } catch (_error) {
       // Error: "Error fetching favorites:", error
       return [];
     }
@@ -39,7 +39,7 @@ export class FavoritesService {
         throw error;
       }
       return true;
-    } catch (error) {
+    } catch (_error) {
       // Error: "Error adding to favorites:", error
       return false;
     }
@@ -60,7 +60,7 @@ export class FavoritesService {
         throw error;
       }
       return true;
-    } catch (error) {
+    } catch (_error) {
       // Error: "Error removing from favorites:", error
       return false;
     }
@@ -113,7 +113,7 @@ export class FavoritesService {
       );
 
       return propertiesWithRatings;
-    } catch (error) {
+    } catch (_error) {
       // Error: "Error fetching favorite properties:", error
       return [];
     }
@@ -130,7 +130,7 @@ export class FavoritesService {
         throw error;
       }
       return count || 0;
-    } catch (error) {
+    } catch (_error) {
       // Error: "Error fetching favorite count:", error
       return 0;
     }

@@ -55,7 +55,7 @@ export default function AdminPage() {
         throw error;
       }
       setInviteCodes(data as InviteCode[]);
-    } catch (error) {
+    } catch (_error) {
       // Error: "Error loading invite codes:", error
     } finally {
       setLoading(false);

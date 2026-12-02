@@ -1,9 +1,9 @@
-import { performanceMonitor } from '../performance/PerformanceMonitor';
-import { logger } from '../logging/Logger';
+import { performanceMonitor } from "../performance/PerformanceMonitor";
+import { logger } from "../logging/Logger";
 
 export interface ApiRequestConfig {
   url: string;
-  method: 'GET' | 'POST' | 'PUT' | 'DELETE' | 'PATCH';
+  method: "GET" | "POST" | "PUT" | "DELETE" | "PATCH";
   headers?: Record<string, string>;
   body?: any;
   timeout?: number;
@@ -24,7 +24,7 @@ export class PerformanceApiClient {
   constructor(baseURL: string, defaultHeaders: Record<string, string> = {}) {
     this.baseURL = baseURL;
     this.defaultHeaders = {
-      'Content-Type': 'application/json',
+      "Content-Type": "application/json",
       ...defaultHeaders,
     };
   }
@@ -38,23 +38,30 @@ export class PerformanceApiClient {
     try {
       logger.debug(`API Request: ${config.method} ${fullUrl}`);
 
+      // AbortSignal.timeout is not available in React Native, use AbortController instead
+      const abortController = new AbortController();
+      const timeoutId = setTimeout(() => {
+        abortController.abort();
+      }, config.timeout || this.defaultTimeout);
+
       const requestConfig: RequestInit = {
         method: config.method,
         headers: {
           ...this.defaultHeaders,
           ...config.headers,
         },
-        signal: AbortSignal.timeout(config.timeout || this.defaultTimeout),
+        signal: abortController.signal,
       };
 
-      if (config.body && config.method !== 'GET') {
+      if (config.body && config.method !== "GET") {
         requestConfig.body = JSON.stringify(config.body);
       }
 
       const response = await fetch(fullUrl, requestConfig);
+      clearTimeout(timeoutId);
       const responseText = await response.text();
 
-      let data: T;
+      let data!: T;
       try {
         data = responseText ? JSON.parse(responseText) : null;
       } catch {
@@ -116,7 +123,7 @@ export class PerformanceApiClient {
       });
 
       logger.error(`API Request Failed: ${config.method} ${fullUrl}`, {
-        error: error.message,
+        error: error instanceof Error ? error.message : String(error),
         duration,
       });
 
@@ -126,7 +133,7 @@ export class PerformanceApiClient {
 
   private parseHeaders(headers: Headers): Record<string, string> {
     const headerObj: Record<string, string> = {};
-    headers.forEach((value, key) => {
+    headers.forEach((value: string, key: string) => {
       headerObj[key] = value;
     });
     return headerObj;
@@ -137,7 +144,7 @@ export class PerformanceApiClient {
     url: string,
     headers?: Record<string, string>
   ): Promise<ApiResponse<T>> {
-    return this.request<T>({ url, method: 'GET', headers });
+    return this.request<T>({ url, method: "GET", headers });
   }
 
   public async post<T = any>(
@@ -145,7 +152,7 @@ export class PerformanceApiClient {
     body?: any,
     headers?: Record<string, string>
   ): Promise<ApiResponse<T>> {
-    return this.request<T>({ url, method: 'POST', body, headers });
+    return this.request<T>({ url, method: "POST", body, headers });
   }
 
   public async put<T = any>(
@@ -153,14 +160,14 @@ export class PerformanceApiClient {
     body?: any,
     headers?: Record<string, string>
   ): Promise<ApiResponse<T>> {
-    return this.request<T>({ url, method: 'PUT', body, headers });
+    return this.request<T>({ url, method: "PUT", body, headers });
   }
 
   public async delete<T = any>(
     url: string,
     headers?: Record<string, string>
   ): Promise<ApiResponse<T>> {
-    return this.request<T>({ url, method: 'DELETE', headers });
+    return this.request<T>({ url, method: "DELETE", headers });
   }
 
   public async patch<T = any>(
@@ -168,7 +175,7 @@ export class PerformanceApiClient {
     body?: any,
     headers?: Record<string, string>
   ): Promise<ApiResponse<T>> {
-    return this.request<T>({ url, method: 'PATCH', body, headers });
+    return this.request<T>({ url, method: "PATCH", body, headers });
   }
 
   // Batch requests with performance tracking
@@ -178,20 +185,22 @@ export class PerformanceApiClient {
     const batchStartTime = Date.now();
 
     try {
-      const promises = requests.map(config => this.request<T>(config));
+      const promises = requests.map((config) => this.request<T>(config));
       const results = await Promise.allSettled(promises);
 
       const batchDuration = Date.now() - batchStartTime;
-      const successCount = results.filter(r => r.status === 'fulfilled').length;
+      const successCount = results.filter(
+        (r) => r.status === "fulfilled"
+      ).length;
 
-      performanceMonitor.recordMetric('api_batch_request', batchDuration, {
+      performanceMonitor.recordMetric("api_batch_request", batchDuration, {
         totalRequests: requests.length,
         successCount,
         failureCount: requests.length - successCount,
       });
 
-      return results.map(result => {
-        if (result.status === 'fulfilled') {
+      return results.map((result) => {
+        if (result.status === "fulfilled") {
           return result.value;
         } else {
           throw result.reason;
@@ -200,11 +209,11 @@ export class PerformanceApiClient {
     } catch (error) {
       const batchDuration = Date.now() - batchStartTime;
       performanceMonitor.recordMetric(
-        'api_batch_request_failed',
+        "api_batch_request_failed",
         batchDuration,
         {
           totalRequests: requests.length,
-          error: error.message,
+          error: error instanceof Error ? error.message : String(error),
         }
       );
       throw error;
@@ -217,13 +226,13 @@ export class PerformanceApiClient {
     maxRetries: number = 3,
     baseDelay: number = 1000
   ): Promise<ApiResponse<T>> {
-    let lastError: Error;
+    let lastError: Error | undefined;
 
     for (let attempt = 0; attempt <= maxRetries; attempt++) {
       try {
         return await this.request<T>(config);
       } catch (error) {
-        lastError = error;
+        lastError = error as Error;
 
         if (attempt === maxRetries) {
           break;
@@ -243,11 +252,13 @@ export class PerformanceApiClient {
           `API retry attempt ${attempt + 1}/${maxRetries + 1} after ${delay}ms`
         );
 
-        await new Promise(resolve => setTimeout(resolve, delay));
+        await new Promise<void>((resolve) =>
+          setTimeout(() => resolve(), delay)
+        );
       }
     }
 
-    throw lastError;
+    throw lastError ?? new Error("Request failed");
   }
 }
 
@@ -259,7 +270,7 @@ export class ApiError extends Error {
 
   constructor(status: number, statusText: string, data: any, duration: number) {
     super(`API Error: ${status} ${statusText}`);
-    this.name = 'ApiError';
+    this.name = "ApiError";
     this.status = status;
     this.statusText = statusText;
     this.data = data;
@@ -269,5 +280,5 @@ export class ApiError extends Error {
 
 // Default instance
 export const apiClient = new PerformanceApiClient(
-  process.env.EXPO_PUBLIC_API_URL || 'http://localhost:3000/api'
+  process.env.EXPO_PUBLIC_API_URL || "http://localhost:3000/api"
 );

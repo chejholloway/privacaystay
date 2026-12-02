@@ -1,17 +1,17 @@
-import React from 'react';
-import { StackNavigationProp } from '@react-navigation/stack';
-import { RouteProp } from '@react-navigation/native';
-import { BiometricSetupScreen } from './BiometricSetupScreen';
-import { AuthStackParamList } from '../../navigation/types';
+import React from "react";
+import { StackNavigationProp } from "@react-navigation/stack";
+import { RouteProp } from "@react-navigation/native";
+import { BiometricSetupScreen } from "./BiometricSetupScreen";
+import { AuthStackParamList } from "../../navigation/types";
 
 type BiometricSetupScreenNavigationProp = StackNavigationProp<
   AuthStackParamList,
-  'BiometricSetup'
+  "BiometricSetup"
 >;
 
 type BiometricSetupScreenRouteProp = RouteProp<
   AuthStackParamList,
-  'BiometricSetup'
+  "BiometricSetup"
 >;
 
 interface Props {
@@ -19,10 +19,7 @@ interface Props {
   route: BiometricSetupScreenRouteProp;
 }
 
-export const BiometricSetupScreenWrapper: React.FC<Props> = ({
-  navigation,
-  route,
-}) => {
+export const BiometricSetupScreenWrapper: React.FC<Props> = ({ route }) => {
   const { credentials } = route.params;
 
   const handleComplete = () => {

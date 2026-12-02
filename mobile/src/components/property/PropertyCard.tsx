@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState } from "react";
 import {
   View,
   Text,
@@ -6,19 +6,19 @@ import {
   TouchableOpacity,
   Image,
   ViewStyle,
-  Dimensions,
-} from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
-import { Property } from '../../types';
-import { useLocation } from '../../hooks/useLocation';
+} from "react-native";
+import { Ionicons } from "@expo/vector-icons";
+import { Property } from "../../types";
 
 interface PropertyCardProps {
   property: Property;
-  onPress: () => void;
+  onPress?: () => void;
+  onFavoritePress?: () => void;
+  isFavorite?: boolean;
+  isLoading?: boolean;
   style?: ViewStyle;
 }
 
-const { width: screenWidth } = Dimensions.get('window');
 // const cardWidth = (screenWidth - 48) / 2; // Account for padding and gap
 
 export const PropertyCard: React.FC<PropertyCardProps> = ({
@@ -29,13 +29,11 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({
   const [imageError, setImageError] = useState(false);
   const [isFavorited, setIsFavorited] = useState(false);
 
-  const { formatDistance } = useLocation();
-
   const images = property.images as string[];
   const imageUri =
     images && images.length > 0 && !imageError
       ? images[0]
-      : 'https://images.pexels.com/photos/1396122/pexels-photo-1396122.jpeg?auto=compress&cs=tinysrgb&w=400';
+      : "https://images.pexels.com/photos/1396122/pexels-photo-1396122.jpeg?auto=compress&cs=tinysrgb&w=400";
 
   // const distance = formatDistance(
   //   { latitude: property.latitude, longitude: property.longitude },
@@ -48,9 +46,9 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({
   };
 
   const formatPrice = (price: number) => {
-    return new Intl.NumberFormat('en-US', {
-      style: 'currency',
-      currency: 'USD',
+    return new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "USD",
       minimumFractionDigits: 0,
       maximumFractionDigits: 0,
     }).format(price);
@@ -83,9 +81,9 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({
           hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
         >
           <Ionicons
-            name={isFavorited ? 'heart' : 'heart-outline'}
+            name={isFavorited ? "heart" : "heart-outline"}
             size={20}
-            color={isFavorited ? '#FF385C' : '#fff'}
+            color={isFavorited ? "#FF385C" : "#fff"}
           />
         </TouchableOpacity>
 
@@ -178,9 +176,9 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
     borderRadius: 12,
-    shadowColor: '#000',
+    shadowColor: "#000",
     shadowOffset: {
       width: 0,
       height: 2,
@@ -188,133 +186,133 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.1,
     shadowRadius: 4,
     elevation: 3,
-    overflow: 'hidden',
+    overflow: "hidden",
   },
   imageContainer: {
-    position: 'relative',
+    position: "relative",
     height: 120,
   },
   image: {
-    width: '100%',
-    height: '100%',
+    width: "100%",
+    height: "100%",
   },
   favoriteButton: {
-    position: 'absolute',
+    position: "absolute",
     top: 8,
     right: 8,
     width: 32,
     height: 32,
     borderRadius: 16,
-    backgroundColor: 'rgba(0, 0, 0, 0.3)',
-    alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: "rgba(0, 0, 0, 0.3)",
+    alignItems: "center",
+    justifyContent: "center",
   },
   typeBadge: {
-    position: 'absolute',
+    position: "absolute",
     bottom: 8,
     left: 8,
-    backgroundColor: 'rgba(0, 0, 0, 0.7)',
+    backgroundColor: "rgba(0, 0, 0, 0.7)",
     paddingHorizontal: 8,
     paddingVertical: 4,
     borderRadius: 12,
   },
   typeBadgeText: {
-    color: '#fff',
+    color: "#fff",
     fontSize: 10,
-    fontWeight: '500',
+    fontWeight: "500",
   },
   content: {
     padding: 12,
   },
   header: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
     marginBottom: 4,
   },
   location: {
     flex: 1,
     fontSize: 12,
-    color: '#666',
-    fontWeight: '500',
+    color: "#666",
+    fontWeight: "500",
   },
   rating: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: 2,
   },
   ratingText: {
     fontSize: 12,
-    color: '#333',
-    fontWeight: '500',
+    color: "#333",
+    fontWeight: "500",
   },
   title: {
     fontSize: 14,
-    fontWeight: '600',
-    color: '#333',
+    fontWeight: "600",
+    color: "#333",
     marginBottom: 8,
     lineHeight: 18,
   },
   details: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: 12,
     marginBottom: 8,
   },
   detailItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: 4,
   },
   detailText: {
     fontSize: 12,
-    color: '#666',
+    color: "#666",
   },
   amenities: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    flexWrap: 'wrap',
+    flexDirection: "row",
+    alignItems: "center",
+    flexWrap: "wrap",
     gap: 4,
     marginBottom: 8,
   },
   amenityBadge: {
-    backgroundColor: '#f0f0f0',
+    backgroundColor: "#f0f0f0",
     paddingHorizontal: 6,
     paddingVertical: 2,
     borderRadius: 8,
   },
   amenityText: {
     fontSize: 10,
-    color: '#666',
+    color: "#666",
   },
   moreAmenities: {
     fontSize: 10,
-    color: '#007AFF',
-    fontWeight: '500',
+    color: "#007AFF",
+    fontWeight: "500",
   },
   priceContainer: {
-    flexDirection: 'row',
-    alignItems: 'baseline',
+    flexDirection: "row",
+    alignItems: "baseline",
     marginBottom: 4,
   },
   price: {
     fontSize: 16,
-    fontWeight: '700',
-    color: '#333',
+    fontWeight: "700",
+    color: "#333",
   },
   priceUnit: {
     fontSize: 12,
-    color: '#666',
+    color: "#666",
   },
   instantBookBadge: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: 2,
-    alignSelf: 'flex-start',
+    alignSelf: "flex-start",
   },
   instantBookText: {
     fontSize: 10,
-    color: '#007AFF',
-    fontWeight: '500',
+    color: "#007AFF",
+    fontWeight: "500",
   },
 });

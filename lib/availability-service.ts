@@ -253,7 +253,7 @@ export class AvailabilityService {
           pricePerNight: price.base_total / price.total_nights,
         };
       }
-    } catch (error) {
+    } catch (_error) {
       // Error: "Database price calculation failed:", error
     }
 
@@ -362,7 +362,7 @@ export class AvailabilityService {
             if (suggestions.length >= 10) {
               break;
             }
-          } catch (error) {
+          } catch (_error) {
             // Skip this suggestion if check fails
             continue;
           }
@@ -383,7 +383,7 @@ export class AvailabilityService {
         }
         return a.price - b.price;
       });
-    } catch (error) {
+    } catch (_error) {
       // Error: "Error generating date suggestions:", error
       return suggestions;
     }
@@ -424,7 +424,7 @@ export class AvailabilityService {
             available: availability.available,
             price: availability.priceBreakdown?.pricePerNight,
           });
-        } catch (error) {
+        } catch (_error) {
           // If check fails, assume unavailable
           calendar.push({
             date: dateStr,
@@ -434,7 +434,7 @@ export class AvailabilityService {
       }
 
       return calendar;
-    } catch (error) {
+    } catch (_error) {
       // Error: "Error getting availability calendar:", error
       return [];
     }
@@ -465,7 +465,7 @@ export class AvailabilityService {
             guests,
           });
           return { propertyId, available: availability.available };
-        } catch (error) {
+        } catch (_error) {
           return { propertyId, available: false };
         }
       });
@@ -533,7 +533,7 @@ export class AvailabilityService {
       );
 
       return propertyIds.filter((id) => availabilityResults[id]);
-    } catch (error) {
+    } catch (_error) {
       // Error: "Error getting available properties:", error
       return [];
     }

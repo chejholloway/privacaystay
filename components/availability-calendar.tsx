@@ -227,7 +227,7 @@ export function AvailabilityCalendar({
 
         setAvailabilityData(availabilityMap);
       }
-    } catch (error) {
+    } catch (_error) {
       // Error: "Error loading availability data:", error
       toast({
         variant: "destructive",
@@ -316,7 +316,7 @@ export function AvailabilityCalendar({
       setShowEditDialog(false);
       setEditingDate(null);
       loadAvailabilityData();
-    } catch (error) {
+    } catch (_error) {
       // Error: "Error updating availability:", error
       toast({
         variant: "destructive",
@@ -368,7 +368,7 @@ export function AvailabilityCalendar({
       setSelectedRange({ start: null, end: null });
       setBulkEditMode(false);
       loadAvailabilityData();
-    } catch (error) {
+    } catch (_error) {
       // Error: "Error bulk updating availability:", error
       toast({
         variant: "destructive",

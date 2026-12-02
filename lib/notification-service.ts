@@ -440,7 +440,7 @@ export class NotificationService {
       }
 
       return data;
-    } catch (error) {
+    } catch (_error) {
       // Error: "Error getting notification preferences:", error
       return this.getDefaultPreferences(userId);
     }
@@ -501,7 +501,7 @@ export class NotificationService {
 
       // Check for revenue milestones
       await this.checkRevenueMilestones(userId);
-    } catch (error) {
+    } catch (_error) {
       // Error: "Error generating smart notifications:", error
     }
   }
@@ -566,7 +566,7 @@ export class NotificationService {
         event: "new_notification",
         payload: notification,
       });
-    } catch (error) {
+    } catch (_error) {
       // Error: "Error sending real-time notification:", error
     }
   }
@@ -622,30 +622,30 @@ export class NotificationService {
   }
 
   private static async checkCalendarGaps(
-    userId: string,
-    properties: any[]
+    _userId: string,
+    _properties: any[]
   ): Promise<void> {
     // Implementation for detecting calendar gaps
     // This would analyze booking patterns and identify gaps that could be filled
   }
 
   private static async checkPriceOptimization(
-    userId: string,
-    properties: any[]
+    _userId: string,
+    _properties: any[]
   ): Promise<void> {
     // Implementation for price optimization alerts
     // This would analyze market data and suggest price adjustments
   }
 
   private static async checkMaintenanceReminders(
-    userId: string,
-    properties: any[]
+    _userId: string,
+    _properties: any[]
   ): Promise<void> {
     // Implementation for maintenance reminders
     // This would check maintenance schedules and send reminders
   }
 
-  private static async checkRevenueMilestones(userId: string): Promise<void> {
+  private static async checkRevenueMilestones(_userId: string): Promise<void> {
     // Implementation for revenue milestone notifications
     // This would track revenue goals and celebrate achievements
   }

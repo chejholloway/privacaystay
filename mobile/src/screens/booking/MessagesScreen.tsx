@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef } from "react";
 import {
   View,
   Text,
@@ -9,18 +9,18 @@ import {
   KeyboardAvoidingView,
   Platform,
   Alert,
-} from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { Ionicons } from '@expo/vector-icons';
-import { useNavigation, useRoute, RouteProp } from '@react-navigation/native';
-import { Message } from '@vacation-rental/shared-types';
-import { ApiClient } from '@vacation-rental/api-client';
-import { MessageBubble } from '../../components/booking/MessageBubble';
-import { MessageTemplates } from '../../components/booking/MessageTemplates';
-import { LoadingSpinner } from '../../components/common/LoadingSpinner';
-import { EmptyState } from '../../components/common/EmptyState';
-import { useAuth } from '../../hooks/useAuth';
-import log from '../../utils/logger';
+} from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { Ionicons } from "@expo/vector-icons";
+import { useNavigation, useRoute, RouteProp } from "@react-navigation/native";
+import { Message } from "@vacation-rental/shared-types";
+import { ApiClient } from "@vacation-rental/api-client";
+import { MessageBubble } from "../../components/booking/MessageBubble";
+import { MessageTemplates } from "../../components/booking/MessageTemplates";
+import { LoadingSpinner } from "../../components/common/LoadingSpinner";
+import { EmptyState } from "../../components/common/EmptyState";
+import { useAuth } from "../../hooks/useAuth";
+import log from "../../utils/logger";
 
 type MessagesRouteProp = RouteProp<
   {
@@ -30,7 +30,7 @@ type MessagesRouteProp = RouteProp<
       bookingId?: string;
     };
   },
-  'Messages'
+  "Messages"
 >;
 
 interface ConversationInfo {
@@ -51,7 +51,7 @@ export const MessagesScreen: React.FC = () => {
   const [messages, setMessages] = useState<Message[]>([]);
   const [conversationInfo, setConversationInfo] =
     useState<ConversationInfo | null>(null);
-  const [messageText, setMessageText] = useState('');
+  const [messageText, setMessageText] = useState("");
   const [isLoading, setIsLoading] = useState(true);
   const [isSending, setIsSending] = useState(false);
   const [showTemplates, setShowTemplates] = useState(false);
@@ -61,18 +61,11 @@ export const MessagesScreen: React.FC = () => {
 
   // Initialize API client
   const apiClient = new ApiClient({
-    baseUrl: __DEV__ ? 'http://localhost:3000' : 'https://your-api-domain.com',
+    baseUrl: __DEV__ ? "http://localhost:3000" : "https://your-api-domain.com",
     getAuthToken: async () => {
-      return 'your-auth-token';
+      return "your-auth-token";
     },
   });
-
-  useEffect(() => {
-    loadConversation();
-    // Set up real-time message updates (mock implementation)
-    const interval = setInterval(loadMessages, 5000); // Poll every 5 seconds
-    return () => clearInterval(interval);
-  }, [conversationId, loadConversation, loadMessages]);
 
   const loadConversation = async () => {
     setIsLoading(true);
@@ -82,9 +75,9 @@ export const MessagesScreen: React.FC = () => {
       // Load conversation info and messages
       await Promise.all([loadConversationInfo(), loadMessages()]);
     } catch (error) {
-      log.error('Failed to load conversation:', error);
+      log.error("Failed to load conversation:", error);
       setError(
-        error instanceof Error ? error.message : 'Failed to load conversation'
+        error instanceof Error ? error.message : "Failed to load conversation"
       );
     } finally {
       setIsLoading(false);
@@ -95,9 +88,9 @@ export const MessagesScreen: React.FC = () => {
     // Mock conversation info - in real app, this would come from API
     const mockConversationInfo: ConversationInfo = {
       id: conversationId,
-      recipientName: 'Sarah Johnson',
+      recipientName: "Sarah Johnson",
       recipientAvatar: undefined,
-      propertyTitle: bookingId ? 'Beautiful Modern Apartment' : undefined,
+      propertyTitle: bookingId ? "Beautiful Modern Apartment" : undefined,
       bookingId,
       isHost: true,
     };
@@ -110,18 +103,18 @@ export const MessagesScreen: React.FC = () => {
       // Mock messages - in real app, this would come from API
       const mockMessages: Message[] = [
         {
-          id: '1',
+          id: "1",
           conversation_id: conversationId,
           sender_id: recipientId,
-          recipient_id: user?.id || '',
+          recipient_id: user?.id || "",
           content:
             "Hi! Welcome to my property. I'm here to help if you need anything during your stay.",
           is_read: true,
           created_at: new Date(Date.now() - 3600000).toISOString(),
           sender: {
             id: recipientId,
-            email: 'sarah@example.com',
-            full_name: 'Sarah Johnson',
+            email: "sarah@example.com",
+            full_name: "Sarah Johnson",
             avatar_url: null,
             bio: null,
             phone: null,
@@ -132,12 +125,12 @@ export const MessagesScreen: React.FC = () => {
           },
         },
         {
-          id: '2',
+          id: "2",
           conversation_id: conversationId,
-          sender_id: user?.id || '',
+          sender_id: user?.id || "",
           recipient_id: recipientId,
           content:
-            'Thank you! The property looks amazing. Looking forward to our stay.',
+            "Thank you! The property looks amazing. Looking forward to our stay.",
           is_read: true,
           created_at: new Date(Date.now() - 1800000).toISOString(),
         },
@@ -148,15 +141,22 @@ export const MessagesScreen: React.FC = () => {
       // Mark messages as read
       markMessagesAsRead();
     } catch (error) {
-      log.error('Failed to load messages:', error);
+      log.error("Failed to load messages:", error);
     }
   };
+
+  useEffect(() => {
+    loadConversation();
+    // Set up real-time message updates (mock implementation)
+    const interval = setInterval(loadMessages, 5000); // Poll every 5 seconds
+    return () => clearInterval(interval);
+  }, [conversationId, loadConversation, loadMessages]);
 
   const markMessagesAsRead = async () => {
     try {
       // Mark unread messages as read
       const unreadMessages = messages.filter(
-        msg => !msg.is_read && msg.sender_id !== user?.id
+        (msg) => !msg.is_read && msg.sender_id !== user?.id
       );
 
       if (unreadMessages.length > 0) {
@@ -164,14 +164,14 @@ export const MessagesScreen: React.FC = () => {
         // await apiClient.markMessagesAsRead(unreadMessages.map(m => m.id));
 
         // Update local state
-        setMessages(prevMessages =>
-          prevMessages.map(msg =>
+        setMessages((prevMessages) =>
+          prevMessages.map((msg) =>
             msg.sender_id !== user?.id ? { ...msg, is_read: true } : msg
           )
         );
       }
     } catch (error) {
-      log.error('Failed to mark messages as read:', error);
+      log.error("Failed to mark messages as read:", error);
     }
   };
 
@@ -185,7 +185,7 @@ export const MessagesScreen: React.FC = () => {
       const optimisticMessage: Message = {
         id: `temp-${Date.now()}`,
         conversation_id: conversationId,
-        sender_id: user?.id || '',
+        sender_id: user?.id || "",
         recipient_id: recipientId,
         content: content.trim(),
         is_read: false,
@@ -193,8 +193,8 @@ export const MessagesScreen: React.FC = () => {
       };
 
       // Add to local state immediately
-      setMessages(prevMessages => [...prevMessages, optimisticMessage]);
-      setMessageText('');
+      setMessages((prevMessages) => [...prevMessages, optimisticMessage]);
+      setMessageText("");
 
       // Scroll to bottom
       setTimeout(() => {
@@ -204,7 +204,7 @@ export const MessagesScreen: React.FC = () => {
       // Send to API
       const sentMessage = await (
         apiClient as unknown as {
-          sendMessage: (data: unknown) => Promise<unknown>;
+          sendMessage: (data: unknown) => Promise<Message>;
         }
       ).sendMessage({
         conversationId,
@@ -214,23 +214,23 @@ export const MessagesScreen: React.FC = () => {
       });
 
       // Replace optimistic message with real message
-      setMessages(prevMessages =>
-        prevMessages.map(msg =>
+      setMessages((prevMessages) =>
+        prevMessages.map((msg) =>
           msg.id === optimisticMessage.id ? sentMessage : msg
         )
       );
     } catch (error) {
-      log.error('Failed to send message:', error);
+      log.error("Failed to send message:", error);
 
       // Remove optimistic message on error
-      setMessages(prevMessages =>
-        prevMessages.filter(msg => !msg.id.startsWith('temp-'))
+      setMessages((prevMessages) =>
+        prevMessages.filter((msg) => !msg.id.startsWith("temp-"))
       );
 
       Alert.alert(
-        'Message Failed',
-        'Unable to send message. Please try again.',
-        [{ text: 'OK' }]
+        "Message Failed",
+        "Unable to send message. Please try again.",
+        [{ text: "OK" }]
       );
     } finally {
       setIsSending(false);
@@ -291,7 +291,7 @@ export const MessagesScreen: React.FC = () => {
         <EmptyState
           icon="alert-circle"
           title="Unable to Load Conversation"
-          message={error || 'Conversation not found'}
+          message={error || "Conversation not found"}
           actionText="Try Again"
           onAction={loadConversation}
         />
@@ -330,7 +330,7 @@ export const MessagesScreen: React.FC = () => {
                 navigation as unknown as {
                   navigate: (screen: string, params?: unknown) => void;
                 }
-              ).navigate('BookingDetails', { bookingId });
+              ).navigate("BookingDetails", { bookingId });
             }
           }}
         >
@@ -344,15 +344,15 @@ export const MessagesScreen: React.FC = () => {
 
       <KeyboardAvoidingView
         style={styles.content}
-        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-        keyboardVerticalOffset={Platform.OS === 'ios' ? 90 : 0}
+        behavior={Platform.OS === "ios" ? "padding" : "height"}
+        keyboardVerticalOffset={Platform.OS === "ios" ? 90 : 0}
       >
         {/* Messages List */}
         <FlatList
           ref={flatListRef}
           data={messages}
           renderItem={renderMessage}
-          keyExtractor={item => item.id}
+          keyExtractor={(item) => item.id}
           contentContainerStyle={
             messages.length === 0
               ? styles.emptyContainer
@@ -373,7 +373,7 @@ export const MessagesScreen: React.FC = () => {
             onTemplateSelect={handleTemplateSelect}
             onClose={() => setShowTemplates(false)}
             isHost={conversationInfo.isHost}
-            hasBooking={!!bookingId}
+            _hasBooking={!!bookingId}
           />
         )}
 
@@ -386,7 +386,7 @@ export const MessagesScreen: React.FC = () => {
             <Ionicons
               name="apps-outline"
               size={24}
-              color={showTemplates ? '#007AFF' : '#666'}
+              color={showTemplates ? "#007AFF" : "#666"}
             />
           </TouchableOpacity>
 
@@ -423,24 +423,24 @@ export const MessagesScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f8f8f8',
+    backgroundColor: "#f8f8f8",
   },
   header: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     paddingHorizontal: 16,
     paddingVertical: 12,
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
     borderBottomWidth: 1,
-    borderBottomColor: '#f0f0f0',
+    borderBottomColor: "#f0f0f0",
   },
   backButton: {
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: '#f8f8f8',
-    alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: "#f8f8f8",
+    alignItems: "center",
+    justifyContent: "center",
     marginRight: 12,
   },
   headerInfo: {
@@ -448,21 +448,21 @@ const styles = StyleSheet.create({
   },
   headerTitle: {
     fontSize: 18,
-    fontWeight: '600',
-    color: '#333',
+    fontWeight: "600",
+    color: "#333",
   },
   headerSubtitle: {
     fontSize: 14,
-    color: '#666',
+    color: "#666",
     marginTop: 2,
   },
   headerButton: {
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: '#f8f8f8',
-    alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: "#f8f8f8",
+    alignItems: "center",
+    justifyContent: "center",
     marginLeft: 12,
   },
   placeholder: {
@@ -477,48 +477,48 @@ const styles = StyleSheet.create({
   },
   emptyContainer: {
     flexGrow: 1,
-    justifyContent: 'center',
+    justifyContent: "center",
     padding: 16,
   },
   inputContainer: {
-    flexDirection: 'row',
-    alignItems: 'flex-end',
+    flexDirection: "row",
+    alignItems: "flex-end",
     paddingHorizontal: 16,
     paddingVertical: 12,
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
     borderTopWidth: 1,
-    borderTopColor: '#f0f0f0',
+    borderTopColor: "#f0f0f0",
   },
   templatesButton: {
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: '#f8f8f8',
-    alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: "#f8f8f8",
+    alignItems: "center",
+    justifyContent: "center",
     marginRight: 12,
   },
   messageInput: {
     flex: 1,
     borderWidth: 1,
-    borderColor: '#e0e0e0',
+    borderColor: "#e0e0e0",
     borderRadius: 20,
     paddingHorizontal: 16,
     paddingVertical: 12,
     fontSize: 16,
     maxHeight: 100,
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
   },
   sendButton: {
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: '#007AFF',
-    alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: "#007AFF",
+    alignItems: "center",
+    justifyContent: "center",
     marginLeft: 12,
   },
   sendButtonDisabled: {
-    backgroundColor: '#ccc',
+    backgroundColor: "#ccc",
   },
 });

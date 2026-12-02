@@ -155,7 +155,7 @@ export class MobilePropertyService {
     this.apiClient = apiClient;
   }
 
-  async searchProperties(params: {
+  async searchProperties(_params: {
     location?: string;
     checkIn?: string;
     checkOut?: string;

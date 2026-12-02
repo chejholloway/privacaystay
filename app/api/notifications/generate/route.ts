@@ -35,7 +35,7 @@ export async function POST(request: NextRequest) {
       success: true,
       message: "Smart notifications generated successfully",
     });
-  } catch (error) {
+  } catch (_error) {
     // Error: "Error generating notifications:", error
     return NextResponse.json(
       { error: "Failed to generate notifications" },
@@ -75,7 +75,7 @@ export async function PUT(request: NextRequest) {
       success: true,
       message: "Smart notifications generated for all hosts",
     });
-  } catch (error) {
+  } catch (_error) {
     // Error: "Error generating notifications for all hosts:", error
     return NextResponse.json(
       { error: "Failed to generate notifications for all hosts" },

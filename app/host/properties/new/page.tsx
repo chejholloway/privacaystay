@@ -45,13 +45,6 @@ export default function NewPropertyPage() {
     }
   }
 
-  function removeImage(index: number) {
-    setFormData({
-      ...formData,
-      images: formData.images.filter((_, i) => i !== index),
-    });
-  }
-
   function addAmenity() {
     if (newAmenity.trim() && !formData.amenities.includes(newAmenity)) {
       setFormData({

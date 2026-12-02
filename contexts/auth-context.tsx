@@ -85,7 +85,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       if (data.user) {
         await loadUserProfile(data.user.id);
       }
-    } catch (error) {
+    } catch (_error) {
       // Fallback to mock authentication for development
       if (process.env.NODE_ENV === "development") {
         console.log("Supabase auth failed, using mock auth for development");
@@ -169,7 +169,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       if (updateInviteError) throw updateInviteError;
 
       await loadUserProfile(authData.user.id);
-    } catch (error) {
+    } catch (_error) {
       // Fallback to mock authentication for development
       if (process.env.NODE_ENV === "development") {
         console.log("Supabase signup failed, using mock auth for development");
@@ -199,7 +199,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     try {
       const { error } = await supabase.auth.signOut();
       if (error) throw error;
-    } catch (error) {
+    } catch (_error) {
       // Handle mock auth logout
       localStorage.removeItem("mock_user");
     }

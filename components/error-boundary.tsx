@@ -208,7 +208,7 @@ function LayoutErrorFallback({ error, resetError }: ErrorFallbackProps) {
 }
 
 // Property list specific error fallback
-function PropertyListErrorFallback({ error, resetError }: ErrorFallbackProps) {
+function PropertyListErrorFallback({ resetError }: ErrorFallbackProps) {
   return (
     <div className="flex items-center justify-center py-12">
       <Card className="w-full max-w-md">

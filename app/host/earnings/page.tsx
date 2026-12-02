@@ -29,8 +29,6 @@ export default function HostEarningsPage() {
     marketInsights,
     loading,
     error,
-    selectedPeriod,
-    selectedPropertyId,
     setPeriod,
     setPropertyId,
     refresh,
@@ -62,7 +60,7 @@ export default function HostEarningsPage() {
       }
 
       setProperties(data as Property[]);
-    } catch (error) {
+    } catch (_error) {
       // Error: "Error loading properties:", error
       toast({
         variant: "destructive",

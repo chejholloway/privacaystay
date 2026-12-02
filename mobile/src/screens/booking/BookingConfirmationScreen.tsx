@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 import {
   View,
   Text,
@@ -6,16 +6,16 @@ import {
   ScrollView,
   TouchableOpacity,
   Share,
-} from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { Ionicons } from '@expo/vector-icons';
-import { useNavigation, useRoute, RouteProp } from '@react-navigation/native';
-import { Booking } from '@vacation-rental/shared-types';
-import log from '../../utils/logger';
+} from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { Ionicons } from "@expo/vector-icons";
+import { useNavigation, useRoute, RouteProp } from "@react-navigation/native";
+import { Booking } from "@vacation-rental/shared-types";
+import log from "../../utils/logger";
 
 type BookingConfirmationRouteProp = RouteProp<
   { BookingConfirmation: { booking: Booking } },
-  'BookingConfirmation'
+  "BookingConfirmation"
 >;
 
 export const BookingConfirmationScreen: React.FC = () => {
@@ -25,27 +25,27 @@ export const BookingConfirmationScreen: React.FC = () => {
 
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
-    return date.toLocaleDateString('en-US', {
-      weekday: 'long',
-      month: 'long',
-      day: 'numeric',
-      year: 'numeric',
+    return date.toLocaleDateString("en-US", {
+      weekday: "long",
+      month: "long",
+      day: "numeric",
+      year: "numeric",
     });
   };
 
-  const formatTime = (dateString: string) => {
+  const _formatTime = (dateString: string) => {
     const date = new Date(dateString);
-    return date.toLocaleTimeString('en-US', {
-      hour: 'numeric',
-      minute: '2-digit',
+    return date.toLocaleTimeString("en-US", {
+      hour: "numeric",
+      minute: "2-digit",
       hour12: true,
     });
   };
 
   const formatPrice = (amount: number) => {
-    return new Intl.NumberFormat('en-US', {
-      style: 'currency',
-      currency: 'USD',
+    return new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "USD",
       minimumFractionDigits: 0,
     }).format(amount);
   };
@@ -56,23 +56,23 @@ export const BookingConfirmationScreen: React.FC = () => {
 
       await Share.share({
         message,
-        title: 'Booking Confirmation',
+        title: "Booking Confirmation",
       });
     } catch (error) {
-      log.error('Share error:', error);
+      log.error("Share error:", error);
     }
   };
 
   const handleViewBooking = () => {
     // Navigate to booking details screen
-    (navigation as any).navigate('BookingDetails', {
+    (navigation as any).navigate("BookingDetails", {
       bookingId: booking.id,
     });
   };
 
   const handleContactHost = () => {
     // Navigate to messages screen with host
-    (navigation as any).navigate('Messages', {
+    (navigation as any).navigate("Messages", {
       conversationId: `booking-${booking.id}`,
       recipientId: booking.property?.host_id,
     });
@@ -80,7 +80,7 @@ export const BookingConfirmationScreen: React.FC = () => {
 
   const handleBackToHome = () => {
     // Navigate back to main screen
-    (navigation as any).navigate('Main');
+    (navigation as any).navigate("Main");
   };
 
   return (
@@ -110,7 +110,7 @@ export const BookingConfirmationScreen: React.FC = () => {
           {/* Property Info */}
           <View style={styles.propertySection}>
             <Text style={styles.propertyTitle}>
-              {booking.property?.title || 'Property'}
+              {booking.property?.title || "Property"}
             </Text>
             <View style={styles.propertyLocation}>
               <Ionicons name="location-outline" size={16} color="#666" />
@@ -143,7 +143,7 @@ export const BookingConfirmationScreen: React.FC = () => {
               <View style={styles.infoItem}>
                 <Text style={styles.infoLabel}>Guests</Text>
                 <Text style={styles.infoValue}>
-                  {booking.guests} guest{booking.guests !== 1 ? 's' : ''}
+                  {booking.guests} guest{booking.guests !== 1 ? "s" : ""}
                 </Text>
               </View>
               <View style={styles.infoItem}>
@@ -255,82 +255,82 @@ export const BookingConfirmationScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f8f8f8',
+    backgroundColor: "#f8f8f8",
   },
   content: {
     flex: 1,
   },
   successHeader: {
-    alignItems: 'center',
+    alignItems: "center",
     paddingVertical: 40,
     paddingHorizontal: 20,
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
   },
   successIcon: {
     marginBottom: 20,
   },
   successTitle: {
     fontSize: 28,
-    fontWeight: '700',
-    color: '#333',
+    fontWeight: "700",
+    color: "#333",
     marginBottom: 8,
-    textAlign: 'center',
+    textAlign: "center",
   },
   successSubtitle: {
     fontSize: 16,
-    color: '#666',
-    textAlign: 'center',
+    color: "#666",
+    textAlign: "center",
     lineHeight: 22,
   },
   bookingCard: {
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
     marginHorizontal: 16,
     marginTop: 16,
     borderRadius: 12,
     padding: 20,
-    shadowColor: '#000',
+    shadowColor: "#000",
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 8,
     elevation: 4,
   },
   cardHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
     marginBottom: 20,
   },
   cardTitle: {
     fontSize: 20,
-    fontWeight: '600',
-    color: '#333',
+    fontWeight: "600",
+    color: "#333",
   },
   propertySection: {
     marginBottom: 20,
     paddingBottom: 20,
     borderBottomWidth: 1,
-    borderBottomColor: '#f0f0f0',
+    borderBottomColor: "#f0f0f0",
   },
   propertyTitle: {
     fontSize: 18,
-    fontWeight: '600',
-    color: '#333',
+    fontWeight: "600",
+    color: "#333",
     marginBottom: 8,
   },
   propertyLocation: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
   },
   locationText: {
     fontSize: 14,
-    color: '#666',
+    color: "#666",
     marginLeft: 4,
   },
   bookingInfo: {
     gap: 16,
   },
   infoRow: {
-    flexDirection: 'row',
+    flexDirection: "row",
     gap: 20,
   },
   infoItem: {
@@ -338,40 +338,40 @@ const styles = StyleSheet.create({
   },
   infoLabel: {
     fontSize: 12,
-    fontWeight: '600',
-    color: '#666',
+    fontWeight: "600",
+    color: "#666",
     marginBottom: 4,
-    textTransform: 'uppercase',
+    textTransform: "uppercase",
     letterSpacing: 0.5,
   },
   infoValue: {
     fontSize: 16,
-    fontWeight: '600',
-    color: '#333',
+    fontWeight: "600",
+    color: "#333",
     marginBottom: 2,
   },
   infoSubvalue: {
     fontSize: 12,
-    color: '#666',
+    color: "#666",
   },
   bookingIdSection: {
     marginTop: 8,
   },
   bookingId: {
     fontSize: 14,
-    fontFamily: 'monospace',
-    color: '#333',
-    backgroundColor: '#f8f8f8',
+    fontFamily: "monospace",
+    color: "#333",
+    backgroundColor: "#f8f8f8",
     padding: 8,
     borderRadius: 4,
   },
   nextStepsCard: {
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
     marginHorizontal: 16,
     marginTop: 16,
     borderRadius: 12,
     padding: 20,
-    shadowColor: '#000',
+    shadowColor: "#000",
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 8,
@@ -382,16 +382,16 @@ const styles = StyleSheet.create({
     gap: 20,
   },
   step: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
+    flexDirection: "row",
+    alignItems: "flex-start",
   },
   stepIcon: {
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: '#f0f8ff',
-    alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: "#f0f8ff",
+    alignItems: "center",
+    justifyContent: "center",
     marginRight: 16,
   },
   stepContent: {
@@ -399,68 +399,68 @@ const styles = StyleSheet.create({
   },
   stepTitle: {
     fontSize: 16,
-    fontWeight: '600',
-    color: '#333',
+    fontWeight: "600",
+    color: "#333",
     marginBottom: 4,
   },
   stepDescription: {
     fontSize: 14,
-    color: '#666',
+    color: "#666",
     lineHeight: 20,
   },
   actionsCard: {
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
     marginHorizontal: 16,
     marginTop: 16,
     borderRadius: 12,
     padding: 20,
     gap: 12,
-    shadowColor: '#000',
+    shadowColor: "#000",
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 8,
     elevation: 4,
   },
   primaryButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: '#007AFF',
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: "#007AFF",
     borderRadius: 8,
     paddingVertical: 14,
     paddingHorizontal: 20,
   },
   primaryButtonText: {
     fontSize: 16,
-    fontWeight: '600',
-    color: '#fff',
+    fontWeight: "600",
+    color: "#fff",
     marginLeft: 8,
   },
   secondaryButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: '#f0f8ff',
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: "#f0f8ff",
     borderRadius: 8,
     paddingVertical: 14,
     paddingHorizontal: 20,
     borderWidth: 1,
-    borderColor: '#007AFF',
+    borderColor: "#007AFF",
   },
   secondaryButtonText: {
     fontSize: 16,
-    fontWeight: '600',
-    color: '#007AFF',
+    fontWeight: "600",
+    color: "#007AFF",
     marginLeft: 8,
   },
   supportCard: {
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
     marginHorizontal: 16,
     marginTop: 16,
     borderRadius: 12,
     padding: 20,
-    alignItems: 'center',
-    shadowColor: '#000',
+    alignItems: "center",
+    shadowColor: "#000",
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 8,
@@ -468,49 +468,49 @@ const styles = StyleSheet.create({
   },
   supportTitle: {
     fontSize: 18,
-    fontWeight: '600',
-    color: '#333',
+    fontWeight: "600",
+    color: "#333",
     marginBottom: 8,
   },
   supportText: {
     fontSize: 14,
-    color: '#666',
-    textAlign: 'center',
+    color: "#666",
+    textAlign: "center",
     lineHeight: 20,
     marginBottom: 16,
   },
   supportButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
   },
   supportButtonText: {
     fontSize: 14,
-    color: '#007AFF',
+    color: "#007AFF",
     marginLeft: 4,
   },
   bottomSpacing: {
     height: 100,
   },
   bottomNav: {
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
     paddingHorizontal: 16,
     paddingTop: 16,
     paddingBottom: 34,
     borderTopWidth: 1,
-    borderTopColor: '#f0f0f0',
+    borderTopColor: "#f0f0f0",
   },
   homeButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: '#007AFF',
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: "#007AFF",
     borderRadius: 12,
     paddingVertical: 16,
   },
   homeButtonText: {
     fontSize: 16,
-    fontWeight: '600',
-    color: '#fff',
+    fontWeight: "600",
+    color: "#fff",
     marginLeft: 8,
   },
 });

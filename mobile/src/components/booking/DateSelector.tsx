@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState } from "react";
 import {
   View,
   Text,
@@ -6,9 +6,9 @@ import {
   TouchableOpacity,
   Modal,
   Platform,
-} from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
-import DateTimePicker from '@react-native-community/datetimepicker';
+} from "react-native";
+import { Ionicons } from "@expo/vector-icons";
+import DateTimePicker from "@react-native-community/datetimepicker";
 
 interface DateSelectorProps {
   checkInDate: Date | null;
@@ -29,16 +29,16 @@ export const DateSelector: React.FC<DateSelectorProps> = ({
   const [showCheckOutPicker, setShowCheckOutPicker] = useState(false);
 
   const formatDate = (date: Date | null) => {
-    if (!date) return 'Select date';
-    return date.toLocaleDateString('en-US', {
-      month: 'short',
-      day: 'numeric',
-      year: 'numeric',
+    if (!date) return "Select date";
+    return date.toLocaleDateString("en-US", {
+      month: "short",
+      day: "numeric",
+      year: "numeric",
     });
   };
 
-  const handleCheckInChange = (event: any, selectedDate?: Date) => {
-    setShowCheckInPicker(Platform.OS === 'ios');
+  const handleCheckInChange = (_event: any, selectedDate?: Date) => {
+    setShowCheckInPicker(Platform.OS === "ios");
     if (selectedDate) {
       onCheckInChange(selectedDate);
 
@@ -49,8 +49,8 @@ export const DateSelector: React.FC<DateSelectorProps> = ({
     }
   };
 
-  const handleCheckOutChange = (event: any, selectedDate?: Date) => {
-    setShowCheckOutPicker(Platform.OS === 'ios');
+  const handleCheckOutChange = (_event: any, selectedDate?: Date) => {
+    setShowCheckOutPicker(Platform.OS === "ios");
     if (selectedDate) {
       onCheckOutChange(selectedDate);
     }
@@ -94,7 +94,7 @@ export const DateSelector: React.FC<DateSelectorProps> = ({
         {checkInDate && checkOutDate && (
           <View style={styles.nightsIndicator}>
             <Text style={styles.nightsText}>
-              {getNights()} night{getNights() !== 1 ? 's' : ''}
+              {getNights()} night{getNights() !== 1 ? "s" : ""}
             </Text>
             <Ionicons name="arrow-forward" size={16} color="#007AFF" />
           </View>
@@ -151,7 +151,7 @@ export const DateSelector: React.FC<DateSelectorProps> = ({
               <DateTimePicker
                 value={checkInDate || minDate}
                 mode="date"
-                display={Platform.OS === 'ios' ? 'spinner' : 'default'}
+                display={Platform.OS === "ios" ? "spinner" : "default"}
                 onChange={handleCheckInChange}
                 minimumDate={minDate}
                 style={styles.datePicker}
@@ -183,7 +183,7 @@ export const DateSelector: React.FC<DateSelectorProps> = ({
               <DateTimePicker
                 value={checkOutDate || getMinCheckOutDate()}
                 mode="date"
-                display={Platform.OS === 'ios' ? 'spinner' : 'default'}
+                display={Platform.OS === "ios" ? "spinner" : "default"}
                 onChange={handleCheckOutChange}
                 minimumDate={getMinCheckOutDate()}
                 style={styles.datePicker}
@@ -194,7 +194,7 @@ export const DateSelector: React.FC<DateSelectorProps> = ({
       )}
 
       {/* Android Date Pickers */}
-      {Platform.OS === 'android' && showCheckInPicker && (
+      {Platform.OS === "android" && showCheckInPicker && (
         <DateTimePicker
           value={checkInDate || minDate}
           mode="date"
@@ -204,7 +204,7 @@ export const DateSelector: React.FC<DateSelectorProps> = ({
         />
       )}
 
-      {Platform.OS === 'android' && showCheckOutPicker && (
+      {Platform.OS === "android" && showCheckOutPicker && (
         <DateTimePicker
           value={checkOutDate || getMinCheckOutDate()}
           mode="date"
@@ -222,17 +222,17 @@ const styles = StyleSheet.create({
     marginVertical: 8,
   },
   dateRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
   },
   dateButton: {
     flex: 1,
     padding: 16,
-    backgroundColor: '#f8f8f8',
+    backgroundColor: "#f8f8f8",
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: '#e0e0e0',
+    borderColor: "#e0e0e0",
   },
   checkInButton: {
     marginRight: 8,
@@ -242,77 +242,77 @@ const styles = StyleSheet.create({
   },
   dateLabel: {
     fontSize: 12,
-    fontWeight: '600',
-    color: '#666',
+    fontWeight: "600",
+    color: "#666",
     marginBottom: 4,
     letterSpacing: 0.5,
   },
   dateText: {
     fontSize: 16,
-    fontWeight: '500',
-    color: '#333',
+    fontWeight: "500",
+    color: "#333",
   },
   placeholderText: {
-    color: '#999',
+    color: "#999",
   },
   disabledText: {
-    color: '#ccc',
+    color: "#ccc",
   },
   nightsIndicator: {
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
     paddingHorizontal: 8,
   },
   nightsText: {
     fontSize: 12,
-    color: '#007AFF',
-    fontWeight: '500',
+    color: "#007AFF",
+    fontWeight: "500",
     marginBottom: 2,
   },
   errorContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     marginTop: 8,
     paddingHorizontal: 4,
   },
   errorText: {
     fontSize: 14,
-    color: '#FF3B30',
+    color: "#FF3B30",
     marginLeft: 6,
   },
   modalContainer: {
     flex: 1,
-    justifyContent: 'flex-end',
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    justifyContent: "flex-end",
+    backgroundColor: "rgba(0, 0, 0, 0.5)",
   },
   pickerContainer: {
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
     paddingBottom: 34, // Safe area padding
   },
   pickerHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
     paddingHorizontal: 20,
     paddingVertical: 16,
     borderBottomWidth: 1,
-    borderBottomColor: '#f0f0f0',
+    borderBottomColor: "#f0f0f0",
   },
   pickerTitle: {
     fontSize: 18,
-    fontWeight: '600',
-    color: '#333',
+    fontWeight: "600",
+    color: "#333",
   },
   cancelButton: {
     fontSize: 16,
-    color: '#666',
+    color: "#666",
   },
   doneButton: {
     fontSize: 16,
-    color: '#007AFF',
-    fontWeight: '600',
+    color: "#007AFF",
+    fontWeight: "600",
   },
   datePicker: {
     height: 200,

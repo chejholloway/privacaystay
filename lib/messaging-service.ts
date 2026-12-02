@@ -622,7 +622,7 @@ export class MessagingService {
         const fileName = `${Date.now()}-${Math.random().toString(36).substring(2)}.${fileExt}`;
         const filePath = `message-attachments/${fileName}`;
 
-        const { data, error } = await supabase.storage
+        const { error } = await supabase.storage
           .from("attachments")
           .upload(filePath, file);
 
@@ -643,7 +643,7 @@ export class MessagingService {
           fileUrl: publicUrl,
           uploadedAt: new Date().toISOString(),
         });
-      } catch (error) {
+      } catch (_error) {
         // Error: "Error uploading file:", error
       }
     }
@@ -670,14 +670,14 @@ export class MessagingService {
       }
 
       // Increment unread count for the receiver
-      const isHost = conversation.host_id === userId;
+      const _isHost = conversation.host_id === userId;
       const currentCount = conversation.unread_count || 0;
 
       await supabase
         .from("conversations")
         .update({ unread_count: currentCount + 1 })
         .eq("id", conversationId);
-    } catch (error) {
+    } catch (_error) {
       // Error: "Error updating unread count:", error
     }
   }
@@ -695,7 +695,7 @@ export class MessagingService {
         event: "new_message",
         payload: message,
       });
-    } catch (error) {
+    } catch (_error) {
       // Error: "Error sending real-time update:", error
     }
   }
@@ -712,7 +712,7 @@ export class MessagingService {
       }));
 
       await supabase.from("message_templates").insert(templatesData);
-    } catch (error) {
+    } catch (_error) {
       // Error: "Error initializing default templates:", error
     }
   }
@@ -720,7 +720,7 @@ export class MessagingService {
 
 // Mock messaging service for development
 export class MockMessagingService {
-  static getMockConversations(userId: string): Conversation[] {
+  static getMockConversations(_userId: string): Conversation[] {
     return [
       {
         id: "1",

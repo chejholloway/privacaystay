@@ -54,7 +54,7 @@ export function BookingModifications({
   loading = false,
 }: BookingModificationsProps) {
   const [responseText, setResponseText] = useState("");
-  const [respondingTo, setRespondingTo] = useState<string | null>(null);
+  const [_respondingTo, setRespondingTo] = useState<string | null>(null);
 
   const handleRespond = async (modificationId: string, approved: boolean) => {
     await onRespond(modificationId, approved, responseText);

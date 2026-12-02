@@ -200,7 +200,7 @@ export class CacheManager {
             await this.remove(key);
             result.repairedKeys.push(key);
           }
-        } catch (error) {
+        } catch (_error) {
           result.corruptedKeys.push(key);
           await this.remove(key);
           result.repairedKeys.push(key);

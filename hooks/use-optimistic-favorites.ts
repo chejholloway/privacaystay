@@ -18,8 +18,7 @@ export function useOptimisticFavorites() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
   const { syncFavoriteUpdate } = useOptimisticSearch();
-  const { handleOptimisticError, retryWithBackoff } =
-    useOptimisticErrorHandling();
+  const { handleOptimisticError } = useOptimisticErrorHandling();
 
   // Check if we're in development mode with mock auth
   const isUsingMockAuth = () => {
@@ -100,7 +99,7 @@ export function useOptimisticFavorites() {
         () => addToFavoritesMutation.mutate(propertyId)
       );
     },
-    onSuccess: (propertyId) => {
+    onSuccess: (_propertyId) => {
       toast({
         title: "Added to favorites",
         description: "Property saved to your wishlist",
@@ -171,7 +170,7 @@ export function useOptimisticFavorites() {
         () => removeFromFavoritesMutation.mutate(propertyId)
       );
     },
-    onSuccess: (propertyId) => {
+    onSuccess: (_propertyId) => {
       toast({
         title: "Removed from favorites",
         description: "Property removed from your wishlist",

@@ -90,7 +90,7 @@ function SearchPageContent() {
     return initialFilters;
   });
 
-  const [loading, setLoading] = useState(false);
+  const [loading, _setLoading] = useState(false);
   const [savedSearches, setSavedSearches] = useState<SavedSearch[]>([]);
   const [recentSearches, setRecentSearches] = useState<string[]>([]);
   const [popularDestinations] = useState([
@@ -145,7 +145,7 @@ function SearchPageContent() {
         const data = await response.json();
         setSavedSearches(data);
       }
-    } catch (error) {
+    } catch (_error) {
       // Error: "Error loading saved searches:", error
     }
   };
@@ -156,7 +156,7 @@ function SearchPageContent() {
       if (recent) {
         setRecentSearches(JSON.parse(recent));
       }
-    } catch (error) {
+    } catch (_error) {
       // Error: "Error loading recent searches:", error
     }
   };
@@ -179,7 +179,7 @@ function SearchPageContent() {
 
       setRecentSearches(updatedRecent);
       localStorage.setItem("recentSearches", JSON.stringify(updatedRecent));
-    } catch (error) {
+    } catch (_error) {
       // Error: "Error saving recent search:", error
     }
   };
@@ -246,7 +246,7 @@ function SearchPageContent() {
       } else {
         throw new Error("Failed to save search");
       }
-    } catch (error) {
+    } catch (_error) {
       // Error: "Error saving search:", error
       toast({
         variant: "destructive",

@@ -50,7 +50,7 @@ export async function GET(request: NextRequest) {
     }
 
     return NextResponse.json(savedSearches || []);
-  } catch (error) {
+  } catch (_error) {
     // Error: "Saved searches GET API error:", error
     return NextResponse.json(
       { error: "Internal server error" },
@@ -135,7 +135,7 @@ export async function POST(request: NextRequest) {
     }
 
     return NextResponse.json(savedSearch, { status: 201 });
-  } catch (error) {
+  } catch (_error) {
     // Error: "Saved searches POST API error:", error
     return NextResponse.json(
       { error: "Internal server error" },
@@ -246,7 +246,7 @@ export async function PUT(request: NextRequest) {
     }
 
     return NextResponse.json(updatedSearch);
-  } catch (error) {
+  } catch (_error) {
     // Error: "Saved searches PUT API error:", error
     return NextResponse.json(
       { error: "Internal server error" },
@@ -321,7 +321,7 @@ export async function DELETE(request: NextRequest) {
     }
 
     return NextResponse.json({ success: true });
-  } catch (error) {
+  } catch (_error) {
     // Error: "Saved searches DELETE API error:", error
     return NextResponse.json(
       { error: "Internal server error" },

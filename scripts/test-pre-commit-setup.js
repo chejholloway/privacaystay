@@ -5,9 +5,9 @@
  * Tests all aspects of the pre-commit setup according to requirements 9.1-9.4
  */
 
-const { execSync, spawn } = require("child_process");
+const { execSync } = require("child_process");
 const fs = require("fs");
-const path = require("path");
+const _path = require("path");
 
 class PreCommitTester {
   constructor() {
@@ -381,7 +381,7 @@ export default test
         this.execCommand(`git add ${testFile}`);
 
         // Run lint-staged manually (simulating pre-commit)
-        const result = this.execCommand("npx lint-staged");
+        const _result = this.execCommand("npx lint-staged");
 
         // Clean up
         if (fs.existsSync(testFile)) {

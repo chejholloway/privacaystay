@@ -173,7 +173,7 @@ export async function POST(request: NextRequest) {
     };
 
     return NextResponse.json(response);
-  } catch (error) {
+  } catch (_error) {
     // Error: "Availability API error:", error
     return NextResponse.json(
       { error: "Internal server error" },
@@ -202,7 +202,7 @@ export async function GET(request: NextRequest) {
       { error: "Use POST method for availability checks" },
       { status: 405 }
     );
-  } catch (error) {
+  } catch (_error) {
     // Error: "Availability GET API error:", error
     return NextResponse.json(
       { error: "Internal server error" },

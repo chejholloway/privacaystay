@@ -1,7 +1,7 @@
-import { AppState, AppStateStatus } from 'react-native';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { NetworkService } from '../networkService';
-import { logger } from '../logging/Logger';
+import { AppState, AppStateStatus } from "react-native";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { NetworkService } from "../networkService";
+import { logger } from "../logging/Logger";
 
 export interface BatteryOptimizationConfig {
   enableBackgroundThrottling: boolean;
@@ -16,7 +16,7 @@ export interface OptimizationState {
   isLowBattery: boolean;
   isBackgroundMode: boolean;
   networkType: string;
-  optimizationLevel: 'normal' | 'conservative' | 'aggressive';
+  optimizationLevel: "normal" | "conservative" | "aggressive";
 }
 
 class BatteryOptimizerService {
@@ -25,11 +25,11 @@ class BatteryOptimizerService {
   private state: OptimizationState;
   private appStateSubscription?: () => void;
   private networkSubscription?: () => void;
-  private batteryCheckInterval?: NodeJS.Timeout;
+  private batteryCheckInterval?: ReturnType<typeof setInterval>;
   private listeners: ((state: OptimizationState) => void)[] = [];
 
-  private readonly CONFIG_STORAGE_KEY = '@battery_optimization_config';
-  private readonly STATE_STORAGE_KEY = '@optimization_state';
+  private readonly CONFIG_STORAGE_KEY = "@battery_optimization_config";
+  private readonly STATE_STORAGE_KEY = "@optimization_state";
 
   private constructor() {
     this.config = {
@@ -44,8 +44,8 @@ class BatteryOptimizerService {
     this.state = {
       isLowBattery: false,
       isBackgroundMode: false,
-      networkType: 'unknown',
-      optimizationLevel: 'normal',
+      networkType: "unknown",
+      optimizationLevel: "normal",
     };
 
     this.initialize();
@@ -72,9 +72,9 @@ class BatteryOptimizerService {
       // Start battery monitoring
       this.startBatteryMonitoring();
 
-      logger.info('Battery optimizer initialized');
+      logger.info("Battery optimizer initialized");
     } catch (error) {
-      logger.error('Failed to initialize battery optimizer:', error);
+      logger.error("Failed to initialize battery optimizer:", error);
     }
   }
 
@@ -82,7 +82,7 @@ class BatteryOptimizerService {
     const handleAppStateChange = (nextAppState: AppStateStatus) => {
       const wasBackground = this.state.isBackgroundMode;
       this.state.isBackgroundMode =
-        nextAppState === 'background' || nextAppState === 'inactive';
+        nextAppState === "background" || nextAppState === "inactive";
 
       if (wasBackground !== this.state.isBackgroundMode) {
         this.updateOptimizationLevel();
@@ -96,16 +96,19 @@ class BatteryOptimizerService {
       }
     };
 
-    AppState.addEventListener('change', handleAppStateChange);
+    const subscription = AppState.addEventListener(
+      "change",
+      handleAppStateChange
+    );
     this.appStateSubscription = () => {
-      AppState.removeEventListener('change', handleAppStateChange);
+      subscription.remove();
     };
   }
 
   private setupNetworkMonitoring(): void {
     const networkService = NetworkService.getInstance();
 
-    this.networkSubscription = networkService.addListener(status => {
+    this.networkSubscription = networkService.addListener((status) => {
       this.state.networkType = status.type;
       this.updateOptimizationLevel();
       this.notifyListeners();
@@ -140,13 +143,13 @@ class BatteryOptimizerService {
         this.notifyListeners();
 
         if (this.state.isLowBattery) {
-          logger.info('Low battery detected, enabling power optimizations');
+          logger.info("Low battery detected, enabling power optimizations");
         } else {
-          logger.info('Battery level restored, reducing optimizations');
+          logger.info("Battery level restored, reducing optimizations");
         }
       }
     } catch (error) {
-      logger.error('Failed to check battery level:', error);
+      logger.error("Failed to check battery level:", error);
     }
   }
 
@@ -160,22 +163,22 @@ class BatteryOptimizerService {
     const batteryLevel = this.state.isLowBattery ? 15 : 50; // Simulated
 
     if (batteryLevel <= this.config.aggressiveOptimizationThreshold) {
-      this.state.optimizationLevel = 'aggressive';
+      this.state.optimizationLevel = "aggressive";
     } else if (
       batteryLevel <= this.config.lowBatteryThreshold ||
       this.state.isBackgroundMode ||
-      this.state.networkType === 'cellular'
+      this.state.networkType === "cellular"
     ) {
-      this.state.optimizationLevel = 'conservative';
+      this.state.optimizationLevel = "conservative";
     } else {
-      this.state.optimizationLevel = 'normal';
+      this.state.optimizationLevel = "normal";
     }
   }
 
   private enableBackgroundOptimizations(): void {
     if (!this.config.enableBackgroundThrottling) return;
 
-    logger.info('Enabling background optimizations');
+    logger.info("Enabling background optimizations");
 
     // Reduce background activity
     this.throttleBackgroundTasks();
@@ -192,7 +195,7 @@ class BatteryOptimizerService {
   }
 
   private disableBackgroundOptimizations(): void {
-    logger.info('Disabling background optimizations');
+    logger.info("Disabling background optimizations");
 
     // Resume normal activity levels
     this.resumeNormalTasks();
@@ -206,29 +209,29 @@ class BatteryOptimizerService {
     // - Data synchronization
     // - Cache cleanup
     // - Analytics reporting
-    logger.debug('Background tasks throttled');
+    logger.debug("Background tasks throttled");
   }
 
   private resumeNormalTasks(): void {
-    logger.debug('Background tasks resumed to normal frequency');
+    logger.debug("Background tasks resumed to normal frequency");
   }
 
   private throttleLocationUpdates(): void {
     // Reduce location update frequency in background
-    logger.debug('Location updates throttled for battery optimization');
+    logger.debug("Location updates throttled for battery optimization");
   }
 
   private resumeLocationUpdates(): void {
-    logger.debug('Location updates resumed to normal frequency');
+    logger.debug("Location updates resumed to normal frequency");
   }
 
   private optimizeNetworkRequests(): void {
     // Batch network requests and reduce frequency
-    logger.debug('Network requests optimized for battery conservation');
+    logger.debug("Network requests optimized for battery conservation");
   }
 
   private resumeNetworkRequests(): void {
-    logger.debug('Network requests resumed to normal frequency');
+    logger.debug("Network requests resumed to normal frequency");
   }
 
   // Public API
@@ -250,23 +253,23 @@ class BatteryOptimizerService {
   }
 
   public shouldThrottleTask(
-    taskType: 'network' | 'location' | 'background'
+    taskType: "network" | "location" | "background"
   ): boolean {
     switch (taskType) {
-      case 'network':
+      case "network":
         return (
           this.config.enableNetworkOptimization &&
-          (this.state.optimizationLevel === 'conservative' ||
-            this.state.optimizationLevel === 'aggressive')
+          (this.state.optimizationLevel === "conservative" ||
+            this.state.optimizationLevel === "aggressive")
         );
 
-      case 'location':
+      case "location":
         return (
           this.config.enableLocationThrottling &&
           (this.state.isBackgroundMode || this.state.isLowBattery)
         );
 
-      case 'background':
+      case "background":
         return (
           this.config.enableBackgroundThrottling && this.state.isBackgroundMode
         );
@@ -277,7 +280,7 @@ class BatteryOptimizerService {
   }
 
   public getThrottleInterval(
-    taskType: 'network' | 'location' | 'background'
+    taskType: "network" | "location" | "background"
   ): number {
     const baseIntervals = {
       network: 1000, // 1 second
@@ -306,11 +309,11 @@ class BatteryOptimizerService {
   }
 
   private notifyListeners(): void {
-    this.listeners.forEach(listener => {
+    this.listeners.forEach((listener) => {
       try {
         listener(this.state);
       } catch (error) {
-        logger.error('Battery optimizer listener error:', error);
+        logger.error("Battery optimizer listener error:", error);
       }
     });
   }
@@ -322,7 +325,7 @@ class BatteryOptimizerService {
         this.config = { ...this.config, ...JSON.parse(savedConfig) };
       }
     } catch (error) {
-      logger.error('Failed to load battery optimization config:', error);
+      logger.error("Failed to load battery optimization config:", error);
     }
   }
 
@@ -333,7 +336,7 @@ class BatteryOptimizerService {
         JSON.stringify(this.config)
       );
     } catch (error) {
-      logger.error('Failed to save battery optimization config:', error);
+      logger.error("Failed to save battery optimization config:", error);
     }
   }
 

@@ -1,10 +1,6 @@
-import {
-  logger as rnLogger,
-  configLoggerType,
-  consoleTransport,
-} from 'react-native-logs';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { Platform } from 'react-native';
+import { logger as rnLogger, consoleTransport } from "react-native-logs";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { Platform } from "react-native";
 
 export enum LogLevel {
   DEBUG = 0,
@@ -25,7 +21,7 @@ class LoggerService {
   private rnLogger: any;
   private logs: LogEntry[] = [];
   private readonly MAX_STORED_LOGS = 500;
-  private readonly LOGS_STORAGE_KEY = '@app_logs';
+  private readonly LOGS_STORAGE_KEY = "@app_logs";
 
   constructor() {
     this.initializeLogger();
@@ -33,15 +29,15 @@ class LoggerService {
   }
 
   private initializeLogger(): void {
-    const defaultConfig: configLoggerType = {
-      severity: __DEV__ ? 'debug' : 'error',
+    const defaultConfig = {
+      severity: (__DEV__ ? "debug" : "error") as "debug" | "error",
       transport: [consoleTransport],
       transportOptions: {
         colors: {
-          info: 'blueBright',
-          warn: 'yellowBright',
-          error: 'redBright',
-        },
+          info: "blueBright",
+          warn: "yellowBright",
+          error: "redBright",
+        } as const,
       },
     };
 
@@ -55,7 +51,7 @@ class LoggerService {
         this.logs = JSON.parse(storedLogs);
       }
     } catch (error) {
-      console.error('Failed to load stored logs:', error);
+      console.error("Failed to load stored logs:", error);
     }
   }
 
@@ -68,7 +64,7 @@ class LoggerService {
         JSON.stringify(recentLogs)
       );
     } catch (error) {
-      console.error('Failed to store logs:', error);
+      console.error("Failed to store logs:", error);
     }
   }
 
@@ -118,11 +114,11 @@ class LoggerService {
     let filteredLogs = this.logs;
 
     if (level !== undefined) {
-      filteredLogs = filteredLogs.filter(log => log.level >= level);
+      filteredLogs = filteredLogs.filter((log) => log.level >= level);
     }
 
     if (since) {
-      filteredLogs = filteredLogs.filter(log => log.timestamp >= since);
+      filteredLogs = filteredLogs.filter((log) => log.timestamp >= since);
     }
 
     return filteredLogs;

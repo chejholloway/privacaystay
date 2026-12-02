@@ -1,19 +1,19 @@
-import * as SecureStore from 'expo-secure-store';
+import * as SecureStore from "expo-secure-store";
 import {
   AuthTokens,
   User,
   LoginCredentials,
   RegisterCredentials,
   BiometricAuthResult,
-} from '@vacation-rental/shared-types';
-import { ApiClient } from '@vacation-rental/api-client';
-import { BiometricService } from './BiometricService';
-import log from '../../utils/logger';
+} from "@vacation-rental/shared-types";
+import { ApiClient } from "@vacation-rental/api-client";
+import { BiometricService } from "./BiometricService";
+import log from "../../utils/logger";
 
-const TOKEN_KEY = 'auth_tokens';
-const USER_KEY = 'user_data';
-const BIOMETRIC_KEY = 'biometric_enabled';
-const BIOMETRIC_CREDENTIALS_KEY = 'biometric_credentials';
+const TOKEN_KEY = "auth_tokens";
+const USER_KEY = "user_data";
+const BIOMETRIC_KEY = "biometric_enabled";
+const BIOMETRIC_CREDENTIALS_KEY = "biometric_credentials";
 
 export class AuthService {
   private static instance: AuthService;
@@ -23,8 +23,8 @@ export class AuthService {
   private constructor() {
     // In production, this would come from environment variables
     const baseUrl = __DEV__
-      ? 'http://localhost:3000'
-      : 'https://your-api-domain.com';
+      ? "http://localhost:3000"
+      : "https://your-api-domain.com";
 
     this.apiClient = new ApiClient({
       baseUrl,
@@ -54,8 +54,8 @@ export class AuthService {
     try {
       await SecureStore.setItemAsync(TOKEN_KEY, JSON.stringify(tokens));
     } catch (error) {
-      log.error('Failed to store tokens:', error);
-      throw new Error('Failed to store authentication tokens');
+      log.error("Failed to store tokens:", error);
+      throw new Error("Failed to store authentication tokens");
     }
   }
 
@@ -74,7 +74,7 @@ export class AuthService {
 
       return tokens;
     } catch (error) {
-      log.error('Failed to retrieve tokens:', error);
+      log.error("Failed to retrieve tokens:", error);
       return null;
     }
   }
@@ -83,7 +83,7 @@ export class AuthService {
     try {
       await SecureStore.deleteItemAsync(TOKEN_KEY);
     } catch (error) {
-      log.error('Failed to clear tokens:', error);
+      log.error("Failed to clear tokens:", error);
     }
   }
 
@@ -92,8 +92,8 @@ export class AuthService {
     try {
       await SecureStore.setItemAsync(USER_KEY, JSON.stringify(user));
     } catch (error) {
-      log.error('Failed to store user data:', error);
-      throw new Error('Failed to store user data');
+      log.error("Failed to store user data:", error);
+      throw new Error("Failed to store user data");
     }
   }
 
@@ -102,7 +102,7 @@ export class AuthService {
       const userString = await SecureStore.getItemAsync(USER_KEY);
       return userString ? JSON.parse(userString) : null;
     } catch (error) {
-      log.error('Failed to retrieve user data:', error);
+      log.error("Failed to retrieve user data:", error);
       return null;
     }
   }
@@ -111,7 +111,7 @@ export class AuthService {
     try {
       await SecureStore.deleteItemAsync(USER_KEY);
     } catch (error) {
-      log.error('Failed to clear user data:', error);
+      log.error("Failed to clear user data:", error);
     }
   }
 
@@ -120,16 +120,16 @@ export class AuthService {
     try {
       await SecureStore.setItemAsync(BIOMETRIC_KEY, enabled.toString());
     } catch (error) {
-      log.error('Failed to store biometric setting:', error);
+      log.error("Failed to store biometric setting:", error);
     }
   }
 
   async isBiometricEnabled(): Promise<boolean> {
     try {
       const enabled = await SecureStore.getItemAsync(BIOMETRIC_KEY);
-      return enabled === 'true';
+      return enabled === "true";
     } catch (error) {
-      log.error('Failed to retrieve biometric setting:', error);
+      log.error("Failed to retrieve biometric setting:", error);
       return false;
     }
   }
@@ -155,7 +155,7 @@ export class AuthService {
         tokens,
       };
     } catch (error) {
-      log.error('Login error:', error);
+      log.error("Login error:", error);
       throw error;
     }
   }
@@ -180,7 +180,7 @@ export class AuthService {
         tokens,
       };
     } catch (error) {
-      log.error('Registration error:', error);
+      log.error("Registration error:", error);
       throw error;
     }
   }
@@ -200,7 +200,7 @@ export class AuthService {
       await this.storeTokens(tokens);
       return tokens;
     } catch (error) {
-      log.error('Token refresh error:', error);
+      log.error("Token refresh error:", error);
       await this.clearTokens();
       throw error;
     }
@@ -210,7 +210,7 @@ export class AuthService {
     try {
       await this.apiClient.logout();
     } catch (error) {
-      log.error('Logout API call failed:', error);
+      log.error("Logout API call failed:", error);
       // Continue with local cleanup even if API call fails
     } finally {
       // Always clear local data
@@ -230,7 +230,7 @@ export class AuthService {
       try {
         return await this.refreshToken(tokens.refreshToken);
       } catch (error) {
-        log.error('Failed to refresh tokens:', error);
+        log.error("Failed to refresh tokens:", error);
         return null;
       }
     }
@@ -263,8 +263,8 @@ export class AuthService {
         JSON.stringify(credentials)
       );
     } catch (error) {
-      log.error('Failed to store biometric credentials:', error);
-      throw new Error('Failed to store biometric credentials');
+      log.error("Failed to store biometric credentials:", error);
+      throw new Error("Failed to store biometric credentials");
     }
   }
 
@@ -275,7 +275,7 @@ export class AuthService {
       );
       return credentialsString ? JSON.parse(credentialsString) : null;
     } catch (error) {
-      log.error('Failed to retrieve biometric credentials:', error);
+      log.error("Failed to retrieve biometric credentials:", error);
       return null;
     }
   }
@@ -284,7 +284,7 @@ export class AuthService {
     try {
       await SecureStore.deleteItemAsync(BIOMETRIC_CREDENTIALS_KEY);
     } catch (error) {
-      log.error('Failed to clear biometric credentials:', error);
+      log.error("Failed to clear biometric credentials:", error);
     }
   }
 
@@ -293,23 +293,23 @@ export class AuthService {
   > {
     try {
       const biometricResult = await this.biometricService.authenticate(
-        'Authenticate to access your account'
+        "Authenticate to access your account"
       );
 
       if (!biometricResult.success) {
         // Handle specific biometric errors
-        if (biometricResult.error?.includes('cancelled')) {
+        if (biometricResult.error?.includes("cancelled")) {
           return {
             success: false,
-            error: 'Authentication was cancelled',
+            error: "Authentication was cancelled",
           };
         }
 
-        if (biometricResult.error?.includes('locked')) {
+        if (biometricResult.error?.includes("locked")) {
           return {
             success: false,
-            error: 'Biometric authentication is temporarily locked',
-            warning: 'Please try again later or use your password',
+            error: "Biometric authentication is temporarily locked",
+            warning: "Please try again later or use your password",
           };
         }
 
@@ -322,8 +322,8 @@ export class AuthService {
         return {
           success: false,
           error:
-            'No biometric credentials found. Please log in with your password first.',
-          warning: 'You may need to set up biometric authentication again',
+            "No biometric credentials found. Please log in with your password first.",
+          warning: "You may need to set up biometric authentication again",
         };
       }
 
@@ -335,26 +335,26 @@ export class AuthService {
           user,
           tokens,
         };
-      } catch (loginError) {
+      } catch (_loginError) {
         // If login fails, clear biometric credentials as they may be invalid
         await this.clearBiometricCredentials();
         await this.setBiometricEnabled(false);
 
         return {
           success: false,
-          error: 'Stored credentials are no longer valid',
+          error: "Stored credentials are no longer valid",
           warning:
-            'Please log in with your password and set up biometric authentication again',
+            "Please log in with your password and set up biometric authentication again",
         };
       }
     } catch (error) {
-      log.error('Biometric authentication error:', error);
+      log.error("Biometric authentication error:", error);
       return {
         success: false,
         error:
           error instanceof Error
             ? error.message
-            : 'Biometric authentication failed',
+            : "Biometric authentication failed",
       };
     }
   }
@@ -368,7 +368,7 @@ export class AuthService {
       if (!isAvailable) {
         return {
           success: false,
-          error: 'Biometric authentication is not available on this device',
+          error: "Biometric authentication is not available on this device",
         };
       }
 
@@ -388,13 +388,13 @@ export class AuthService {
 
       return { success: true };
     } catch (error) {
-      log.error('Error enabling biometric auth:', error);
+      log.error("Error enabling biometric auth:", error);
       return {
         success: false,
         error:
           error instanceof Error
             ? error.message
-            : 'Failed to enable biometric authentication',
+            : "Failed to enable biometric authentication",
       };
     }
   }
@@ -406,8 +406,8 @@ export class AuthService {
         this.setBiometricEnabled(false),
       ]);
     } catch (error) {
-      log.error('Error disabling biometric auth:', error);
-      throw new Error('Failed to disable biometric authentication');
+      log.error("Error disabling biometric auth:", error);
+      throw new Error("Failed to disable biometric authentication");
     }
   }
 }
