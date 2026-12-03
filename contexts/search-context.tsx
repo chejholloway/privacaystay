@@ -276,7 +276,9 @@ export function SearchProvider({ children }: { children: React.ReactNode }) {
       // Validate filters
       const validation = validateSearchFilters(filters);
       if (!validation.success) {
-        throw new Error(validation.error.errors[0].message);
+        throw new Error(
+          validation.error.issues[0]?.message ?? "Invalid search filters"
+        );
       }
 
       // Check cache

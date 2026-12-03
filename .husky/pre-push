@@ -1,0 +1,24 @@
+#!/bin/sh
+. "$(dirname "$0")/_/husky.sh"
+
+echo "🔍 Running quality checks (biome + typecheck)..."
+npm run quality-check
+
+if [ $? -ne 0 ]; then
+  echo "❌ Pre-push checks failed. Please fix errors and try again."
+  exit 1
+fi
+
+# act push runs the GitHub workflows locally in Docker. Opt-in because the
+# mobile workflows need secrets (SNYK_TOKEN, SONAR_TOKEN, EXPO_ACCESS_TOKEN)
+# and EAS cloud builds, so a full local run will fail without them.
+if [ "$RUN_ACT" = "1" ]; then
+  echo "🐙 Running act push (local CI simulation)..."
+  act push
+  if [ $? -ne 0 ]; then
+    echo "❌ act push failed."
+    exit 1
+  fi
+fi
+
+echo "✅ Pre-push checks passed!"
