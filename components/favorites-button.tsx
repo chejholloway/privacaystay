@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Heart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useFavorites } from "@/hooks/use-favorites";
+import { useAnnounce } from "@/hooks/use-announce";
 import { cn } from "@/lib/utils";
 
 interface FavoritesButtonProps {
@@ -22,6 +23,7 @@ export function FavoritesButton({
   showText = false,
 }: FavoritesButtonProps) {
   const { isFavorite, toggleFavorite } = useFavorites();
+  const announceMessage = useAnnounce();
   const [isLoading, setIsLoading] = useState(false);
 
   const handleToggle = async (e: React.MouseEvent) => {
@@ -30,6 +32,7 @@ export function FavoritesButton({
 
     setIsLoading(true);
     await toggleFavorite(propertyId);
+    announceMessage(favorite ? "Removed from favorites" : "Added to favorites");
     setIsLoading(false);
   };
 

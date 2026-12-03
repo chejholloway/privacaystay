@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useAnnounce } from "@/hooks/use-announce";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -115,6 +116,7 @@ function NotificationItem({
                   variant="ghost"
                   size="sm"
                   className="h-6 px-2 text-xs"
+                  aria-label="Mark as read"
                   onClick={(e) => {
                     e.stopPropagation();
                     onMarkAsRead(notification.id);
@@ -128,6 +130,7 @@ function NotificationItem({
                 variant="ghost"
                 size="sm"
                 className="h-6 px-2 text-xs"
+                aria-label="Archive notification"
                 onClick={(e) => {
                   e.stopPropagation();
                   onArchive(notification.id);
@@ -169,14 +172,40 @@ export function NotificationBell({
   className,
 }: NotificationBellProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const announceMessage = useAnnounce();
+  const lastNotificationId = useRef<string | null>(null);
+  const didMount = useRef(false);
 
   // Show only recent notifications in the popover (max 5)
   const recentNotifications = notifications.slice(0, 5);
 
+  // Announce newly arrived notifications (not the initial list)
+  useEffect(() => {
+    const latest = notifications[0];
+    if (!latest) return;
+    if (!didMount.current) {
+      didMount.current = true;
+      lastNotificationId.current = latest.id;
+      return;
+    }
+    if (latest.id === lastNotificationId.current) return;
+    lastNotificationId.current = latest.id;
+    announceMessage(`New notification: ${latest.title}`);
+  }, [notifications, announceMessage]);
+
   return (
     <Popover open={isOpen} onOpenChange={setIsOpen}>
       <PopoverTrigger asChild>
-        <Button variant="ghost" size="sm" className={cn("relative", className)}>
+        <Button
+          variant="ghost"
+          size="sm"
+          className={cn("relative", className)}
+          aria-label={
+            unreadCount > 0
+              ? `Notifications, ${unreadCount} unread`
+              : "Notifications"
+          }
+        >
           {unreadCount > 0 ? (
             <BellRing className="h-5 w-5" />
           ) : (

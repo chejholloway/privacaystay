@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { Suspense } from "react";
+import { ReducedMotion } from "@/components/reduced-motion";
 
 // Lazy load heavy providers
 const QueryProvider = dynamic(
@@ -47,6 +48,7 @@ export function ClientProviders({ children }: ClientProvidersProps) {
           <InteractiveHeader />
           {children}
           <Toaster />
+          <ReducedMotion />
         </AuthProvider>
       </QueryProvider>
     </Suspense>

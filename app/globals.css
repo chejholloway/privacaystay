@@ -82,3 +82,14 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* Reduced motion: <ReducedMotion /> sets data-reduced-motion on <html>
+   via tatami-a11y's onReducedMotionChange listener */
+html[data-reduced-motion="true"] *,
+html[data-reduced-motion="true"] *::before,
+html[data-reduced-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}

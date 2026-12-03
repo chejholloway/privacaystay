@@ -3,6 +3,7 @@
 import { Heart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useOptimisticFavorites } from "@/hooks/use-optimistic-favorites";
+import { useAnnounce } from "@/hooks/use-announce";
 import { cn } from "@/lib/utils";
 
 interface OptimisticFavoritesButtonProps {
@@ -21,12 +22,14 @@ export function OptimisticFavoritesButton({
   showText = false,
 }: OptimisticFavoritesButtonProps) {
   const { isFavorite, toggleFavorite, isMutating } = useOptimisticFavorites();
+  const announceMessage = useAnnounce();
 
   const handleToggle = async (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
 
     await toggleFavorite(propertyId);
+    announceMessage(favorite ? "Removed from favorites" : "Added to favorites");
   };
 
   const favorite = isFavorite(propertyId);

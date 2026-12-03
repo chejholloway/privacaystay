@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { Property, SearchFilters } from "@/types";
 import { PropertyGrid } from "./property-grid";
 import { PaginationControls } from "./pagination-controls";
@@ -8,6 +8,7 @@ import { usePropertySearch } from "@/hooks/use-property-search";
 import { useAutomaticPrefetching } from "@/hooks/use-search-cache-management";
 import { useOptimisticSearchFilters } from "@/hooks/use-optimistic-search-filters";
 import { usePaginationRouter } from "@/hooks/use-pagination-router";
+import { useAnnounce } from "@/hooks/use-announce";
 import {
   PropertySearchErrorBoundary,
   PaginationErrorBoundary,
@@ -76,6 +77,8 @@ export function PaginatedPropertyGrid({
   // Set up optimistic updates
   const { optimisticPageChange } = useOptimisticSearchFilters();
 
+  const announceMessage = useAnnounce();
+
   // Use initial data if available and no cached data exists
   const displayProperties = useMemo(() => {
     if (properties.length > 0) {
@@ -121,18 +124,9 @@ export function PaginatedPropertyGrid({
     optimisticPageChange(filters, page, pageSize);
 
     // Announce page change to screen readers
-    const announcement = `Loading page ${page} of ${paginationInfo?.totalPages || 1}`;
-    const announcer = document.createElement("div");
-    announcer.setAttribute("aria-live", "polite");
-    announcer.setAttribute("aria-atomic", "true");
-    announcer.className = "sr-only";
-    announcer.textContent = announcement;
-    document.body.appendChild(announcer);
-
-    // Clean up announcement after screen reader has time to read it
-    setTimeout(() => {
-      document.body.removeChild(announcer);
-    }, 1000);
+    announceMessage(
+      `Loading page ${page} of ${paginationInfo?.totalPages || 1}`
+    );
 
     // Update URL using pagination router
     goToPage(page);
@@ -162,6 +156,21 @@ export function PaginatedPropertyGrid({
 
   // Invalidate cache when filters change significantly (removed - causing constant refreshing)
   // The usePropertySearch hook already handles cache invalidation properly
+
+  // Announce result count once per filter set, when the search completes
+  const resultCount = paginationInfo?.totalCount;
+  const filtersKey = JSON.stringify(filters);
+  const lastAnnouncedFilters = useRef<string | null>(null);
+  useEffect(() => {
+    if (isLoading || isError || resultCount === undefined) return;
+    if (lastAnnouncedFilters.current === filtersKey) return;
+    lastAnnouncedFilters.current = filtersKey;
+    announceMessage(
+      resultCount === 0
+        ? "No properties found"
+        : `${resultCount} ${resultCount === 1 ? "property" : "properties"} found`
+    );
+  }, [resultCount, isLoading, isError, filtersKey, announceMessage]);
 
   // Handle retry on error
   const handleRetry = () => {

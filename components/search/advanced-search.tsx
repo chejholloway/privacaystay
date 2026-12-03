@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -37,6 +37,7 @@ import {
   SlidersHorizontal,
 } from "lucide-react";
 import { format } from "date-fns";
+import { useRovingTabindex } from "@/hooks/use-roving-tabindex";
 import { cn } from "@/lib/utils";
 import {
   SearchFilters,
@@ -95,6 +96,13 @@ export function AdvancedSearch({
   const [showGuestPicker, setShowGuestPicker] = useState(false);
   const [locationSuggestions, setLocationSuggestions] = useState<string[]>([]);
   const [showLocationSuggestions, setShowLocationSuggestions] = useState(false);
+  const viewToggleRef = useRef<HTMLDivElement>(null);
+
+  // Roving tabindex for the grid/list/map view toggle (toolbar pattern)
+  useRovingTabindex(viewToggleRef, {
+    selector: "button",
+    orientation: "horizontal",
+  });
 
   // Debounce location search
   const debouncedLocation = useDebounce(filters.location || "", 300);
@@ -619,12 +627,19 @@ export function AdvancedSearch({
             </SelectContent>
           </Select>
 
-          <div className="flex items-center border rounded-md">
+          <div
+            ref={viewToggleRef}
+            role="group"
+            aria-label="Results view"
+            className="flex items-center border rounded-md"
+          >
             <Button
               variant={filters.viewType === "grid" ? "default" : "ghost"}
               size="sm"
               onClick={() => onFiltersChange({ ...filters, viewType: "grid" })}
               className="rounded-r-none"
+              aria-label="Grid view"
+              aria-pressed={filters.viewType === "grid"}
             >
               <div className="grid grid-cols-2 gap-0.5 w-4 h-4">
                 <div className="bg-current w-1.5 h-1.5 rounded-sm"></div>
@@ -638,6 +653,8 @@ export function AdvancedSearch({
               size="sm"
               onClick={() => onFiltersChange({ ...filters, viewType: "list" })}
               className="rounded-l-none border-l"
+              aria-label="List view"
+              aria-pressed={filters.viewType === "list"}
             >
               <List className="w-4 h-4" />
             </Button>
@@ -646,6 +663,8 @@ export function AdvancedSearch({
               size="sm"
               onClick={() => onFiltersChange({ ...filters, viewType: "map" })}
               className="rounded-l-none border-l"
+              aria-label="Map view"
+              aria-pressed={filters.viewType === "map"}
             >
               <Map className="w-4 h-4" />
             </Button>
