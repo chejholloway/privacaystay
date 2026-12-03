@@ -10,14 +10,6 @@ const nextConfig = {
       "recharts",
     ],
     optimizeCss: true,
-    turbo: {
-      rules: {
-        "*.svg": {
-          loaders: ["@svgr/webpack"],
-          as: "*.js",
-        },
-      },
-    },
   },
 
   // Compiler optimizations
@@ -49,78 +41,9 @@ const nextConfig = {
     ],
   },
 
-  // Webpack optimizations
-  webpack: (config, { dev }) => {
-    // Production optimizations
-    if (!dev) {
-      // Tree shaking improvements
-      config.optimization.usedExports = true;
-      config.optimization.sideEffects = false;
-
-      // Advanced bundle splitting
-      config.optimization.splitChunks = {
-        chunks: "all",
-        minSize: 20000,
-        maxSize: 244000,
-        cacheGroups: {
-          // Framework chunks
-          framework: {
-            test: /[\\/]node_modules[\\/](react|react-dom|next)[\\/]/,
-            name: "framework",
-            chunks: "all",
-            priority: 40,
-            enforce: true,
-          },
-          // UI library chunks
-          ui: {
-            test: /[\\/]node_modules[\\/](@radix-ui|lucide-react)[\\/]/,
-            name: "ui-lib",
-            chunks: "all",
-            priority: 30,
-          },
-          // Query library
-          query: {
-            test: /[\\/]node_modules[\\/]@tanstack[\\/]/,
-            name: "query-lib",
-            chunks: "all",
-            priority: 25,
-          },
-          // Other vendor libraries
-          vendor: {
-            test: /[\\/]node_modules[\\/]/,
-            name: "vendors",
-            chunks: "all",
-            priority: 20,
-            minChunks: 1,
-          },
-          // App UI components
-          appUi: {
-            test: /[\\/]components[\\/]ui[\\/]/,
-            name: "app-ui",
-            chunks: "all",
-            priority: 15,
-            minChunks: 2,
-          },
-          // Common app code
-          common: {
-            name: "common",
-            minChunks: 2,
-            chunks: "all",
-            priority: 10,
-            reuseExistingChunk: true,
-          },
-        },
-      };
-    }
-
-    // Optimize imports
-    config.resolve.alias = {
-      ...config.resolve.alias,
-      "@": require("path").resolve(__dirname),
-    };
-
-    return config;
-  },
+  // Note: Next.js 16 builds with Turbopack by default and rejects custom
+  // webpack() configs. The previous splitChunks tuning and "@" alias were
+  // dropped — "@" resolves via tsconfig paths; Turbopack handles chunking.
 
   // Compression
   compress: true,
